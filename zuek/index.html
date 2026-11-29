@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZUEK Centro de entrenamiento</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#a5103f">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="ZUEK">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercano y serio a la vez; un equipo que cuida tu cuerpo, no una cadena
+   IDEA: la sesión ZUEK en cinco fases: alineación, activación, potencia, fuerza, metabólico
+   PICTURE: una persona que hace la sesión entera mientras deslizas, con columna, músculos, salto, barra y pulso
+   COLOUR and TYPE: vino profundo de su marca, rosa encendido de acento, hueso; Anton + Archivo
+   LAYOUT: hero fijo de 6 pantallas con fases a la izquierda y datos a la derecha; banda en marquesina; herramientas a ancho completo */
+:root{color-scheme:dark;--bg:#0f0407;--bg2:#16060c;--card:#1c0a11;--line:#35161f;--ink:#f8eef0;--mut:#b99da6;--w:#a5103f;--w2:#ff4d7d;--rose:#f7c9d6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px;overflow-x:clip;overscroll-behavior-x:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;touch-action:pan-y pinch-zoom;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;text-wrap:balance;margin:0}
+h2{font-size:clamp(36px,5.4vw,64px);text-transform:uppercase}
+h3{font-size:26px;text-transform:uppercase}
+p{margin:0}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);font-size:17px;max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--w2);color:#1a050b;text-decoration:none;border:0;font:800 16px Archivo,sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{background:#ff7aa0;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #ffffff40}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--w2);color:var(--w2)}
+:focus-visible{outline:3px solid var(--w2);outline-offset:3px}
+/* nav */
+header.top{position:fixed;inset:0 0 auto;z-index:50}
+.ann{background:var(--w);color:#fff;font-size:14px;text-align:center;padding:7px 16px;line-height:1.35}
+.ann a{font-weight:800}
+nav{display:flex;align-items:center;gap:24px;padding:10px max(4vw,16px);background:linear-gradient(#0f0407f0,#0f040700)}
+.logo{display:flex;align-items:center;gap:10px;font:24px Anton,sans-serif;text-decoration:none;letter-spacing:.04em}
+.logo i{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c4245a,#6d0526);display:grid;place-items:center;font:normal 11px Anton,sans-serif;color:#fff;box-shadow:0 0 0 2px #ff4d7d55}
+nav .links{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
+nav .links a{text-decoration:none;color:#e2d2d7}
+nav .links a:hover{color:var(--w2)}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:900px){nav .links{display:none}nav .btn{margin-left:auto}}
+/* hero */
+#hero{height:100vh;height:100svh;position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(110% 80% at 50% 0%,#3a0a1d 0%,#0f0407 62%)}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.intro{position:absolute;left:0;right:0;top:19vh;text-align:center;padding:0 16px;pointer-events:none}
+.intro .big{font-size:clamp(84px,19vw,250px);line-height:.88;background:linear-gradient(180deg,#fff 25%,#ff4d7d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{font-size:clamp(17px,2vw,22px);color:#efdfe4;margin-top:10px}
+.hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--mut);font-size:14px;text-align:center}
+.hint{background:#16050bcc;border:1px solid var(--line);border-radius:999px;padding:0 18px;min-height:40px;flex-direction:row;font:600 14px Archivo,sans-serif;color:#e2d2d7;cursor:pointer;bottom:18px;z-index:3}
+.hint i{width:10px;height:12px;border-left:3px solid currentColor;border-right:3px solid currentColor}
+.hint.paused i{width:0;height:0;border:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+@media(max-width:760px){.hint{bottom:auto;top:204px;left:auto;right:12px;transform:none}}
+@keyframes wheel{to{transform:translateY(14px);opacity:0}}
+.rail{position:absolute;left:max(4vw,16px);top:130px;display:grid;gap:4px;list-style:none;margin:0;padding:0}
+.rail li{display:flex;align-items:center;gap:12px;color:#ffffff55;font-weight:600;font-size:15px;transition:color .3s}
+.rail button{all:unset;display:flex;align-items:center;gap:12px;cursor:pointer;min-height:34px}.rail button:focus-visible{outline:3px solid var(--w2);outline-offset:3px;border-radius:8px}.rail button:hover{color:#fff}
+.rail li b{width:30px;height:30px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:13px;transition:.3s}
+.rail li.on{color:#fff}.rail li.on b{background:var(--w2);border-color:var(--w2);color:#1a050b;box-shadow:0 0 18px #ff4d7d}
+.rail li.done{color:var(--rose)}.rail li.done b{background:var(--w);border-color:var(--w);color:#fff}
+.caps{position:absolute;left:max(5vw,16px);bottom:clamp(36px,9vh,90px);width:min(470px,90vw)}
+.cap{position:absolute;left:0;bottom:0;width:100%;opacity:0;transform:translateY(24px);transition:opacity .35s,transform .35s;pointer-events:none}
+.cap.on{opacity:1;transform:none;pointer-events:auto}
+.cap small{display:block;color:var(--w2);font-weight:800;font-size:15px;margin-bottom:4px}
+.cap h2{font-size:clamp(42px,6vw,86px)}
+.cap p{color:#efdfe4;font-size:17px;margin-top:8px}
+.cap .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.meters{position:absolute;right:max(4vw,16px);top:130px;display:grid;gap:10px;width:210px}
+.m{background:#16050bcc;border:1px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(6px)}
+.m span{display:block;color:var(--mut);font-size:13px}
+.m b{font:30px Anton,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.m b small{font:600 14px Archivo,sans-serif;color:var(--mut);margin-left:4px}
+.m .bar{height:4px;background:#ffffff14;border-radius:2px;margin-top:6px;overflow:hidden}
+.m .bar i{display:block;height:100%;width:0;background:var(--w2)}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--w2);width:0;box-shadow:0 0 12px var(--w2)}
+.stamp{position:absolute;right:max(4vw,16px);top:min(74vh,560px);transform:rotate(-5deg) scale(var(--sc,1.6));opacity:0;border:4px solid var(--w2);background:#0f0407dd;color:var(--w2);padding:8px 22px;border-radius:10px;font:clamp(26px,4vw,50px) Anton,sans-serif;text-transform:uppercase;white-space:nowrap;pointer-events:none;text-shadow:0 0 30px #ff4d7d88}
+@media(max-width:760px){.meters{top:118px;right:12px;width:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.m{padding:6px 10px}.m b{font-size:20px}.m:nth-child(n+3){display:none}.rail{top:118px;left:12px}.rail li span{display:none}.rail button{all:unset;display:flex;align-items:center;gap:12px;cursor:pointer;min-height:34px}.rail button:focus-visible{outline:3px solid var(--w2);outline-offset:3px;border-radius:8px}.rail button:hover{color:#fff}
+.rail li b{width:24px;height:24px;font-size:11px}.intro{top:20vh}.stamp{top:auto;bottom:250px;right:16px}}
+/* marquee */
+.mwrap{overflow:hidden;padding:24px 0;margin:-34px 0 -24px;position:relative;z-index:2}
+.marq{background:var(--w);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;transform:rotate(-1.5deg);margin:0 -4%;position:relative;box-shadow:0 10px 40px #a5103f55}
+.marq div{display:inline-block;font:clamp(26px,3.4vw,44px) Anton,sans-serif;text-transform:uppercase;animation:mq 30s linear infinite}
+.marq div span{color:var(--rose)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* servicios */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid4{grid-template-columns:minmax(0,1fr)}}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;overflow:hidden;min-height:320px;display:flex;flex-direction:column;transition:transform .35s,border-color .35s}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#c4245a,#6d0526);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.card>*{position:relative}
+.card:hover{transform:translateY(-6px);border-color:var(--w2)}
+.card:hover::before{transform:none}
+.card:hover p,.card:hover .tag{color:#fff}
+.card svg{width:64px;height:64px;stroke:var(--w2);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;margin-bottom:auto;transition:stroke .3s}
+.card:hover svg{stroke:#fff}
+.card h3{margin-top:28px}
+.card p{color:var(--mut);margin-top:8px;transition:color .3s}
+.card .tag{font-size:14px;color:var(--w2);font-weight:600;margin-top:14px;transition:color .3s}
+/* red de salud */
+.net{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+@media(max-width:860px){.net{grid-template-columns:minmax(0,1fr)}}
+.orb{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:0 auto}
+.orb svg{position:absolute;inset:0;width:100%;height:100%}
+/* check-in */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;margin-top:40px}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,34px)}
+.field{margin-bottom:24px}
+.field label,.field .lab{display:flex;justify-content:space-between;gap:10px;font-weight:600;margin-bottom:10px}
+.field output{font:26px Anton,sans-serif;color:var(--w2);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--w2);height:32px}
+.bodyz{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}
+.bodyz svg{width:120px;height:200px}
+.bodyz svg circle.hot{cursor:pointer;fill:#ff4d7d22;stroke:#ff4d7d;stroke-width:2;transition:.2s}
+.bodyz svg circle.hot.sel{fill:var(--w2);filter:drop-shadow(0 0 8px #ff4d7d)}
+.preset{display:flex;gap:8px;flex-wrap:wrap}
+.preset button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#250d16;color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.preset button[aria-pressed=true]{background:var(--w2);color:#1a050b;border-color:var(--w2)}
+.res .big{font-size:clamp(80px,12vw,150px)}
+.res .big small{font-size:.32em;color:var(--w2);margin-left:8px}
+.res .sub{color:var(--mut)}
+.ph{display:grid;grid-template-columns:28px minmax(0,1fr) 110px 70px;align-items:center;gap:12px;font-size:15px;padding:9px 0;border-bottom:1px solid var(--line)}
+.ph b.n{width:26px;height:26px;border-radius:50%;background:var(--w);display:grid;place-items:center;font-size:12px}
+.ph .tr{height:10px;border-radius:5px;background:#ffffff10;overflow:hidden}
+.ph .tr i{display:block;height:100%;background:linear-gradient(90deg,#6d0526,var(--w2));transition:width .4s}
+.ph em{font-style:normal;text-align:right;font-weight:800;white-space:nowrap}
+.ph.off{opacity:.4}
+.adj{list-style:none;padding:0;margin:18px 0;display:grid;gap:8px;color:#e9d6dc}
+.adj li{padding-left:24px;position:relative}
+.adj li::before{content:"";position:absolute;left:0;top:8px;width:10px;height:10px;border-radius:50%;background:var(--w2)}
+@media(max-width:560px){.ph{grid-template-columns:28px minmax(0,1fr) 60px}.ph .tr{display:none}.bodyz{grid-template-columns:90px minmax(0,1fr)}.bodyz svg{width:90px;height:150px}}
+/* horario */
+.modes{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:26px}
+.modes button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--w2);color:#1a050b}
+.days{display:flex;gap:8px;overflow-x:auto;margin-top:18px;padding-bottom:6px}
+.days button{flex:none;min-width:64px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Archivo,sans-serif;cursor:pointer}
+.days button[aria-selected=true]{background:var(--w2);color:#1a050b;border-color:var(--w2)}
+.sched{margin-top:18px;border-top:1px solid var(--line)}
+.cl{display:grid;grid-template-columns:120px minmax(0,1fr) 210px 190px;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.cl .h{font:42px Anton,sans-serif;color:var(--w2);white-space:nowrap}
+.cl .n{font-weight:800;font-size:19px}
+.cl .c{color:var(--mut);font-size:15px}
+.cl .cap2{font-size:14px;color:var(--mut)}
+.dots{display:flex;gap:5px;margin-top:6px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--w2)}.dots i.f{background:#ffffff18}
+.cl .btn{min-height:44px;font-size:15px}
+.cl .btn.done{background:#2a0f18;color:var(--w2)}
+@media(max-width:760px){.cl{grid-template-columns:84px minmax(0,1fr);gap:8px 14px}.cl .h{font-size:30px;grid-row:span 2}.cl .cap2,.cl .btn{grid-column:2}.cl .btn{justify-self:start}}
+/* app */
+.appg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+@media(max-width:860px){.appg{grid-template-columns:minmax(0,1fr)}}
+.feat{display:grid;gap:18px;margin-top:30px}
+.feat div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.feat svg{width:44px;height:44px;stroke:var(--w2);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.feat b{display:block;font-size:18px}
+.feat span{color:var(--mut)}
+.phone{width:min(330px,86vw);margin:0 auto;aspect-ratio:9/19;border-radius:46px;background:#050203;padding:12px;box-shadow:0 40px 90px #ff4d7d30,0 0 0 2px #3a1a24;transform:rotate(-4deg);transition:transform .6s}
+.phone:hover{transform:rotate(0)}
+.scr{height:100%;border-radius:36px;background:linear-gradient(180deg,#2a0a17,#0f0407 45%);padding:34px 18px 18px;overflow:hidden;display:flex;flex-direction:column;gap:12px;font-size:14px}
+.scr .hi{font:26px Anton,sans-serif}
+.scr .hi small{display:block;font:500 13px Archivo,sans-serif;color:var(--mut)}
+.tile{background:#24101a;border-radius:18px;padding:14px}
+.tile.or{background:var(--w2);color:#1a050b}
+.tile .t{font-weight:800}
+.tile .s{opacity:.75;font-size:13px}
+.chart{display:flex;align-items:flex-end;gap:6px;height:70px;margin-top:10px}
+.chart i{flex:1;background:linear-gradient(#ff4d7d,#6d0526);border-radius:5px 5px 2px 2px;height:0;transition:height 1s cubic-bezier(.2,.7,.2,1)}
+.ex{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #ffffff10}
+.ex:last-child{border:0}
+/* equipo + reseñas */
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+@media(max-width:900px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mem{border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.mem .ph2{aspect-ratio:4/5;background:linear-gradient(160deg,#3a0a1d,#120509);display:grid;place-items:center;font:clamp(70px,9vw,120px) Anton,sans-serif;color:#ff4d7d33}
+.mem .ph2.e{font:600 14px Archivo,sans-serif;color:var(--mut);border-bottom:1px dashed var(--line)}
+.mem div:last-child{padding:16px 18px}
+.mem b{font:22px Anton,sans-serif;text-transform:uppercase}
+.mem span{display:block;color:var(--mut);font-size:14px}
+.rev{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+@media(max-width:760px){.rev{grid-template-columns:minmax(0,1fr)}}
+.score{font:clamp(90px,12vw,150px) Anton,sans-serif;line-height:.9;color:var(--w2)}
+.score small{display:block;font:600 15px Archivo,sans-serif;color:var(--mut);margin-top:8px}
+.stars{color:var(--w2);font-size:24px;letter-spacing:4px}
+.quote{font:clamp(28px,3.6vw,44px) Anton,sans-serif;text-transform:uppercase;line-height:1.08;margin-top:10px}
+/* cta */
+#empieza{background:var(--w);position:relative;overflow:hidden}
+#empieza .bgw{position:absolute;right:-3vw;bottom:-5vw;font:clamp(160px,26vw,380px) Anton,sans-serif;color:transparent;-webkit-text-stroke:3px #ffffff1f;line-height:.8;pointer-events:none}
+.trial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;position:relative}
+@media(max-width:860px){.trial{grid-template-columns:minmax(0,1fr)}}
+#empieza h2{font-size:clamp(44px,7vw,96px)}
+#empieza .lead{color:#ffe3ea}
+form{background:#0f0407;color:var(--ink);border-radius:26px;padding:clamp(22px,3vw,34px);display:grid;gap:14px}
+form label{font-weight:600;font-size:15px;display:grid;gap:6px}
+form input,form select{min-height:50px;border-radius:14px;border:1px solid var(--line);background:#1c0a11;color:var(--ink);padding:0 14px;font:16px Archivo,sans-serif}
+form .modes{margin:0;display:flex}form .modes button{flex:1}
+.ok{display:none;background:#1c0a11;border:1px solid var(--w2);border-radius:16px;padding:16px}
+.ok.on{display:block}
+.ok a{color:var(--w2);font-weight:800}
+footer{padding:48px max(5vw,16px) 110px;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between}
+footer b{color:var(--ink);display:block;margin-bottom:6px}
+.note{color:var(--mut);font-size:13px;margin-top:18px}
+/* asistente */
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--w2);border:0;cursor:pointer;box-shadow:0 10px 30px #ff4d7d66;display:grid;place-items:center}
+.fab svg{width:30px;height:30px;fill:#1a050b}
+.fab::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--w2);animation:pulse 2s infinite}
+@keyframes pulse{to{transform:scale(1.35);opacity:0}}
+.chat{position:fixed;right:18px;bottom:92px;z-index:60;width:min(360px,calc(100vw - 36px));background:#16060c;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px #000a;transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;transition:.25s}
+.chat.on{transform:none;opacity:1;pointer-events:auto}
+.chat header{background:var(--w2);color:#1a050b;padding:14px 16px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.chat header button{background:none;border:0;font:800 22px Archivo,sans-serif;cursor:pointer;min-width:44px;min-height:44px}
+.msgs{padding:14px;display:grid;gap:8px;max-height:300px;overflow-y:auto}
+.msg{background:#2a0f18;border-radius:14px 14px 14px 4px;padding:10px 12px;max-width:88%;font-size:15px}
+.msg.me{justify-self:end;background:var(--w2);color:#1a050b;border-radius:14px 14px 4px 14px}
+.qr{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+.qr button,.qr a{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--w2);background:transparent;color:var(--w2);font:600 14px Archivo,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+@media(prefers-reduced-motion:reduce){.marq div,.fab::after,.hint i::after{animation:none}.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="ann"><b>Presencial:</b> grupos completos, <a href="#empieza">apúntate a la lista de espera</a>. <b>Online:</b> <a href="#empieza">empieza hoy, sin esperar</a>.</div>
+  <nav>
+    <a class="logo" href="#hero" aria-label="ZUEK, inicio"><i>ZUEK</i>ZUEK</a>
+    <div class="links"><a href="#metodo">Método</a><a href="#servicios">Servicios</a><a href="#hoy">Tu sesión de hoy</a><a href="#horario">Horario</a><a href="#app">App</a><a href="#equipo">Equipo</a></div>
+    <a class="btn" href="#empieza">Empezar</a>
+  </nav>
+</header>
+
+<section id="hero" aria-label="Presentación: una sesión en ZUEK">
+  <div class="stick">
+    <svg id="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <radialGradient id="spot" gradientUnits="userSpaceOnUse" cx="600" cy="0" r="1000"><stop offset="0" stop-color="#ff4d7d" stop-opacity=".28"/><stop offset=".55" stop-color="#a5103f" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3c8" stop-opacity=".2"/><stop offset="1" stop-color="#ff4d7d" stop-opacity="0"/></linearGradient>
+        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22070f"/><stop offset="1" stop-color="#0f0407"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ff4d7d" stop-opacity=".9"/><stop offset="1" stop-color="#ff4d7d" stop-opacity="0"/></radialGradient>
+        <radialGradient id="plate" cx="40%" cy="35%"><stop offset="0" stop-color="#d42a62"/><stop offset="1" stop-color="#5a0420"/></radialGradient>
+        <filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
+      </defs>
+      <rect x="-1200" y="-400" width="3600" height="1600" fill="url(#spot)"/>
+      <polygon points="520,0 680,0 960,725 240,725" fill="url(#cone)"/>
+      <text id="ghost" x="600" y="500" text-anchor="middle" font-family="Anton" font-size="420" fill="none" stroke="#ff4d7d" stroke-opacity=".13" stroke-width="2">1</text>
+      <path id="ecg" fill="none" stroke="#ff4d7d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" opacity="0"/>
+      <rect x="-1200" y="722" width="3600" height="600" fill="url(#floor)"/>
+      <ellipse id="shadow" cx="610" cy="728" rx="120" ry="14" fill="#000" opacity=".7"/>
+      <line id="plumb" x1="600" y1="60" x2="600" y2="722" stroke="#f7c9d6" stroke-width="2" stroke-dasharray="6 10" opacity="0"/>
+      <g id="speed" stroke="#ff4d7d" stroke-width="4" stroke-linecap="round" opacity="0"><line x1="560" y1="0" x2="560" y2="60"/><line x1="610" y1="10" x2="610" y2="90"/><line x1="660" y1="0" x2="660" y2="60"/></g>
+      <g id="figure">
+        <g id="glows" filter="url(#blur)"></g>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path id="legO" stroke="#ff4d7d" stroke-width="60"/><path id="legI" stroke="#1a070d" stroke-width="53"/>
+          <path id="footO" stroke="#ff4d7d" stroke-width="28"/><path id="footI" stroke="#1a070d" stroke-width="21"/>
+          <path id="torO" stroke="#ff4d7d" stroke-width="80"/><path id="torI" stroke="#1a070d" stroke-width="73"/>
+        </g>
+        <g id="spine" fill="#f7c9d6"></g>
+        <circle id="head" r="36" fill="#1a070d" stroke="#ff4d7d" stroke-width="3.5"/>
+        <g id="barG" opacity="0">
+          <circle r="60" fill="url(#plate)" stroke="#ff4d7d" stroke-width="3"/>
+          <circle r="42" fill="none" stroke="#ffffff22" stroke-width="2"/>
+          <circle r="16" fill="#ddd"/><circle r="7" fill="#777"/>
+        </g>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path id="armO" stroke="#ff4d7d" stroke-width="40"/><path id="armI" stroke="#1a070d" stroke-width="33"/>
+        </g>
+      </g>
+      <circle id="ring" cx="600" cy="400" r="0" fill="none" stroke="#ff4d7d" stroke-width="6" opacity="0"/>
+    </svg>
+    <div class="intro" id="intro"><div class="big">ZUEK</div><p>Centro de entrenamiento · Vitoria-Gasteiz</p></div>
+    <ol class="rail" id="rail" aria-label="Fases de la sesión"><li><button type="button" data-i="0"><b>1</b><span>Alineación</span></button></li><li><button type="button" data-i="1"><b>2</b><span>Activación</span></button></li><li><button type="button" data-i="2"><b>3</b><span>Potencia</span></button></li><li><button type="button" data-i="3"><b>4</b><span>Fuerza</span></button></li><li><button type="button" data-i="4"><b>5</b><span>Metabólico</span></button></li></ol>
+    <div class="stamp" id="stamp">Sesión completada · 5/5</div>
+    <div class="meters" aria-hidden="true">
+      <div class="m"><span>Fase</span><b id="mF">0<small>/5</small></b><div class="bar"><i id="mFB"></i></div></div>
+      <div class="m"><span>Pulso</span><b id="mHr">68<small>ppm</small></b><div class="bar"><i id="mHrB"></i></div></div>
+      <div class="m"><span>Carga</span><b id="mKg">0<small>kg</small></b></div>
+      <div class="m"><span>Tiempo de sesión</span><b id="mT">0<small>min</small></b></div>
+    </div>
+    <div class="caps">
+      <div class="cap" data-a=".05" data-b=".22"><small>Fase 1</small><h2>Alineación</h2><p>Antes de mover un kilo, colocamos el cuerpo y activamos la postura.</p></div>
+      <div class="cap" data-a=".22" data-b=".38"><small>Fase 2</small><h2>Activación</h2><p>Despertamos los músculos que vas a necesitar hoy, ni uno más.</p></div>
+      <div class="cap" data-a=".38" data-b=".55"><small>Fase 3</small><h2>Potencia</h2><p>Rapidez y explosividad, con la técnica por delante.</p></div>
+      <div class="cap" data-a=".55" data-b=".75"><small>Fase 4</small><h2>Fuerza</h2><p>El bloque central: cargas ajustadas a tu nivel y a cómo llegas hoy.</p></div>
+      <div class="cap" data-a=".75" data-b=".9"><small>Fase 5</small><h2>Trabajo metabólico</h2><p>Subimos pulsaciones para terminar fuerte, y bajamos para que salgas bien.</p></div>
+      <div class="cap" data-a=".9" data-b="1.1"><h2>Un solo objetivo: que mejores</h2><p>Un equipo de profesionales trabajando contigo para conseguirlo antes.</p><div class="row"><a class="btn" href="#empieza">Empezar online hoy</a><a class="btn ghost" href="#empieza">Lista de espera presencial</a></div></div>
+    </div>
+    <button type="button" class="hint" id="pause" aria-label="Pausar animación"><i></i><span>Pausa</span></button>
+    <div class="prog" id="prog"></div>
+  </div>
+</section>
+
+<div class="mwrap"><div class="marq" aria-hidden="true"><div>Alineación <span>·</span> Activación <span>·</span> Potencia <span>·</span> Fuerza <span>·</span> Trabajo metabólico <span>·</span> Readaptación <span>·</span> Osteopatía <span>·</span> Alineación <span>·</span> Activación <span>·</span> Potencia <span>·</span> Fuerza <span>·</span> Trabajo metabólico <span>·</span> Readaptación <span>·</span> Osteopatía <span>·</span> </div></div></div>
+
+<section class="band" id="servicios">
+  <div class="wrap">
+    <h2 class="rv">Entrenamiento que se adapta a ti, no al revés</h2>
+    <p class="lead rv">Grupos reducidos con un plan para cada persona. Vengas a ponerte fuerte, a recuperarte de una lesión o a preparar unas pruebas, aquí alguien está pendiente de ti en cada repetición.</p>
+    <div class="grid4">
+      <article class="card rv"><svg viewBox="0 0 64 64"><path d="M8 26v12M14 20v24M50 20v24M56 26v12M14 32h36"/></svg><h3>Entrenamiento personal</h3><p>En grupos reducidos: la atención de un entrenador personal con el empuje de entrenar acompañado.</p><span class="tag">Máximo 6 por grupo</span></article>
+      <article class="card rv"><svg viewBox="0 0 64 64"><path d="M32 56s-20-12-20-30a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 18-20 30-20 30z"/><path d="M22 32h8l3-6 4 12 3-6h6"/></svg><h3>Readaptación</h3><p>Rodilla, espalda, hombro. Volver a moverte sin miedo, paso a paso y con control.</p><span class="tag">Coordinado con tu fisio</span></article>
+      <article class="card rv"><svg viewBox="0 0 64 64"><path d="M22 34V14a4 4 0 0 1 8 0v16M30 28V10a4 4 0 0 1 8 0v18M38 28V14a4 4 0 0 1 8 0v20a16 16 0 0 1-32 0v-6a4 4 0 0 1 8 0"/></svg><h3>Osteopatía</h3><p>Tratamiento manual en el mismo centro, conectado con lo que entrenas cada semana.</p><span class="tag">En ZUEK</span></article>
+      <article class="card rv"><svg viewBox="0 0 64 64"><path d="M10 54h44M18 54V34M32 54V16M46 54V26"/><path d="M26 16l6-6 6 6"/></svg><h3>Pruebas físicas</h3><p>Preparación específica para oposiciones y pruebas de acceso, con marcas medidas.</p><span class="tag">Objetivos con fecha</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="metodo" style="background:var(--bg2)">
+  <div class="wrap net">
+    <div>
+      <h2 class="rv">No entrenas solo. Tu salud tampoco va por libre.</h2>
+      <p class="lead rv">Trabajamos en contacto con los profesionales de la salud que ya te acompañan. Si te trata un fisio o un médico, coordinamos con ellos tu entrenamiento para que todos vayáis en la misma dirección.</p>
+      <p class="lead rv">Y cada día adaptamos la sesión a cómo llega tu cuerpo.</p>
+      <a class="btn rv" href="#hoy" style="margin-top:24px">Prueba cómo sería tu sesión de hoy</a>
+    </div>
+    <div class="orb rv"><svg id="orb" viewBox="0 0 500 500" aria-label="ZUEK en el centro, conectado con tu fisio, tu médico, osteopatía y tu entrenador"></svg></div>
+  </div>
+</section>
+
+<section class="band" id="hoy">
+  <div class="wrap">
+    <h2 class="rv">¿Cómo llega hoy tu cuerpo?</h2>
+    <p class="lead rv">Así ajustamos cada sesión. Mueve los controles, toca dónde te molesta y mira cómo cambian las cinco fases.</p>
+    <div class="calc">
+      <div class="panel rv">
+        <div class="field"><label for="en">Energía <output id="eno">7/10</output></label><input id="en" type="range" min="1" max="10" value="7"></div>
+        <div class="field"><label for="su">Horas de sueño <output id="suo">7 h</output></label><input id="su" type="range" min="4" max="9" step="0.5" value="7"></div>
+        <div class="field"><label for="do">Molestia <output id="doo">0/10</output></label><input id="do" type="range" min="0" max="10" value="0"></div>
+        <div class="field"><span class="lab">¿Dónde?</span>
+          <div class="bodyz">
+            <svg viewBox="0 0 120 200" aria-hidden="true">
+              <g fill="#2a0f18" stroke="#5a2232" stroke-width="2"><circle cx="60" cy="20" r="14"/><rect x="40" y="38" width="40" height="62" rx="14"/><rect x="22" y="42" width="14" height="56" rx="7"/><rect x="84" y="42" width="14" height="56" rx="7"/><rect x="42" y="100" width="16" height="90" rx="8"/><rect x="62" y="100" width="16" height="90" rx="8"/></g>
+              <circle class="hot" data-z="Hombro" cx="35" cy="46" r="10"/><circle class="hot" data-z="Espalda" cx="60" cy="80" r="10"/><circle class="hot" data-z="Cadera" cx="50" cy="104" r="10"/><circle class="hot" data-z="Rodilla" cx="70" cy="146" r="10"/>
+            </svg>
+            <div class="preset" id="zonas"><button type="button" aria-pressed="true">Nada</button><button type="button" aria-pressed="false">Hombro</button><button type="button" aria-pressed="false">Espalda</button><button type="button" aria-pressed="false">Cadera</button><button type="button" aria-pressed="false">Rodilla</button></div>
+          </div>
+        </div>
+        <a class="btn" id="hoyWa" href="#" target="_blank" rel="noopener">Mandárselo a mi entrenador</a>
+      </div>
+      <div class="panel res rv" aria-live="polite">
+        <div class="sub">Intensidad de tu sesión de hoy</div>
+        <div class="big" id="int">100<small>%</small></div>
+        <div id="phs"></div>
+        <ul class="adj" id="adj"></ul>
+        <p class="note">Orientativo: tu entrenador lo ajusta contigo al empezar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="horario" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2 class="rv">Horario de grupos</h2>
+    <p class="lead rv">Los grupos presenciales están llenos. Apúntate a la lista de espera de tu hora y te avisamos en cuanto se libere una plaza. O empieza online hoy mismo.</p>
+    <div class="modes" id="mode"><button type="button" aria-pressed="true" data-m="p">Presencial</button><button type="button" aria-pressed="false" data-m="o">Online</button></div>
+    <div class="days" role="tablist" id="days"></div>
+    <div class="sched" id="sched" role="tabpanel"></div>
+    <p class="note">Grupos y horas de ejemplo dentro del horario del centro.</p>
+  </div>
+</section>
+
+<section class="band" id="app">
+  <div class="wrap appg">
+    <div>
+      <h2 class="rv">Tu entrenador también en el bolsillo</h2>
+      <p class="lead rv">Con la app de ZUEK cada persona lleva su plan, su progreso y sus reservas en el móvil. Y el equipo sabe quién llega cansado, a quién le molesta la rodilla y quién lleva días sin venir.</p>
+      <div class="feat">
+        <div class="rv"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="15"/><path d="M22 13v9l6 4"/></svg><p><b>Check-in antes de entrenar</b><span>Energía, sueño y molestias en diez segundos. La sesión se ajusta sola.</span></p></div>
+        <div class="rv"><svg viewBox="0 0 44 44"><path d="M10 8h24v28H10zM16 16h12M16 22h12M16 28h7"/></svg><p><b>Tu plan en cinco fases</b><span>Ejercicios con notas de tu entrenador y tus pesos de la última vez.</span></p></div>
+        <div class="rv"><svg viewBox="0 0 44 44"><path d="M8 34l9-10 7 6 12-16"/><path d="M28 14h8v8"/></svg><p><b>Readaptación con datos</b><span>El dolor baja, la carga sube. Lo ves semana a semana.</span></p></div>
+        <div class="rv"><svg viewBox="0 0 44 44"><rect x="6" y="8" width="32" height="30" rx="5"/><path d="M6 17h32M14 4v8M30 4v8M16 27l4 4 8-8"/></svg><p><b>Reservas y lista de espera</b><span>Si alguien libera una plaza, el primero de la lista recibe el aviso.</span></p></div>
+      </div>
+    </div>
+    <div class="phone rv" aria-hidden="true">
+      <div class="scr">
+        <div class="hi">Kaixo, Ane<small>Martes · semana 6 de readaptación</small></div>
+        <div class="tile or"><div class="t">Hoy llegas al 85 %</div><div class="s">Sueño corto · rodilla 2/10</div></div>
+        <div class="tile"><div class="ex"><span>1 · Alineación</span><b>8 min</b></div><div class="ex"><span>2 · Activación</span><b>10 min</b></div><div class="ex"><span>4 · Sentadilla a caja</span><b>4×8 · 30 kg</b></div><div class="ex"><span>5 · Metabólico</span><b>9 min</b></div></div>
+        <div class="tile"><div class="t">Dolor de rodilla · 8 semanas</div><div class="chart" id="chart"><i data-h="100"></i><i data-h="86"></i><i data-h="80"></i><i data-h="66"></i><i data-h="52"></i><i data-h="48"></i><i data-h="34"></i><i data-h="22"></i></div></div>
+        <div class="tile"><div class="t">Zuriñe</div><div class="s">«Hoy subimos 2,5 kg si la rodilla responde.»</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="equipo" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2 class="rv">Cuatro entrenadores, tu nombre en su cabeza</h2>
+    <div class="team">
+      <div class="mem rv"><div class="ph2">Z</div><div><b>Zuriñe</b><span>Entrenamiento personal</span></div></div>
+      <div class="mem rv"><div class="ph2">E</div><div><b>Edu</b><span>Entrenamiento personal</span></div></div>
+      <div class="mem rv"><div class="ph2 e">Vuestra foto aquí</div><div><b>Entrenador/a</b><span>Especialidad</span></div></div>
+      <div class="mem rv"><div class="ph2 e">Vuestra foto aquí</div><div><b>Entrenador/a</b><span>Especialidad</span></div></div>
+    </div>
+    <div class="rev rv">
+      <div class="score">5,0<div class="stars">★★★★★</div><small>55 reseñas en Google</small></div>
+      <div><div class="quote">«Llevo un año con Zuriñe y estoy encantado.»</div><p class="lead">Jorge M., en Google. Quienes entrenan en ZUEK destacan los grupos reducidos, el trato personal, la ayuda con las lesiones y la flexibilidad con los turnos.</p><a class="btn ghost" style="margin-top:20px" href="https://www.google.com/maps/search/?api=1&query=ZUEK+centro+de+entrenamiento+Vitoria" target="_blank" rel="noopener">Leer las reseñas</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="empieza">
+  <div class="bgw" aria-hidden="true">ZUEK</div>
+  <div class="wrap trial">
+    <div>
+      <h2>Empieza hoy, como mejor te venga</h2>
+      <p class="lead">Online desde ya, sin esperar plaza. O apúntate a la lista de espera presencial y te avisamos en cuanto haya hueco en tu horario.</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="modes" id="fmode"><button type="button" aria-pressed="true" data-m="Online">Empezar online</button><button type="button" aria-pressed="false" data-m="Presencial">Lista de espera</button></div>
+      <label>Nombre<input id="fn" required autocomplete="given-name" placeholder="Cómo te llamas"></label>
+      <label>Teléfono<input id="ft" required type="tel" autocomplete="tel" placeholder="600 000 000"></label>
+      <label>Qué buscas<select id="fo"><option>Ponerme fuerte y en forma</option><option>Recuperarme de una lesión</option><option>Preparar pruebas físicas</option><option>Osteopatía</option></select></label>
+      <label>Mejor horario<select id="fh"><option>Mañanas</option><option>Mediodía</option><option>Tardes</option><option>Trabajo a turnos</option></select></label>
+      <button class="btn" type="submit" id="fsub">Quiero empezar online</button>
+      <div class="ok" id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>ZUEK Centro de entrenamiento</b>Pintor Adrián Aldecoa 4, bajo<br>01008 Vitoria-Gasteiz<br>WhatsApp 664 71 31 80</div>
+    <div><b>Horario</b>Lunes a jueves 8:00 – 21:00<br>Viernes 8:00 – 13:00 y 15:00 – 20:00</div>
+    <div><b>Demo</b>Propuesta de web y app para ZUEK<br>Diseño y sistema: Galerna Method</div>
+  </div>
+</footer>
+
+<button class="fab" id="fab" aria-label="Abrir asistente"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg></button>
+<div class="chat" id="chat" role="dialog" aria-label="Asistente de ZUEK">
+  <header>Asistente ZUEK <button type="button" id="cx" aria-label="Cerrar">×</button></header>
+  <div class="msgs" id="msgs"></div>
+  <div class="qr" id="qr"></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const seg=(p,a,b)=>clamp((p-a)/(b-a),0,1);
+const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+const eOut=t=>1-((1-t)**3);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const R=Math.PI/180;
+const wa=t=>'https://wa.me/34664713180?text='+encodeURIComponent(t);
+const NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- figura ---------- */
+const spineG=$('#spine'),glowG=$('#glows');const verts=[];
+for(let i=0;i<9;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',7);spineG.appendChild(c);verts.push(c)}
+const glows=[0,1,2,3].map(()=>{const e=document.createElementNS(NS,'ellipse');e.setAttribute('fill','url(#glow)');e.setAttribute('rx',46);e.setAttribute('ry',60);glowG.appendChild(e);return e});
+let ecgD='M40 300';for(let i=0;i<7;i++)ecgD+=' l40 0 l8 -12 l8 12 l10 0 l6 -80 l6 120 l6 -40 l10 0 l14 -16 l14 16 l40 0';
+$('#ecg').setAttribute('d',ecgD);
+const E={legO:$('#legO'),legI:$('#legI'),footO:$('#footO'),footI:$('#footI'),torO:$('#torO'),torI:$('#torI'),armO:$('#armO'),armI:$('#armI'),head:$('#head'),bar:$('#barG'),fig:$('#figure'),shadow:$('#shadow'),plumb:$('#plumb'),speed:$('#speed'),ecg:$('#ecg'),ring:$('#ring'),ghost:$('#ghost')};
+const P=a=>a[0].toFixed(1)+' '+a[1].toFixed(1);
+function pose(s,j,arm,mis,act,now){
+  const a1=s*35*R,a2=s*95*R,a3=s*40*R;
+  const A=[600,700],K=[A[0]+150*Math.sin(a1),A[1]-150*Math.cos(a1)],H=[K[0]-160*Math.sin(a2),K[1]-160*Math.cos(a2)],S=[H[0]+200*Math.sin(a3),H[1]-200*Math.cos(a3)];
+  const Hd=[S[0]+62*Math.sin(a3)+8,S[1]-62*Math.cos(a3)];
+  const modes={hang:[[8,105],[22,205]],up:[[22,-85],[34,-165]],bar:[[-70,44],[-34,0]],fist:[[50,60],[95,10]]};
+  let el=[0,0],ha=[0,0];for(const k in arm){const w=arm[k],m=modes[k];el[0]+=m[0][0]*w;el[1]+=m[0][1]*w;ha[0]+=m[1][0]*w;ha[1]+=m[1][1]*w}
+  const El=[S[0]+el[0],S[1]+el[1]],Ha=[S[0]+ha[0],S[1]+ha[1]];
+  const leg=`M${P(H)} L${P(K)} L${P(A)}`,foot=`M${A[0]-22} ${A[1]+12} L${A[0]+58} ${A[1]+12}`,tor=`M${P(H)} L${P(S)}`,armD=`M${P(S)} L${P(El)} L${P(Ha)}`;
+  E.legO.setAttribute('d',leg);E.legI.setAttribute('d',leg);E.footO.setAttribute('d',foot);E.footI.setAttribute('d',foot);
+  E.torO.setAttribute('d',tor);E.torI.setAttribute('d',tor);E.armO.setAttribute('d',armD);E.armI.setAttribute('d',armD);
+  E.head.setAttribute('cx',Hd[0].toFixed(1));E.head.setAttribute('cy',Hd[1].toFixed(1));
+  E.fig.setAttribute('transform',`translate(600 ${(722-j).toFixed(1)}) scale(.86) translate(-600 -722)`);
+  E.shadow.setAttribute('rx',(120-j*.4).toFixed(1));E.shadow.setAttribute('opacity',(.7-j/400).toFixed(2));
+  const nx=Math.cos(a3),ny=Math.sin(a3);
+  verts.forEach((c,i)=>{const t=(i+.5)/9,o=mis*28*Math.sin(i*1.4+.6);c.setAttribute('cx',(lerp(H[0],S[0],t)+nx*o).toFixed(1));c.setAttribute('cy',(lerp(H[1],S[1],t)+ny*o).toFixed(1))});
+  const pulse=reduce?1:.75+.25*Math.sin(now/260);
+  const spots=[[(H[0]+K[0])/2+14,(H[1]+K[1])/2],[H[0]-24,H[1]-6],[(H[0]+S[0])/2,(H[1]+S[1])/2],[S[0],S[1]+10]];
+  glows.forEach((g,i)=>{g.setAttribute('cx',spots[i][0].toFixed(1));g.setAttribute('cy',spots[i][1].toFixed(1));g.setAttribute('opacity',(act*pulse*(i<2?1:.8)).toFixed(2))});
+  return S;
+}
+
+const hero=$('#hero'),caps=[...document.querySelectorAll('.cap')],rail=[...document.querySelectorAll('#rail li')];
+const M={f:$('#mF'),fb:$('#mFB'),hr:$('#mHr'),hrb:$('#mHrB'),kg:$('#mKg'),t:$('#mT')};
+const intro=$('#intro'),prog=$('#prog'),stamp=$('#stamp');
+const B=[.05,.22,.38,.55,.75,.9];
+let cur=0,hrS=68;
+function drawHero(p,now){
+  let s=0,j=0,arm={hang:1},mis=0,act=0,bar=0,barX=0,ecg=0,kg=0;
+  if(p<B[1]){const t=seg(p,B[0],B[1]);mis=1-ease(t);s=.12*(1-ease(t))}
+  else if(p<B[2]){const t=seg(p,B[1],B[2]);act=ease(Math.min(1,t*1.6));s=.18*Math.sin(t*Math.PI*2)**2;arm={hang:1-.5*Math.sin(t*Math.PI),fist:.5*Math.sin(t*Math.PI)}}
+  else if(p<B[3]){const t=seg(p,B[2],B[3]);act=.6;
+    if(t<.3){const k=ease(t/.3);s=.55*k;arm={hang:1-k*.3,fist:k*.3}}
+    else if(t<.42){const k=(t-.3)/.12;s=.55*(1-k);j=60*k;arm={hang:1-k,up:k}}
+    else if(t<.72){const k=(t-.42)/.3;j=60+70*Math.sin(k*Math.PI);arm={up:1}}
+    else if(t<.86){const k=(t-.72)/.14;s=.45*Math.sin(k*Math.PI);arm={up:1-k,hang:k}}
+    else{arm={hang:1}}
+    E.speed.setAttribute('opacity',t>.42&&t<.72?(.8*Math.sin((t-.42)/.3*Math.PI)).toFixed(2):0);
+    E.speed.setAttribute('transform',`translate(0 ${(650-j*.86).toFixed(0)})`)}
+  else if(p<B[4]){const t=seg(p,B[3],B[4]);act=.5;bar=1;kg=60;arm={hang:Math.max(0,1-t*6),bar:Math.min(1,t*6)};barX=(1-eOut(Math.min(1,t/.2)))*700;
+    if(t>.25&&t<.62)s=ease((t-.25)/.37);else if(t>=.62&&t<.95)s=1-ease((t-.62)/.33)}
+  else if(p<B[5]){const t=seg(p,B[4],B[5]);act=.8;ecg=t;bar=Math.max(0,1-t*8);kg=t<.12?60:0;barX=-eOut(Math.min(1,t*8))*700;arm={bar:bar,fist:1-bar};s=.4*Math.abs(Math.sin(t*Math.PI*5))}
+  else{const t=seg(p,B[5],1);act=.35*(1-t);arm={hang:1}}
+  if(p<B[2])E.speed.setAttribute('opacity',0);
+  const S=pose(s,j,arm,mis,act,now);
+  E.bar.setAttribute('opacity',bar>0?Math.min(1,bar*1.5).toFixed(2):0);
+  E.bar.setAttribute('transform',`translate(${(S[0]-34+barX).toFixed(1)} ${(S[1]-2).toFixed(1)})`);
+  E.plumb.setAttribute('opacity',(p>B[0]&&p<B[2]?.7*Math.min(1,seg(p,B[0],B[0]+.03))*(1-seg(p,B[1]+.06,B[2])):0).toFixed(2));
+  E.ecg.setAttribute('opacity',p>B[4]?(1-seg(p,B[5]+.04,B[5]+.08)).toFixed(2):0);
+  E.ecg.setAttribute('stroke-dashoffset',(1-ecg).toFixed(3));
+  verts.forEach(c=>c.setAttribute('opacity',p<B[2]?1:.25));
+  /* datos */
+  const ph=p<B[0]?0:p<B[1]?1:p<B[2]?2:p<B[3]?3:p<B[4]?4:p<B[5]?5:5;
+  const target=[68,78,104,140,138,170,112][p>=B[5]?6:ph];
+  hrS+=(target-hrS)*.05;const hr=Math.round(hrS+(ph===3&&j>40?10:0));
+  M.f.firstChild.nodeValue=ph;M.fb.style.width=(ph/5*100)+'%';
+  M.hr.firstChild.nodeValue=hr;M.hrb.style.width=(hr/190*100)+'%';
+  M.kg.firstChild.nodeValue=kg;
+  M.t.firstChild.nodeValue=Math.round(seg(p,B[0],B[5])*55);
+  E.ghost.textContent=ph||1;E.ghost.setAttribute('opacity',p<B[5]?1:0);
+  rail.forEach((li,i)=>{li.classList.toggle('on',ph===i+1&&p<B[5]);li.classList.toggle('done',ph>i+1||p>=B[5])});
+  intro.style.opacity=1-seg(p,.015,.05);intro.style.transform=`translateY(${-seg(p,0,.05)*60}px)`;
+  prog.style.width=(p*100)+'%';
+  caps.forEach(c=>c.classList.toggle('on',p>=+c.dataset.a&&p<+c.dataset.b));
+  const L=seg(p,B[5],1);
+  stamp.style.opacity=L>0?Math.min(1,L*5):0;
+  stamp.style.setProperty('--sc',(1.6-.6*eOut(Math.min(1,L*4))).toFixed(3));
+  E.ring.setAttribute('r',(30+560*eOut(L)).toFixed(1));E.ring.setAttribute('opacity',L>0?(.9*(1-L)).toFixed(2):0);
+}
+const stickEl=$('.stick');const scene=$('#scene');let lastW=0;function fit(){if(innerWidth===lastW)return;lastW=innerWidth;scene.setAttribute('viewBox',innerWidth<760?'280 40 640 760':'0 0 1200 800')}fit();addEventListener('resize',fit);
+
+/* animación automática en bucle */
+const KN=[[0,0],[1.8,.05],[5,.22],[8.2,.38],[11.8,.55],[15.6,.75],[18.6,.9],[23.4,1]];
+const pAt=t=>{for(let i=1;i<KN.length;i++)if(t<=KN[i][0])return lerp(KN[i-1][1],KN[i][1],(t-KN[i-1][0])/(KN[i][0]-KN[i-1][0]));return 1};
+let sec=reduce?23.3:0,paused=reduce,last=performance.now();
+const pb=$('#pause');
+const setPause=v=>{paused=v;pb.classList.toggle('paused',v);pb.querySelector('span').textContent=v?'Reproducir':'Pausa';pb.setAttribute('aria-label',v?'Reproducir animación':'Pausar animación')};
+setPause(paused);
+pb.addEventListener('click',()=>setPause(!paused));
+$('#rail').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sec=KN[+b.dataset.i+1][0]+.01;});
+function frame(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  const r=hero.getBoundingClientRect();const vis=r.bottom>0&&r.top<innerHeight;
+  if(vis&&!paused){sec+=dt;if(sec>=KN[KN.length-1][0])sec=KN[1][0]}
+  if(vis)drawHero(pAt(sec),now);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.classList.contains('phone'))document.querySelectorAll('#chart i').forEach((b,i)=>setTimeout(()=>b.style.height=b.dataset.h+'%',i*90))}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%4)*80+'ms';io.observe(e)});
+
+/* ---------- red de salud ---------- */
+const nodes=[['Tu fisio',250,70],['Tu médico',430,250],['Osteopatía',250,430],['Tu entrenador',70,250]];
+$('#orb').innerHTML=`<circle cx="250" cy="250" r="180" fill="none" stroke="#35161f" stroke-width="2" stroke-dasharray="4 8"/>`+
+ nodes.map(n=>`<line x1="250" y1="250" x2="${n[1]}" y2="${n[2]}" stroke="#a5103f" stroke-width="3"/><circle r="6" fill="#ff4d7d"><animateMotion dur="${2.4+n[1]/400}s" repeatCount="indefinite" path="M250 250 L${n[1]} ${n[2]} L250 250"/></circle>`).join('')+
+ `<circle cx="250" cy="250" r="78" fill="#a5103f"/><circle cx="250" cy="250" r="92" fill="none" stroke="#ff4d7d" stroke-opacity=".4" stroke-width="2"/><text x="250" y="266" text-anchor="middle" font-family="Anton" font-size="46" fill="#fff">ZUEK</text>`+
+ nodes.map(n=>`<circle cx="${n[1]}" cy="${n[2]}" r="52" fill="#1c0a11" stroke="#ff4d7d" stroke-width="2"/><text x="${n[1]}" y="${n[2]+5}" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="${n[0].length>10?13:15}" fill="#f8eef0">${n[0]}</text>`).join('');
+
+/* ---------- sesión de hoy ---------- */
+let zona='Nada';
+const NOTES={Hombro:'Sin press por encima de la cabeza: remos, rotaciones y empujes a media altura.',Espalda:'Peso muerto con kettlebell desde bloque y core antiextensión en lugar de cargas libres pesadas.',Cadera:'Más movilidad de cadera en la alineación y zancadas cortas controladas.',Rodilla:'Sentadilla a caja y puente de glúteo; los saltos se cambian por empujes de trineo.'};
+function today(){
+  const en=+$('#en').value,su=+$('#su').value,dol=+$('#do').value;
+  $('#eno').textContent=en+'/10';$('#suo').textContent=su.toLocaleString('es-ES')+' h';$('#doo').textContent=dol+'/10';
+  let I=100+(en-6)*4+(su<7?(su-7)*8:0)-(zona!=='Nada'?dol*4:dol*2);I=Math.round(clamp(I,50,100)/5)*5;
+  const noPot=(zona!=='Nada'&&dol>=4)||I<70;
+  const ph=[['Alineación',8+(dol>3?4:0),40],['Activación',8+(en<5?3:0)+(noPot?3:0),55],['Potencia',noPot?0:8,I],['Fuerza',20+(noPot?3:0),I],['Trabajo metabólico',Math.round(11*Math.min(1,I/100)),Math.min(100,I)]];
+  $('#int').firstChild.nodeValue=I;
+  $('#phs').innerHTML=ph.map((x,i)=>`<div class="ph${x[1]?'':' off'}"><b class="n">${i+1}</b><span>${x[0]}</span><div class="tr"><i style="width:${x[1]?x[2]:0}%"></i></div><em>${x[1]?x[1]+' min':'Hoy no'}</em></div>`).join('');
+  const adj=[];
+  if(zona!=='Nada'&&dol>0)adj.push(NOTES[zona]);
+  if(noPot)adj.push('Hoy no hay saltos ni trabajo explosivo: ese tiempo va a activación y técnica.');
+  if(su<6.5)adj.push('Has dormido poco: cargas un poco más bajas y descansos más largos.');
+  if(en<=4)adj.push('Energía baja: calentamiento más largo y una serie menos en fuerza.');
+  if(I>=100&&!adj.length)adj.push('Llegas a tope: hoy se puede intentar subir carga en el bloque de fuerza.');
+  if(!adj.length)adj.push('Sesión normal, con las cargas de tu plan.');
+  $('#adj').innerHTML=adj.map(a=>`<li>${a}</li>`).join('');
+  $('#hoyWa').href=wa(`Hola! Check-in de hoy: energía ${en}/10, he dormido ${su} h, molestia ${dol}/10${zona!=='Nada'?' en '+zona.toLowerCase():''}. ¿Ajustamos la sesión?`);
+  document.querySelectorAll('.bodyz .hot').forEach(c=>c.classList.toggle('sel',c.dataset.z===zona));
+  document.querySelectorAll('#zonas button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===zona));
+}
+['#en','#su','#do'].forEach(i=>$(i).addEventListener('input',today));
+$('#zonas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;zona=b.textContent;if(zona!=='Nada'&&+$('#do').value===0)$('#do').value=4;today()});
+document.querySelectorAll('.bodyz .hot').forEach(c=>c.addEventListener('click',()=>{zona=c.dataset.z;if(+$('#do').value===0)$('#do').value=4;today()}));
+today();
+
+/* ---------- horario ---------- */
+const D=['Lun','Mar','Mié','Jue','Vie'];
+const SL=[['8:00','Fuerza y salud','Zuriñe'],['9:15','Readaptación','Zuriñe'],['13:30','Grupo mediodía','Edu'],['17:30','Fuerza y salud','Edu'],['18:45','Pruebas físicas','Edu'],['20:00','Fuerza y salud','Zuriñe']];
+const ON=[['A tu hora','Entrenamiento online','Con tu entrenador de ZUEK']];
+const wait=new Set();let day=Math.min(4,(new Date().getDay()+6)%7),mode='p';
+function sched(){
+  $('#days').style.display=mode==='p'?'flex':'none';
+  $('#days').innerHTML=D.map((d,i)=>`<button role="tab" id="d${i}" aria-selected="${i===day}">${d}</button>`).join('');
+  if(mode==='o'){$('#sched').innerHTML=ON.map(c=>`<div class="cl"><div class="h" style="font-size:26px">${c[0]}</div><div><div class="n">${c[1]}</div><div class="c">${c[2]}</div></div><div class="cap2">Sin esperas · empiezas hoy</div><a class="btn" href="${wa('Hola! Quiero empezar a entrenar online con ZUEK.')}" target="_blank" rel="noopener">Empezar online</a></div>`).join('');return}
+  const list=SL.filter((c,j)=>!(day===4&&j===5));
+  $('#sched').innerHTML=list.map((c,j)=>{const k=day+'-'+j,w=wait.has(k),free=(day*5+j*7)%11===0;
+    return `<div class="cl"><div class="h">${c[0]}</div><div><div class="n">${c[1]}</div><div class="c">${c[2]} · 55 min</div></div><div class="cap2">${free?'1 plaza libre de 6':'Completo · 6 de 6'}<div class="dots">${Array.from({length:6},(_,i)=>`<i class="${free&&i===5?'f':''}"></i>`).join('')}</div></div>${free?`<a class="btn" href="${wa(`Hola! Quiero la plaza libre de ${c[1]} el ${D[day]} a las ${c[0]}.`)}" target="_blank" rel="noopener">Reservar plaza</a>`:`<button type="button" class="btn${w?' done':''}" data-k="${k}">${w?'En la lista ✓':'Lista de espera'}</button>`}</div>`}).join('');
+}
+$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.id.slice(1);sched()});
+$('#sched').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;wait.has(b.dataset.k)?wait.delete(b.dataset.k):wait.add(b.dataset.k);sched()});
+$('#mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$('#mode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sched()});
+sched();
+
+/* ---------- formulario ---------- */
+let fm='Online';
+$('#fmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fm=b.dataset.m;$('#fmode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#fsub').textContent=fm==='Online'?'Quiero empezar online':'Apuntarme a la lista de espera'});
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#fn').value.trim(),t=$('#ft').value.trim();const ok=$('#ok');ok.classList.add('on');
+  if(!n||t.replace(/\D/g,'').length<9){ok.textContent='Pon tu nombre y un teléfono de 9 cifras.';return}
+  ok.innerHTML='';const p=document.createElement('p');p.textContent=fm==='Online'?`¡Genial, ${n}! Envíanos este mensaje y empiezas esta semana.`:`¡Apuntado, ${n}! Envíanos este mensaje y te avisamos en cuanto haya plaza.`;
+  const a=document.createElement('a');a.href=wa(`Hola ZUEK! Soy ${n} (${t}). ${fm==='Online'?'Quiero empezar online':'Quiero apuntarme a la lista de espera presencial'}. Busco: ${$('#fo').value}. Horario: ${$('#fh').value}.`);a.target='_blank';a.rel='noopener';a.textContent='Enviar por WhatsApp →';
+  ok.append(p,a);
+});
+
+/* ---------- asistente ---------- */
+const chat=$('#chat'),msgs=$('#msgs'),qr=$('#qr');
+const A={
+ '¿Hay plazas?':'En presencial los grupos están completos ahora mismo, pero puedes apuntarte a la lista de espera y te avisamos. Online puedes empezar hoy.',
+ 'Tengo una lesión':'Es justo lo nuestro. Hacemos readaptación paso a paso y, si te trata un fisio o un médico, trabajamos en contacto con ellos.',
+ 'Horario':'De lunes a jueves de 8:00 a 21:00, y los viernes de 8:00 a 13:00 y de 15:00 a 20:00.',
+ '¿Dónde estáis?':'En Pintor Adrián Aldecoa 4, bajo, en San Martín (Vitoria-Gasteiz).'
+};
+function say(t,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function opts(){qr.innerHTML=Object.keys(A).map(k=>`<button type="button">${k}</button>`).join('')+`<a href="${wa('Hola! Quiero información de ZUEK.')}" target="_blank" rel="noopener">Hablar por WhatsApp</a>`}
+let started=false;
+$('#fab').addEventListener('click',()=>{chat.classList.toggle('on');if(!started){started=true;say('Kaixo! Soy el asistente de ZUEK. ¿En qué te ayudo?');opts()}});
+$('#cx').addEventListener('click',()=>chat.classList.remove('on'));
+qr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;say(b.textContent,true);setTimeout(()=>say(A[b.textContent]),450)});
+}
+</script>
+</body>
+</html>
