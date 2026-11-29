@@ -58,6 +58,8 @@ section{padding:72px 0;border-top:1px solid var(--ln)}
 .rec li:before{content:"✓";color:var(--g);font-weight:700;flex:none}
 .rec img{width:min(290px,80%);height:auto;display:block;margin:0 auto;border-radius:28px;border:6px solid #23262b;box-shadow:0 30px 70px -30px rgba(0,0,0,.9)}
 
+.easy{display:flex;gap:22px;align-items:flex-start}
+.easy .ic{width:56px;height:56px;border-radius:14px;background:rgba(245,184,46,.13);color:var(--y);display:grid;place-items:center;flex:none}
 .price{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
 .pc{background:var(--p1);border:1px solid var(--ln);border-radius:20px;padding:28px;position:relative}
 .pc.main{border-color:var(--y);box-shadow:0 0 0 1px var(--y) inset}
@@ -91,6 +93,7 @@ section{padding:72px 0;border-top:1px solid var(--ln)}
  .shots .d{display:none}
  .shots .p{position:static;width:68%;border-radius:28px;border-width:6px}
  .pc{padding:24px}
+ .easy{flex-direction:column;gap:14px}
 }
 </style>
 </head>
@@ -104,7 +107,7 @@ section{padding:72px 0;border-top:1px solid var(--ln)}
 <main>
 <div class="hero"><div class="w">
  <h1>Todo el taller, <span>desde una sola app</span></h1>
- <p>Recepción y técnicos trabajando sobre lo mismo: trabajos, citas, presupuestos y clientes. Muy sencillo de usar, en el ordenador de recepción y en el móvil de cada uno.</p>
+ <p>Recepción y técnicos trabajando sobre lo mismo: trabajos, citas, presupuestos y clientes. Muy sencillo de usar, en el ordenador de recepción y en la tablet que cada mecánico ya usa para todo lo demás. Todo en el mismo sitio.</p>
  <div class="shots" aria-hidden="true">
   <img class="d" src="img/taller.webp" alt="" width="1600" height="678">
   <img class="p" src="img/job.webp" alt="" width="585" height="1266">
@@ -139,12 +142,18 @@ section{padding:72px 0;border-top:1px solid var(--ln)}
   <p class="lead">La app no sustituye a nadie: es la herramienta de recepción. Le quita lo repetitivo y le pone todo delante.</p>
   <ul>
    <li>Todas las citas, presupuestos y llamadas para devolver en una sola lista</li>
-   <li>Asigna los trabajos a cada técnico y ve cómo van sin tener que ir al taller a preguntar</li>
+   <li>Asigna los trabajos a cada mecánico, que los ve en su tablet, y sabe cómo van sin tener que ir al taller a preguntar</li>
    <li>Avisa al cliente por WhatsApp con mensajes ya escritos: “ya está listo”, “pieza pedida”…</li>
    <li>Llega por la mañana y lo de la tarde anterior ya está apuntado, no en una libreta</li>
   </ul>
  </div>
  <img src="img/citas.webp" alt="Lista de citas en la app, con botones de llamar y WhatsApp" width="585" height="1266" loading="lazy">
+</div></section>
+
+<section><div class="w easy">
+ <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+ <div><h2>Muy fácil de aprender</h2>
+ <p class="lead">Cuando el sistema esté montado, os doy una pequeña formación en el taller a todo el equipo. Es muy fácil de usar, para todo el mundo: si sabéis usar el WhatsApp, sabéis usar esto.</p></div>
 </div></section>
 
 <section><div class="w">
@@ -164,7 +173,7 @@ section{padding:72px 0;border-top:1px solid var(--ln)}
    <p>Mejoras y actualizaciones continuas, contacto directo conmigo las 24 horas y cualquier problema resuelto en menos de 24 horas.</p>
   </div>
  </div>
- <p class="inc"><b>Incluye:</b> software del taller, página web, asistente de citas en la web y en el teléfono, filtrado de clientes, formación al equipo y alojamiento.</p>
+ <p class="inc"><b>Incluye:</b> software del taller, página web, asistente de citas en la web y en el teléfono, filtrado de clientes, formación en el taller para todo el equipo y alojamiento.</p>
 </div></section>
 
 <div class="close"><div class="w">
