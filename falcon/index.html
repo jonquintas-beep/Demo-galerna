@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falcon Calisthenics Performance</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#05070B">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Falcon">
+<meta name="description" content="Coaching online de calistenia 1 a 1: plan propio, app de seguimiento y un coach que te corrige.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+.disp{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-weight:900;letter-spacing:-.01em;text-transform:uppercase}
+@keyframes fpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes fscan{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
+@media(max-width:760px){.fnav{display:none!important}.fvis{order:-1}.fvis>div{max-width:340px!important}}
+@keyframes fticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+:root{--onacc:#fff;--bg:#05070B;--surf:#0D1118;--surf2:#0A1220;--line:rgba(130,165,230,.14);--fg:#F2F5FA;--mut:#9AA6B8;--acc:#4C97F5;--acc2:#8CC8FF;--fig:#A9D4FF;--glow:rgba(76,151,245,.22)}
+html[data-theme=light]{--bg:#F0F1F3;--surf:#FFFFFF;--surf2:#2A2D32;--line:rgba(42,45,50,.13);--fg:#2A2D32;--mut:#5B6169;--acc:#1F6BD6;--acc2:#1F6BD6;--fig:#2A2D32;--glow:rgba(31,107,214,.12)}
+html{scroll-behavior:smooth;background:var(--bg)}
+.root{background:var(--bg);color:var(--fg)}
+html[data-theme=light] .ic-sun{display:none!important}
+html:not([data-theme=light]) .ic-moon{display:none!important}
+section[id]{scroll-margin-top:80px}
+</style>
+</head>
+<body>
+<div class="root" style="background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; min-height: 100%; transition: background .35s, color .35s; overflow-x: hidden">
+
+<header style="position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); transition: background .35s">
+<div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<a href="#inicio" style="display: flex; align-items: center; gap: 12px">
+<img src="logo.png" alt="Logo Falcon" style="width: 44px; height: 44px; border-radius: 11px; display: block">
+<div style="display: flex; flex-direction: column; line-height: 1">
+<span class="disp" style="font-size: 20px">Falcon</span>
+<span style="font-size: 12px; color: var(--mut); margin-top: 4px">Calisthenics Performance</span>
+</div>
+</a>
+<nav class="fnav" style="display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500; flex-wrap: wrap">
+<a href="#metodo" style="color: var(--mut)">Método</a>
+<a href="#app" style="color: var(--mut)">La app</a>
+<a href="#skills" style="color: var(--mut)">Skills</a>
+<a href="#proceso" style="color: var(--mut)">Cómo empezar</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px">
+<button id="themeBtn" aria-label="Cambiar a modo claro" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--surf); color: var(--fg); display: flex; align-items: center; justify-content: center; cursor: pointer">
+<span class="ic-sun" style="display:flex">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+</span>
+<span class="ic-moon" style="display:flex">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+</span>
+</button>
+<a href="#proceso" style="background: var(--acc); color: var(--onacc); padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 15px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center">Llamada gratuita</a>
+</div>
+</div>
+</header>
+
+<section id="inicio" style="position: relative; min-height: 760px; display: flex; align-items: center; background: radial-gradient(60% 70% at 72% 45%, var(--glow), transparent 70%); border-bottom: 1px solid var(--line)">
+<div style="max-width: 1240px; width: 100%; margin: 0 auto; padding: 48px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--acc2)">
+<span style="width: 8px; height: 8px; border-radius: 99px; background: var(--acc); box-shadow: 0 0 12px var(--acc); animation: fpulse 1.6s infinite"></span>
+Coaching online de calistenia 1 a 1
+</div>
+<h1 class="disp" style="margin: 0; font-size: clamp(48px, 7vw, 96px); line-height: .92">Domina<br>tu peso<br><span style="color: var(--acc)">corporal.</span></h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: var(--mut); max-width: 520px">Para adultos que quieren verse fuertes, moverse mejor y recuperar movilidad. Plan propio desde el primer día, seguimiento en la app y un coach que te corrige cada paso.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="#proceso" style="background: var(--acc); color: var(--onacc); padding: 18px 28px; border-radius: 999px; font-weight: 700; font-size: 17px; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 40px -10px var(--acc)">Reserva tu diagnóstico
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="#metodo" style="border: 1px solid var(--line); background: var(--surf); padding: 18px 28px; border-radius: 999px; font-weight: 600; font-size: 17px">Ver el método</a>
+</div>
+<div style="display: flex; gap: 32px; flex-wrap: wrap; padding-top: 8px">
+<div><div class="disp" style="font-size: 28px">+20K</div><div style="font-size: 14px; color: var(--mut)">en Instagram, YouTube y Facebook</div></div>
+<div><div class="disp" style="font-size: 28px">1 a 1</div><div style="font-size: 14px; color: var(--mut)">plan y correcciones personales</div></div>
+</div>
+</div>
+
+<div class="fvis" style="flex: 1 1 420px; min-width: 0; display: flex; justify-content: center">
+<div style="position: relative; width: 100%; max-width: 520px; aspect-ratio: 1 / 1.1; border-radius: 32px; border: 1px solid var(--line); background: var(--surf); overflow: hidden">
+<div style="position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 40px 40px; opacity: .6"></div>
+<div style="position: absolute; left: 0; right: 0; height: 40%; background: linear-gradient(transparent, var(--glow), transparent); animation: fscan 3.4s linear infinite"></div>
+<svg viewBox="70 -40 260 480" style="position: absolute; inset: 6% 8% 4%; width: 84%; height: 90%" role="img" aria-label="Atleta haciendo muscle-ups en barra">
+<defs>
+<filter id="fglow" filterUnits="userSpaceOnUse" x="40" y="-60" width="320" height="520"><feGaussianBlur stdDeviation="4" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+</defs>
+<line x1="96" y1="128" x2="96" y2="430" stroke="var(--mut)" stroke-width="5" stroke-linecap="round" opacity=".5"></line>
+<line x1="304" y1="128" x2="304" y2="430" stroke="var(--mut)" stroke-width="5" stroke-linecap="round" opacity=".5"></line>
+<ellipse cx="200" cy="432" rx="70" ry="6" fill="var(--acc)" opacity=".25"></ellipse>
+<g filter="url(#fglow)" stroke="var(--fig)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<g opacity=".4" transform="translate(-8 3)">
+<polyline stroke-width="11" points="200,122 200,165 200,208"><animate attributeName="points" dur="3.4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.1;.2;.3;.38;.46;.54;.7;.8;.88;1" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1" values="200,122 200,165 200,208;200,122 197,164 194,206;200,122 203,164 206,206;200,122 176,146 194,168;200,122 170,136 192,130;200,122 172,104 214,96;200,122 202,82 204,40;200,122 202,82 204,40;200,122 172,104 214,96;200,122 170,136 192,130;200,122 200,165 200,208" /></polyline>
+<polyline stroke-width="13" points="200,295 207,352 197,408"><animate attributeName="points" dur="3.4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.1;.2;.3;.38;.46;.54;.7;.8;.88;1" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1" values="200,295 207,352 197,408;214,290 238,340 250,394;192,292 174,344 160,396;212,250 240,292 236,348;198,214 224,258 220,312;198,176 220,224 208,278;206,124 224,174 214,230;206,124 224,174 214,230;198,176 220,224 208,278;198,214 224,258 220,312;200,295 207,352 197,408" /></polyline>
+</g>
+<polyline stroke-width="17" points="200,208 200,295 207,352 197,408"><animate attributeName="points" dur="3.4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.1;.2;.3;.38;.46;.54;.7;.8;.88;1" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1" values="200,208 200,295 207,352 197,408;194,206 214,290 238,340 250,394;206,206 192,292 174,344 160,396;194,168 212,250 240,292 236,348;192,130 198,214 224,258 220,312;214,96 198,176 220,224 208,278;204,40 206,124 224,174 214,230;204,40 206,124 224,174 214,230;214,96 198,176 220,224 208,278;192,130 198,214 224,258 220,312;200,208 200,295 207,352 197,408" /></polyline>
+<polyline stroke-width="12" points="200,122 200,165 200,208"><animate attributeName="points" dur="3.4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.1;.2;.3;.38;.46;.54;.7;.8;.88;1" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1" values="200,122 200,165 200,208;200,122 197,164 194,206;200,122 203,164 206,206;200,122 176,146 194,168;200,122 170,136 192,130;200,122 172,104 214,96;200,122 202,82 204,40;200,122 202,82 204,40;200,122 172,104 214,96;200,122 170,136 192,130;200,122 200,165 200,208" /></polyline>
+<circle r="15" cx="206" cy="184" fill="var(--fig)" stroke="none"><animate attributeName="cx" dur="3.4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.1;.2;.3;.38;.46;.54;.7;.8;.88;1" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1" values="206;202;212;204;206;228;210;210;228;206;206" /><animate attributeName="cy" dur="3.4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.1;.2;.3;.38;.46;.54;.7;.8;.88;1" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1" values="184;182;184;144;106;78;16;16;78;106;184" /></circle>
+</g>
+<line x1="84" y1="122" x2="316" y2="122" stroke="var(--acc)" stroke-width="18" stroke-linecap="round" opacity=".25"></line><line x1="84" y1="122" x2="316" y2="122" stroke="var(--acc)" stroke-width="7" stroke-linecap="round"></line>
+</svg>
+<div style="position: absolute; left: 20px; top: 20px; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); font-size: 13px; font-weight: 600">
+<span style="width: 7px; height: 7px; border-radius: 99px; background: #E5484D; animation: fpulse 1s infinite"></span>EN DIRECTO · MUSCLE-UP
+</div>
+<div style="position: absolute; right: 20px; bottom: 20px; padding: 12px 16px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line)">
+<div style="font-size: 12px; color: var(--mut)">Tu próximo objetivo</div>
+<div class="disp" style="font-size: 18px; margin-top: 4px">Road to Front Lever</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<div style="border-bottom: 1px solid var(--line); overflow: hidden; padding: 18px 0; background: var(--surf)">
+<div class="disp" style="display: flex; gap: 48px; white-space: nowrap; font-size: 22px; color: var(--mut); width: max-content; animation: fticker 24s linear infinite">
+<span>Muscle-up</span><span style="color: var(--acc)">✦</span><span>Front lever</span><span style="color: var(--acc)">✦</span><span>Handstand</span><span style="color: var(--acc)">✦</span><span>Dominadas</span><span style="color: var(--acc)">✦</span><span>Movilidad</span><span style="color: var(--acc)">✦</span><span>Fuerza real</span><span style="color: var(--acc)">✦</span>
+<span>Muscle-up</span><span style="color: var(--acc)">✦</span><span>Front lever</span><span style="color: var(--acc)">✦</span><span>Handstand</span><span style="color: var(--acc)">✦</span><span>Dominadas</span><span style="color: var(--acc)">✦</span><span>Movilidad</span><span style="color: var(--acc)">✦</span><span>Fuerza real</span><span style="color: var(--acc)">✦</span>
+</div>
+</div>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 120px 24px 40px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between">
+<h2 class="disp" style="margin: 0; font-size: clamp(36px, 4.6vw, 60px); line-height: 1; flex: 1 1 520px">No es para todo el mundo.<br><span style="color: var(--acc)">Es para ti si…</span></h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: var(--mut); flex: 1 1 360px; max-width: 440px">Tienes 30 o más, quieres un físico que se note y un cuerpo que se mueva sin dolores. Y estás dispuesto a invertir en hacerlo bien.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 56px">
+<div style="background: var(--surf); border: 1px solid var(--line); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5h11M6.5 17.5h11M4 9v6M20 9v6M2 11v2M22 11v2"></path></svg>
+<h3 style="margin: 0; font-size: 22px">Verte fuerte</h3>
+<p style="margin: 0; color: var(--mut); line-height: 1.6">Construir músculo de verdad con tu propio peso, sin depender de un gimnasio lleno de máquinas.</p>
+</div>
+<div style="background: var(--surf); border: 1px solid var(--line); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><path d="M12 7v6l-4 8M12 13l4 8M6 10l6-2 6 2"></path></svg>
+<h3 style="margin: 0; font-size: 22px">Recuperar movilidad</h3>
+<p style="margin: 0; color: var(--mut); line-height: 1.6">Hombros, cadera y espalda que vuelven a moverse con libertad. Fuerza que se nota en el día a día.</p>
+</div>
+<div style="background: var(--surf); border: 1px solid var(--line); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"></path></svg>
+<h3 style="margin: 0; font-size: 22px">Desbloquear skills</h3>
+<p style="margin: 0; color: var(--mut); line-height: 1.6">Tu primer muscle-up, el front lever, el pino. Objetivos concretos con una ruta clara para llegar.</p>
+</div>
+</div>
+</section>
+
+<section id="metodo" style="max-width: 1240px; margin: 0 auto; padding: 100px 24px; box-sizing: border-box">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--acc2)">El método Falcon</div>
+<h2 class="disp" style="margin: 14px 0 56px; font-size: clamp(36px, 4.6vw, 60px); line-height: 1">Progresión por fases.<br>Nada al azar.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2px; background: var(--line); border: 1px solid var(--line); border-radius: 24px; overflow: hidden">
+<div style="background: var(--bg); padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 260px">
+<span class="disp" style="font-size: 44px; color: var(--acc)">01</span>
+<h3 style="margin: 0; font-size: 21px">Diagnóstico</h3>
+<p style="margin: 0; color: var(--mut); line-height: 1.6">Llamada inicial para ver de dónde partes: nivel, lesiones, tiempo y objetivo.</p>
+</div>
+<div style="background: var(--bg); padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 260px">
+<span class="disp" style="font-size: 44px; color: var(--acc)">02</span>
+<h3 style="margin: 0; font-size: 21px">Tu plan, desde el día 1</h3>
+<p style="margin: 0; color: var(--mut); line-height: 1.6">Rutas como «Road to Front Lever» diseñadas para ti, no plantillas genéricas.</p>
+</div>
+<div style="background: var(--bg); padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 260px">
+<span class="disp" style="font-size: 44px; color: var(--acc)">03</span>
+<h3 style="margin: 0; font-size: 21px">Mediciones y fases</h3>
+<p style="margin: 0; color: var(--mut); line-height: 1.6">Cada cierto tiempo te medimos y el sistema decide tu siguiente fase de progresión.</p>
+</div>
+<div style="background: var(--bg); padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 260px">
+<span class="disp" style="font-size: 44px; color: var(--acc)">04</span>
+<h3 style="margin: 0; font-size: 21px">Coach a tu lado</h3>
+<p style="margin: 0; color: var(--mut); line-height: 1.6">Correcciones de técnica, protocolos y un partner que te sigue el ritmo.</p>
+</div>
+</div>
+</section>
+
+<section id="app" style="background: var(--surf); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 110px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--acc2)">La app Falcon</div>
+<h2 class="disp" style="margin: 0; font-size: clamp(36px, 4.6vw, 60px); line-height: 1">Abres la app.<br>Sabes qué toca.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: var(--mut)">Todo tu coaching en el bolsillo. Cada día ves lo que te toca, en orden, y le das a comenzar.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+<div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: var(--acc); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 5l12 7-12 7z"></path></svg></span><div><div style="font-weight: 600">Entrenos guiados</div><div style="font-size: 14px; color: var(--mut); margin-top: 2px">Sesión del día lista para empezar</div></div></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: var(--acc); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></span><div><div style="font-weight: 600">Sesión por voz</div><div style="font-size: 14px; color: var(--mut); margin-top: 2px">Habla con tu partner</div></div></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: var(--acc); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span><div><div style="font-weight: 600">Calendario</div><div style="font-size: 14px; color: var(--mut); margin-top: 2px">Tu semana, planificada</div></div></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: var(--acc); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span><div><div style="font-weight: 600">Protocolos</div><div style="font-size: 14px; color: var(--mut); margin-top: 2px">Movilidad, pasos y hábitos</div></div></div>
+</div>
+</div>
+
+<div style="flex: 1 1 360px; display: flex; justify-content: center">
+<div style="width: 320px; border-radius: 48px; padding: 12px; background: #0A0B0E; box-shadow: 0 40px 100px -30px var(--acc), 0 0 0 1px rgba(255,255,255,.08)">
+<div style="border-radius: 38px; background: #000; color: #fff; padding: 26px 18px 22px; display: flex; flex-direction: column; gap: 16px; font-family: Inter, sans-serif">
+<div style="display: flex; align-items: center; gap: 10px">
+<img src="logo.png" alt="" style="width: 34px; height: 34px; border-radius: 9px">
+<div style="line-height: 1.1"><div class="disp" style="font-size: 15px">Falcon</div><div style="font-size: 11px; color: #A9B0BC">Calisthenics Performance</div></div>
+</div>
+<div class="disp" style="font-size: 30px; margin-top: 6px">Hola, Jon</div>
+<div style="font-weight: 700; font-size: 16px">Lo que te toca</div>
+<div style="background: #141414; border: 1px solid #262626; border-radius: 20px; overflow: hidden">
+<div style="padding: 14px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid #262626">
+<div style="display: flex; gap: 10px; align-items: center"><span style="width: 24px; height: 24px; border-radius: 99px; background: #fff; color: #000; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span><div style="flex: 1; font-weight: 600; font-size: 14px">Día 1 · Road to Front Lever</div><span style="font-size: 11px; color: #7DB6FF; background: #12223A; padding: 4px 8px; border-radius: 99px">Hoy</span></div>
+<div style="background: #4C97F5; border-radius: 99px; padding: 11px; text-align: center; font-weight: 700; font-size: 14px">▶ Comenzar</div>
+</div>
+<div style="padding: 14px; display: flex; gap: 10px; align-items: center; border-bottom: 1px solid #262626"><span style="width: 24px; height: 24px; border-radius: 99px; background: #fff; color: #000; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span><div style="flex: 1"><div style="font-weight: 600; font-size: 14px">Firmar tu pergamino</div><div style="font-size: 11px; color: #A9B0BC">Misión 3 · Tu Fortaleza</div></div></div>
+<div style="padding: 14px; display: flex; gap: 10px; align-items: center"><span style="width: 24px; height: 24px; border-radius: 99px; background: #fff; color: #000; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span><div style="flex: 1"><div style="font-weight: 600; font-size: 14px">Progresión de Fase 2</div><div style="font-size: 11px; color: #A9B0BC">Toca medirte</div></div><span style="font-size: 11px; color: #7DB6FF; background: #12223A; padding: 4px 8px; border-radius: 99px">Pendiente</span></div>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 10px 6px 0; font-size: 10px; color: #8A93A1"><span style="color: #4C97F5">Inicio</span><span>Entrenar</span><span>Calendario</span><span>Sesión</span><span>Protocolos</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="skills" style="max-width: 1240px; margin: 0 auto; padding: 110px 24px; box-sizing: border-box">
+<h2 class="disp" style="margin: 0 0 48px; font-size: clamp(36px, 4.6vw, 60px); line-height: 1">Skills que vas<br>a <span style="color: var(--acc)">desbloquear</span></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<div style="border-radius: 24px; padding: 28px; background: linear-gradient(160deg, var(--acc), #123E86); color: #fff; min-height: 220px; display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: .12em; opacity: .85">EMPUJE + TRACCIÓN</span>
+<div><div class="disp" style="font-size: 32px">Muscle-up</div><p style="margin: 8px 0 0; line-height: 1.5; opacity: .9">De la dominada explosiva a pasar la barra con control.</p></div>
+</div>
+<div style="border-radius: 24px; padding: 28px; background: var(--surf); border: 1px solid var(--line); min-height: 220px; display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: .12em; color: var(--acc2)">ESTÁTICO</span>
+<div><div class="disp" style="font-size: 32px">Front lever</div><p style="margin: 8px 0 0; line-height: 1.5; color: var(--mut)">Tuck, advanced tuck, straddle… fase a fase.</p></div>
+</div>
+<div style="border-radius: 24px; padding: 28px; background: var(--surf); border: 1px solid var(--line); min-height: 220px; display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: .12em; color: var(--acc2)">EQUILIBRIO</span>
+<div><div class="disp" style="font-size: 32px">Handstand</div><p style="margin: 8px 0 0; line-height: 1.5; color: var(--mut)">Hombros fuertes y móviles para sostener el pino.</p></div>
+</div>
+<div style="border-radius: 24px; padding: 28px; background: var(--surf); border: 1px solid var(--line); min-height: 220px; display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: .12em; color: var(--acc2)">BASE</span>
+<div><div class="disp" style="font-size: 32px">Dominadas y fondos</div><p style="margin: 8px 0 0; line-height: 1.5; color: var(--mut)">La fuerza de base sobre la que se construye todo.</p></div>
+</div>
+</div>
+</section>
+
+<section id="proceso" style="padding: 0 24px 110px">
+<div style="max-width: 1240px; margin: 0 auto; border-radius: 36px; padding: clamp(36px, 6vw, 80px); box-sizing: border-box; background: radial-gradient(80% 120% at 85% 0%, var(--glow), transparent 60%), var(--surf2); border: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0">
+<h2 class="disp" style="margin: 0; font-size: clamp(36px, 5vw, 68px); line-height: .95; color: #fff">Tu primer<br>muscle-up<br><span style="color: #7DB6FF">empieza aquí.</span></h2>
+<p style="margin: 24px 0 0; font-size: 18px; line-height: 1.6; color: #C3CAD6; max-width: 480px">Reserva una llamada de diagnóstico gratuita. Vemos de dónde partes y si encajas en el programa.</p>
+</div>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 16px; align-items: center; padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: #fff"><span class="disp" style="font-size: 22px; color: #7DB6FF">1</span><span style="font-weight: 500">Escríbenos por Instagram o WhatsApp</span></div>
+<div style="display: flex; gap: 16px; align-items: center; padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: #fff"><span class="disp" style="font-size: 22px; color: #7DB6FF">2</span><span style="font-weight: 500">Llamada de diagnóstico gratuita</span></div>
+<div style="display: flex; gap: 16px; align-items: center; padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: #fff"><span class="disp" style="font-size: 22px; color: #7DB6FF">3</span><span style="font-weight: 500">Recibes tu plan y empiezas en la app</span></div>
+<a href="#inicio" style="margin-top: 8px; background: #4C97F5; color: #fff; padding: 18px 28px; border-radius: 999px; font-weight: 700; font-size: 17px; text-align: center; box-shadow: 0 10px 40px -10px #4C97F5">Reservar mi llamada</a>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid var(--line)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; font-size: 14px; color: var(--mut)">
+<div style="display: flex; align-items: center; gap: 10px"><img src="logo.png" alt="" style="width: 28px; height: 28px; border-radius: 7px"><span>© 2026 Falcon Calisthenics Performance</span></div>
+<div style="display: flex; gap: 24px"><a href="#inicio">Instagram</a><a href="#inicio">YouTube</a><a href="#inicio">Facebook</a></div>
+</div>
+</footer>
+</div>
+<script>
+(function(){var h=document.documentElement,b=document.getElementById('themeBtn');
+function set(l){if(l)h.setAttribute('data-theme','light');else h.removeAttribute('data-theme');b.setAttribute('aria-label',l?'Cambiar a modo oscuro':'Cambiar a modo claro');try{localStorage.setItem('falcon-theme',l?'light':'dark')}catch(e){}}
+var s=null;try{s=localStorage.getItem('falcon-theme')}catch(e){}set(s==='light');
+b.addEventListener('click',function(){set(h.getAttribute('data-theme')!=='light')});})();
+</script>
+</body>
+</html>
