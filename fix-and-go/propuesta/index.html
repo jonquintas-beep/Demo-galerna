@@ -79,6 +79,16 @@ a{color:inherit}
 .it p{margin:0;color:var(--mute);font-size:15px}
 .it ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:15px}
 .it li{display:flex;gap:10px}.it li::before{content:"";flex:none;width:7px;height:7px;margin-top:8px;border-radius:2px;background:var(--blue);transform:rotate(45deg)}
+.it.wide{grid-column:1/-1;background:linear-gradient(135deg,#16204a,#101219 70%);border-color:#2f5bff66}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.ln{border-radius:16px;padding:16px;background:#0d1020;border:1px solid #252b3b;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.ln b{width:100%;font-size:15px;display:flex;align-items:center;gap:8px}.ln b::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.ln span{font-size:13px;padding:5px 10px;border-radius:999px;background:#ffffff0f;border:1px solid #ffffff1a}
+.ln small{width:100%;color:var(--mute);font-size:13px;margin-top:4px}
+.ln.hi{--c:#3ccf7a;border-color:#3ccf7a66}.ln.md{--c:#f2b84b}.ln.lo{--c:#7d8496}
+.it .note{font-size:14px;margin-top:6px}
+.drop .flag{display:inline-block;margin-top:6px;font-style:normal;font-size:12px;font-weight:700;color:#127a43;background:#dff6e8;padding:3px 8px;border-radius:999px}
+@media(max-width:860px){.lanes{grid-template-columns:minmax(0,1fr)}}
 .it a{color:var(--blue2);font-weight:700;text-decoration:none;margin-top:auto;padding-top:6px}
 
 /* llamada paso a paso */
@@ -125,7 +135,7 @@ footer{padding:26px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
   <div>
     <span class="kick">Propuesta · sistema de taller</span>
     <h1>Que ningún cliente se quede <em>sin respuesta.</em></h1>
-    <p class="lead">Una web nueva, un asistente que coge el teléfono y el chat cuando vosotros no podéis, y un CRM con todos vuestros clientes y sus coches. Todo conectado, para que el taller llene la agenda sin que tengáis que soltar la llave.</p>
+    <p class="lead">Cuando el taller está cerrado, un asistente coge el teléfono por vosotros, apunta qué le pasa al coche y os lo deja en el CRM para que le llaméis a primera hora. Además filtra a los clientes nuevos y os pone arriba los arreglos rápidos que dejan dinero. Con web nueva incluida.</p>
     <div class="price-tag"><b>500 €/mes</b> + IVA · todo incluido</div>
     <div class="row"><a class="btn" href="https://wa.me/34638429161?text=Hola%20Jon%2C%20adelante%20con%20el%20sistema%20para%20FIX%26GO.">Lo quiero</a><a class="btn ghost" href="../">Ver vuestra web</a></div>
   </div>
@@ -134,9 +144,9 @@ footer{padding:26px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
       <div class="st"><span>18:42</span><span>FIX&amp;GO</span></div>
       <div class="call"><div class="who">Asistente FIX&amp;GO · en llamada</div><div class="num">+34 6•• ••• 218</div><div class="tm">01:12</div><div class="wave" id="wave"></div></div>
       <div class="bub c">Hola, se me ha encendido el testigo del motor. ¿Me lo podéis mirar?</div>
-      <div class="bub a">Claro. Lo leemos con la máquina y te decimos qué es antes de tocar nada. ¿Te va bien el jueves a primera hora?</div>
-      <div class="bub c">Perfecto, el jueves.</div>
-      <div class="drop"><b><span>Nueva cita en el CRM</span><span>ahora</span></b><p>Jue 8:00 · Diagnosis · Seat León</p><span>Iker · 6•• ••• 218 · llamada fuera de horario</span></div>
+      <div class="bub a">Ahora el taller está cerrado, pero te lo dejo apuntado. ¿Qué coche es y a qué hora te va bien que te llamen mañana?</div>
+      <div class="bub c">Un Seat León. Mejor a primera hora.</div>
+      <div class="drop"><b><span>Llamar mañana · CRM</span><span>ahora</span></b><p>8:00 · Testigo motor · Seat León</p><span>Iker · 6•• ••• 218 · cliente nuevo</span><em class="flag">Prioridad alta · diagnosis + posible reparación</em></div>
     </div>
   </div>
 </section>
@@ -157,12 +167,19 @@ footer{padding:26px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
 <section class="band dark2">
   <div class="wrap">
     <span class="kick">Qué incluye</span>
-    <h2>Cuatro piezas, un solo sistema</h2>
+    <h2>Cinco piezas, un solo sistema</h2>
     <div class="inc">
+      <div class="it"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><h3>Asistente de voz fuera de horario</h3><p>De 16:00 a 8:00 y los fines de semana, el teléfono no se queda sonando: contesta él en nombre de FIX&amp;GO.</p><ul><li>Pregunta el nombre, qué le pasa al coche y qué coche es</li><li>Le dice que le llamáis al día siguiente y a qué hora le viene bien</li><li>A las 8:00 tenéis en el CRM la lista de llamadas para devolver</li><li>Si es algo urgente, lo marca arriba del todo</li></ul></div>
+      <div class="it"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 10h18M8 15h4"/></svg></span><h3>CRM del taller</h3><p>Todos vuestros clientes y sus coches en un sitio, en el ordenador o en el móvil.</p><ul><li>Ficha de cada coche: matrícula, kilómetros e historial de trabajos</li><li>Agenda con las citas de la web y las que apuntéis vosotros, y la lista de llamadas para devolver</li><li>Avisos por WhatsApp ya escritos: «ya está listo», «pieza pedida»</li><li>Recordatorios de revisión, ITV y distribución para que el cliente vuelva</li><li>Al entregar, le pide la reseña en Google al cliente contento</li></ul></div>
+      <div class="it wide"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span><h3>Filtro de clientes nuevos</h3><p>No todos los trabajos os compensan igual. El asistente pregunta lo justo y clasifica cada llamada y cada mensaje para que empecéis por lo que da dinero.</p>
+        <div class="lanes">
+          <div class="ln hi"><b>Prioridad alta</b><span>Revisión y aceite</span><span>Pastillas y discos</span><span>Pre‑ITV</span><span>Distribución</span><span>Diagnosis de testigo</span><small>Trabajos rápidos o con buen margen: se llaman primero.</small></div>
+          <div class="ln md"><b>Valorar</b><span>Ruidos sin identificar</span><span>Averías eléctricas</span><small>Se piden más datos o fotos antes de dar hueco.</small></div>
+          <div class="ln lo"><b>No os compensa</b><span>Trabajos que no hacéis</span><span>Solo preguntar precio sin coche</span><small>Se le responde con educación y no os quita tiempo.</small></div>
+        </div>
+        <p class="note">Los criterios los decidís vosotros: qué trabajos queréis más y cuáles no, y lo ajustamos cuando queráis.</p></div>
       <div class="it"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 20h8M12 16v4"/></svg></span><h3>Web nueva de FIX&amp;GO</h3><p>La que ya habéis visto: el coche en 3D, vuestros servicios, horario y cómo llegar. Preparada para el móvil, que es desde donde os buscan.</p><a href="../">Verla otra vez →</a></div>
-      <div class="it"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><h3>Asistente de voz en el teléfono</h3><p>Si nadie coge en unos segundos, o el taller está cerrado, contesta él en nombre de FIX&amp;GO.</p><ul><li>Pregunta qué le pasa al coche y la matrícula</li><li>Da cita en los huecos libres de vuestra agenda</li><li>Si es algo urgente, lo marca para que le llaméis vosotros</li></ul></div>
       <div class="it"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><h3>Asistente de citas en la web</h3><p>El chat de la web resuelve dudas (horario, dirección, presupuestos) y reserva la cita paso a paso, a cualquier hora.</p><ul><li>Servicio, matrícula, día y hora</li><li>La cita entra sola en el CRM</li></ul></div>
-      <div class="it"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 10h18M8 15h4"/></svg></span><h3>CRM del taller</h3><p>Todos vuestros clientes y sus coches en un sitio, en el ordenador o en el móvil.</p><ul><li>Ficha de cada coche: matrícula, kilómetros e historial de trabajos</li><li>Agenda con las citas de teléfono, web y las que apuntéis vosotros</li><li>Avisos por WhatsApp ya escritos: «ya está listo», «pieza pedida»</li><li>Recordatorios de revisión, ITV y distribución para que el cliente vuelva</li><li>Al entregar, le pide la reseña en Google al cliente contento</li></ul></div>
     </div>
   </div>
 </section>
@@ -170,11 +187,11 @@ footer{padding:26px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
 <section class="band">
   <div class="wrap">
     <span class="kick">Una llamada, paso a paso</span>
-    <h2>Vosotros seguís trabajando.<br>El asistente coge el teléfono.</h2>
+    <h2>Cerráis a las cuatro.<br>El teléfono sigue atendido.</h2>
     <div class="flow">
-      <div><small>1 · Suena</small><h3>Nadie puede cogerlo</h3><p>Estáis debajo de un coche o el taller ya ha cerrado. A los pocos segundos responde el asistente.</p></div>
-      <div><small>2 · Atiende</small><h3>Habla como el taller</h3><p>Saluda en nombre de FIX&amp;GO, pregunta qué le pasa al coche y le ofrece cita en un hueco libre.</p></div>
-      <div><small>3 · Lo apunta</small><h3>Todo en el CRM</h3><p>La cita y los datos del cliente quedan en la agenda. Si hay que llamarle, lo tenéis marcado con toda la información.</p></div>
+      <div><small>1 · Llama fuera de horario</small><h3>Responde el asistente</h3><p>Un cliente llama a las siete de la tarde o un sábado. En vez de sonar sin respuesta, contesta el asistente en nombre de FIX&amp;GO.</p></div>
+      <div><small>2 · Lo apunta todo</small><h3>Qué le pasa y cuándo llamarle</h3><p>Pregunta el nombre, el coche, qué le pasa y a qué hora le va bien que le llaméis. El cliente cuelga sabiendo que mañana le llamáis.</p></div>
+      <div><small>3 · A las 8:00</small><h3>Lista de llamadas, ya filtrada</h3><p>Abrís el CRM y tenéis cada llamada con toda la información, con los arreglos rápidos y rentables arriba. Le llamáis y le dais cita.</p></div>
     </div>
   </div>
 </section>
@@ -184,11 +201,12 @@ footer{padding:26px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
     <div class="why">
       <span class="kick">Precio</span>
       <h2>Se paga con un par de clientes al mes.</h2>
-      <p>Con que el sistema os recupere un par de clientes al mes que hoy se os escapan por no coger el teléfono, ya lo tenéis pagado. Lo demás es trabajo extra para el taller.</p>
+      <p>Con que el sistema os recupere un par de clientes al mes que hoy llaman cuando estáis cerrados y acaban en otro taller, ya lo tenéis pagado. Lo demás es trabajo extra para el taller.</p>
       <div class="sum">
         <div><span>Web nueva</span><b>Incluida</b></div>
-        <div><span>Asistente de voz en el teléfono</span><b>Incluido</b></div>
+        <div><span>Asistente de voz fuera de horario</span><b>Incluido</b></div>
         <div><span>Asistente de citas en la web</span><b>Incluido</b></div>
+        <div><span>Filtro de clientes nuevos</span><b>Incluido</b></div>
         <div><span>CRM del taller</span><b>Incluido</b></div>
       </div>
     </div>
@@ -196,7 +214,7 @@ footer{padding:26px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
       <div class="lab">Sistema completo FIX&amp;GO</div>
       <div class="big">500 €<small>/mes + IVA</small></div>
       <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Web, asistente de voz, asistente de citas y CRM</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Asistente de voz fuera de horario y CRM con las llamadas para devolver</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Filtro de clientes nuevos: primero los arreglos que dan dinero</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Web nueva con asistente de citas</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Lo monto yo y os lo dejo funcionando</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Formación corta en el taller: si usáis WhatsApp, sabéis usar esto</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Mejoras continuas y contacto directo conmigo</li>
