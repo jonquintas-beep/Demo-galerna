@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta · Tornillera Alavesa</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#d7191f">
+<link rel="icon" type="image/png" href="../icons/favicon.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Tornillera">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fff;--bg2:#f3f6fa;--ln:#e1e6ee;--tx:#0f1f3d;--mu:#5d6878;--r:#d7191f;--b:#1d4fa3;--g:#1f9d55}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--r);outline-offset:3px}
+.w{max-width:1000px;margin:0 auto;padding:0 22px}
+h1,h2{font-weight:900;letter-spacing:-.035em;line-height:.98;text-transform:uppercase}
+h2{font-size:clamp(32px,5vw,48px)}
+h2 em,h1 em{font-style:normal;color:var(--r)}
+section{padding:72px 0;border-top:1px solid var(--ln)}
+.lead{color:#3d4a5c;font-size:18px;max-width:60ch;margin-top:14px}
+.mono{font-family:'JetBrains Mono',monospace}
+
+.top{border-bottom:1px solid var(--ln)}
+.top .w{display:flex;align-items:center;gap:12px;height:66px}
+.top svg{flex:none}
+.top b{font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:-.01em;line-height:1;display:block}
+.top small{color:var(--mu);font-size:12px;display:block;line-height:1.3}
+
+.hero{padding:64px 0 70px;background:linear-gradient(180deg,#fff,#f6f8fc)}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--b);border:1px solid rgba(29,79,163,.3);padding:6px 12px;border-radius:3px;margin-bottom:22px}
+.hero h1{font-size:clamp(44px,8vw,86px);max-width:14ch}
+.hero p{font-size:19px;color:#3d4a5c;max-width:54ch;margin-top:22px}
+
+.clock{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;margin-top:40px;max-width:760px}
+.clock i{height:34px;border-radius:3px;background:var(--b);opacity:.18}
+.clock i.open{background:var(--b);opacity:.9}
+.clock i.ai{background:var(--r);opacity:.85}
+.legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--mu)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend span:before{content:"";width:14px;height:14px;border-radius:3px;background:var(--c)}
+.hours{display:flex;justify-content:space-between;max-width:760px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mu);margin-top:6px}
+
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:24px}
+.card.hl{border-color:rgba(215,25,32,.45);background:linear-gradient(160deg,rgba(215,25,32,.07),rgba(215,25,32,.01))}
+.card .big{font-weight:900;font-size:38px;color:var(--r);line-height:1;display:block;margin-bottom:10px;letter-spacing:-.03em}
+.card h3{font-size:19px;line-height:1.3}
+.card p{color:#3d4a5c;font-size:15.5px;margin-top:8px}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.steps div{padding:24px;background:#fff}
+.steps div+div{border-left:1px solid var(--ln)}
+.steps b{font-weight:900;font-size:24px;color:var(--b);line-height:1.1;display:block;text-transform:uppercase;letter-spacing:-.02em}
+.steps p{color:#3d4a5c;font-size:15px;margin-top:8px}
+
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:36px;align-items:start}
+.panel{border:1px solid var(--ln);border-radius:16px;background:var(--bg2);overflow:hidden}
+.panel .ph{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#fff;border-bottom:1px solid var(--ln);font-weight:700;font-size:15px}
+.panel .ph small{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mu);font-weight:500}
+.chat{padding:18px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;font-size:14.5px;line-height:1.45}
+.msg.ai{background:#fff;border:1px solid var(--ln);border-bottom-left-radius:4px}
+.msg.cl{background:var(--b);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg .who{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;opacity:.65;margin-bottom:2px}
+.list{padding:12px}
+.item{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.item:last-child{margin-bottom:0}
+.item .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item .t b{font-size:15.5px}
+.item .t span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mu);white-space:nowrap}
+.item p{font-size:14px;color:#3d4a5c;margin-top:4px}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;margin-top:8px;margin-right:6px}
+.pill.r{background:rgba(215,25,32,.1);color:var(--r)}
+.pill.b{background:rgba(29,79,163,.1);color:var(--b)}
+.pill.g{background:rgba(31,157,85,.12);color:var(--g)}
+.note{font-size:13px;color:var(--mu);margin-top:12px}
+
+.rec ul{list-style:none;margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 30px}
+.rec li{display:flex;gap:12px;font-size:16px;color:#26344d}
+.rec li:before{content:"✓";color:var(--g);font-weight:800;flex:none}
+
+.price{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.pc{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:28px}
+.pc.main{border:2px solid var(--r);box-shadow:0 24px 50px -30px rgba(215,25,32,.5)}
+.pc .bf{display:inline-block;background:var(--r);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:4px;margin-bottom:14px}
+.pc h3{font-size:18px;color:var(--mu);font-weight:600}
+.pc .was{display:block;color:var(--mu);text-decoration:line-through;font-size:16px;margin-top:10px}
+.pc .now{display:block;font-weight:900;font-size:58px;letter-spacing:-.04em;line-height:1;margin-top:4px}
+.pc .now small{font-size:18px;font-weight:600;letter-spacing:0;color:var(--mu)}
+.pc p{color:#3d4a5c;font-size:15px;margin-top:12px}
+.inc{margin-top:22px;color:#3d4a5c;font-size:15.5px}
+
+.close{padding:80px 0;background:var(--r);color:#fff}
+.close h2{color:#fff}
+.close .lead{color:rgba(255,255,255,.9)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:6px;font-weight:700;text-decoration:none;background:#fff;color:var(--b)}
+.btn.o{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
+.foot{padding:26px 0;text-align:center;color:var(--mu);font-size:13px}
+
+@media (max-width:760px){
+  section{padding:56px 0}
+  .three,.steps,.demo,.price,.rec ul{grid-template-columns:minmax(0,1fr)}
+  .steps div+div{border-left:none;border-top:1px solid var(--ln)}
+  .clock{gap:2px}.clock i{height:26px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+  <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><polygon points="10,2 30,2 40,20 30,38 10,38 0,20" fill="#d7191f"/><circle cx="20" cy="20" r="7.5" fill="#fff"/><circle cx="20" cy="20" r="4" fill="none" stroke="#1d4fa3" stroke-width="2"/></svg>
+  <span><b>Tornillera Alavesa</b><small>Propuesta · asistente telefónico y panel de pedidos</small></span>
+</div></header>
+
+<main>
+<div class="hero"><div class="w">
+  <span class="tag">DE 16:00 A 8:00</span>
+  <h1>Cuando cerráis, <em>el teléfono sigue contestando</em></h1>
+  <p>Abrís de 8 a 4. A partir de ahí, cada llamada que nadie coge es un cliente que acaba llamando a otro proveedor. El asistente responde por vosotros, apunta lo que necesita y por la mañana lo tenéis en el panel, listo para preparar.</p>
+
+  <div class="clock" aria-label="Horario: abierto de 8 a 16, asistente el resto del día">
+    <i class="ai"></i><i class="ai"></i><i class="ai"></i><i class="ai"></i><i class="ai"></i><i class="ai"></i><i class="ai"></i><i class="ai"></i>
+    <i class="open"></i><i class="open"></i><i class="open"></i><i class="open"></i><i class="open"></i><i class="open"></i><i class="open"></i><i class="open"></i>
+    <i class="ai"></i><i class="ai"></i><i class="ai"></i><i class="ai"></i><i class="ai"></i><i class="ai"></i><i class="ai"></i><i class="ai"></i>
+  </div>
+  <div class="hours"><span>0h</span><span>8h</span><span>16h</span><span>24h</span></div>
+  <div class="legend"><span style="--c:var(--b)">Vosotros en el almacén</span><span style="--c:var(--r)">Contesta el asistente</span></div>
+</div></div>
+
+<section><div class="w">
+  <h2>Lo que hace por <em>vosotros</em></h2>
+  <div class="three">
+    <div class="card hl"><span class="big">0</span>
+      <h3>Llamadas perdidas</h3><p>Por la tarde, por la noche y el fin de semana responde siempre, en nombre de Tornillera Alavesa.</p></div>
+    <div class="card"><span class="big">8:00</span>
+      <h3>Todo apuntado al abrir</h3><p>Quién llamó, qué material quiere, cuántas unidades y si viene a recogerlo. Sin libretas ni mensajes sueltos.</p></div>
+    <div class="card"><span class="big">✓</span>
+      <h3>Pedido preparado</h3><p>Si lo tenéis en stock, lo dejáis listo a primera hora y el cliente pasa a por él. No tiene que volver a llamar.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>Cómo funciona</h2>
+  <div class="steps">
+    <div><b>1 · Suena el teléfono</b><p>Son las 18:30 y el almacén está cerrado. También funciona en horario si nadie lo coge en 20 segundos.</p></div>
+    <div><b>2 · Responde el asistente</b><p>Pregunta quién es, de qué empresa, qué material necesita y cuándo lo quiere. Si es otra cosa, apunta el recado.</p></div>
+    <div><b>3 · A las 8, en el panel</b><p>Preparáis el pedido o le llamáis vosotros. Con un toque le avisáis por WhatsApp de que ya está listo.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>Así se ve <em>por dentro</em></h2>
+  <p class="lead">Lo de la izquierda es lo que oye el cliente. Lo de la derecha, lo que veis vosotros a la mañana siguiente.</p>
+  <div class="demo">
+    <div class="panel">
+      <div class="ph">Llamada · 18:42<small>EJEMPLO</small></div>
+      <div class="chat">
+        <div class="msg ai"><span class="who">ASISTENTE</span>Tornillera Alavesa, buenas tardes. Ahora mismo el almacén está cerrado, pero le tomo nota y mañana a primera hora lo tienen. ¿Qué necesita?</div>
+        <div class="msg cl"><span class="who">CLIENTE</span>Necesito 200 tornillos hexagonales M12 por 60, zincados, y una caja de electrodos de rutilo.</div>
+        <div class="msg ai"><span class="who">ASISTENTE</span>Perfecto. ¿A nombre de quién y de qué empresa? ¿Pasará a recogerlo usted?</div>
+        <div class="msg cl"><span class="who">CLIENTE</span>Íñigo, de Montajes Ejemplo. Paso mañana a las 9.</div>
+        <div class="msg ai"><span class="who">ASISTENTE</span>Anotado. Si hay algún problema con el stock le llamarán antes de las 9. ¡Gracias!</div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph">Esta mañana · 3 pendientes<small>EJEMPLO</small></div>
+      <div class="list">
+        <div class="item"><div class="t"><b>Íñigo · Montajes Ejemplo</b><span>ayer 18:42</span></div>
+          <p>200 × DIN 933 M12×60 8.8 zincado · 1 caja electrodos rutilo</p>
+          <span class="pill r">Recoge a las 9:00</span><span class="pill b">Preparar pedido</span></div>
+        <div class="item"><div class="t"><b>Ana · Reformas Ejemplo</b><span>ayer 17:15</span></div>
+          <p>Pregunta precio de anclaje químico por caja de 12</p>
+          <span class="pill b">Llamar por la mañana</span></div>
+        <div class="item"><div class="t"><b>Taller Ejemplo</b><span>sáb 11:03</span></div>
+          <p>Varilla roscada M10 inox A2, 20 barras. Pide que se lo confirmen por WhatsApp</p>
+          <span class="pill g">Avisado · listo</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="note">Nombres y pedidos de ejemplo. El asistente se configura con vuestro catálogo, vuestro horario y vuestra forma de hablar.</p>
+</div></section>
+
+<section><div class="w rec">
+  <h2>Hecho para que el almacén <em>trabaje más tranquilo</em></h2>
+  <p class="lead">No sustituye a nadie: atiende solo cuando no hay nadie para coger el teléfono, y deja el trabajo ordenado para la mañana.</p>
+  <ul>
+    <li>Todas las llamadas y pedidos de la tarde en una sola lista</li>
+    <li>Cada pedido con lo que pide, cantidades y cuándo pasa a recogerlo</li>
+    <li>Avisos al cliente por WhatsApp con mensajes ya escritos: “ya está listo”, “nos falta stock”…</li>
+    <li>Se usa desde el ordenador del almacén o desde el móvil</li>
+    <li>Ficha de cada cliente con lo que ha ido pidiendo</li>
+    <li>Os enseño a usarlo en una visita: si sabéis usar el WhatsApp, sabéis usar esto</li>
+  </ul>
+</div></section>
+
+<section><div class="w">
+  <h2>Precio</h2>
+  <div class="price">
+    <div class="pc main"><span class="bf">Oferta de lanzamiento</span>
+      <h3>Puesta en marcha</h3>
+      <span class="was">990 € + IVA</span>
+      <span class="now">0 <small>€</small></span>
+      <p>Con un compromiso de 12 meses. Lo dejo funcionando en una semana.</p>
+    </div>
+    <div class="pc">
+      <h3>Mensual</h3>
+      <span class="now">490 <small>€/mes + IVA</small></span>
+      <p>Todo incluido: llamadas del asistente, panel, mejoras continuas, contacto directo conmigo y cualquier problema resuelto en menos de 24 horas.</p>
+    </div>
+  </div>
+  <p class="inc"><b>Incluye:</b> asistente telefónico con vuestro catálogo, panel de pedidos y llamadas (CRM), avisos por WhatsApp, la nueva página web con pedido rápido, alojamiento y formación al equipo.</p>
+</div></section>
+
+<div class="close"><div class="w">
+  <h2>¿Empezamos?</h2>
+  <p class="lead">En una semana, ninguna llamada de la tarde se queda sin contestar.</p>
+  <div class="cta">
+    <a class="btn" href="https://wa.me/34638429161?text=Hola%20Jon%2C%20adelante%20con%20el%20asistente%20para%20Tornillera%20Alavesa." target="_blank" rel="noopener">Escribir a Jon por WhatsApp</a>
+    <a class="btn o" href="tel:+34638429161">Llamar · 638 429 161</a>
+    <a class="btn o" href="../">Ver la web nueva</a>
+  </div>
+</div></div>
+</main>
+<footer class="foot">Jon · Galerna Method · Noviembre 2026</footer>
+</body>
+</html>
