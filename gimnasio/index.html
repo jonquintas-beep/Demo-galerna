@@ -46,7 +46,7 @@ nav .links a:hover{color:var(--or)}
 nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 @media(max-width:860px){nav .links{display:none}nav .btn{margin-left:auto}}
 /* hero */
-#hero{height:520vh;position:relative}
+#hero{height:100vh;height:100svh;position:relative}
 .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#2a1408 0%,#0b0b0c 60%)}
 #scene{position:absolute;inset:0;width:100%;height:100%}
 .intro{position:absolute;left:0;right:0;top:15vh;text-align:center;padding:0 16px;pointer-events:none}
@@ -299,7 +299,7 @@ footer b{color:var(--ink);display:block;margin-bottom:6px}
       <div class="cap" data-a=".61" data-b=".88"><h2>Empuja</h2><p>El punto muerto es donde se hacen los récords.</p></div>
       <div class="cap" data-a=".88" data-b="1.1"><h2>Ahora te toca a ti</h2><p>Coaches de fuerza, clases y una app que mide cada kilo que subes.</p><div class="row"><a class="btn" href="#prueba">Prueba una semana gratis</a><a class="btn ghost" href="#clases">Ver clases</a></div></div>
     </div>
-    <div class="hint" id="hint"><i></i>Desliza para levantar</div>
+    <div class="hint" id="hint"><i></i>Desliza para ver más</div>
     <div class="prog" id="prog"></div>
   </div>
 </section>
@@ -506,7 +506,6 @@ function drawHero(p,now){
   el.rep.textContent=p>.87?'1/1':'0/1';
   el.intro.style.opacity=1-seg(p,.02,.08);
   el.intro.style.transform=`translateY(${-seg(p,0,.08)*60}px)`;
-  el.hint.style.opacity=1-seg(p,0,.03);
   el.prog.style.width=(p*100)+'%';
   caps.forEach(c=>c.classList.toggle('on',p>=+c.dataset.a&&p<+c.dataset.b));
   /* lockout */
@@ -543,12 +542,15 @@ function sizeZ(){zs.style.height=(innerHeight+Math.max(0,track.scrollWidth-inner
 sizeZ();addEventListener('resize',sizeZ);
 
 /* ---------- loop ---------- */
+/* hero en bucle: [segundo, progreso] */
+const TL=[[0,0],[1.6,0],[5,.38],[9.6,.88],[10.8,1],[14,1],[14.5,.4],[15.9,0]];
+const CYC=15.9,t0=performance.now();
+function tl(s){s%=CYC;for(let i=1;i<TL.length;i++){if(s<=TL[i][0]){const[a,pa]=TL[i-1],[b,pb]=TL[i];return pa+(pb-pa)*(s-a)/(b-a)}}return 0}
 function frame(now){
   const hr=hero.getBoundingClientRect();
-  const target=clamp(-hr.top/(hr.height-innerHeight),0,1);
-  cur+=(target-cur)*(reduce?1:.14);
-  if(Math.abs(target-cur)<.0004)cur=target;
+  cur=reduce?1:tl((now-t0)/1000);
   if(hr.bottom>-50)drawHero(cur,now);
+  el.hint.style.opacity=1-clamp(scrollY/150,0,1);
   const zr=zs.getBoundingClientRect();
   if(zr.top<innerHeight&&zr.bottom>0){
     const zp=clamp(-zr.top/Math.max(1,zr.height-innerHeight),0,1);
