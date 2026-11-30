@@ -246,19 +246,19 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px}
         <tr><td>Obra del local (200 m²)<small>Máximo</small></td><td>15.000 €</td></tr>
         <tr><td>Máquinas · 1.er pago<small>Al encargarlas</small></td><td>15.000 €</td></tr>
         <tr><td>Máquinas · 2.º pago<small>Al llegar</small></td><td>15.000 €</td></tr>
-        <tr><td>Camisetas de fundador<small>300 numeradas + 40 sudaderas · a presupuestar</small></td><td>~3.000 €</td></tr>
+        <tr><td>Camisetas de fundador<small>Numeradas + sudaderas del plan Oro · a presupuestar</small></td><td>~3.000 €</td></tr>
         <tr><td>Anuncios de la campaña<small>4 semanas en Amurrio, Llodio y alrededores</small></td><td>~600 €</td></tr>
-        <tr><td>Campaña Galerna Method (15 %)<small>Solo sobre lo recaudado</small></td><td>~8.650 €</td></tr>
-        <tr class="tot"><td>Total</td><td>~57.250 €</td></tr></table>
+        <tr><td>Campaña Galerna Method (15 %)<small>Solo sobre lo recaudado</small></td><td>~8.700 €</td></tr>
+        <tr class="tot"><td>Total</td><td>~57.300 €</td></tr></table>
       </div>
       <div class="box"><h3>Cómo se consigue</h3>
         <table class="tb"><tr><th>Plan fundador</th><th>Recaudado</th></tr>
-        <tr><td>135 × Fundador (165 €)<small>3 meses + 55 €/mes de por vida</small></td><td>22.275 €</td></tr>
-        <tr><td>70 × Fundador 6 (300 €)<small>6 meses + 55 €/mes de por vida</small></td><td>21.000 €</td></tr>
-        <tr><td>23 × Fundador Oro (540 €)<small>12 meses + 55 €/mes de por vida</small></td><td>12.420 €</td></tr>
+        <tr><td>60 × Fundador 6 (300 €)<small>6 meses · después 55 €/mes mientras siga de alta</small></td><td>18.000 €</td></tr>
+        <tr><td>45 × Fundador 9 (400 €)<small>9 meses · después 50 €/mes mientras siga de alta</small></td><td>18.000 €</td></tr>
+        <tr><td>40 × Fundador Oro (500 €)<small>12 meses · después 45 €/mes mientras siga de alta</small></td><td>20.000 €</td></tr>
         <tr><td>4 negocios apadrinan máquina (500 €)</td><td>2.000 €</td></tr>
-        <tr class="tot"><td>228 fundadores</td><td>57.695 €</td></tr></table>
-        <p class="h" style="margin-top:12px;color:var(--sub);font-size:13.5px">Los otros 72 socios hasta 300 entran en la apertura a 60 €/mes.</p>
+        <tr class="tot"><td>145 fundadores</td><td>58.000 €</td></tr></table>
+        <p class="h" style="margin-top:12px;color:var(--sub);font-size:13.5px">Todos los planes incluyen la matrícula. El resto de socios entran en la apertura a 60 €/mes + matrícula. Conviene limitar las plazas del plan Oro (por ejemplo, a 60–80), porque es el que más recorta la cuota después.</p>
       </div>
     </div>
   </div>
@@ -271,9 +271,9 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px}
     <p class="lead">Los fundadores pagan sus primeros meses por adelantado. Eso financia la obra, pero esos meses no entran cuotas suyas. Mueve los valores y mira cada fase.</p>
     <div class="calc">
       <div class="cin">
-        <div><label>Fundador · 165 € <span id="v1">135</span></label><input type="range" id="i1" min="0" max="250" value="135"></div>
-        <div><label>Fundador 6 · 300 € <span id="v2">70</span></label><input type="range" id="i2" min="0" max="150" value="70"></div>
-        <div><label>Fundador Oro · 540 € <span id="v3">23</span></label><input type="range" id="i3" min="0" max="80" value="23"></div>
+        <div><label>Fundador 6 · 300 € <span id="v1">60</span></label><input type="range" id="i1" min="0" max="250" value="60"></div>
+        <div><label>Fundador 9 · 400 € <span id="v2">45</span></label><input type="range" id="i2" min="0" max="150" value="45"></div>
+        <div><label>Fundador Oro · 500 € <span id="v3">40</span></label><input type="range" id="i3" min="0" max="100" value="40"></div>
         <div><label>Negocios que apadrinan · 500 € <span id="v4">4</span></label><input type="range" id="i4" min="0" max="20" value="4"></div>
         <div><label>Socios normales en la apertura · 60 € <span id="v5">72</span></label><input type="range" id="i5" min="0" max="200" value="72"></div>
         <div><label>Gastos fijos al mes (alquiler, luz, personal…) <span id="v6">6.000 €</span></label><input type="range" id="i6" min="2000" max="15000" step="250" value="6000"><p class="h">Pon la cifra real de Joseba</p></div>
@@ -283,9 +283,9 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px}
         <div class="big" id="oR">0 €</div>
         <p class="st2" id="oC"></p>
         <table class="tb" style="margin-top:18px"><tr><th>Tras abrir</th><th>Cuotas/mes</th></tr>
-          <tr><td>Meses 1–3</td><td id="m1"></td></tr>
-          <tr><td>Meses 4–6</td><td id="m2"></td></tr>
-          <tr><td>Meses 7–12</td><td id="m3"></td></tr>
+          <tr><td>Meses 1–6</td><td id="m1"></td></tr>
+          <tr><td>Meses 7–9</td><td id="m2"></td></tr>
+          <tr><td>Meses 10–12</td><td id="m3"></td></tr>
           <tr><td>Desde el mes 13</td><td id="m4"></td></tr>
         </table>
         <p class="st2" id="oF" style="margin-top:12px"></p>
@@ -327,10 +327,10 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px}
 
     <h3 style="font-size:30px;margin-top:44px">Los 6 anuncios</h3>
     <div class="cre">
-      <div class="cr"><div class="vis"><span class="fmt">REEL · 20 s</span><span class="ctit">Abrimos<br><em>Amurrio</em></span></div><div class="tx"><b>La obra, capítulo 1</b>Alguien de Gorobel en el local vacío: “aquí va a ir el gimnasio 24 h de Amurrio, y buscamos 300 fundadores”.</div></div>
-      <div class="cr"><div class="vis"><span class="fmt">REEL · 15 s</span><span class="ctit">Tu número<br><em>#087</em></span></div><div class="tx"><b>La camiseta</b>Unboxing de la camiseta numerada. “Solo 300 personas la tendrán”.</div></div>
+      <div class="cr"><div class="vis"><span class="fmt">REEL · 20 s</span><span class="ctit">Abrimos<br><em>Amurrio</em></span></div><div class="tx"><b>La obra, capítulo 1</b>Alguien de Gorobel en el local vacío: “aquí va a ir el gimnasio 24 h de Amurrio, y buscamos a los socios fundadores”.</div></div>
+      <div class="cr"><div class="vis"><span class="fmt">REEL · 15 s</span><span class="ctit">Tu número<br><em>#087</em></span></div><div class="tx"><b>La camiseta</b>Unboxing de la camiseta numerada. “Solo la tendrán los fundadores”.</div></div>
       <div class="cr"><div class="vis"><span class="fmt">REEL · 15 s</span><span class="ctit">3:00<br><em>Abierto</em></span></div><div class="tx"><b>24 horas</b>Alguien entra de noche con el móvil, se enciende la luz y entrena. Sin texto largo.</div></div>
-      <div class="cr"><div class="vis"><span class="fmt">IMAGEN</span><span class="ctit"><em>55 €</em><br>de por vida</span></div><div class="tx"><b>El precio</b>“60 € para todos. 55 € para siempre si eres fundador”. Claro y directo.</div></div>
+      <div class="cr"><div class="vis"><span class="fmt">IMAGEN</span><span class="ctit">Desde<br><em>45 €</em></span></div><div class="tx"><b>El precio</b>“60 € y matrícula para todos. Sin matrícula y desde 45 € mientras sigas, si eres fundador”. Claro y directo.</div></div>
       <div class="cr"><div class="vis"><span class="fmt">STORY</span><span class="ctit">Quedan<br><em>87</em> plazas</span></div><div class="tx"><b>El contador</b>Para el recordatorio. Se actualiza cada pocos días con la cifra real.</div></div>
       <div class="cr"><div class="vis"><span class="fmt">REEL · 25 s</span><span class="ctit">Ya soy<br><em>fundador</em></span></div><div class="tx"><b>Socios reales</b>Dos o tres socios de Gorobel contando por qué se han apuntado.</div></div>
     </div>
@@ -338,15 +338,16 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px}
     <h3 style="font-size:30px;margin-top:44px">Textos de los anuncios</h3><p class="lead" style="font-size:15px">Guiones completos, con 3 ganchos por vídeo, en el <a href="kit/" style="color:var(--sage-b)">kit de lanzamiento</a>.</p>
     <div class="copy">
       <div class="cp"><small>Captar · gente nueva</small>Amurrio va a tener gimnasio de fuerza 24 horas. 🏋️
-Y antes de abrir, buscamos a 300 fundadores:
-✅ 55 €/mes de por vida (después será 60 €)
-✅ Camiseta numerada del #001 al #300
+Y antes de abrir, buscamos a los socios fundadores:
+✅ Matrícula gratis
+✅ Desde 45 €/mes mientras sigas de alta (después será 60 €)
+✅ Camiseta de fundador numerada
 ✅ Tu nombre en el muro de la entrada
-Cuando se acaben las 300 plazas, se acabó el precio.
+Plazas limitadas. Cuando se acaben, se acabó el precio.
 👇 Elige tu plan en 1 minuto</div>
       <div class="cp"><small>Captar · turnos y horarios</small>¿Trabajas a turnos? ¿Sales tarde? ⏰
 En Amurrio abrimos un gimnasio de fuerza que no cierra nunca: entras con el móvil, a cualquier hora.
-Los 300 primeros pagan 55 €/mes de por vida.
+Los fundadores no pagan matrícula y se quedan desde 45 €/mes mientras sigan.
 👇 Reserva tu plaza</div>
       <div class="cp"><small>Recordar · quitar el miedo</small>¿Pagar un gimnasio que todavía no existe? 🤔
 Tus meses empiezan a contar el día que abrimos. Y si no abrimos, te devolvemos el 100 %.
@@ -452,11 +453,11 @@ function eur(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'
 var COST=48600;
 function u(){var a=+$('i1').value,b=+$('i2').value,c=+$('i3').value,d=+$('i4').value,n=+$('i5').value,g=+$('i6').value;
 $('v1').textContent=a;$('v2').textContent=b;$('v3').textContent=c;$('v4').textContent=d;$('v5').textContent=n;$('v6').textContent=eur(g);
-var R=a*165+b*300+c*540+d*500;$('oR').textContent=eur(R);
+var R=a*300+b*400+c*500+d*500;$('oR').textContent=eur(R);
 var diff=R*0.85-COST;$('oC').innerHTML=(a+b+c)+' fundadores · '+(diff>=0?'<span class="ok2">Cubre todo, campaña incluida, y sobran '+eur(diff)+'</span>':'<span class="ko2">Faltan '+eur(-diff/0.85)+' de recaudación para cubrirlo todo</span>');
-var base=n*60,F=55,ms=[base,base+a*F,base+(a+b)*F,base+(a+b+c)*F];
+var base=n*60,ms=[base,base+a*55,base+a*55+b*50,base+a*55+b*50+c*45];
 ['m1','m2','m3','m4'].forEach(function(id,i){var ok=ms[i]>=g;$(id).innerHTML='<span class="'+(ok?'ok2':'ko2')+'">'+eur(ms[i])+'</span>';});
-var hole=0;[3,3,6].forEach(function(mm,i){hole+=Math.max(0,g-ms[i])*mm;});
+var hole=0;[6,3,3].forEach(function(mm,i){hole+=Math.max(0,g-ms[i])*mm;});
 $('oF').innerHTML=hole>0?'<span class="ko2">Hay que reservar unos '+eur(hole)+' para cubrir los gastos fijos del primer año.</span>':'<span class="ok2">Las cuotas cubren los gastos fijos desde el primer mes.</span>';}
 ['i1','i2','i3','i4','i5','i6'].forEach(function(i){$(i).addEventListener('input',u);});u();})();
 </script>
