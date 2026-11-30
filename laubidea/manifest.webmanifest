@@ -3,8 +3,8 @@
   "short_name": "Laubidea",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0f3b46",
-  "theme_color": "#0f3b46",
+  "background_color": "#ffffff",
+  "theme_color": "#19171c",
   "icons": [
     {
       "src": "icons/icon-192.png",

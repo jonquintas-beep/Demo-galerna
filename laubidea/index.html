@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Laubidea Vitoria</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0f3b46">
+<meta name="theme-color" content="#19171c">
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Laubidea">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;800&family=Cormorant+Garamond:wght@500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: cercano, directo, con credibilidad clínica — tuteo, frases cortas
    IDEA: la lámina anatómica de la consulta: "señala dónde te duele"
@@ -20,7 +20,7 @@
    LAYOUT: bandas a sangre alternando petróleo y blanco; reserva por WhatsApp como pieza central */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0a1a1f);--soft:light-dark(#eef6f4,#10262c);--ink:light-dark(#0c2329,#e8f3f1);--mute:light-dark(#4b6268,#9db5b3);
---deep:#0f3b46;--deep2:#0a2d36;--aqua:#8fded2;--coral:#ff6a48;--line:light-dark(#d7e6e3,#1f3d44);--card:light-dark(#ffffff,#122a31)}
+--deep:#19171c;--deep2:#111014;--aqua:#9fd9bf;--coral:#419478;--line:light-dark(#d7e6e3,#1f3d44);--card:light-dark(#ffffff,#122a31)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -34,20 +34,20 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(56px,7vw,104px) max(5vw,16px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--coral);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;transition:transform .2s,box-shadow .2s;font-family:inherit}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(255,106,72,.6)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(65,148,120,.6)}
 .btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
 :focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--deep2) 92%,transparent);backdrop-filter:blur(10px);color:#fff}
 nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);flex-wrap:wrap}
 .logo{font:800 22px Urbanist,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
-.logo i{width:26px;height:26px;border-radius:8px;background:var(--aqua);display:inline-block;position:relative}
-.logo i::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--coral)}
+.logo svg{width:30px;height:30px;flex:none}.logo .wm{font:500 23px "Cormorant Garamond",Georgia,serif;letter-spacing:.2em;line-height:1}.logo small{display:block;font:500 11px "DM Sans",sans-serif;letter-spacing:.04em;opacity:.75;margin-top:3px}
+.mk .g{fill:#419478}.mk .k{fill:#fff}
 nav .links{display:flex;gap:22px;flex-wrap:wrap}
 nav .links a{text-decoration:none;opacity:.85;font-weight:500}nav .links a:hover{opacity:1;color:var(--aqua)}
 nav .btn{min-height:42px;padding:0 18px}
 /* hero */
-.hero{background:radial-gradient(1200px 600px at 80% 10%,#16586a 0,transparent 60%),var(--deep);color:#fff;padding-top:clamp(40px,5vw,72px);padding-bottom:0}
+.hero{background:radial-gradient(1100px 620px at 80% 20%,rgba(65,148,120,.45) 0,transparent 62%),var(--deep);color:#fff;padding-top:clamp(40px,5vw,72px);padding-bottom:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
 .hero p.lead{font-size:19px;opacity:.88;max-width:34em;margin:20px 0 28px}
 .hero .note{font-size:14px;opacity:.7;margin-top:14px}
@@ -66,7 +66,7 @@ nav .btn{min-height:42px;padding:0 18px}
 .zone h3{margin:4px 0 8px;font-size:24px}
 .zone p{font-size:15px;color:#3c555b}
 .zone ul{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-wrap:wrap;gap:6px}
-.zone li{background:#e5f6f3;color:var(--deep);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.zone li{background:#e3f2ec;color:#2c6f58;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
 .zone .btn{width:100%;min-height:44px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;min-height:40px;padding:0 14px;font:500 14px inherit;font-family:inherit;cursor:pointer}
@@ -112,7 +112,7 @@ nav .btn{min-height:42px;padding:0 18px}
 /* booking */
 .book .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
 .book .info p{color:var(--mute);font-size:17px;margin-top:16px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,32px);box-shadow:0 30px 60px -40px rgba(15,59,70,.5)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,32px);box-shadow:0 30px 60px -40px rgba(25,23,28,.45)}
 .panel label.t{display:block;font-weight:700;margin:18px 0 10px;font-size:15px}
 .panel label.t:first-child{margin-top:0}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
@@ -141,7 +141,7 @@ details p{color:var(--mute);margin-top:10px}
 /* cta + footer */
 .cta{background:var(--coral);color:#fff;text-align:center}
 .cta p{font-size:18px;opacity:.92;margin:14px auto 26px;max-width:32em}
-.cta .btn{background:var(--deep2)}
+.cta .btn{background:var(--deep2)}.cta{background:#419478}
 footer{background:var(--deep2);color:#cfe3e0;padding:48px max(5vw,16px) 28px;font-size:15px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
 footer b{color:#fff;display:block;margin-bottom:10px}
@@ -176,7 +176,7 @@ footer .bottom{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);paddi
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="logo" href="#inicio"><i></i>Laubidea</a>
+  <a class="logo" href="#inicio"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="q" d="M0 48V14Q0 0 14 0H48V36A12 12 0 0 0 36 48Z"/></defs><use href="#q" class="g"/><use href="#q" class="g" transform="rotate(90 50 50)"/><use href="#q" class="k" transform="rotate(180 50 50)"/><use href="#q" class="k" transform="rotate(270 50 50)"/></svg><span><span class="wm">LΛUBIDEΛ</span><small>medicina&amp;fisioterapia</small></span></a>
   <div class="links"><a href="#unidades">Unidades</a><a href="#tecnologia">Tecnología</a><a href="#equipo">Equipo</a><a href="#seguros">Seguros</a><a href="#faq">Dudas</a></div>
   <a class="btn" href="#reserva">Pide cita</a>
 </div></nav>
@@ -192,8 +192,8 @@ footer .bottom{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);paddi
   <div class="map" id="mapa">
     <svg viewBox="0 0 300 520" role="img" aria-label="Figura humana: toca la zona donde te duele">
       <defs>
-        <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bff0e7"/><stop offset="1" stop-color="#5fb8ad"/></linearGradient>
-        <radialGradient id="glow" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#8fded2" stop-opacity=".35"/><stop offset="1" stop-color="#8fded2" stop-opacity="0"/></radialGradient>
+        <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f5"/><stop offset="1" stop-color="#aac2b8"/></linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#419478" stop-opacity=".45"/><stop offset="1" stop-color="#419478" stop-opacity="0"/></radialGradient>
       </defs>
       <ellipse cx="150" cy="240" rx="150" ry="230" fill="url(#glow)"/>
       <ellipse cx="150" cy="508" rx="90" ry="10" fill="#000" opacity=".25"/>
@@ -249,14 +249,14 @@ footer .bottom{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);paddi
     </ul>
   </div>
   <svg class="wave rv" viewBox="0 0 520 360" aria-label="Ilustración del tapiz antigravitatorio: menos carga sobre las articulaciones">
-    <rect x="0" y="0" width="520" height="360" rx="28" fill="#0a2d36"/>
+    <rect x="0" y="0" width="520" height="360" rx="28" fill="#111014"/>
     <text x="40" y="54" fill="#fff" font-family="Urbanist" font-weight="800" font-size="20">Caminar sin cargar todo tu peso</text>
     <g font-family="DM Sans" font-size="15" font-weight="700">
       <text x="40" y="112" fill="#fff" fill-opacity=".7">Suelo normal</text>
-      <rect x="40" y="124" width="440" height="26" rx="13" fill="#ff6a48"/>
+      <rect x="40" y="124" width="440" height="26" rx="13" fill="#419478"/>
       <text x="40" y="196" fill="#fff" fill-opacity=".7">Tapiz antigravitatorio</text>
       <rect x="40" y="208" width="440" height="26" rx="13" fill="#ffffff" fill-opacity=".08"/>
-      <rect id="bar" x="40" y="208" width="200" height="26" rx="13" fill="#8fded2"/>
+      <rect id="bar" x="40" y="208" width="200" height="26" rx="13" fill="#9fd9bf"/>
     </g>
     <text x="40" y="290" fill="#fff" fill-opacity=".85" font-family="DM Sans" font-size="15">La carga se regula para cada paciente y fase de la recuperación.</text>
     <text x="480" y="330" fill="#fff" fill-opacity=".5" font-family="DM Sans" font-size="13" text-anchor="end">Ilustrativo</text>
@@ -310,7 +310,7 @@ footer .bottom{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);paddi
 </div></section>
 
 <footer><div class="wrap">
-  <div><a class="logo" href="#inicio" style="color:#fff"><i></i>Laubidea</a><p style="margin-top:12px;max-width:22em">Medicina y fisioterapia en Vitoria-Gasteiz.</p></div>
+  <div><a class="logo" style="color:#fff" href="#inicio"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="q2" d="M0 48V14Q0 0 14 0H48V36A12 12 0 0 0 36 48Z"/></defs><use href="#q2" class="g"/><use href="#q2" class="g" transform="rotate(90 50 50)"/><use href="#q2" class="k" transform="rotate(180 50 50)"/><use href="#q2" class="k" transform="rotate(270 50 50)"/></svg><span><span class="wm">LΛUBIDEΛ</span><small>medicina&amp;fisioterapia</small></span></a><p style="margin-top:12px;max-width:22em">Medicina y fisioterapia en Vitoria-Gasteiz.</p></div>
   <div><b>Cita previa</b>945 250 820<br>639 205 175<br>info@laubidea.com</div>
   <div><b>Dónde</b>Arana 16, bajo<br>01002 Vitoria-Gasteiz</div>
   <div><b>Horario</b>Lun–Jue 9:00–19:30<br>Vie 8:30–17:00</div>
@@ -367,7 +367,7 @@ pick(2);
 const mq=['Esguinces','Cervicalgia','Tendinitis','Dolor lumbar','Artrosis','Lesiones deportivas','Hombro','Rodilla','Recuperación tras cirugía','Puntos gatillo'];
 $('marq').innerHTML=[...mq,...mq].map(x=>`<span>${x}</span>`).join('');
 $('units').innerHTML=UNITS.map(u=>`<div class="unit rv"><h3>${u.n}</h3><p>${u.d}</p><span class="who">${u.w}</span></div>`).join('');
-$('svc').innerHTML=SVC.map(s=>`<div class="card rv"><div class="ic">${ic(s.p,'#8fded2')}</div><h3>${s.n}</h3><p>${s.d}</p><span class="meta">${s.m}</span></div>`).join('');
+$('svc').innerHTML=SVC.map(s=>`<div class="card rv"><div class="ic">${ic(s.p,'#9fd9bf')}</div><h3>${s.n}</h3><p>${s.d}</p><span class="meta">${s.m}</span></div>`).join('');
 $('team').innerHTML=TEAM.map(t=>`<div class="mem rv"><div class="av">${t[0].split(' ').slice(0,2).map(w=>w[0]).join('')}</div><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
 $('ins').innerHTML=INS.map(x=>`<span>${x}</span>`).join('');
 $('col').innerHTML=COL.map(x=>`<span>${x}</span>`).join('');
