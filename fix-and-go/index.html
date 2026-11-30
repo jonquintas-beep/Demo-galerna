@@ -219,6 +219,41 @@ footer{border-top-color:#1c2030}
  .final .row .btn{flex:1}
  .steps strong{font-size:58px}
 }
+
+/* asistente */
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 16px;border-radius:999px;border:0;background:linear-gradient(135deg,#4d74ff,#2f5bff);color:#fff;font:800 15px Archivo,sans-serif;cursor:pointer;box-shadow:0 14px 34px -10px #2f5bffcc;transition:transform .3s,bottom .35s}
+.fab svg{width:24px;height:24px}.fab:hover{transform:translateY(-2px)}
+.dotlive{position:absolute;top:8px;left:38px;width:10px;height:10px;border-radius:50%;background:#3ccf7a;border:2px solid #2f5bff}
+.chat{position:fixed;right:16px;bottom:16px;z-index:50;width:min(390px,calc(100vw - 32px));height:min(620px,calc(100vh - 32px));display:flex;flex-direction:column;background:#0f1118;border:1px solid #2a3040;border-radius:24px;overflow:hidden;box-shadow:0 30px 80px -20px #000c,0 0 0 1px #2f5bff22}
+.chat[hidden]{display:none}
+.chd{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:linear-gradient(135deg,#2f5bff,#1c3ad6);color:#fff}
+.chd .av{width:40px;height:40px;border-radius:12px;background:#ffffff26;display:grid;place-items:center;flex:none}.chd .av svg{width:26px;height:26px}
+.chd div{flex:1;display:flex;flex-direction:column;line-height:1.25}.chd small{font-size:13px;opacity:.85}
+.chd button{width:44px;height:44px;border-radius:12px;border:0;background:#ffffff1f;color:#fff;font-size:18px;cursor:pointer}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:radial-gradient(70% 40% at 100% 0%,#2f5bff1a,transparent),#0b0c11}
+.m{max-width:85%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.45;white-space:pre-line;animation:pop .25s ease-out}
+.m.b{align-self:flex-start;background:#181c28;border:1px solid #262c3c;border-bottom-left-radius:6px}
+.m.u{align-self:flex-end;background:#2f5bff;color:#fff;border-bottom-right-radius:6px}
+.m a{color:#9db3ff}
+.m.card{background:#121a33;border-color:#2f5bff66}.m.card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0}.m.card dt{color:#9a9fab}.m.card dd{margin:0;font-weight:650}
+.typing{display:flex;gap:4px;padding:14px}.typing i{width:7px;height:7px;border-radius:50%;background:#8aa5ff;animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:10px 12px 4px;background:#0b0c11;scrollbar-width:none}.quick::-webkit-scrollbar{display:none}
+.quick button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #2f5bff88;background:#121626;color:#dfe6ff;font:650 14px Archivo,sans-serif;cursor:pointer;white-space:nowrap}
+.quick button:hover{background:#2f5bff;color:#fff}
+.cin{display:flex;gap:8px;padding:10px 12px 12px;background:#0b0c11;border-top:1px solid #1c2030}
+.cin input{flex:1;min-height:46px;border-radius:999px;background:#151824;border-color:#2a3040}
+.cin button{width:46px;height:46px;border-radius:50%;border:0;background:#2f5bff;color:#fff;font-size:17px;cursor:pointer;flex:none}
+.askbot{margin-top:22px;color:var(--ink)}
+body.chat-open .fab{transform:scale(0);pointer-events:none}
+@media(max-width:600px){
+ .fab b{display:none}.fab{padding:0;width:58px;justify-content:center;right:14px}
+ body.past .fab{bottom:84px}
+ .chat{inset:0;width:auto;height:auto;border-radius:0;border:0;padding-bottom:env(safe-area-inset-bottom)}
+ body.chat-open{overflow:hidden}
+ body.chat-open .dock{transform:translateY(140%)}
+}
+@media(prefers-reduced-motion:reduce){.m{animation:none}.typing i{animation:none}}
 </style>
 </head>
 <body>
@@ -244,7 +279,7 @@ footer{border-top-color:#1c2030}
         <span class="n">Taller mecánico · Venta de la Estrella, Vitoria-Gasteiz</span>
         <h1>Lo arreglamos.<br>Y te vas.</h1>
         <p>Mecánica de confianza, sin sorpresas. Mira lo que pasa dentro cuando nos dejas el coche.</p>
-        <div class="row"><a class="btn" href="#cita">Pedir cita</a><a class="btn ghost" href="tel:+34945149210">945 14 92 10</a></div>
+        <div class="row"><a class="btn" href="#cita">Pedir cita</a><button type="button" class="btn ghost" data-open="">Hablar con el asistente</button></div>
       </div>
       <div class="cap" data-a=".1" data-b=".2"><span class="n">1 · Abrimos</span><h2>Primero, miramos.</h2><p>Diagnóstico antes de tocar nada. Te decimos qué tiene y cuánto cuesta.</p></div>
       <div class="cap" data-a=".2" data-b=".33"><span class="n">2 · Desmontamos</span><h2>Así está por dentro.</h2><p>Polvo, aceite quemado y piezas que han hecho miles de kilómetros.</p></div>
@@ -304,6 +339,7 @@ footer{border-top-color:#1c2030}
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Presupuesto antes de empezar, sin compromiso.</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Te avisamos en cuanto el coche esté listo.</li>
       </ul>
+      <button type="button" class="btn ghost askbot" data-open="cita">Prefiero pedirla con el asistente</button>
     </div>
     <form id="f" novalidate>
       <div class="chips" id="chips" role="group" aria-label="Servicio"></div>
@@ -343,6 +379,13 @@ footer{border-top-color:#1c2030}
   </div>
 </section>
 
+<button class="fab" id="fab" type="button" aria-label="Abrir el asistente de FIX&amp;GO"><span class="dotlive"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><b>¿Te ayudo?</b></button>
+<div class="chat" id="chat" role="dialog" aria-modal="false" aria-label="Asistente de FIX&amp;GO" hidden>
+  <div class="chd"><span class="av"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 16h14M16 9.5l6.5 6.5-6.5 6.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Asistente FIX&amp;GO</b><small>Citas, horario y dudas · responde al momento</small></div><button type="button" id="chx" aria-label="Cerrar asistente">✕</button></div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="quick" id="quick"></div>
+  <form class="cin" id="cf"><input id="ci" autocomplete="off" placeholder="Escribe tu mensaje…" aria-label="Mensaje para el asistente"><button type="submit" aria-label="Enviar">➤</button></form>
+</div>
 <div class="dock"><a class="btn ghost" href="tel:+34945149210">Llamar</a><a class="btn" href="#cita">Pedir cita</a></div>
 <footer><span>© FIX&amp;GO · Taller mecánico en Vitoria-Gasteiz</span><span>Propuesta de web · Galerna Method</span></footer>
 
@@ -414,6 +457,66 @@ document.getElementById('f').addEventListener('submit',e=>{
   ok.innerHTML=`<b>Solicitud preparada.</b> ${esc(sv)} para ${esc(document.getElementById('mat').value.toUpperCase())}, ${esc(d)}, ${esc(document.getElementById('fr').value.toLowerCase())}.<br>Esto es una demo: en la web real, la solicitud llega al WhatsApp de FIX&amp;GO y te confirman el hueco.`;
   ok.classList.add('on');
 });
+
+/* ---------- asistente ---------- */
+{const chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),quick=document.getElementById('quick'),cf=document.getElementById('cf'),ci=document.getElementById('ci'),fab=document.getElementById('fab');
+ const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+ let st=null,d={},started=false,busy=false;
+ const add=(who,txt,cls='')=>{const m=document.createElement('div');m.className='m '+who+(cls?' '+cls:'');m.textContent=txt;msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;return m};
+ const setQ=arr=>{quick.innerHTML='';arr.forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>send(q);quick.appendChild(b)})};
+ const bot=(txt,q=[],extra)=>new Promise(r=>{busy=true;setQ([]);const t=document.createElement('div');t.className='m b typing';t.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;
+   setTimeout(()=>{t.remove();const m=add('b',txt);if(extra)extra(m);setQ(q);msgs.scrollTop=msgs.scrollHeight;busy=false;r()},Math.min(1100,350+txt.length*8))});
+ const MENU=['Pedir cita','Horario','Dónde estáis','Presupuesto','Tengo una avería'];
+ const SV=['Revisión','Distribución','Embrague','Frenos','Ruido o avería','Pre‑ITV','Otro'];
+ const days=()=>{const r=[];const x=new Date();while(r.length<5){x.setDate(x.getDate()+1);if(x.getDay()%6){r.push({iso:x.toISOString().slice(0,10),lb:x.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}).replace('.','')})}}return r};
+ let dl=[];
+ const startCita=async sv=>{d={};if(sv){d.sv=sv;st='mat';await bot(`Perfecto, cita para ${sv}. ¿Cuál es la matrícula del coche?`,['Cancelar'])}else{st='sv';await bot('¡Vamos allá! ¿Qué necesita el coche?',SV)}};
+ const link=(m,href,txt)=>{m.appendChild(document.createTextNode(' '));const a=document.createElement('a');a.href=href;a.textContent=txt;m.appendChild(a)};
+ const flow=async t=>{const n=norm(t);
+  if(/^cancel/.test(n)){st=null;return bot('Sin problema, lo dejamos aquí. ¿Te ayudo con otra cosa?',MENU)}
+  if(st==='sv'){d.sv=SV.find(x=>norm(x)===n)||t;st='mat';return bot(`Apuntado: ${d.sv}. ¿Cuál es la matrícula?`,['Cancelar'])}
+  if(st==='mat'){if(t.replace(/\s/g,'').length<4)return bot('Mmm, esa matrícula parece corta. ¿Me la escribes completa? (por ejemplo 1234 ABC)',['Cancelar']);d.mat=t.toUpperCase();st='mod';return bot('¿Qué coche es? Marca y modelo, por ejemplo «Seat León 1.6 TDI».',['Prefiero no decirlo','Cancelar'])}
+  if(st==='mod'){d.mod=/prefiero/.test(n)?'—':t;st='dia';dl=days();return bot('¿Qué día te viene bien? Abrimos de lunes a viernes.',dl.map(x=>x.lb).concat('Otro día'))}
+  if(st==='dia'){const f=dl.find(x=>norm(x.lb)===n);if(f)d.dia=f.lb;else if(/otro/.test(n)){return bot('Escríbeme el día que prefieras (por ejemplo «el jueves 10») y lo apunto.',['Cancelar'])}else d.dia=t;st='fr';return bot('¿A qué hora lo traes?',['Primera hora (8–10)','Media mañana (10–13)','Mediodía (13–16)'])}
+  if(st==='fr'){d.fr=t;st='nom';return bot('¿A nombre de quién la pongo?',['Cancelar'])}
+  if(st==='nom'){d.nom=t;st='tel';return bot(`Gracias, ${t.split(' ')[0]}. ¿Un teléfono para confirmarte el hueco?`,['Cancelar'])}
+  if(st==='tel'){if(t.replace(/\D/g,'').length<9)return bot('Necesito un teléfono de 9 cifras para poder confirmarte. ¿Me lo repites?',['Cancelar']);d.tel=t;st='ok';
+    return bot('Esto es lo que tengo:',['Confirmar cita','Cambiar algo'],m=>{m.classList.add('card');const l=document.createElement('dl');[['Servicio',d.sv],['Matrícula',d.mat],['Coche',d.mod],['Día',d.dia],['Hora',d.fr],['Nombre',d.nom],['Teléfono',d.tel]].forEach(([k,v])=>{const a=document.createElement('dt');a.textContent=k;const b=document.createElement('dd');b.textContent=v;l.append(a,b)});m.appendChild(l)})}
+  if(st==='ok'){if(/confirm|si|vale|ok/.test(n)){st=null;return bot(`¡Listo! Solicitud de cita preparada para el ${d.dia}.\nEsto es una demo: en la web real, la solicitud llega al momento al WhatsApp de FIX&GO y te confirman el hueco.`,['Horario','Dónde estáis','Gracias'])}
+    st=null;return startCita()}
+  return null};
+ const answer=async t=>{const n=norm(t);
+  if(st){const r=await flow(t);if(r!==null)return}
+  if(/cita|reserv|hueco|llevar el coche|traer el coche|cuando puedo/.test(n)){const sv=SV.find(x=>n.includes(norm(x).split(' ')[0]));return startCita(/cita|reserv/.test(n)&&sv?sv:null)}
+  if(/horario|hora|abr|cierr|sabado|domingo/.test(n))return bot('Abrimos de lunes a viernes de 8:00 a 16:00, jornada continua. Sábados y domingos, cerrado.\nPuedes dejar el coche a primera hora y recogerlo antes de las cuatro.',['Pedir cita','Dónde estáis'])
+  if(/donde|direcc|ubica|llegar|esta(is|n)|mapa/.test(n))return bot('Estamos en Venta de la Estrella, 2, pabellón 22, 01006 Vitoria-Gasteiz.',['Pedir cita','Horario'],m=>link(m,'https://www.google.com/maps/search/?api=1&query=FIX%26GO%20Venta%20de%20la%20Estrella%202%20Vitoria-Gasteiz','Abrir en Google Maps'))
+  if(/precio|cuanto|presupuesto|cuesta|caro|barato/.test(n))return bot('El precio depende del coche y de lo que necesite. Siempre te damos el presupuesto antes de empezar y no tocamos nada sin tu OK.\n¿Te reservo un hueco para verlo?',['Pedir cita','Llamar'])
+  if(/llam|telefono|numero|whats/.test(n))return bot('Puedes llamarnos al 945 14 92 10, de lunes a viernes de 8:00 a 16:00.',['Pedir cita'],m=>link(m,'tel:+34945149210','Llamar ahora'))
+  if(/distrib|correa/.test(n))return bot('Cambiamos el kit de distribución completo: correa, tensor, poleas y, si toca, la bomba de agua. El cambio va por kilómetros o años según el fabricante; si no sabes cuándo se hizo, mejor revisarlo.\n¿Te reservo cita?',['Cita para distribución','Presupuesto'])
+  if(/embrag|patina|pedal/.test(n))return bot('Si el embrague patina, el pedal está duro o cuesta meter marchas, conviene revisarlo cuanto antes. Lo diagnosticamos y te decimos si es disco, collarín o volante.',['Cita para embrague','Presupuesto'])
+  if(/fren|pastill|disco/.test(n))return bot('Revisamos pastillas, discos y líquido, y te enseñamos el desgaste. Si notas vibraciones o chirridos al frenar, no lo dejes.',['Cita para frenos','Presupuesto'])
+  if(/itv/.test(n))return bot('Hacemos pre‑ITV: revisamos luces, frenos, neumáticos, holguras y emisiones para que pases a la primera.',['Cita para Pre‑ITV','Horario'])
+  if(/aceite|revision|mantenim|filtro/.test(n))return bot('La revisión incluye aceite, filtros y los puntos de control del libro de tu coche, sin perder la garantía de marca.',['Cita para revisión','Presupuesto'])
+  if(/no arranca|humo|no frena|calienta|temperatura/.test(n))return bot('Eso es mejor no forzarlo: si puedes, no muevas el coche y llámanos al 945 14 92 10 para ver cómo traerlo.',['Llamar','Pedir cita'])
+  if(/averia|testigo|ruido|luz|chirr|vibra|raro|falla/.test(n))return bot('Vaya. ¿Qué notas exactamente?',['Testigo encendido','Ruido raro','Vibraciones','No arranca'])
+  if(/^cita para/.test(n)){const sv=SV.find(x=>n.includes(norm(x)));return startCita(sv||null)}
+  if(/gracias|genial|perfecto/.test(n))return bot('¡A ti! Si necesitas algo más, aquí estoy.',MENU)
+  if(/hola|buenas|kaixo|ey/.test(n))return bot('¡Hola! ¿En qué te ayudo?',MENU)
+  return bot('No te he entendido del todo. Puedo ayudarte a pedir cita, decirte el horario, dónde estamos o cómo funcionan los presupuestos.',MENU)};
+ const fix=t=>({'testigo encendido':'Si se ha encendido un testigo, lo leemos con la máquina de diagnosis y te decimos qué es antes de tocar nada.','ruido raro':'Los ruidos raros conviene mirarlos pronto: muchas veces es algo pequeño que, si se deja, sale caro.','vibraciones':'Las vibraciones pueden venir de ruedas, frenos o soportes. Lo revisamos en carretera y en el elevador.'})[norm(t)];
+ const send=async t=>{if(busy||!t.trim())return;add('u',t.trim());const f=fix(t.trim());if(f){await bot(f+'\n¿Te reservo un hueco?',['Cita para ruido o avería','Llamar']);return}
+   if(norm(t)==='llamar'){return bot('Llámanos al 945 14 92 10.',['Pedir cita'],m=>link(m,'tel:+34945149210','Llamar ahora'))}
+   if(/^cita para ruido/.test(norm(t)))return startCita('Ruido o avería');
+   answer(t.trim())};
+ const open=async intent=>{chat.hidden=false;document.body.classList.add('chat-open');fab.setAttribute('aria-expanded','true');
+   if(!started){started=true;await bot('¡Hola! Soy el asistente de FIX&GO.\nTe ayudo a pedir cita o a resolver dudas sobre tu coche.',intent==='cita'?[]:MENU)}
+   if(intent==='cita'&&!st)startCita();setTimeout(()=>ci.focus({preventScroll:true}),300)};
+ const close=()=>{chat.hidden=true;document.body.classList.remove('chat-open');fab.setAttribute('aria-expanded','false');fab.focus({preventScroll:true})};
+ fab.onclick=()=>open();document.getElementById('chx').onclick=close;
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!chat.hidden)close()});
+ document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.open)));
+ cf.addEventListener('submit',e=>{e.preventDefault();const v=ci.value;ci.value='';send(v)});
+}
 
 /* ---------- historia: textos y progreso ---------- */
 const story=document.getElementById('story'),caps=[...document.querySelectorAll('.cap')],hdr=document.querySelector('header');
