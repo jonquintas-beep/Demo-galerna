@@ -499,6 +499,7 @@ nav .r{display:flex;align-items:center;gap:14px}
   };
 
   var L='es', ES={}, ESPH={}, liveN=null;
+  window.gorL=function(){return L};
   document.querySelectorAll('[data-i]').forEach(function(el){ES[el.dataset.i]=el.innerHTML;});
   document.querySelectorAll('[data-ph]').forEach(function(el){ESPH[el.dataset.ph]=el.placeholder;});
   function setLang(l){
@@ -637,6 +638,148 @@ nav .r{display:flex;align-items:center;gap:14px}
   if('IntersectionObserver' in window){new IntersectionObserver(function(e){on=e[0].isIntersecting;if(on)requestAnimationFrame(loop);}).observe(svg);}
   function loop(now){draw(now);if(on&&!reduce)requestAnimationFrame(loop);}
   if(reduce){$('rpL').textContent='6';$('rpR').textContent='6';draw(0);} else requestAnimationFrame(loop);
+})();
+</script>
+<style>
+.bfab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:10px;border:0;border-radius:99px;background:var(--sage-b);color:#11140A;font:800 15px "Montserrat",sans-serif;padding:12px 18px 12px 12px;box-shadow:0 14px 34px rgba(0,0,0,.45);cursor:pointer}
+.bfab i{width:30px;height:30px;border-radius:50%;background:#11140A;color:var(--sage-b);display:grid;place-items:center;font-style:normal}
+.bfab i svg{width:17px;height:17px}
+@media(min-width:900px){.bfab{bottom:24px}}
+@media(max-width:420px){.bfab .bl{display:none}.bfab{padding:12px}}
+.bchat{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;width:min(390px,calc(100vw - 32px));height:min(600px,calc(100dvh - 32px));background:var(--bg2);border:1px solid var(--line2);border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden}
+.bchat[hidden]{display:none}
+.bchat .bh{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.bchat .bh img{height:18px}
+.bchat .bh b{display:block;font-size:14.5px;line-height:1.2}
+.bchat .bh small{color:var(--sage-b);font-size:12px;font-weight:700}
+.bchat .bh button{margin-left:auto;border:0;background:rgba(237,234,224,.08);color:var(--bone);width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
+.blog{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.bm{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.45}
+.bm.b{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px;color:#E3E0D4}
+.bm.b b{color:var(--sage-b)}
+.bm.u{background:var(--sage-b);color:#11140A;align-self:flex-end;border-bottom-right-radius:5px;font-weight:600}
+.bty{display:flex;gap:4px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;align-self:flex-start}
+.bty span{width:7px;height:7px;border-radius:50%;background:var(--sub);animation:bbl 1s infinite}
+.bty span:nth-child(2){animation-delay:.15s}.bty span:nth-child(3){animation-delay:.3s}
+@keyframes bbl{50%{opacity:.25}}
+.bq{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 0;border-top:1px solid var(--line)}
+.bq:empty{display:none}
+.bq button{border:1px solid var(--sage-b);color:var(--sage-b);background:transparent;border-radius:99px;padding:7px 12px;font:700 13px "Montserrat",sans-serif;cursor:pointer}
+.bq button.go{background:var(--sage-b);color:#11140A}
+.bc{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+.bc input{flex:1;min-width:0;height:44px;border-radius:99px;border:1px solid var(--line2);background:var(--card);color:var(--bone);font:600 16px "Montserrat",sans-serif;padding:0 16px}
+.bc button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--sage-b);color:#11140A;display:grid;place-items:center;cursor:pointer}
+.bc button svg{width:18px;height:18px}
+@media(max-width:560px){.bchat{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border:0}}
+@media(prefers-reduced-motion:reduce){.bty span{animation:none}}
+</style>
+<button type="button" class="bfab" id="bfab" aria-label="Galderak / Preguntas"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></i><span class="bl" id="bfl">Galderarik?</span></button>
+<div class="bchat" id="bchat" role="dialog" aria-label="Gorobel" hidden>
+  <div class="bh"><img src="../logo-w.png" alt="Gorobel"><div><b id="bht">Gorobel Amurrio</b><small id="bhs">Berehala erantzuten du</small></div><button type="button" id="bx" aria-label="Itxi / Cerrar">×</button></div>
+  <div class="blog" id="blog" aria-live="polite"></div>
+  <div class="bq" id="bq"></div>
+  <form class="bc" id="bcf"><input id="bin" autocomplete="off" aria-label="Mezua / Mensaje"><button type="submit" aria-label="Bidali / Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+</div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var lang=function(){return (window.gorL&&window.gorL())||'es'};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Respuestas. Cada tema: palabras clave (ES y EU juntas, sin tildes) y respuesta en los dos idiomas.
+  var K=[
+   {id:'precio',k:['precio','cuanto','cuota','tarifa','plan','planes','cuesta','vale','prezio','zenbat','kuota','tarifa','plana','balio','euro'],
+    es:'Hay tres planes de fundador, todos con la <b>matrícula incluida</b>:<br>• <b>500 €</b> · 12 meses (sale a 41,7 €/mes) · después <b>45 €/mes</b><br>• <b>400 €</b> · 9 meses (44,4 €/mes) · después <b>50 €/mes</b><br>• <b>300 €</b> · 6 meses (50 €/mes) · después <b>55 €/mes</b><br>Ese precio se mantiene mientras sigas de alta. La cuota normal será 60 €/mes + matrícula.',
+    eu:'Hiru sortzaile plan daude, guztiak <b>matrikula barne</b>:<br>• <b>500 €</b> · 12 hilabete (41,7 €/hilean) · gero <b>45 €/hilean</b><br>• <b>400 €</b> · 9 hilabete (44,4 €/hilean) · gero <b>50 €/hilean</b><br>• <b>300 €</b> · 6 hilabete (50 €/hilean) · gero <b>55 €/hilean</b><br>Prezio hori mantentzen da alta zauden bitartean. Ohiko kuota 60 €/hilean + matrikula izango da.',
+    q:['reservar','matricula','pagar']},
+   {id:'matricula',k:['matricula','inscripcion','alta inicial','matrikula','izen ematea'],
+    es:'Para los fundadores la <b>matrícula es gratis</b>: va incluida en los tres planes. Quien se apunte después de abrir pagará matrícula y 60 €/mes.',
+    eu:'Sortzaileentzat <b>matrikula doan</b> da: hiru planetan barne dago. Ireki ondoren izena ematen duenak matrikula eta 60 €/hilean ordainduko ditu.',q:['precio','reservar']},
+   {id:'pagar',k:['pagar','pago','tarjeta','bizum','apple','google pay','cobrar','ahora','ordaindu','ordainketa','txartel','orain'],
+    es:'Hoy <b>no pagas nada</b>: solo reservas tu plaza. En los próximos días te escribimos por WhatsApp con el enlace de pago (tarjeta, Apple Pay o Google Pay) y tu número de fundador.',
+    eu:'Gaur <b>ez duzu ezer ordaintzen</b>: plaza erreserbatu besterik ez. Hurrengo egunetan WhatsApp bidez idatziko dizugu ordainketa-estekarekin (txartela, Apple Pay edo Google Pay) eta zure sortzaile zenbakiarekin.',q:['reservar','meses']},
+   {id:'meses',k:['cuando empiez','empiezan','contar','apertura','abris','abre','fecha','inaugur','cuando','noiz','irekiera','ireki','data','hasten'],
+    es:'Tus meses incluidos empiezan a contar <b>el día que abrimos</b>, no el día que pagas. La fecha de apertura la anunciaremos en cuanto la tengamos cerrada, y los fundadores lo sabréis los primeros.',
+    eu:'Barne dituzun hilabeteak <b>irekitzen dugun egunean</b> hasten dira kontatzen, ez ordaintzen duzun egunean. Irekiera-data itxita dugunean iragarriko dugu, eta sortzaileek lehenengo jakingo duzue.',q:['noabre','precio']},
+   {id:'alta',k:['de alta','baja','permanencia','para siempre','de por vida','subir','sube','mantiene','congelad','alta','betiko','igo','mantendu','izoztu'],
+    es:'Tu precio de fundador (45, 50 o 55 € según el plan) se mantiene <b>mientras sigas de alta</b>, aunque la cuota normal suba. Si te das de baja y vuelves más tarde, entras con la tarifa normal. No hay permanencia más allá de los meses que pagas por adelantado.',
+    eu:'Zure sortzaile prezioa (45, 50 edo 55 €, planaren arabera) <b>alta zauden bitartean</b> mantentzen da, ohiko kuota igotzen bada ere. Baja eman eta geroago itzultzen bazara, ohiko tarifarekin sartuko zara. Ez dago iraunaldirik aurretik ordaintzen dituzun hilabeteez harago.',q:['precio','reservar']},
+   {id:'noabre',k:['no abre','no se abre','devol','reembolso','riesgo','garantia','itzuli','ez bada','arrisku','berme'],
+    es:'Si al final no abriéramos, <b>te devolvemos el dinero íntegro</b>.',
+    eu:'Azkenean irekiko ez bagenu, <b>diru guztia itzuliko dizugu</b>.',q:['meses','reservar']},
+   {id:'maquinas',k:['maquina','material','pesas','rack','barra','mancuerna','polea','cardio','cinta','equip','makina','pisu','mankuerna','kardio'],
+    es:'Lo necesario para entrenar fuerza de verdad: <b>racks, barras, mancuernas, poleas y cardio</b>, en 200 m². Sencillo y bien elegido.',
+    eu:'Indarra benetan entrenatzeko behar dena: <b>rackak, barrak, mankuernak, poleak eta kardioa</b>, 200 m²-tan. Sinplea eta ondo aukeratua.',q:['entrenador','horario']},
+   {id:'horario',k:['horario','hora','24','noche','madrugada','domingo','festivo','abierto','ordutegi','ordu','gau','igande','zabalik'],
+    es:'Abierto <b>24 horas, 365 días</b>. Vienes cuando te viene bien: a las 6 de la mañana o a las 11 de la noche.',
+    eu:'<b>24 orduz, 365 egunetan</b> zabalik. Ondo datorkizunean etorri: goizeko 6etan edo gaueko 11etan.',q:['maquinas','precio']},
+   {id:'donde',k:['donde','direccion','ubicacion','calle','sitio','local','aparcar','non','helbide','kale','lokal'],
+    es:'En <b>Amurrio</b>. La dirección exacta la daremos al anunciar la apertura. Son 200 m² de fuerza, peso libre, poleas y cardio.',
+    eu:'<b>Amurrion</b>. Helbide zehatza irekiera iragartzean emango dugu. 200 m² dira: indarra, pisu librea, poleak eta kardioa.',q:['horario','precio']},
+   {id:'entrenador',k:['entrenador','monitor','clase','coach','rutina','ayuda','principiante','empezar','novato','entrenatzaile','klase','errutina','hasiberri','hasi'],
+    es:'No hay entrenadores en sala: aquí entrenas a tu aire. Pero no vas solo: <b>la app de Gorobel</b> te da la rutina según tu objetivo y lleva tu progreso. Si empiezas de cero, también.',
+    eu:'Ez dago entrenatzailerik aretoan: zure erara entrenatzen duzu. Baina ez zaude bakarrik: <b>Gorobelen appak</b> errutina ematen dizu zure helburuaren arabera eta zure aurrerapena jasotzen du. Hutsetik hasten bazara ere bai.',q:['maquinas','precio']},
+   {id:'amigo',k:['amigo','codigo','invitar','referido','pareja','lagun','kode','gonbidatu','bikote'],
+    es:'Al confirmar tu plaza te damos tu código. Por cada amigo que se haga fundador con él, <b>un mes gratis</b>. Si traes a dos, también la sudadera de fundador.',
+    eu:'Zure plaza baieztatzean zure kodea emango dizugu. Harekin sortzaile egiten den lagun bakoitzeko, <b>hilabete bat doan</b>. Bi ekartzen badituzu, sortzaile izerditakoa ere bai.',q:['reservar']},
+   {id:'regalo',k:['regal','opari'],
+    es:'Sí, puedes regalar una plaza: reserva con el nombre de esa persona y tu teléfono, y lo terminamos contigo por WhatsApp.',
+    eu:'Bai, plaza bat opari egin dezakezu: erreserbatu pertsona horren izenarekin eta zure telefonoarekin, eta WhatsApp bidez amaituko dugu zurekin.',q:['reservar']},
+   {id:'camiseta',k:['camiseta','sudadera','numero','muro','noche de fundadores','kamiseta','izerditako','zenbaki','horma'],
+    es:'Todos los fundadores tienen <b>camiseta numerada</b> y su nombre en el muro de la entrada. El plan de 500 € incluye también la sudadera y tu nombre en dorado. Y antes de abrir, la <b>noche de fundadores</b>, solo para vosotros.',
+    eu:'Sortzaile guztiek <b>kamiseta zenbakiduna</b> eta beren izena sarrerako horman dituzte. 500 €-ko planak izerditakoa eta urre-koloreko izena ere baditu. Eta ireki aurretik, <b>sortzaileen gaua</b>, zuentzat bakarrik.',q:['precio','reservar']},
+   {id:'negocio',k:['negocio','empresa','apadrin','patrocin','logo','negozio','enpresa','babestu','babesle'],
+    es:'Si tienes un negocio en Amurrio puedes <b>apadrinar una máquina</b> por 500 €: tu logo en ella durante un año y mención en redes y en la inauguración.',
+    eu:'Amurrion negozioa baduzu, <b>makina bat babestu</b> dezakezu 500 €-tan: zure logoa bertan urtebetez, eta aipamena sare sozialetan eta inaugurazioan.',q:['apadrinar']},
+   {id:'lucha',k:['lucha','boxeo','kick','jiu','bjj','mma','borroka','boxeoa'],
+    es:'Este gimnasio nuevo es de <b>fuerza</b>, abierto 24 h. Para deportes de contacto, el Gorobel de siempre.',
+    eu:'Gimnasio berri hau <b>indarrekoa</b> da, 24 orduz zabalik. Kontaktu-kiroletarako, betiko Gorobel.',q:['precio','horario']},
+   {id:'reservarK',k:['reservar','reserva','apuntar','apunto','inscrib','quiero ser','plaza','erreserb','apuntatu','izena eman','plaza bat'],
+    es:'¡Genial! Elige tu plan y en dos minutos tienes tu plaza. Hoy no pagas nada.',eu:'Primeran! Aukeratu zure plana eta bi minututan izango duzu zure plaza. Gaur ez duzu ezer ordaintzen.',q:['p500','p400','p300']},
+   {id:'humano',k:['persona','hablar','llamar','telefono','whatsapp','contacto','pertsona','hitz egin','deitu','telefono'],
+    es:'Déjanos tu WhatsApp y te escribe alguien del equipo.',eu:'Utzi zure WhatsAppa eta taldeko norbaitek idatziko dizu.',q:['lista']},
+   {id:'hola',k:['hola','buenas','kaixo','egun on','arratsalde','gabon','aupa'],
+    es:'¡Hola! ¿Qué quieres saber?',eu:'Kaixo! Zer jakin nahi duzu?',q:['precio','pagar','horario']},
+   {id:'gracias',k:['gracias','genial','perfecto','vale','eskerrik','eskerrik asko','primeran','ados'],
+    es:'¡A ti! Si te animas, reservar tu plaza son dos minutos y hoy no pagas nada.',eu:'Zuri! Animatzen bazara, plaza erreserbatzea bi minutu dira, eta gaur ez duzu ezer ordaintzen.',q:['reservar']}
+  ];
+  var CH={
+    es:{precio:'¿Cuánto cuesta?',matricula:'¿Y la matrícula?',pagar:'¿Pago ahora?',meses:'¿Cuándo abrís?',noabre:'¿Y si no abre?',maquinas:'¿Qué máquinas hay?',horario:'Horario',entrenador:'¿Hay entrenadores?',reservar:'Reservar mi plaza',apadrinar:'Apadrinar una máquina',lista:'Dejar mi WhatsApp'},
+    eu:{precio:'Zenbat balio du?',matricula:'Eta matrikula?',pagar:'Orain ordaindu?',meses:'Noiz irekiko duzue?',noabre:'Eta irekitzen ez bada?',maquinas:'Zer makina daude?',horario:'Ordutegia',entrenador:'Entrenatzailerik?',reservar:'Nire plaza erreserbatu',apadrinar:'Makina bat babestu',lista:'Nire WhatsAppa utzi'}
+  };
+  var T={es:{fab:'¿Dudas?',sub:'Responde al momento',hi:'¡Hola! Soy el asistente de Gorobel Amurrio. Pregúntame lo que quieras sobre el gimnasio nuevo o los planes de fundador.',ph:'Escribe tu pregunta…',miss:'Eso no lo sé contestar seguro. Déjanos tu WhatsApp y te responde alguien del equipo.',pick:'Elige tu plan:'},
+         eu:{fab:'Galderarik?',sub:'Berehala erantzuten du',hi:'Kaixo! Gorobel Amurrioko laguntzailea naiz. Galdetu nahi duzuna gimnasio berriari edo sortzaile planei buruz.',ph:'Idatzi zure galdera…',miss:'Horri ezin diot ziur erantzun. Utzi zure WhatsAppa eta taldeko norbaitek erantzungo dizu.',pick:'Aukeratu zure plana:'}};
+  var log=$('blog'),bq=$('bq'),box=$('bchat'),fab=$('bfab'),busy=false;
+  function norm(t){return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[¿?¡!.,]/g,' ');}
+  function txt(){var t=T[lang()];$('bfl').textContent=t.fab;$('bhs').textContent=t.sub;$('bin').placeholder=t.ph;}
+  function scroll(){log.scrollTop=log.scrollHeight}
+  function add(cls,html){var d=document.createElement('div');d.className='bm '+cls;d.innerHTML=html;log.appendChild(d);scroll();}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function chips(ids){bq.innerHTML=ids.map(function(id){return '<button type="button" data-c="'+id+'"'+(id==='reservar'?' class="go"':'')+'>'+CH[lang()][id]+'</button>'}).join('');}
+  function bot(html,next){busy=true;bq.innerHTML='';var ty=document.createElement('div');ty.className='bty';ty.innerHTML='<span></span><span></span><span></span>';log.appendChild(ty);scroll();
+    setTimeout(function(){ty.remove();add('b',html);busy=false;chips(next||['precio','pagar','meses','horario']);},reduce?80:650);}
+  function answer(t){
+    var n=norm(t),best=null,score=0;
+    K.forEach(function(k){var s=0;k.k.forEach(function(w){if(n.indexOf(w)>=0)s+=w.length;});if(s>score){score=s;best=k;}});
+    if(!best)return bot(T[lang()].miss,['lista','precio']);
+    bot(best[lang()],best.q);
+  }
+  function action(id){
+    if(id==='reservar'){bot(T[lang()].pick,['p500','p400','p300']);return true;}
+    if(id==='p500'||id==='p400'||id==='p300'){close();var sel={p500:'f12',p400:'f9',p300:'f6'}[id];var b=document.querySelector('[data-buy^="'+sel+'|"]');if(b)b.click();return true;}
+    if(id==='apadrinar'){close();var e=document.querySelector('[data-buy^="empresa|"]');if(e)e.click();return true;}
+    if(id==='lista'){close();var l=$('lista');if(l){l.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});setTimeout(function(){var w=$('wn');if(w)w.focus({preventScroll:true});},500);}return true;}
+    return false;
+  }
+  CH.es.p500=CH.eu.p500='500 € · 12';CH.es.p400='400 € · 9 meses';CH.eu.p400='400 € · 9 hilabete';CH.es.p300='300 € · 6 meses';CH.eu.p300='300 € · 6 hilabete';CH.es.p500='500 € · 12 meses';CH.eu.p500='500 € · 12 hilabete';
+  bq.addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b||busy)return;var id=b.dataset.c;add('u',esc(b.textContent));
+    if(action(id))return;var k=K.filter(function(x){return x.id===id})[0];if(k)bot(k[lang()],k.q);});
+  $('bcf').addEventListener('submit',function(e){e.preventDefault();var v=$('bin').value.trim();if(!v||busy)return;$('bin').value='';add('u',esc(v));answer(v);});
+  function open(){box.hidden=false;fab.hidden=true;txt();if(!log.children.length)bot(T[lang()].hi,['precio','pagar','meses','entrenador']);setTimeout(function(){if(innerWidth>560)$('bin').focus({preventScroll:true});},50);}
+  function close(){box.hidden=true;fab.hidden=false;}
+  fab.addEventListener('click',open);$('bx').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden)close();});
+  document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){setTimeout(txt,0);});});
+  txt();
 })();
 </script>
 </body>
