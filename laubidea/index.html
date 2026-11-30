@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laubidea Vitoria</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f3b46">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Laubidea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercano, directo, con credibilidad clínica — tuteo, frases cortas
+   IDEA: la lámina anatómica de la consulta: "señala dónde te duele"
+   PICTURE: figura humana grande con puntos de dolor vivos que abren el tratamiento
+   COLOUR and TYPE: petróleo profundo dominante, aguamarina de apoyo, coral de acento; Urbanist 800 + DM Sans
+   LAYOUT: bandas a sangre alternando petróleo y blanco; reserva por WhatsApp como pieza central */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1a1f);--soft:light-dark(#eef6f4,#10262c);--ink:light-dark(#0c2329,#e8f3f1);--mute:light-dark(#4b6268,#9db5b3);
+--deep:#0f3b46;--deep2:#0a2d36;--aqua:#8fded2;--coral:#ff6a48;--line:light-dark(#d7e6e3,#1f3d44);--card:light-dark(#ffffff,#122a31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Urbanist,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+h2{font-size:clamp(32px,4.2vw,48px);font-weight:800}
+h3{font-size:21px;font-weight:800}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,7vw,104px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--coral);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;transition:transform .2s,box-shadow .2s;font-family:inherit}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(255,106,72,.6)}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--deep2) 92%,transparent);backdrop-filter:blur(10px);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:800 22px Urbanist,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--aqua);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--coral)}
+nav .links{display:flex;gap:22px;flex-wrap:wrap}
+nav .links a{text-decoration:none;opacity:.85;font-weight:500}nav .links a:hover{opacity:1;color:var(--aqua)}
+nav .btn{min-height:42px;padding:0 18px}
+/* hero */
+.hero{background:radial-gradient(1200px 600px at 80% 10%,#16586a 0,transparent 60%),var(--deep);color:#fff;padding-top:clamp(40px,5vw,72px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.hero p.lead{font-size:19px;opacity:.88;max-width:34em;margin:20px 0 28px}
+.hero .note{font-size:14px;opacity:.7;margin-top:14px}
+.hero h1 span{display:block;color:var(--aqua)}
+.map{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:18px;align-items:end}
+.map svg{width:100%;height:auto;max-height:540px;display:block}
+.body{fill:url(#skin)}
+.pt{cursor:pointer}
+.pt circle.r{fill:var(--coral);opacity:.35;transform-origin:center;transform-box:fill-box;animation:pulse 2.2s infinite}
+.pt circle.c{fill:var(--coral);stroke:#fff;stroke-width:3}
+.pt.on circle.c{fill:#fff;stroke:var(--coral);stroke-width:5}
+.pt:focus{outline:none}.pt:focus-visible circle.c{stroke:var(--aqua);stroke-width:5}
+@keyframes pulse{0%{transform:scale(1);opacity:.5}100%{transform:scale(2.6);opacity:0}}
+.zone{background:#fff;color:var(--deep2);border-radius:22px;padding:22px;margin-bottom:40px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.zone small{color:var(--mute);font-weight:700;font-size:13px}
+.zone h3{margin:4px 0 8px;font-size:24px}
+.zone p{font-size:15px;color:#3c555b}
+.zone ul{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-wrap:wrap;gap:6px}
+.zone li{background:#e5f6f3;color:var(--deep);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.zone .btn{width:100%;min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;min-height:40px;padding:0 14px;font:500 14px inherit;font-family:inherit;cursor:pointer}
+.chips button.on{background:var(--aqua);color:var(--deep2);border-color:var(--aqua)}
+/* marquee */
+.marq{background:var(--aqua);color:var(--deep2);overflow:hidden;padding:16px 0;font:800 22px Urbanist,sans-serif}
+.marq div{display:flex;gap:40px;width:max-content;animation:slide 30s linear infinite}
+.marq span::after{content:"●";color:var(--coral);margin-left:40px;font-size:12px;vertical-align:middle}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.about p{color:var(--mute);font-size:17px;margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fact{background:var(--soft);border-radius:20px;padding:22px}
+.fact b{display:block;font:800 30px Urbanist,sans-serif;color:var(--coral)}
+.fact span{color:var(--mute);font-size:15px}
+/* steps */
+.steps{background:var(--soft)}
+.steps .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px;position:relative}
+.step{background:var(--card);border-radius:22px;padding:26px;border:1px solid var(--line);position:relative}
+.step svg{width:44px;height:44px;margin-bottom:16px}
+.step p{color:var(--mute);font-size:15px;margin-top:8px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.head p{color:var(--mute);max-width:30em;font-size:17px}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.card{border-radius:24px;padding:28px;border:1px solid var(--line);background:var(--card);transition:transform .25s,border-color .25s;display:flex;flex-direction:column;gap:10px}
+.card:hover{transform:translateY(-4px);border-color:var(--coral)}
+.card .ic{width:52px;height:52px;border-radius:16px;background:var(--deep);display:grid;place-items:center}
+.card .ic svg{width:28px;height:28px}
+.card p{color:var(--mute);font-size:15px;flex:1}
+.card .meta{font-size:14px;font-weight:700;color:var(--coral);white-space:nowrap}
+/* tech */
+.tech{background:var(--deep);color:#fff}
+.tech .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.tech p{opacity:.85;font-size:17px;margin-top:16px}
+.tech ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.tech li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border-radius:16px;padding:16px}
+.tech li b{display:block}
+.tech li span{opacity:.75;font-size:15px}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--aqua);margin-top:6px}
+.wave{width:100%;height:auto;display:block}
+/* booking */
+.book .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.book .info p{color:var(--mute);font-size:17px;margin-top:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,32px);box-shadow:0 30px 60px -40px rgba(15,59,70,.5)}
+.panel label.t{display:block;font-weight:700;margin:18px 0 10px;font-size:15px}
+.panel label.t:first-child{margin-top:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:44px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px "DM Sans",sans-serif;cursor:pointer;white-space:nowrap}
+.opts button:hover{border-color:var(--coral)}
+.opts button.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.opts.days button{display:flex;flex-direction:column;justify-content:center;line-height:1.2;padding:8px 14px;min-width:66px}
+.opts.days small{font-size:13px;opacity:.75}
+.panel input{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:0 16px;font:16px "DM Sans",sans-serif}
+.panel input:focus{border-color:var(--coral);outline:none}
+.sum{margin-top:22px;background:var(--soft);border-radius:18px;padding:16px 18px;font-size:15px;color:var(--mute)}
+.sum b{color:var(--ink)}
+.panel .btn{width:100%;margin-top:16px;min-height:52px;font-size:17px}
+.panel .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.tel{text-align:center;font-size:14px;color:var(--mute);margin-top:10px}
+/* reviews + faq */
+.rev{background:var(--soft)}
+.rev .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.empty{border:2px dashed var(--line);border-radius:24px;padding:28px;color:var(--mute);margin-top:24px}
+.empty b{color:var(--ink);font:800 20px Urbanist,sans-serif;display:block;margin-bottom:6px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--coral);font-size:24px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);margin-top:10px}
+/* cta + footer */
+.cta{background:var(--coral);color:#fff;text-align:center}
+.cta p{font-size:18px;opacity:.92;margin:14px auto 26px;max-width:32em}
+.cta .btn{background:var(--deep2)}
+footer{background:var(--deep2);color:#cfe3e0;padding:48px max(5vw,16px) 28px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer b{color:#fff;display:block;margin-bottom:10px}
+footer a{text-decoration:none}footer a:hover{color:var(--aqua)}
+footer .bottom{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-size:13px;opacity:.7;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:960px){.steps .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}nav .links{display:none}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.hero .wrap,.about .wrap,.tech .wrap,.book .wrap,.rev .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding-bottom:0}}
+@media(max-width:600px){.steps .grid,.svc,.facts{grid-template-columns:minmax(0,1fr)}.map{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:10px}.zone{padding:16px;margin-bottom:24px}.zone h3{font-size:20px}.zone p{font-size:14px}footer .wrap{grid-template-columns:minmax(0,1fr)}.marq{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+/* extra Laubidea */
+.units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.unit{border-radius:26px;padding:28px;background:var(--deep);color:#fff;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.unit::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--aqua);opacity:.14}
+.unit p{opacity:.82;font-size:15px;flex:1}
+.unit .who{font-size:14px;font-weight:700;color:var(--aqua)}
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:40px}
+.mem{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 14px}
+.av{width:76px;height:76px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font:800 24px Urbanist,sans-serif;color:var(--deep2);background:linear-gradient(135deg,var(--aqua),#d9f6f1)}
+.mem b{display:block;font-size:16px;line-height:1.3}
+.mem span{color:var(--mute);font-size:14px}
+.trust .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tags span{border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.tags.alt span{background:var(--deep);border-color:var(--deep);color:#fff}
+.trust p{color:var(--mute);margin-top:12px}
+@media(max-width:960px){.team{grid-template-columns:repeat(3,minmax(0,1fr))}.units{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.trust .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#inicio"><i></i>Laubidea</a>
+  <div class="links"><a href="#unidades">Unidades</a><a href="#tecnologia">Tecnología</a><a href="#equipo">Equipo</a><a href="#seguros">Seguros</a><a href="#faq">Dudas</a></div>
+  <a class="btn" href="#reserva">Pide cita</a>
+</div></nav>
+
+<header class="band hero" id="inicio"><div class="wrap">
+  <div>
+    <h1>Tu salud no debe esperar. <span>Nosotros tampoco.</span></h1>
+    <p class="lead">Traumatología, fisioterapia y medicina familiar bajo el mismo techo, en pleno centro de Vitoria. Del diagnóstico a la recuperación, sin ir de un sitio a otro.</p>
+    <a class="btn" href="#reserva">Pide tu cita</a>
+    <a class="btn ghost" href="#mapa" style="margin-left:8px">¿Dónde te duele?</a>
+    <p class="note">Sin pólizas ni contratos · Arana 16, Vitoria-Gasteiz</p>
+  </div>
+  <div class="map" id="mapa">
+    <svg viewBox="0 0 300 520" role="img" aria-label="Figura humana: toca la zona donde te duele">
+      <defs>
+        <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bff0e7"/><stop offset="1" stop-color="#5fb8ad"/></linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#8fded2" stop-opacity=".35"/><stop offset="1" stop-color="#8fded2" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="150" cy="240" rx="150" ry="230" fill="url(#glow)"/>
+      <ellipse cx="150" cy="508" rx="90" ry="10" fill="#000" opacity=".25"/>
+      <g class="body">
+        <circle cx="150" cy="58" r="34"/>
+        <rect x="137" y="88" width="26" height="26" rx="10"/>
+        <rect x="96" y="108" width="108" height="176" rx="44"/>
+        <rect x="64" y="118" width="30" height="170" rx="15" transform="rotate(9 79 118)"/>
+        <rect x="206" y="118" width="30" height="170" rx="15" transform="rotate(-9 221 118)"/>
+        <rect x="106" y="262" width="40" height="236" rx="20"/>
+        <rect x="154" y="262" width="40" height="236" rx="20"/>
+      </g>
+      <path d="M120 140 Q150 160 180 140" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none"/>
+      <g id="pts"></g>
+    </svg>
+    <div class="zone" id="zone" aria-live="polite"></div>
+  </div>
+</div></header>
+
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<section class="band about"><div class="wrap">
+  <div class="rv">
+    <h2>Un centro, tres especialidades.</h2>
+    <p>Laubidea nace de especialistas en Traumatología y Cirugía Ortopédica, Medicina Familiar y Comunitaria y Fisioterapia. Tu traumatólogo y tu fisio trabajan puerta con puerta y hablan de tu caso entre ellos.</p>
+    <p>Sin esperas, con trato cercano y con tratamientos que pocos centros de Vitoria tienen.</p>
+  </div>
+  <div class="facts rv">
+    <div class="fact"><b>3</b><span>especialidades en un mismo centro</span></div>
+    <div class="fact"><b>13</b><span>aseguradoras concertadas</span></div>
+    <div class="fact"><b>0</b><span>pólizas ni contratos para venir</span></div>
+    <div class="fact"><b>Centro</b><span>calle Arana 16, junto al centro de Vitoria</span></div>
+  </div>
+</div></section>
+
+<section class="band steps" id="unidades"><div class="wrap">
+  <div class="head rv"><h2>Nuestras unidades</h2><p>Entra por la que necesites. Si hace falta otra, te derivamos dentro del mismo centro.</p></div>
+  <div class="units" id="units"></div>
+</div></section>
+
+<section class="band" id="tratamientos"><div class="wrap">
+  <div class="head rv"><h2>Tratamientos</h2><p>Lo que más vemos en consulta, y cómo lo abordamos.</p></div>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="band tech" id="tecnologia"><div class="wrap">
+  <div class="rv">
+    <h2>Tecnología que pocos centros tienen.</h2>
+    <p>Laubidea es de los primeros centros en usar estas técnicas en fisioterapia. Menos dolor durante el tratamiento y una recuperación más rápida.</p>
+    <ul>
+      <li><i class="dot"></i><div><b>Adamo Robot</b><span>Robot de fisioterapia que trata con aire a presión, sin contacto directo y guiado por termografía. Indoloro. Para esguinces, cervicalgia, tendinitis, dolor lumbar y puntos gatillo.</span></div></li>
+      <li><i class="dot"></i><div><b>Tapiz rodante antigravitatorio</b><span>Una cinta con cámara de presión que te quita parte de tu peso. Para artrosis de cadera, rodilla o pie, recién operados y deportistas que quieren ganar recorrido.</span></div></li>
+    </ul>
+  </div>
+  <svg class="wave rv" viewBox="0 0 520 360" aria-label="Ilustración del tapiz antigravitatorio: menos carga sobre las articulaciones">
+    <rect x="0" y="0" width="520" height="360" rx="28" fill="#0a2d36"/>
+    <text x="40" y="54" fill="#fff" font-family="Urbanist" font-weight="800" font-size="20">Caminar sin cargar todo tu peso</text>
+    <g font-family="DM Sans" font-size="15" font-weight="700">
+      <text x="40" y="112" fill="#fff" fill-opacity=".7">Suelo normal</text>
+      <rect x="40" y="124" width="440" height="26" rx="13" fill="#ff6a48"/>
+      <text x="40" y="196" fill="#fff" fill-opacity=".7">Tapiz antigravitatorio</text>
+      <rect x="40" y="208" width="440" height="26" rx="13" fill="#ffffff" fill-opacity=".08"/>
+      <rect id="bar" x="40" y="208" width="200" height="26" rx="13" fill="#8fded2"/>
+    </g>
+    <text x="40" y="290" fill="#fff" fill-opacity=".85" font-family="DM Sans" font-size="15">La carga se regula para cada paciente y fase de la recuperación.</text>
+    <text x="480" y="330" fill="#fff" fill-opacity=".5" font-family="DM Sans" font-size="13" text-anchor="end">Ilustrativo</text>
+  </svg>
+</div></section>
+
+<section class="band steps" id="equipo"><div class="wrap">
+  <div class="head rv"><h2>El equipo</h2><p>Las mismas caras de principio a fin de tu tratamiento.</p></div>
+  <div class="team" id="team"></div>
+</div></section>
+
+<section class="band book" id="reserva"><div class="wrap">
+  <div class="info rv">
+    <h2>Pide cita en 30 segundos.</h2>
+    <p>Elige especialidad, día y hora. Nos llega por WhatsApp y te confirmamos el hueco enseguida.</p>
+    <p>Lunes a jueves de 9:00 a 19:30, viernes de 8:30 a 17:00.</p>
+  </div>
+  <form class="panel rv" id="form">
+    <label class="t">Especialidad</label><div class="opts" id="oT"></div>
+    <label class="t">Día</label><div class="opts days" id="oD"></div>
+    <label class="t">Hora</label><div class="opts" id="oH"></div>
+    <label class="t" for="nm">Tu nombre</label><input id="nm" autocomplete="name" placeholder="Nombre y apellido">
+    <div class="sum" id="sum"></div>
+    <a class="btn" id="go" href="#" aria-disabled="true">Enviar por WhatsApp</a>
+    <p class="tel">O llámanos al 945 250 820 · 639 205 175</p>
+  </form>
+</div></section>
+
+<section class="band trust rev" id="seguros"><div class="wrap">
+  <div class="rv">
+    <h2>Trabajamos con tu seguro</h2>
+    <p>Somos centro concertado. Y si no tienes seguro, vienes igual: sin pólizas ni contratos.</p>
+    <div class="tags" id="ins"></div>
+  </div>
+  <div class="rv">
+    <h2>Confían en nosotros</h2>
+    <p>Colaboramos con clubes y centros de formación del entorno.</p>
+    <div class="tags alt" id="col"></div>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap" style="max-width:820px">
+  <h2 class="rv">Dudas frecuentes</h2>
+  <div id="faqs" style="margin-top:16px"></div>
+</div></section>
+
+<section class="band cta"><div class="wrap">
+  <h2>Porque tu salud no debe esperar.</h2>
+  <p>Cuéntanos qué te pasa y te decimos con quién empezar: traumatólogo, fisio o médico de familia.</p>
+  <a class="btn" href="#reserva">Pedir cita ahora</a>
+</div></section>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#inicio" style="color:#fff"><i></i>Laubidea</a><p style="margin-top:12px;max-width:22em">Medicina y fisioterapia en Vitoria-Gasteiz.</p></div>
+  <div><b>Cita previa</b>945 250 820<br>639 205 175<br>info@laubidea.com</div>
+  <div><b>Dónde</b>Arana 16, bajo<br>01002 Vitoria-Gasteiz</div>
+  <div><b>Horario</b>Lun–Jue 9:00–19:30<br>Vie 8:30–17:00</div>
+  <div class="bottom"><span>© 2026 Laubidea Medicina y Fisioterapia</span><span>Propuesta de web nueva · Galerna Method</span></div>
+</div></footer>
+
+<script>
+{
+const ZONES=[
+ {x:150,y:100,n:'Cuello y cervicales',d:'Cervicalgia, rigidez al girar o dolor de cabeza por tensión.',t:['Adamo Robot','Terapia manual','Puntos gatillo'],s:'Fisioterapia'},
+ {x:112,y:128,n:'Hombro',d:'Dolor al levantar el brazo, tendinitis o lesiones de manguito. Hombro y rodilla son la especialidad de nuestra unidad de traumatología.',t:['Consulta de traumatología','Artroscopia','Fisioterapia'],s:'Traumatología'},
+ {x:150,y:238,n:'Lumbar y espalda baja',d:'Lumbago, ciática o esa espalda que avisa al agacharte.',t:['Adamo Robot','Terapia manual','Ejercicio terapéutico'],s:'Fisioterapia'},
+ {x:174,y:300,n:'Cadera',d:'Artrosis de cadera o recuperación después de una prótesis.',t:['Tapiz antigravitatorio','Fisioterapia','Traumatología'],s:'Fisioterapia'},
+ {x:126,y:388,n:'Rodilla',d:'Menisco, ligamentos, artrosis o rehabilitación tras una operación.',t:['Traumatología','Artroscopia','Tapiz antigravitatorio'],s:'Traumatología'},
+ {x:174,y:474,n:'Tobillo y pie',d:'Esguinces que no terminan de curar o artrosis del pie.',t:['Adamo Robot','Fisioterapia deportiva','Tapiz antigravitatorio'],s:'Fisioterapia'}];
+const UNITS=[
+ {n:'Fisioterapia',d:'Traumatológica, deportiva y laboral. Terapia manual, Adamo Robot y tapiz antigravitatorio.',w:'Responsable: Asier López de la Calle'},
+ {n:'Traumatología y Cirugía Ortopédica',d:'Diagnóstico y tratamiento de lesiones del aparato locomotor, con unidad de cirugía artroscópica.',w:'Responsable: Dr. Iñaki Garmilla'},
+ {n:'Medicina Familiar y Comunitaria',d:'Tu primer escalón: prevención, consulta general y seguimiento de tu salud.',w:'Dra. Elena Urrutia'}];
+const SVC=[
+ {n:'Fisioterapia deportiva',d:'Prevención y tratamiento de lesiones del deporte, amateur o profesional.',m:'Fisioterapia',p:'M4 18l6-6 3 3 7-7M14 8h6v6'},
+ {n:'Fisioterapia traumatológica',d:'Fracturas, esguinces, lesiones degenerativas y recuperación tras cirugía.',m:'Fisioterapia',p:'M6 16c4-8 8-8 12 0M8 10a4 4 0 108 0 4 4 0 00-8 0'},
+ {n:'Fisioterapia laboral',d:'Lesiones y sobrecargas del trabajo, para volver cuanto antes.',m:'Fisioterapia',p:'M4 9h16v10H4zM9 9V6h6v3'},
+ {n:'Consulta de traumatología',d:'Hombro, rodilla y todo el aparato locomotor, con diagnóstico preciso.',m:'Traumatología',p:'M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4'},
+ {n:'Artroscopia',d:'Cirugía mínimamente invasiva para lesiones de articulaciones, ligamentos y tendones.',m:'Traumatología',p:'M12 3v12M9 15h6l-3 6z'},
+ {n:'Medicina general',d:'Consulta, prevención y promoción de la salud con tu médico de familia.',m:'Medicina familiar',p:'M12 5v14M5 12h14'}];
+const TEAM=[
+ ['Asier López de la Calle','Responsable de Fisioterapia'],
+ ['Iñaki Garmilla','Responsable de Traumatología'],
+ ['Elena Urrutia','Medicina familiar'],
+ ['Irantzu Knorr','Fisioterapeuta'],
+ ['Paula López de Subijana','Fisioterapeuta']];
+const INS=['Sanitas','Mapfre','Occident','Cosalud','Asesmed','Digglo','Fisiogestión','Fisión','Gestimédica','HNA','Iris Global','SaludOnNet','Lagunaro'];
+const COL=['Deportivo Alavés','EUNEI','Universidad Camilo José Cela','Egibide'];
+const FAQ=[
+ ['¿Necesito seguro para ir?','No. Puedes venir como paciente privado, sin pólizas ni contratos. Si tienes seguro, mira si está en nuestra lista.'],
+ ['¿Puedo ir directamente al fisio sin pasar por el traumatólogo?','Sí. Y si el fisio ve que necesitas una valoración de traumatología, la tienes en el mismo centro.'],
+ ['¿Qué es el Adamo Robot? ¿Duele?','Es un robot que aplica aire a presión sin tocarte directamente, guiado por termografía. Es indoloro.'],
+ ['¿Para quién es el tapiz antigravitatorio?','Para artrosis de cadera, rodilla o pie, personas recién operadas y deportistas que quieren recuperar movilidad.'],
+ ['¿Dónde estáis?','En la calle Arana 16, bajo, en el centro de Vitoria-Gasteiz.']];
+const ic=(p,c)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pts=$('pts'),zone=$('zone');
+pts.innerHTML=ZONES.map((z,i)=>`<g class="pt" tabindex="0" role="button" aria-label="${z.n}" data-i="${i}"><circle class="r" cx="${z.x}" cy="${z.y}" r="9"/><circle class="c" cx="${z.x}" cy="${z.y}" r="9"/></g>`).join('');
+const st={t:null,d:null,h:null};
+function pick(i){const z=ZONES[i];
+  pts.querySelectorAll('.pt').forEach((g,k)=>g.classList.toggle('on',k===i));
+  zone.innerHTML=`<small>Te duele aquí</small><h3>${z.n}</h3><p>${z.d}</p><ul>${z.t.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#reserva" data-s="${z.s}">Pedir cita de ${z.s.toLowerCase()}</a>`}
+pts.addEventListener('click',e=>{const g=e.target.closest('.pt');if(g)pick(+g.dataset.i)});
+pts.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.pt');if(g){e.preventDefault();pick(+g.dataset.i)}}});
+zone.addEventListener('click',e=>{const a=e.target.closest('[data-s]');if(a){st.t=a.dataset.s;render()}});
+pick(2);
+const mq=['Esguinces','Cervicalgia','Tendinitis','Dolor lumbar','Artrosis','Lesiones deportivas','Hombro','Rodilla','Recuperación tras cirugía','Puntos gatillo'];
+$('marq').innerHTML=[...mq,...mq].map(x=>`<span>${x}</span>`).join('');
+$('units').innerHTML=UNITS.map(u=>`<div class="unit rv"><h3>${u.n}</h3><p>${u.d}</p><span class="who">${u.w}</span></div>`).join('');
+$('svc').innerHTML=SVC.map(s=>`<div class="card rv"><div class="ic">${ic(s.p,'#8fded2')}</div><h3>${s.n}</h3><p>${s.d}</p><span class="meta">${s.m}</span></div>`).join('');
+$('team').innerHTML=TEAM.map(t=>`<div class="mem rv"><div class="av">${t[0].split(' ').slice(0,2).map(w=>w[0]).join('')}</div><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+$('ins').innerHTML=INS.map(x=>`<span>${x}</span>`).join('');
+$('col').innerHTML=COL.map(x=>`<span>${x}</span>`).join('');
+$('faqs').innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+const DN=['dom','lun','mar','mié','jue','vie','sáb'],MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const days=[];for(let k=1;days.length<6;k++){const d=new Date();d.setDate(d.getDate()+k);const w=d.getDay();if(w>0&&w<6)days.push(d)}
+const HOURS=['9:00','10:00','11:00','12:30','15:30','16:30','17:30','18:30'];
+const TYPES=['Fisioterapia','Traumatología','Medicina familiar'];
+function render(){
+  $('oT').innerHTML=TYPES.map(s=>`<button type="button" class="${st.t===s?'on':''}" data-t="${s}">${s}</button>`).join('');
+  $('oD').innerHTML=days.map((d,i)=>`<button type="button" class="${st.d===i?'on':''}" data-d="${i}"><b>${DN[d.getDay()]} ${d.getDate()}</b><small>${MN[d.getMonth()]}</small></button>`).join('');
+  const fri=st.d!=null&&days[st.d].getDay()===5;
+  const hs=fri?['8:30','9:00','10:00','11:00','12:30','15:30']:HOURS;
+  if(st.h&&!hs.includes(st.h))st.h=null;
+  $('oH').innerHTML=hs.map(h=>`<button type="button" class="${st.h===h?'on':''}" data-h="${h}">${h}</button>`).join('');
+  const nm=$('nm').value.trim(),d=st.d!=null?days[st.d]:null;
+  const ds=d?`${DN[d.getDay()]} ${d.getDate()} de ${MN[d.getMonth()]}`:'';
+  const ok=st.t&&d&&st.h&&nm;
+  $('sum').innerHTML=ok?`<b>${esc(nm)}</b>, cita de ${st.t.toLowerCase()} el <b>${ds}</b> a las <b>${st.h}</b>.`:'Elige especialidad, día, hora y escribe tu nombre.';
+  const go=$('go');go.setAttribute('aria-disabled',ok?'false':'true');
+  go.href=ok?'https://wa.me/34638429161?text='+encodeURIComponent(`Hola, soy ${nm}. Quiero pedir cita de ${st.t} el ${ds} a las ${st.h}.`):'#';
+  go.target=ok?'_blank':'';
+}
+$('form').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t)st.t=b.dataset.t;if(b.dataset.d!=null)st.d=+b.dataset.d;if(b.dataset.h)st.h=b.dataset.h;render()});
+$('nm').addEventListener('input',render);
+$('form').addEventListener('submit',e=>e.preventDefault());
+render();
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
