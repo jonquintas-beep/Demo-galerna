@@ -39,6 +39,10 @@ section{padding:80px 0}
 nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:50px;position:relative}
 nav img{height:26px}
 nav span{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+.scene{position:relative;margin:-26px 0 8px}
+.scene svg{display:block;width:100%;height:auto;max-height:62vh}
+@media(max-width:699px){.scene{margin:-34px -8px 4px}}
+@media(max-width:520px){nav .r>span{display:none}}
 .hero .in{position:relative;display:grid;gap:26px}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tag{font-size:13px;font-weight:800;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line2)}
@@ -172,6 +176,94 @@ nav .r{display:flex;align-items:center;gap:14px}
   <div class="bgw" style="top:60px">Fundadores</div><div class="bgw" style="top:330px">Amurrio 24h</div>
   <div class="wrap">
     <nav><img src="../logo-w.png" alt="Gorobel"><div class="r"><span data-i="nav">Amurrio · Nuevo gimnasio</span><div class="lang" role="group" aria-label="Idioma / Hizkuntza"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="eu" aria-pressed="false">EU</button></div></div></nav>
+    <div class="scene" aria-hidden="true">
+      <svg id="gx" viewBox="0 110 1200 520" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <radialGradient id="gxSpot" cx=".5" cy=".35" r=".5"><stop offset="0" stop-color="#BCCB86" stop-opacity=".2"/><stop offset=".6" stop-color="#93A06A" stop-opacity=".05"/><stop offset="1" stop-color="#93A06A" stop-opacity="0"/></radialGradient>
+          <linearGradient id="gxFloor" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1A1D13" stop-opacity="0"/><stop offset=".18" stop-color="#1A1D13"/><stop offset=".82" stop-color="#1A1D13"/><stop offset="1" stop-color="#1A1D13" stop-opacity="0"/></linearGradient><linearGradient id="gxLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3A4029" stop-opacity="0"/><stop offset=".2" stop-color="#3A4029"/><stop offset=".8" stop-color="#3A4029"/><stop offset="1" stop-color="#3A4029" stop-opacity="0"/></linearGradient>
+          <linearGradient id="gxPl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3A4029"/><stop offset=".5" stop-color="#262B1A"/><stop offset="1" stop-color="#3A4029"/></linearGradient>
+          <linearGradient id="gxPlOn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#BCCB86"/><stop offset="1" stop-color="#93A06A"/></linearGradient>
+          <linearGradient id="gxPlOnR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F06A5E"/><stop offset="1" stop-color="#C43A2E"/></linearGradient>
+          <radialGradient id="gxHeatL"><stop offset="0" stop-color="#BCCB86" stop-opacity=".5"/><stop offset="1" stop-color="#BCCB86" stop-opacity="0"/></radialGradient>
+          <radialGradient id="gxHeatR"><stop offset="0" stop-color="#E8483B" stop-opacity=".5"/><stop offset="1" stop-color="#E8483B" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="600" cy="370" rx="540" ry="260" fill="url(#gxSpot)"/>
+        <text x="600" y="470" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="330" fill="none" stroke="#BCCB86" stroke-opacity=".13" stroke-width="2">24H</text>
+        <rect x="0" y="600" width="1200" height="40" fill="url(#gxFloor)"/>
+        <rect x="0" y="599" width="1200" height="2" fill="url(#gxLine)"/>
+
+        <!-- Izquierda: press de pecho -->
+        <g id="gxL">
+          <ellipse cx="290" cy="612" rx="230" ry="14" fill="#000" opacity=".55"/>
+          <ellipse id="hL" cx="300" cy="380" rx="170" ry="150" fill="url(#gxHeatL)" opacity="0"/>
+          <g fill="#20241A" stroke="#3A4029" stroke-width="2">
+            <rect x="100" y="594" width="350" height="12" rx="3"/>
+            <rect x="108" y="226" width="12" height="370" rx="3"/><rect x="172" y="226" width="12" height="370" rx="3"/>
+            <rect x="100" y="220" width="92" height="14" rx="4"/>
+            <rect x="320" y="170" width="16" height="430" rx="4"/>
+            <rect x="262" y="480" width="16" height="118"/>
+          </g>
+          <g id="stL"></g>
+          <circle cx="146" cy="248" r="12" fill="#20241A" stroke="#BCCB86" stroke-width="3"/>
+          <circle cx="328" cy="200" r="13" fill="#20241A" stroke="#BCCB86" stroke-width="3"/>
+          <path id="cbL" fill="none" stroke="#A5A996" stroke-width="3"/>
+          <rect x="202" y="462" width="136" height="22" rx="8" fill="#191C13" stroke="#BCCB86" stroke-width="2"/>
+          <rect x="212" y="282" width="22" height="182" rx="9" fill="#191C13" stroke="#BCCB86" stroke-width="2"/>
+          <path id="lvL" fill="none" stroke="#2E3324" stroke-width="12" stroke-linecap="round"/>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path id="lgLo" stroke="#BCCB86" stroke-width="44"/><path id="lgL" stroke="#191C13" stroke-width="38"/>
+            <path id="tsLo" stroke="#BCCB86" stroke-width="64"/><path id="tsL" stroke="#191C13" stroke-width="58"/>
+          </g>
+          <circle id="hdL" cx="272" cy="290" r="30" fill="#191C13" stroke="#BCCB86" stroke-width="3"/>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path id="amLo" stroke="#BCCB86" stroke-width="34"/><path id="amL" stroke="#191C13" stroke-width="28"/>
+          </g>
+          <circle id="gpL" r="12" fill="#BCCB86"/>
+          <g font-family="Montserrat,sans-serif" font-weight="900" text-anchor="middle">
+            <rect x="196" y="140" width="190" height="40" rx="20" fill="#191C13" stroke="#BCCB86" stroke-width="2"/>
+            <text x="291" y="167" font-size="17" fill="#BCCB86" letter-spacing="2"><tspan data-i="gxl">PRESS PECHO</tspan> · <tspan id="rpL">0</tspan>/10</text>
+          </g>
+        </g>
+
+        <!-- Derecha: prensa de piernas -->
+        <g id="gxR">
+          <ellipse cx="900" cy="612" rx="260" ry="14" fill="#000" opacity=".55"/>
+          <ellipse id="hR" cx="870" cy="420" rx="190" ry="140" fill="url(#gxHeatR)" opacity="0"/>
+          <g fill="#20241A" stroke="#3A4029" stroke-width="2">
+            <rect x="640" y="594" width="530" height="12" rx="3"/>
+            <rect x="1086" y="226" width="12" height="370" rx="3"/><rect x="1150" y="226" width="12" height="370" rx="3"/>
+            <rect x="1078" y="220" width="92" height="14" rx="4"/>
+            <rect x="660" y="540" width="420" height="10" rx="4"/>
+            <rect x="950" y="496" width="16" height="100"/>
+            <rect x="1050" y="236" width="12" height="310"/>
+          </g>
+          <g id="stR"></g>
+          <circle cx="1124" cy="248" r="12" fill="#20241A" stroke="#E8483B" stroke-width="3"/>
+          <circle cx="1056" cy="248" r="10" fill="#20241A" stroke="#E8483B" stroke-width="3"/>
+          <path id="cbR" fill="none" stroke="#A5A996" stroke-width="3"/>
+          <rect x="878" y="478" width="124" height="22" rx="8" fill="#191C13" stroke="#E8483B" stroke-width="2"/>
+          <line x1="972" y1="486" x2="1034" y2="318" stroke="#191C13" stroke-width="24" stroke-linecap="round"/>
+          <line x1="972" y1="486" x2="1034" y2="318" stroke="#E8483B" stroke-width="2" stroke-opacity=".8" transform="translate(13 4)"/>
+          <g id="fpR">
+            <rect x="-16" y="-80" width="14" height="150" rx="4" fill="#191C13" stroke="#E8483B" stroke-width="2"/>
+            <rect x="-34" y="68" width="44" height="18" rx="4" fill="#20241A" stroke="#3A4029" stroke-width="2"/>
+          </g>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path id="tsRo" stroke="#E8483B" stroke-width="64"/><path id="tsR" stroke="#191C13" stroke-width="58"/>
+            <path id="lgRo" stroke="#E8483B" stroke-width="44"/><path id="lgR" stroke="#191C13" stroke-width="38"/>
+          </g>
+          <circle id="hdR" cx="1006" cy="322" r="30" fill="#191C13" stroke="#E8483B" stroke-width="3"/>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path id="amRo" stroke="#E8483B" stroke-width="32"/><path id="amR" stroke="#191C13" stroke-width="26"/>
+          </g>
+          <rect x="934" y="470" width="30" height="12" rx="5" fill="#E8483B"/>
+          <g font-family="Montserrat,sans-serif" font-weight="900" text-anchor="middle">
+            <rect x="770" y="140" width="220" height="40" rx="20" fill="#191C13" stroke="#E8483B" stroke-width="2"/>
+            <text x="880" y="167" font-size="17" fill="#E8483B" letter-spacing="2"><tspan data-i="gxr">PRENSA PIERNA</tspan> · <tspan id="rpR">0</tspan>/10</text>
+          </g>
+        </g>
+      </svg>
+    </div>
     <div class="in">
       <div class="tags"><span class="tag g" data-i="tg1">Fuerza</span><span class="tag r" data-i="tg2">24 horas</span><span class="tag" data-i="tg3">Comunidad</span><span class="tag">App</span></div>
       <h1 data-i="h1">Precio<br><em>fundador.</em></h1>
@@ -395,6 +487,7 @@ nav .r{display:flex;align-items:center;gap:14px}
     eh:'Zu izatea <em>nahi dugu.</em>',ep:'Sortzaile plazak mugatuak dira. Amaitzen direnean, kuota arrunta izango da.',ecta:'Sortzaile izan nahi dut',
     ft:'Gorobel · Amurrio · Bazkide sortzaileak · <a href="#" data-priv>Pribatutasuna</a>',
     sb:'Sortzaile prezioa',ss:'45 €/hiletik aurrera · matrikula barne',sc:'Sortzaile izan',
+    gxl:'BULAR-PRESA',gxr:'HANKA-PRENTSA',
     phn:'Izena',pht:'Telefonoa (WhatsApp)'
   };
   var T={
@@ -500,6 +593,65 @@ nav .r{display:flex;align-items:center;gap:14px}
       .then(function(){ fire('Lead',{content_name:'aviso'}); wf.innerHTML='<div style="text-align:center;padding:10px 0"><p class="k">'+t.wOkK+'</p><h3 style="font-size:32px;margin-top:8px">'+t.wOkH+'</h3><p style="color:#CFCDBF;margin-top:8px">'+t.wOkP+'</p></div>'; })
       .catch(function(){ btn.disabled=false; er.textContent=t.eNet; });
   });
+})();
+</script>
+<script>
+(function(){
+  var svg=document.getElementById('gx'); if(!svg) return;
+  var NS='http://www.w3.org/2000/svg', $=function(i){return document.getElementById(i)};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ik(S,T,a,b,sg){var dx=T[0]-S[0],dy=T[1]-S[1],d=Math.min(Math.hypot(dx,dy),a+b-.5),base=Math.atan2(dy,dx),c=Math.max(-1,Math.min(1,(a*a+d*d-b*b)/(2*a*d))),al=Math.acos(c)*sg;return [S[0]+a*Math.cos(base+al),S[1]+a*Math.sin(base+al)];}
+  function P(pts){return 'M'+pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' L');}
+  function set(id,d){$(id).setAttribute('d',d);$(id+'o')&&$(id+'o').setAttribute('d',d);}
+  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+  // pilas de discos
+  function stack(gid,x,fillOn){var g=$(gid),out=[];for(var i=0;i<9;i++){var r=document.createElementNS(NS,'rect');r.setAttribute('x',x);r.setAttribute('width',48);r.setAttribute('height',12);r.setAttribute('rx',3);r.setAttribute('stroke','#0C0D0A');r.setAttribute('stroke-width',1.5);var top=i>=4;r.setAttribute('fill',top?fillOn:'url(#gxPl)');g.appendChild(r);out.push({r:r,y:588-i*14,top:top});}return out;}
+  var sL=stack('stL',122,'url(#gxPlOn)'), sR=stack('stR',1100,'url(#gxPlOnR)');
+  function lift(st,k){st.forEach(function(p){p.r.setAttribute('y',(p.y-(p.top?k*64:0)).toFixed(1));});return 588-8*14-k*64;}
+  // ritmo: empuje rápido, aguanta, vuelve controlado
+  var CYC=2400;
+  function phase(t){t=((t%1)+1)%1;if(t<.3)return ease(t/.3);if(t<.4)return 1;if(t<.85)return 1-ease((t-.4)/.45);return 0;}
+  var repL=0,repR=0,lastL=0,lastR=0;
+  function draw(now){
+    var tL=now/CYC, tR=now/CYC+.5;
+    var kL=reduce?.6:phase(tL), kR=reduce?.6:phase(tR);
+    // --- izquierda: press de pecho ---
+    var hip=[250,456], sh=[262,340+(1-kL)*0], H=[343+kL*68,338];
+    $('hdL').setAttribute('cy',(292+kL*2).toFixed(1));
+    set('tsL',P([hip,sh]));
+    var knee=[352,462],foot=[356,566];
+    set('lgL',P([hip,knee,foot]));
+    var el=ik(sh,H,78,74,1); set('amL',P([sh,el,H]));
+    $('gpL').setAttribute('cx',H[0].toFixed(1));$('gpL').setAttribute('cy',H[1]);
+    $('lvL').setAttribute('d',P([[328,200],H]));
+    var topL=lift(sL,kL);
+    $('cbL').setAttribute('d','M146 '+topL.toFixed(1)+' L146 236 L328 187');
+    $('hL').setAttribute('opacity',(kL*.9).toFixed(2));
+    // --- derecha: prensa de piernas ---
+    var hipR=[930,470], shR=[986,362];
+    $('hdR').setAttribute('cy',(320-kR*2).toFixed(1));
+    set('tsR',P([hipR,shR]));
+    var F=[806-kR*74,456];
+    var kn=ik(hipR,F,106,100,1); set('lgR',P([hipR,kn,F]));
+    var hand=[949,476], elR=ik(shR,hand,62,60,1); set('amR',P([shR,elR,hand]));
+    $('fpR').setAttribute('transform','translate('+F[0].toFixed(1)+' '+F[1]+')');
+    var topR=lift(sR,kR);
+    $('cbR').setAttribute('d','M1124 '+topR.toFixed(1)+' L1124 236 L1056 236 L1056 545 L'+(F[0]+10).toFixed(1)+' 545');
+    $('hR').setAttribute('opacity',(kR*.9).toFixed(2));
+    // repeticiones
+    if(!reduce){
+      if(kL>=1&&lastL<1){repL=repL%10+1;$('rpL').textContent=repL;}
+      if(kR>=1&&lastR<1){repR=repR%10+1;$('rpR').textContent=repR;}
+    }
+    lastL=kL;lastR=kR;
+  }
+  // en móvil, las máquinas se acercan para que se vean grandes
+  function fit(){var m=innerWidth<700;svg.setAttribute('viewBox',m?'180 128 910 490':'0 110 1200 520');$('gxL').setAttribute('transform',m?'translate(90 0)':'');$('gxR').setAttribute('transform',m?'translate(-90 0)':'');}
+  fit(); addEventListener('resize',fit);
+  var on=true;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){on=e[0].isIntersecting;if(on)requestAnimationFrame(loop);}).observe(svg);}
+  function loop(now){draw(now);if(on&&!reduce)requestAnimationFrame(loop);}
+  if(reduce){$('rpL').textContent='6';$('rpR').textContent='6';draw(0);} else requestAnimationFrame(loop);
 })();
 </script>
 </body>
