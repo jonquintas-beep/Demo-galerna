@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gorobel Amurrio · App</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0C0D0A">
+<link rel="icon" type="image/png" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Gorobel">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800;900&display=swap">
+<style>
+:root{--bg:#0C0D0A;--bg2:#12140E;--card:#191C13;--card2:#222619;--line:rgba(237,234,224,.10);--line2:rgba(237,234,224,.2);
+--bone:#EDEAE0;--soft:#CFCDBF;--sub:#A5A996;--sage:#93A06A;--sage-b:#BCCB86;--box:#E8483B;--kb:#F3A73F;
+--disp:"Anton",Impact,"Arial Narrow",sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--bone);font-family:"Montserrat",system-ui,sans-serif;font-size:15px;line-height:1.5;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+.demo{background:var(--kb);color:#11140A;font-size:12.5px;font-weight:800;text-align:center;padding:7px 12px;padding-top:calc(7px + env(safe-area-inset-top))}
+.k{font-size:11.5px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--sage-b)}
+.sw{display:flex;justify-content:center;gap:6px;padding:14px 12px}
+.sw button{border:1.5px solid var(--line2);background:none;border-radius:99px;padding:9px 16px;font-weight:800;font-size:14px;color:var(--sub)}
+.sw button[aria-pressed="true"]{background:var(--sage-b);border-color:var(--sage-b);color:#11140A}
+.stage{display:grid;grid-template-columns:minmax(0,460px) auto;justify-content:center;gap:56px;max-width:1240px;margin:0 auto;padding:0 20px 40px;align-items:center}
+.side h2{font-size:44px;margin-top:8px}.side h2 em{font-style:normal;color:var(--sage-b)}
+.side p{color:var(--soft);margin-top:12px;max-width:420px}
+.side ul{list-style:none;margin-top:18px;display:grid;gap:10px;max-width:420px}
+.side li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;color:var(--soft);font-size:14.5px}
+.side li::before{content:"✓";color:var(--sage-b);font-weight:900}
+/* teléfono */
+.phone{width:390px;height:800px;border-radius:46px;background:#050604;padding:12px;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 2px #262B1A;position:relative}
+.scr{width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;position:relative}
+.view{flex:1;overflow-y:auto;padding:18px 16px 20px;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);background:var(--bg2);padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+.tabs button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:800;color:var(--sub);padding:6px 0}
+.tabs button svg{width:22px;height:22px}
+.tabs button[aria-current="page"]{color:var(--sage-b)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.top img{height:16px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--sage-b);color:#11140A;display:grid;place-items:center;font-weight:900}
+.hi{font-family:var(--disp);font-size:34px;text-transform:uppercase;line-height:1}
+.hi em{font-style:normal;color:var(--sage-b)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px}
+.fcard{background:linear-gradient(150deg,#2B3220,#151810);border:1.5px solid var(--sage-b);position:relative;overflow:hidden}
+.fcard .num{position:absolute;right:-6px;bottom:-24px;font-family:var(--disp);font-size:120px;color:rgba(188,203,134,.13);line-height:1}
+.fcard b{font-family:var(--disp);font-size:26px;font-weight:400;text-transform:uppercase;display:block;margin-top:4px}
+.fcard p{color:var(--soft);font-size:13.5px;margin-top:6px;position:relative}
+.bar{height:8px;border-radius:99px;background:rgba(237,234,224,.08);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sage),var(--sage-b));border-radius:99px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:14px;border:0;font-weight:800;font-size:15px}
+.btn.p{background:var(--sage-b);color:#11140A}.btn.o{background:transparent;border:1.5px solid var(--line2);color:var(--bone)}.btn.r{background:var(--box);color:#fff}
+.btn.w{width:100%}
+.today h3{font-size:28px;margin-top:4px}
+.today small{color:var(--sub);font-weight:700}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(188,203,134,.14);color:var(--sage-b)}
+.pill.r{background:rgba(232,72,59,.15);color:#FF7A6E}.pill.y{background:rgba(243,167,63,.15);color:var(--kb)}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.mini div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 10px}
+.mini b{font-family:var(--disp);font-size:26px;font-weight:400;display:block;line-height:1}
+.mini span{font-size:11.5px;color:var(--sub);font-weight:700}
+.lst{display:grid;gap:8px;margin-top:12px}
+.it{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;width:100%;text-align:left}
+.it .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-family:var(--disp);color:var(--sage-b);font-size:17px}
+.it b{display:block;font-size:14.5px}
+.it span{font-size:12.5px;color:var(--sub)}
+.it .ch{margin-left:auto;color:var(--sub)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.seg button{border:1.5px solid var(--line2);background:none;border-radius:99px;padding:8px 13px;font-size:13px;font-weight:800;color:var(--soft)}
+.seg button[aria-pressed="true"]{background:var(--sage-b);border-color:var(--sage-b);color:#11140A}
+.back{background:none;border:0;color:var(--sage-b);font-weight:800;font-size:14px;margin-bottom:10px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:10px}
+.ex h4{font-size:15.5px}
+.ex .how{margin-top:8px;font-size:12.5px;color:var(--sage-b);background:none;border:0;font-weight:800;padding:0}
+.vid{margin-top:10px;border-radius:14px;background:repeating-linear-gradient(45deg,#1E2216 0 10px,#191C13 10px 20px);aspect-ratio:16/9;display:grid;place-items:center;text-align:center;color:var(--sub);font-size:12px;font-weight:700;padding:10px}
+.vid i{width:46px;height:46px;border-radius:50%;background:var(--sage-b);color:#11140A;display:grid;place-items:center;font-style:normal;margin:0 auto 6px}
+.steps{margin-top:8px;padding-left:18px;font-size:13px;color:var(--soft);display:grid;gap:4px}
+.sets{display:grid;gap:6px;margin-top:10px}
+.set{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;align-items:center;font-size:13px}
+.set em{font-style:normal;color:var(--sub);font-weight:800;text-align:center}
+.set input{width:100%;height:40px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);text-align:center;font-weight:800;font-size:16px}
+.set label{font-size:10.5px;color:var(--sub);display:block;text-align:center;font-weight:700}
+.set button{height:40px;border-radius:10px;border:1.5px solid var(--line2);background:none;font-weight:900;color:var(--sub)}
+.set button[aria-pressed="true"]{background:var(--sage-b);border-color:var(--sage-b);color:#11140A}
+.prev{font-size:12px;color:var(--sub);margin-top:4px}
+.toast{position:absolute;left:16px;right:16px;bottom:84px;background:var(--sage-b);color:#11140A;border-radius:16px;padding:14px 16px;font-weight:800;box-shadow:0 20px 40px rgba(0,0,0,.5);transform:translateY(20px);opacity:0;transition:.3s;pointer-events:none;z-index:5}
+.toast.on{transform:none;opacity:1}
+.chart{width:100%;height:150px;display:block;margin-top:8px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}
+.cal i{aspect-ratio:1;border-radius:6px;background:rgba(237,234,224,.06)}
+.cal i.on{background:var(--sage)}.cal i.td{outline:2px solid var(--sage-b)}
+.rk{display:grid;grid-template-columns:26px 34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rk:last-child{border-bottom:0}
+.rk .p{font-family:var(--disp);font-size:20px;color:var(--sub);text-align:center}
+.rk .a{width:34px;height:34px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-weight:900;font-size:12px}
+.rk.me{color:var(--sage-b)}.rk.me .a{background:var(--sage-b);color:#11140A}
+.rk b{font-weight:800}
+.wall{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.wall span{font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:10px;background:var(--card2)}
+.wall span b{font-family:var(--disp);font-weight:400;color:var(--sage-b);margin-right:5px}
+.code{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px dashed var(--sage-b);border-radius:14px;padding:12px 14px;margin-top:10px}
+.code b{font-family:var(--disp);font-size:24px;font-weight:400;letter-spacing:.06em}
+.frm label{display:block;font-size:12.5px;font-weight:800;color:var(--sub);margin:12px 0 6px}
+.frm select,.frm textarea,.frm input{width:100%;border-radius:12px;border:1px solid var(--line2);background:var(--bg);padding:12px;font-size:16px;font-weight:600}
+.frm textarea{min-height:84px;resize:vertical}
+.photo{display:flex;align-items:center;gap:10px;border:1.5px dashed var(--line2);border-radius:12px;padding:12px;color:var(--sub);font-size:13px;font-weight:700;width:100%;background:none}
+.photo.ok{border-color:var(--sage-b);color:var(--sage-b)}
+/* panel */
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:22px;min-width:0}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ph h2{font-size:34px}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.kp div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.kp b{font-family:var(--disp);font-size:34px;font-weight:400;display:block;line-height:1.05}
+.kp span{font-size:12.5px;color:var(--sub);font-weight:700}
+.kp small{display:block;font-size:12px;color:var(--sage-b);font-weight:800;margin-top:4px}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.ptabs button{border:0;background:none;padding:8px 12px;border-radius:10px;font-weight:800;color:var(--sub);font-size:14px;display:flex;gap:6px;align-items:center}
+.ptabs button[aria-pressed="true"]{background:var(--card2);color:var(--bone)}
+.ptabs i{font-style:normal;background:var(--box);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px}
+.tbl{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.tbl th{text-align:left;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td small{display:block;color:var(--sub);font-size:12px}
+.tbl .act{text-align:right;white-space:nowrap}
+.sm{height:34px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:800;border:1.5px solid var(--line2);background:none;color:var(--bone)}
+.sm.p{background:var(--sage-b);border-color:var(--sage-b);color:#11140A}
+.wa{margin-top:14px;background:#0E1A12;border:1px solid #1F3B26;border-radius:16px;padding:14px}
+.wa .bub{background:#1F3B26;border-radius:12px 12px 12px 4px;padding:10px 12px;font-size:14px;max-width:520px;white-space:pre-line}
+.wa .meta{font-size:12px;color:var(--sub);margin-bottom:8px;font-weight:700}
+.note{font-size:12.5px;color:var(--sub);margin-top:12px}
+.tw{overflow-x:auto}
+.new{animation:fl 1.6s ease}
+@keyframes fl{0%{background:rgba(188,203,134,.25)}100%{background:transparent}}
+/* móvil: la app ocupa la pantalla */
+@media(max-width:960px){
+  .stage{grid-template-columns:minmax(0,1fr);padding:0 12px 30px}
+  .side{display:none}
+  .phone{width:100%;max-width:440px;height:calc(100dvh - 120px);min-height:620px;margin:0 auto;padding:0;border-radius:28px;box-shadow:none;background:none}
+  .scr{border-radius:24px;border:1px solid var(--line)}
+  .kp{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel{padding:16px;border-radius:20px}
+  .tbl .hm{display:none}
+}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">DEMO de la app · socios, cifras y datos de ejemplo</div>
+<div class="sw" role="group" aria-label="Qué ver"><button type="button" data-v="socio" aria-pressed="true">App del socio</button><button type="button" data-v="panel" aria-pressed="false">Panel de Joseba</button></div>
+
+<main class="stage" id="vSocio">
+  <div class="side">
+    <p class="k">Gorobel Amurrio · fuerza 24 h</p>
+    <h2>Sin entrenadores en sala.<br><em>La app es el entrenador.</em></h2>
+    <p>Cada socio entra, mira qué le toca hoy, ve cómo se usa cada máquina y apunta lo que levanta. Y si algo falla, avisa en dos toques.</p>
+    <ul><li>Rutina según su objetivo y sus días</li><li>Vídeo corto de cada máquina, grabado en el gimnasio</li><li>Registro de series, récords y progreso</li><li>Reto del mes y muro de fundadores</li><li>Avisar de una máquina rota, con foto</li><li>Su cuota, sus recibos y su código de amigo</li></ul>
+    <p style="font-size:13px;color:var(--sub)">Prueba: haz el entreno de hoy, marca las series y termina. O avisa de una máquina rota y míralo luego en el panel de Joseba.</p>
+  </div>
+  <div class="phone"><div class="scr">
+    <div class="view" id="view"></div>
+    <nav class="tabs" id="tabs" aria-label="Secciones">
+      <button type="button" data-t="inicio" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Inicio</button>
+      <button type="button" data-t="rutina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>Rutina</button>
+      <button type="button" data-t="progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18"/><path d="M5 16l5-5 4 3 6-7"/></svg>Progreso</button>
+      <button type="button" data-t="comunidad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.5 1.5-4.5 4-4.5"/></svg>Comunidad</button>
+      <button type="button" data-t="cuenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>Mi cuenta</button>
+    </nav>
+    <div class="toast" id="toast"></div>
+  </div></div>
+</main>
+
+<main class="stage" id="vPanel" hidden style="grid-template-columns:minmax(0,1fr)">
+  <section class="panel" aria-label="Panel de Joseba">
+    <div class="ph"><div><p class="k">Panel · Gorobel Amurrio</p><h2>Buenos días, Joseba</h2></div><img src="../logo-w.png" alt="Gorobel" style="height:20px"></div>
+    <div class="kp" id="kp"></div>
+    <div class="ptabs" id="ptabs" role="group" aria-label="Secciones del panel">
+      <button type="button" data-p="socios" aria-pressed="true">Socios</button>
+      <button type="button" data-p="riesgo" aria-pressed="false">Se están enfriando <i id="nR">0</i></button>
+      <button type="button" data-p="cobros" aria-pressed="false">Cobros</button>
+      <button type="button" data-p="incid" aria-pressed="false">Incidencias <i id="nI">0</i></button>
+      <button type="button" data-p="reservas" aria-pressed="false">Reservas fundadores</button>
+      <button type="button" data-p="mensajes" aria-pressed="false">Mensaje a todos</button>
+    </div>
+    <div id="pv"></div>
+  </section>
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function eur(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €'}
+
+/* ---------- datos de ejemplo ---------- */
+var ME={nombre:'Ane',ap:'Larrea',num:23,plan:'Fundador Oro',pagado:500,meses:12,quedan:12,despues:45,codigo:'GOR-ANE23'};
+var EX={
+ sent:{n:'Sentadilla en rack',m:'Rack 1–2',st:['Barra apoyada en la parte alta de la espalda, pies al ancho de hombros.','Baja con la espalda recta hasta que la cadera pase la rodilla.','Sube empujando el suelo. Pon los seguros del rack a la altura de la cadera.']},
+ banca:{n:'Press banca',m:'Banco plano',st:['Escápulas atrás y pies firmes en el suelo.','Baja la barra controlada hasta el pecho.','Empuja hasta estirar los brazos. Si vas pesado, usa los seguros.']},
+ remo:{n:'Remo con barra',m:'Zona peso libre',st:['Inclínate con la espalda recta y rodillas un poco flexionadas.','Lleva la barra hacia el ombligo.','Baja controlando, sin tirones.']},
+ muerto:{n:'Peso muerto',m:'Plataforma',st:['Barra pegada a las espinillas.','Espalda recta, empuja el suelo con las piernas.','Termina de pie, sin echar la espalda atrás.']},
+ militar:{n:'Press militar',m:'Rack 2',st:['De pie, barra a la altura de la clavícula.','Empuja hacia arriba aprieta glúteos y abdomen.','Baja controlado hasta la clavícula.']},
+ jalon:{n:'Jalón al pecho',m:'Polea alta',st:['Ajusta el rodillo a tus muslos.','Tira de la barra hacia el pecho llevando los codos abajo.','Sube controlando el peso.']},
+ pecho:{n:'Press de pecho en máquina',m:'Máquina de press',st:['Ajusta el asiento: las asas a la altura del pecho.','Empuja hasta casi estirar los brazos.','Vuelve despacio sin que choquen los discos.']},
+ prensa:{n:'Prensa de pierna',m:'Prensa',st:['Pies al ancho de caderas en la plataforma.','Baja hasta que las rodillas formen 90°.','Empuja sin bloquear las rodillas.']},
+ remopol:{n:'Remo en polea baja',m:'Polea baja',st:['Espalda recta, pecho fuera.','Tira del agarre hacia el abdomen.','Estira los brazos sin encorvarte.']},
+ femoral:{n:'Curl femoral',m:'Máquina femoral',st:['Ajusta el rodillo justo encima de los talones.','Flexiona las rodillas llevando los talones al glúteo.','Vuelve despacio.']},
+ cuadri:{n:'Extensión de cuádriceps',m:'Máquina cuádriceps',st:['La rodilla alineada con el eje de la máquina.','Estira las piernas sin bloquear.','Baja en 2–3 segundos.']},
+ inclinado:{n:'Press inclinado con mancuernas',m:'Banco inclinado',st:['Banco a 30°.','Baja las mancuernas a los lados del pecho.','Empuja juntándolas arriba.']},
+ hombro:{n:'Elevaciones laterales',m:'Mancuernas',st:['De pie, mancuernas a los lados.','Sube hasta la altura de los hombros.','Baja despacio.']},
+ biceps:{n:'Curl de bíceps en polea',m:'Polea baja',st:['Codos pegados al cuerpo.','Sube el agarre sin balancear.','Baja controlado.']},
+ cinta:{n:'Cinta inclinada',m:'Cardio',st:['Inclinación 8–10 %.','Ritmo en el que puedas hablar con esfuerzo.','Agárrate solo si lo necesitas.']},
+ bici:{n:'Bici estática',m:'Cardio',st:['Sillín a la altura de la cadera.','Ritmo cómodo y constante.','Sube la resistencia los últimos 2 minutos.']}
+};
+var PLANES={
+ fuerza:{n:'Ganar fuerza',d:[{t:'Día A · Sentadilla',e:[['sent',5,5,60],['banca',5,5,42.5],['remo',4,6,40]]},{t:'Día B · Peso muerto',e:[['muerto',4,5,70],['militar',4,6,27.5],['jalon',4,8,40]]},{t:'Día C · Volumen',e:[['sent',3,8,50],['banca',3,8,37.5],['remopol',3,10,40]]},{t:'Día D · Técnica',e:[['muerto',3,3,60],['militar',3,8,22.5],['femoral',3,10,25]]}]},
+ musculo:{n:'Ganar músculo',d:[{t:'Día A · Pecho y espalda',e:[['banca',4,10,35],['jalon',4,10,40],['inclinado',3,12,12],['remopol',3,12,35]]},{t:'Día B · Pierna',e:[['prensa',4,12,90],['sent',3,10,45],['femoral',3,12,25],['cuadri',3,12,30]]},{t:'Día C · Hombro y brazo',e:[['militar',4,10,22.5],['hombro',3,15,6],['biceps',3,12,15]]},{t:'Día D · Completo',e:[['pecho',3,12,30],['prensa',3,12,80],['remopol',3,12,35]]}]},
+ grasa:{n:'Perder grasa',d:[{t:'Día A · Circuito',e:[['prensa',3,15,60],['pecho',3,15,25],['remopol',3,15,30],['cinta',1,15,0]]},{t:'Día B · Circuito',e:[['sent',3,12,30],['jalon',3,15,30],['hombro',3,15,5],['bici',1,15,0]]},{t:'Día C · Fuerza ligera',e:[['prensa',3,12,70],['banca',3,12,30],['remo',3,12,30],['cinta',1,20,0]]},{t:'Día D · Cardio',e:[['bici',1,25,0],['cinta',1,15,0]]}]},
+ cero:{n:'Empezar de cero',d:[{t:'Día A · Máquinas',e:[['prensa',3,12,40],['pecho',3,12,15],['jalon',3,12,25],['bici',1,10,0]]},{t:'Día B · Máquinas',e:[['cuadri',3,12,15],['femoral',3,12,15],['remopol',3,12,20],['cinta',1,10,0]]},{t:'Día C · Primer peso libre',e:[['sent',3,10,20],['banca',3,10,20],['remopol',3,12,20]]},{t:'Día D · Repaso',e:[['prensa',3,12,45],['pecho',3,12,17.5],['jalon',3,12,27.5]]}]}
+};
+var S={obj:'fuerza',dias:3,dia:0,prs:{sent:70,banca:47.5,remo:45,muerto:85,militar:30,jalon:45,prensa:110},sesion:null,hechos:[1,3,4,6,8,10,11,13,15,17,18,20,22,24,25,27],volumen:[5200,6100,5800,6900,7400,7100,8200],retoKg:8420};
+var MAQ=['Rack 1','Rack 2','Banco plano','Prensa de pierna','Máquina de press','Polea alta','Polea baja','Máquina femoral','Máquina cuádriceps','Cinta 1','Cinta 2','Bici estática','Vestuarios','Otro'];
+var INC=[{id:1,m:'Cinta 2',t:'Hace un ruido raro al subir la velocidad',q:'Mikel A.',d:'ayer 21:40',e:'abierta',f:false},{id:2,m:'Polea alta',t:'El cable está deshilachado',q:'Leire G.',d:'lun 07:15',e:'arreglada',f:true}];
+var N=['Iker','Leire','Mikel','Nerea','Unai','Ainhoa','Jon','Maialen','Asier','Irati','Gorka','Naiara','Ibai','Amaia','Xabi','Uxue','Eneko','Garazi','Oier','Itziar','Aitor','June','Ander','Olatz'];
+var AP=['Etxebarria','Garcia','Ruiz de Gauna','Lopez','Arana','Uriarte','Perez','Ibarra','Saez','Ortiz de Zarate','Fernandez','Aldama'];
+var SOC=[];(function(){var seed=11;function r(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ for(var i=0;i<24;i++){var f=i<17,pl=f?['Fundador Oro','Fundador 9','Fundador 6'][Math.floor(r()*3)]:'Normal',cu={'Fundador Oro':45,'Fundador 9':50,'Fundador 6':55,'Normal':60}[pl];
+  var dias=i===4||i===9||i===15||i===21?14+Math.floor(r()*12):Math.floor(r()*6);
+  SOC.push({n:N[i],a:AP[i%AP.length],num:f?i+1:null,plan:pl,cuota:cu,ult:dias,ent:Math.round(4+r()*14),est:i===7||i===19?'impago':'ok'});}
+ SOC.splice(22,0,{n:'Ane',a:'Larrea',num:23,plan:'Fundador Oro',cuota:45,ult:0,ent:16,est:'ok'});})();
+var RES=[{n:'Itziar M.',p:'Fundador Oro · 500 €',t:'Talla M',o:'Pancarta',h:'hoy 10:12',e:'pendiente'},{n:'Aitor S.',p:'Fundador 9 · 400 €',t:'Talla L',o:'Meta',h:'hoy 09:47',e:'pendiente'},{n:'June R.',p:'Fundador 6 · 300 €',t:'Talla S',o:'WhatsApp',h:'ayer 22:31',e:'pagada'},{n:'Ander L.',p:'Fundador Oro · 500 €',t:'Talla XL',o:'Pancarta',h:'ayer 19:05',e:'pagada'},{n:'Olatz U.',p:'Fundador 9 · 400 €',t:'Talla M',o:'Meta',h:'sáb 12:20',e:'pagada'}];
+
+/* ---------- app del socio ---------- */
+var tab='inicio',view=$('view');
+function toast(t){var x=$('toast');x.innerHTML=t;x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(function(){x.classList.remove('on')},2600)}
+function plan(){return PLANES[S.obj].d.slice(0,S.dias)}
+function hoy(){return plan()[S.dia%S.dias]}
+function go(t,sub){tab=t;document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-current',b.dataset.t===t?'page':'false')});R[t](sub);view.scrollTop=0}
+var R={};
+R.inicio=function(){var d=hoy(),pct=Math.min(100,S.retoKg/12000*100);
+ view.innerHTML='<div class="top"><img src="../logo-w.png" alt="Gorobel"><span class="av">'+ME.nombre[0]+'</span></div>'+
+ '<div class="hi">Kaixo,<br><em>'+ME.nombre+'</em></div>'+
+ '<div class="card fcard"><span class="num">#'+String(ME.num).padStart(3,'0')+'</span><p class="k">Socia fundadora · #'+String(ME.num).padStart(3,'0')+'</p><b>'+ME.plan+'</b><p>Te quedan <strong>'+ME.quedan+' meses incluidos</strong>. Después, '+ME.despues+' €/mes mientras sigas de alta.</p><div class="bar"><i style="width:'+((ME.meses-ME.quedan)/ME.meses*100+4)+'%"></i></div></div>'+
+ '<div class="card today"><div class="row"><div><p class="k">Hoy te toca</p><h3>'+esc(d.t)+'</h3><small>'+d.e.length+' ejercicios · '+PLANES[S.obj].n+'</small></div><span class="pill">~'+(d.e.length*12)+' min</span></div><button type="button" class="btn p w" style="margin-top:14px" id="goE">Empezar entreno</button></div>'+
+ '<div class="mini"><div><b>'+S.hechos.length+'</b><span>entrenos este mes</span></div><div><b>'+Object.keys(S.prs).length+'</b><span>récords</span></div><div><b>4</b><span>semanas seguidas</span></div></div>'+
+ '<div class="card"><div class="row"><div><p class="k">Reto de noviembre</p><b style="font-size:15px">12.000 kg levantados</b></div><span class="pill">#4 de 38</span></div><div class="bar"><i style="width:'+pct+'%"></i></div><p style="font-size:12.5px;color:var(--sub);margin-top:6px">Llevas '+eur(S.retoKg).replace('€','kg')+'</p></div>'+
+ '<button type="button" class="it" style="margin-top:12px" id="goF"><span class="ic" style="color:var(--box)">!</span><div><b>¿Algo no funciona?</b><span>Avisa de una máquina rota en dos toques</span></div><span class="ch">›</span></button>';
+ $('goE').onclick=function(){empezar()};$('goF').onclick=function(){go('cuenta','fallo')};};
+R.rutina=function(sub){
+ if(sub==='sesion'&&S.sesion)return sesion();
+ var p=plan();
+ view.innerHTML='<p class="k">Tu plan</p><div class="hi" style="font-size:30px">'+PLANES[S.obj].n+'</div>'+
+ '<div class="card"><p class="k">¿Qué buscas?</p><div class="seg" id="sObj">'+Object.keys(PLANES).map(function(k){return '<button type="button" data-o="'+k+'" aria-pressed="'+(k===S.obj)+'">'+PLANES[k].n+'</button>'}).join('')+'</div>'+
+ '<p class="k" style="margin-top:14px">Días por semana</p><div class="seg" id="sDias">'+[2,3,4].map(function(n){return '<button type="button" data-d="'+n+'" aria-pressed="'+(n===S.dias)+'">'+n+' días</button>'}).join('')+'</div></div>'+
+ '<div class="lst">'+p.map(function(d,i){return '<button type="button" class="it" data-di="'+i+'"><span class="ic">'+String.fromCharCode(65+i)+'</span><div><b>'+esc(d.t)+(i===S.dia%S.dias?' · hoy':'')+'</b><span>'+d.e.map(function(e){return EX[e[0]].n}).join(' · ')+'</span></div><span class="ch">›</span></button>'}).join('')+'</div>';
+ $('sObj').onclick=function(e){var b=e.target.closest('[data-o]');if(!b)return;S.obj=b.dataset.o;S.dia=0;S.sesion=null;R.rutina();toast('Plan actualizado: '+PLANES[S.obj].n)};
+ $('sDias').onclick=function(e){var b=e.target.closest('[data-d]');if(!b)return;S.dias=+b.dataset.d;S.dia=0;S.sesion=null;R.rutina()};
+ view.querySelectorAll('[data-di]').forEach(function(b){b.onclick=function(){S.dia=+b.dataset.di;empezar()}});};
+function empezar(){var d=hoy();S.sesion={t:d.t,e:d.e.map(function(e){var kg=e[3];return{id:e[0],series:e[1],reps:e[2],sets:Array.from({length:e[1]},function(){return{kg:kg,r:e[2],ok:false}})}})};go('rutina','sesion')}
+function sesion(){var s=S.sesion;
+ view.innerHTML='<button type="button" class="back" id="bk">‹ Rutina</button><p class="k">Entreno de hoy</p><div class="hi" style="font-size:30px">'+esc(s.t)+'</div>'+
+ s.e.map(function(x,i){var ex=EX[x.id],card=x.sets[0].kg===0;
+  return '<div class="ex"><div class="row"><div><h4>'+ex.n+'</h4><span style="font-size:12px;color:var(--sub);font-weight:700">'+ex.m+' · '+x.series+' × '+(card?x.reps+' min':x.reps)+'</span></div>'+(S.prs[x.id]?'<span class="pill y">Récord '+S.prs[x.id]+' kg</span>':'')+'</div>'+
+  '<button type="button" class="how" data-h="'+i+'">▶ Cómo se hace</button><div id="h'+i+'" hidden><div class="vid"><div><i>▶</i>Vídeo de 20 s grabado en el gimnasio</div></div><ol class="steps">'+ex.st.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ol></div>'+
+  '<div class="sets">'+x.sets.map(function(st,j){return card?'<div class="set" style="grid-template-columns:24px minmax(0,1fr) 44px"><em>'+(j+1)+'</em><div><input inputmode="numeric" value="'+st.r+'" data-x="'+i+'" data-j="'+j+'" data-f="r" aria-label="minutos"><label>minutos</label></div><button type="button" data-ok="'+i+'-'+j+'" aria-pressed="'+st.ok+'">✓</button></div>':
+   '<div class="set"><em>'+(j+1)+'</em><div><input inputmode="decimal" value="'+st.kg+'" data-x="'+i+'" data-j="'+j+'" data-f="kg" aria-label="kilos"><label>kg</label></div><div><input inputmode="numeric" value="'+st.r+'" data-x="'+i+'" data-j="'+j+'" data-f="r" aria-label="repeticiones"><label>reps</label></div><button type="button" data-ok="'+i+'-'+j+'" aria-pressed="'+st.ok+'">✓</button></div>'}).join('')+'</div>'+
+  (card?'':'<p class="prev">La última vez: '+x.sets[0].kg+' kg × '+x.reps+'</p>')+'</div>'}).join('')+
+ '<button type="button" class="btn p w" style="margin-top:14px" id="fin">Terminar entreno</button>';
+ $('bk').onclick=function(){R.rutina()};
+ view.querySelectorAll('[data-h]').forEach(function(b){b.onclick=function(){var h=$('h'+b.dataset.h);h.hidden=!h.hidden}});
+ view.querySelectorAll('input[data-x]').forEach(function(inp){inp.onchange=function(){var st=s.e[+inp.dataset.x].sets[+inp.dataset.j];st[inp.dataset.f]=parseFloat(inp.value.replace(',','.'))||0}});
+ view.querySelectorAll('[data-ok]').forEach(function(b){b.onclick=function(){var p=b.dataset.ok.split('-'),st=s.e[+p[0]].sets[+p[1]];st.ok=!st.ok;b.setAttribute('aria-pressed',st.ok);if(st.ok)toast('Serie hecha 💪 Descansa 90 s')}});
+ $('fin').onclick=function(){var nuevos=[],kg=0,done=0;s.e.forEach(function(x){x.sets.forEach(function(st){if(st.ok){done++;kg+=st.kg*st.r;if(st.kg>0&&st.kg>(S.prs[x.id]||0)){S.prs[x.id]=st.kg;if(nuevos.indexOf(EX[x.id].n)<0)nuevos.push(EX[x.id].n)}}})});
+  if(!done){toast('Marca al menos una serie con ✓');return}
+  S.retoKg+=Math.round(kg);S.volumen[S.volumen.length-1]+=Math.round(kg);var td=new Date().getDate();if(S.hechos.indexOf(td)<0)S.hechos.push(td);S.dia++;S.sesion=null;
+  go('progreso');toast(nuevos.length?'🏆 ¡Nuevo récord! '+nuevos.join(', '):'Entreno guardado · '+eur(kg).replace('€','kg')+' levantados')};}
+R.progreso=function(){var v=S.volumen,mx=Math.max.apply(null,v)*1.1,w=320,h=140,pts=v.map(function(x,i){return [(i/(v.length-1))*(w-20)+10,h-10-(x/mx)*(h-30)]});
+ var td=new Date().getDate(),dim=30;
+ view.innerHTML='<p class="k">Tu progreso</p><div class="hi" style="font-size:30px">Cada kilo<br><em>cuenta</em></div>'+
+ '<div class="card"><p class="k">Kilos por semana</p><svg class="chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Kilos levantados por semana, subiendo"><polyline points="'+pts.map(function(p){return p.join(',')}).join(' ')+'" fill="none" stroke="#BCCB86" stroke-width="3" stroke-linejoin="round"/>'+pts.map(function(p,i){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i===pts.length-1?6:3.5)+'" fill="'+(i===pts.length-1?'#BCCB86':'#191C13')+'" stroke="#BCCB86" stroke-width="2"/>'}).join('')+'<text x="'+(pts[pts.length-1][0]-4)+'" y="'+(pts[pts.length-1][1]-12)+'" text-anchor="end" fill="#EDEAE0" font-size="13" font-weight="800" font-family="Montserrat">'+eur(v[v.length-1]).replace('€','kg')+'</text></svg><p style="font-size:12.5px;color:var(--sub)">+'+Math.round((v[v.length-1]/v[0]-1)*100)+' % desde que empezaste</p></div>'+
+ '<div class="card"><p class="k">Tus récords</p><div class="lst">'+Object.keys(S.prs).map(function(k){return '<div class="it"><span class="ic">PR</span><div><b>'+EX[k].n+'</b><span>'+EX[k].m+'</span></div><span style="margin-left:auto;font-family:var(--disp);font-size:22px">'+S.prs[k]+' kg</span></div>'}).join('')+'</div></div>'+
+ '<div class="card"><div class="row"><p class="k">Noviembre</p><span class="pill">'+S.hechos.length+' días</span></div><div class="cal">'+Array.from({length:dim},function(_,i){var d=i+1;return '<i class="'+(S.hechos.indexOf(d)>=0?'on':'')+(d===td?' td':'')+'" title="'+d+'"></i>'}).join('')+'</div></div>';};
+R.comunidad=function(){var rk=[['Unai','U',14250],['Maialen','M',13100],['Asier','A',12480],[ME.nombre,ME.nombre[0],S.retoKg],['Nerea','N',8120],['Gorka','G',7650]].sort(function(a,b){return b[2]-a[2]});
+ view.innerHTML='<p class="k">Comunidad</p><div class="hi" style="font-size:30px">Reto de<br><em>noviembre</em></div>'+
+ '<div class="card"><p style="font-size:13.5px;color:var(--soft)">Quien más kilos levante este mes se lleva un mes gratis. Cuenta todo lo que apuntas en la app.</p>'+rk.map(function(r,i){return '<div class="rk'+(r[0]===ME.nombre?' me':'')+'"><span class="p">'+(i+1)+'</span><span class="a">'+r[1]+'</span><b>'+r[0]+(r[0]===ME.nombre?' (tú)':'')+'</b><span>'+eur(r[2]).replace('€','kg')+'</span></div>'}).join('')+'</div>'+
+ '<div class="card"><div class="row"><p class="k">Quedada</p><span class="pill y">Sáb 10:00</span></div><b style="display:block;margin-top:6px">Entreno de fundadores + café</b><p style="font-size:13px;color:var(--sub);margin-top:4px">12 apuntados</p><button type="button" class="btn o w" style="margin-top:10px" id="qd">Me apunto</button></div>'+
+ '<div class="card"><p class="k">Muro de fundadores</p><div class="wall">'+SOC.filter(function(s){return s.num}).slice(0,18).map(function(s){return '<span><b>#'+String(s.num).padStart(3,'0')+'</b>'+s.n+'</span>'}).join('')+'</div></div>';
+ $('qd').onclick=function(){this.textContent='Apuntada ✓';this.disabled=true;toast('Te esperamos el sábado')};};
+R.cuenta=function(sub){
+ if(sub==='fallo')return fallo();
+ view.innerHTML='<div class="top"><p class="k">Mi cuenta</p><span class="av">'+ME.nombre[0]+'</span></div><div class="hi" style="font-size:30px">'+ME.nombre+' '+ME.ap+'</div>'+
+ '<div class="card"><p class="k">Mi plan</p><b style="display:block;font-size:17px;margin-top:4px">'+ME.plan+' · '+ME.pagado+' €</b><p style="font-size:13.5px;color:var(--soft);margin-top:4px">'+ME.meses+' meses incluidos desde la apertura. Después, <strong>'+ME.despues+' €/mes</strong> mientras sigas de alta. Matrícula incluida.</p></div>'+
+ '<div class="card"><p class="k">Pagos</p><div class="lst"><div class="it"><span class="ic">✓</span><div><b>Plaza fundador Oro</b><span>12 nov · tarjeta ···· 4821</span></div><span style="margin-left:auto;font-weight:800">500 €</span></div><div class="it"><span class="ic" style="color:var(--sub)">→</span><div><b>Primera cuota</b><span>Dentro de 12 meses</span></div><span style="margin-left:auto;font-weight:800">45 €</span></div></div><button type="button" class="btn o w" style="margin-top:10px" id="tj">Cambiar tarjeta</button></div>'+
+ '<div class="card"><p class="k">Trae a un amigo</p><p style="font-size:13.5px;color:var(--soft);margin-top:4px">Por cada amigo que se haga socio con tu código, un mes gratis.</p><div class="code"><b>'+ME.codigo+'</b><button type="button" class="sm p" id="cp">Compartir</button></div></div>'+
+ '<button type="button" class="it" style="margin-top:12px" id="goF2"><span class="ic" style="color:var(--box)">!</span><div><b>Avisar de un problema</b><span>Máquina rota, vestuarios…</span></div><span class="ch">›</span></button>';
+ $('tj').onclick=function(){toast('Se abre la página segura de pago para cambiar la tarjeta')};
+ $('cp').onclick=function(){toast('Mensaje listo para WhatsApp con tu código')};
+ $('goF2').onclick=fallo;};
+function fallo(){
+ view.innerHTML='<button type="button" class="back" id="bk">‹ Volver</button><p class="k">Avisar de un problema</p><div class="hi" style="font-size:30px">¿Qué no<br><em>funciona?</em></div>'+
+ '<form class="frm card" id="ff"><label for="fm">Máquina o zona</label><select id="fm">'+MAQ.map(function(m){return '<option>'+m+'</option>'}).join('')+'</select>'+
+ '<label for="ft">Qué le pasa</label><textarea id="ft" placeholder="Ej.: el cable hace un ruido raro"></textarea>'+
+ '<label>Foto (opcional)</label><button type="button" class="photo" id="fp">📷 Añadir foto</button>'+
+ '<button type="submit" class="btn r w" style="margin-top:14px">Enviar aviso</button><p class="note">Le llega al momento a Joseba. Te avisamos cuando esté arreglada.</p></form>';
+ $('bk').onclick=function(){go(tab==='cuenta'?'cuenta':'inicio')};
+ $('fp').onclick=function(){this.classList.add('ok');this.textContent='📷 Foto añadida';};
+ $('ff').onsubmit=function(e){e.preventDefault();var t=$('ft').value.trim()||'Sin descripción';INC.unshift({id:Date.now(),m:$('fm').value,t:t,q:ME.nombre+' L.',d:'ahora',e:'abierta',f:$('fp').classList.contains('ok'),nuevo:true});pBadges();go('inicio');toast('Aviso enviado. Joseba ya lo tiene en su panel.')};}
+$('tabs').onclick=function(e){var b=e.target.closest('[data-t]');if(b)go(b.dataset.t)};
+
+/* ---------- panel de Joseba ---------- */
+var pt='socios',filtro='todos';
+function kpis(){var act=SOC.length+188,fund=SOC.filter(function(s){return s.num}).length+131,riesgo=SOC.filter(function(s){return s.ult>=14}).length,imp=SOC.filter(function(s){return s.est==='impago'}).length;
+ $('kp').innerHTML='<div><span>Socios activos</span><b>'+act+'</b><small>'+fund+' fundadores</small></div><div><span>Cuotas este mes</span><b>'+eur(4320)+'</b><small>Fundadores aún en meses incluidos</small></div><div><span>Se están enfriando</span><b style="color:var(--kb)">'+riesgo+'</b><small>+14 días sin venir</small></div><div><span>Impagos</span><b style="color:#FF7A6E">'+imp+'</b><small>'+eur(imp*60)+' pendientes</small></div>'}
+function pBadges(){$('nR').textContent=SOC.filter(function(s){return s.ult>=14}).length;var ab=INC.filter(function(i){return i.e==='abierta'}).length;$('nI').textContent=ab;$('nI').hidden=!ab}
+var P={};
+P.socios=function(){var l=SOC.filter(function(s){return filtro==='todos'||(filtro==='fund'?s.num:!s.num)});
+ return '<div class="seg" id="pf"><button type="button" data-f="todos" aria-pressed="'+(filtro==='todos')+'">Todos</button><button type="button" data-f="fund" aria-pressed="'+(filtro==='fund')+'">Fundadores</button><button type="button" data-f="norm" aria-pressed="'+(filtro==='norm')+'">Normales</button></div>'+
+ '<div class="tw"><table class="tbl"><tr><th>Socio</th><th>Plan</th><th class="hm">Cuota</th><th class="hm">Entrenos/mes</th><th>Último día</th><th></th></tr>'+l.map(function(s){return '<tr><td><b>'+s.n+' '+s.a+'</b>'+(s.num?'<small>Fundador #'+String(s.num).padStart(3,'0')+'</small>':'')+'</td><td>'+s.plan+'</td><td class="hm">'+s.cuota+' €</td><td class="hm">'+s.ent+'</td><td>'+(s.ult===0?'hoy':'hace '+s.ult+' d')+(s.ult>=14?' <span class="pill y">frío</span>':'')+(s.est==='impago'?' <span class="pill r">impago</span>':'')+'</td><td class="act"></td></tr>'}).join('')+'</table></div><p class="note">Mostrando 25 de ejemplo. En la real están todos, con buscador.</p>'};
+P.riesgo=function(){var l=SOC.filter(function(s){return s.ult>=14});
+ return '<p class="note" style="margin-top:14px">Socios que llevan dos semanas o más sin venir. Es cuando más se dan de baja. La app les escribe sola un WhatsApp como este; tú solo lo revisas.</p><div class="tw"><table class="tbl"><tr><th>Socio</th><th>Sin venir</th><th>Plan</th><th></th></tr>'+l.map(function(s,i){return '<tr><td><b>'+s.n+' '+s.a+'</b></td><td>'+s.ult+' días</td><td>'+s.plan+'</td><td class="act"><button type="button" class="sm p" data-w="'+i+'">Ver mensaje</button></td></tr>'}).join('')+'</table></div><div id="wv"></div>'};
+P.cobros=function(){var imp=SOC.filter(function(s){return s.est==='impago'});
+ return '<div class="tw"><table class="tbl"><tr><th>Concepto</th><th>Socios</th><th>Importe</th></tr><tr><td><b>Cuotas normales · 60 €</b><small>Se cobran solas el día 1</small></td><td>72</td><td>'+eur(4320)+'</td></tr><tr><td><b>Fundadores en meses incluidos</b><small>Ya pagaron por adelantado</small></td><td>148</td><td>0 €</td></tr><tr><td><b>Matrículas nuevas</b></td><td>6</td><td>'+eur(240)+'</td></tr></table></div>'+
+ '<p class="k" style="margin-top:20px">Impagos</p><div class="tw"><table class="tbl">'+imp.map(function(s){return '<tr><td><b>'+s.n+' '+s.a+'</b><small>Tarjeta rechazada el día 1 · reintento automático el día 4</small></td><td>60 €</td><td class="act"><button type="button" class="sm" data-rc>Enviar recordatorio</button></td></tr>'}).join('')+'</table></div><p class="note">Los cobros van por Stripe: tarjeta, Apple Pay y Google Pay. El dinero llega a la cuenta de Gorobel.</p>'};
+P.incid=function(){return '<div class="tw"><table class="tbl"><tr><th>Máquina</th><th>Qué pasa</th><th class="hm">Quién</th><th>Estado</th><th></th></tr>'+INC.map(function(x){return '<tr class="'+(x.nuevo?'new':'')+'"><td><b>'+esc(x.m)+'</b><small>'+x.d+'</small></td><td>'+esc(x.t)+(x.f?' <span class="pill">📷 foto</span>':'')+'</td><td class="hm">'+esc(x.q)+'</td><td>'+(x.e==='abierta'?'<span class="pill r">Abierta</span>':'<span class="pill">Arreglada</span>')+'</td><td class="act">'+(x.e==='abierta'?'<button type="button" class="sm p" data-ar="'+x.id+'">Marcar arreglada</button>':'')+'</td></tr>'}).join('')+'</table></div><p class="note">Al marcarla como arreglada, le llega un aviso a quien la reportó. Prueba a mandar una desde la app del socio.</p>'};
+P.reservas=function(){return '<p class="note" style="margin-top:14px">Lo que entra desde la landing de fundadores, en el mismo sitio que los socios.</p><div class="tw"><table class="tbl"><tr><th>Nombre</th><th>Plan</th><th class="hm">Camiseta</th><th class="hm">Viene de</th><th>Estado</th></tr>'+RES.map(function(r){return '<tr><td><b>'+r.n+'</b><small>'+r.h+'</small></td><td>'+r.p+'</td><td class="hm">'+r.t+'</td><td class="hm">'+r.o+'</td><td>'+(r.e==='pagada'?'<span class="pill">Pagada</span>':'<span class="pill y">Pendiente de pago</span>')+'</td></tr>'}).join('')+'</table></div>'};
+P.mensajes=function(){return '<form class="frm" id="mf" style="max-width:620px"><label for="mt">Para</label><select id="mt"><option>Todos los socios</option><option>Solo fundadores</option><option>Los que llevan +14 días sin venir</option></select><label for="mm">Mensaje</label><textarea id="mm">Kaixo! Este sábado a las 10:00 hacemos entreno de fundadores y luego café. ¿Te apuntas? Responde SÍ y te guardamos sitio 💪</textarea><button type="submit" class="btn p" style="margin-top:12px">Ver cómo llega</button></form><div id="mv"></div>'};
+function pRender(){document.querySelectorAll('#ptabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===pt)});$('pv').innerHTML=P[pt]();kpis();pBadges();
+ var pf=$('pf');if(pf)pf.onclick=function(e){var b=e.target.closest('[data-f]');if(b){filtro=b.dataset.f;pRender()}};
+ document.querySelectorAll('[data-w]').forEach(function(b){b.onclick=function(){var s=SOC.filter(function(x){return x.ult>=14})[+b.dataset.w];$('wv').innerHTML='<div class="wa"><p class="meta">WhatsApp automático para '+s.n+' · se envía mañana a las 18:00</p><div class="bub">Kaixo '+s.n+'! Hace '+s.ult+' días que no te vemos por Gorobel 👀\nTu rutina sigue esperándote en la app. ¿Te viene bien pasarte esta semana? Si algo no te encaja, dímelo y lo ajustamos.</div></div>'}});
+ document.querySelectorAll('[data-ar]').forEach(function(b){b.onclick=function(){var x=INC.filter(function(i){return i.id==+b.dataset.ar})[0];x.e='arreglada';x.nuevo=false;pRender()}});
+ document.querySelectorAll('[data-rc]').forEach(function(b){b.onclick=function(){b.textContent='Enviado ✓';b.disabled=true}});
+ var mf=$('mf');if(mf)mf.onsubmit=function(e){e.preventDefault();$('mv').innerHTML='<div class="wa"><p class="meta">'+esc($('mt').value)+' · WhatsApp + aviso en la app</p><div class="bub">'+esc($('mm').value)+'</div></div>'};}
+$('ptabs').onclick=function(e){var b=e.target.closest('[data-p]');if(b){pt=b.dataset.p;pRender()}};
+
+/* ---------- cambiar de vista ---------- */
+document.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){var p=b.dataset.v==='panel';document.querySelectorAll('[data-v]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('vSocio').hidden=p;$('vPanel').hidden=!p;if(p)pRender();}});
+go('inicio');pBadges();
+})();
+</script>
+</body>
+</html>
