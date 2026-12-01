@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="20261124134542">
+<meta name="app-version" content="20261201112242">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Garaje Trujillo · Taller</title>
 <meta name="robots" content="noindex, nofollow">
@@ -41,72 +41,6 @@ input,select,textarea{font:inherit;color:var(--tx)}
 .plate{display:inline-flex;align-items:stretch;background:#fff;color:#111;border-radius:4px;font-weight:700;font-size:12px;letter-spacing:.8px;overflow:hidden;line-height:1;font-family:ui-monospace,Menlo,Consolas,monospace;vertical-align:middle}
 .plate:before{content:'';width:5px;background:#1d4ed8}
 .plate span{padding:3px 6px}
-/* NAV */
-.nav{position:sticky;top:0;z-index:20;background:rgba(11,12,14,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
-.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo-ic{width:34px;height:34px;border-radius:9px;background:var(--y);display:grid;place-items:center;color:#111;flex:none}
-.logo b{font-family:'Bebas Neue';font-weight:400;font-size:22px;letter-spacing:.8px;line-height:1;display:block}
-.logo small{display:block;font-size:9.5px;color:var(--mu);letter-spacing:1.5px;text-transform:uppercase}
-.nav-links{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--mu)}
-.nav-links a{text-decoration:none}.nav-links a:hover{color:var(--tx)}
-.nav .btn{padding:9px 16px}
-.nav-taller{font-size:13px;color:var(--mu);text-decoration:none;display:flex;gap:6px;align-items:center;border:1px solid var(--ln);border-radius:9px;padding:8px 11px}
-.nav-taller:hover{color:var(--tx)}
-@media(max-width:520px){.logo .lg-l{display:none}.logo b{font-size:20px}}
-@media(max-width:900px){.nav-links{display:none}.nav .wrap{gap:10px}.nav-taller span{display:none}.nav .btn.y{margin-left:auto}.logo small{display:none}}
-/* HERO */
-.hero{padding:26px 0 0}
-.hero-card{position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(120% 120% at 85% 30%,#24211a 0,#121316 45%,#0e0f11 100%);border:1px solid var(--ln);padding:56px;display:grid;grid-template-columns:1.25fr .9fr;gap:30px;align-items:center}
-.hero-card:before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:radial-gradient(ellipse at 70% 50%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 70% 50%,#000 20%,transparent 75%);pointer-events:none}
-.hero-card>*{position:relative}
-.kicker{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--mu);font-weight:600}
-.kicker i{width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 12px var(--y);flex:none}
-.hero h1{font-size:clamp(50px,7.2vw,94px);margin:18px 0 20px}
-.hero h1 em,.s-h h2 em{font-style:normal;color:var(--y)}
-.lead{color:#b4bac2;max-width:540px;font-size:16.5px}
-.hero-cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-.gauge-w{position:relative;justify-self:center;width:min(360px,100%)}
-.gauge-w svg{width:100%;height:auto;display:block}
-.chip-f{position:absolute;background:rgba(20,22,25,.92);border:1px solid var(--ln);border-radius:10px;padding:7px 11px;font-size:12.5px;color:#cfd4da;white-space:nowrap}
-.chip-f b{color:var(--tx)}
-.chip-f.ok{color:var(--g)}
-@media(max-width:860px){.hero-card{grid-template-columns:1fr;padding:34px 22px;border-radius:22px}.gauge-w{width:min(290px,88%)}}
-/* SECTIONS */
-section.s{padding:76px 0 0}
-.s-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px;flex-wrap:wrap}
-.s-h h2{font-size:clamp(40px,5vw,60px)}
-.s-h p{color:var(--mu);max-width:440px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:860px){.grid3{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.grid3{grid-template-columns:1fr}}
-.svc{background:var(--p1);border:1px solid var(--ln);border-radius:var(--rad);padding:22px;transition:.2s}
-.svc:hover{border-color:#40391f;transform:translateY(-2px)}
-.ic-b{width:44px;height:44px;border-radius:12px;background:rgba(245,184,46,.12);color:var(--y);display:grid;place-items:center;margin-bottom:16px}
-.svc h3{font-size:17px;margin-bottom:6px}
-.svc p{color:var(--mu);font-size:14px}
-.camper{margin-top:14px;border-radius:22px;border:1px solid #3a3320;background:linear-gradient(120deg,#1d1a10,#131416 60%);padding:34px;display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:center}
-.camper h3{font-size:44px;margin:12px 0 10px}
-.camper p{color:#b4bac2}
-.camper ul{list-style:none;display:grid;gap:12px}
-.camper li{display:flex;gap:10px;align-items:center;color:#d6dadf}
-.camper li svg{color:var(--y);flex:none}
-@media(max-width:760px){.camper{grid-template-columns:1fr;padding:24px}}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.step{background:var(--p1);border:1px solid var(--ln);border-radius:var(--rad);padding:24px}
-.step .n{font-family:'Bebas Neue';font-size:54px;color:var(--y);line-height:1}
-.step h3{font-size:18px;margin:6px 0}
-.step p{color:var(--mu);font-size:14px}
-@media(max-width:760px){.steps{grid-template-columns:1fr}}
-/* BOOKING */
-.book{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px}
-.book-side{background:var(--p1);border:1px solid var(--ln);border-radius:22px;padding:28px;align-self:start;position:sticky;top:84px}
-.book-side h2{font-size:54px;margin-bottom:12px}
-.book-side h2 em{font-style:normal;color:var(--y)}
-.book-side ul{list-style:none;display:grid;gap:12px;margin-top:20px;color:#cfd4da;font-size:14.5px}
-.book-side li{display:flex;gap:10px}
-.book-side li svg{color:var(--g);flex:none;margin-top:2px}
-.form{background:var(--p1);border:1px solid var(--ln);border-radius:22px;padding:28px}
 .fld{margin-bottom:18px}
 .lbl{display:block;font-size:13px;font-weight:600;color:#c9ced4;margin-bottom:8px}
 .inp,.form input[type=text],.form input[type=tel],.form textarea{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;outline:none;transition:.15s}
@@ -117,59 +51,7 @@ textarea{resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chipb{padding:9px 13px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);font-size:13.5px;color:#cfd4da}
 .chipb.on{background:var(--y);color:#111;border-color:var(--y);font-weight:600}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
-.day{flex:none;width:66px;padding:10px 0;border-radius:12px;border:1px solid var(--ln);background:var(--bg);text-align:center}
-.day small{display:block;font-size:11px;text-transform:uppercase;color:var(--mu);letter-spacing:1px}
-.day b{display:block;font-size:24px;font-family:'Bebas Neue';font-weight:400;letter-spacing:1px;line-height:1.1}
-.day.on{border-color:var(--y);background:rgba(245,184,46,.12)}
-.day.on small{color:var(--y)}
-.day:disabled{opacity:.35;cursor:not-allowed}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
-.slot{padding:10px 0;border-radius:10px;border:1px solid var(--ln);background:var(--bg);font-weight:600;font-size:14px}
-.slot small{display:block;font-weight:500;font-size:11px;color:var(--mu)}
-.slot.on{background:var(--y);color:#111;border-color:var(--y)}
-.slot.on small{color:#3a2c00}
-.slot:disabled{opacity:.35;cursor:not-allowed}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--mu);margin:4px 0 18px}
-.chk input{margin-top:3px;accent-color:var(--y);width:16px;height:16px;flex:none}
 .err{color:#ff8a8a;font-size:14px;margin-top:10px}
-.ok-card{text-align:center;padding:16px 4px}
-.ok-ic{width:64px;height:64px;border-radius:50%;background:rgba(63,191,95,.15);color:var(--g);display:grid;place-items:center;margin:0 auto 14px}
-.ok-card h3{font-family:'Bebas Neue';font-size:44px;font-weight:400}
-.sum{background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:16px;margin:18px 0;text-align:left;display:grid;gap:8px;font-size:14px}
-.sum div{display:flex;justify-content:space-between;gap:12px}
-.sum div>span{color:var(--mu)}
-@media(max-width:860px){.book{grid-template-columns:minmax(0,1fr)}.book-side{position:static}}
-/* ESTADO */
-.estado{background:var(--p1);border:1px solid var(--ln);border-radius:22px;padding:30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
-.estado h2{font-size:clamp(40px,5vw,54px);margin:12px 0 10px}
-.estado h2 em{font-style:normal;color:var(--y)}
-.estado-f{display:flex;gap:10px;margin-top:20px}
-.estado-f input{flex:1;min-width:0;text-transform:uppercase;font-weight:600;letter-spacing:1px}
-.res-box{background:var(--bg);border:1px solid var(--ln);border-radius:16px;padding:22px;min-height:150px}
-.res-box h4{font-size:17px;margin-bottom:4px}
-.tl{margin-top:18px}
-.tl-i{display:flex;gap:14px;position:relative;padding-bottom:22px}
-.tl-i:last-child{padding-bottom:0}
-.tl-i:not(:last-child):after{content:'';position:absolute;left:13px;top:30px;bottom:2px;width:2px;background:var(--ln)}
-.tl-i.done:not(:last-child):after{background:var(--g)}
-.tl-dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--ln);display:grid;place-items:center;flex:none;background:var(--bg)}
-.tl-i.done .tl-dot{background:var(--g);border-color:var(--g);color:#06210f}
-.tl-i.now .tl-dot{border-color:var(--b);box-shadow:0 0 0 5px rgba(59,130,246,.18)}
-.tl-i.now .tl-dot:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--b)}
-.tl-i b{display:block;font-size:15px}
-.tl-i small{color:var(--mu)}
-.ready{margin-top:18px;background:rgba(63,191,95,.12);border:1px solid #1f4a2e;color:#7be59b;border-radius:12px;padding:12px 14px;font-weight:600;font-size:14px}
-@media(max-width:760px){.estado{grid-template-columns:minmax(0,1fr);padding:22px}}
-/* FOOTER */
-.foot{margin-top:84px;border-top:1px solid var(--ln);padding:40px 0 70px;color:var(--mu);font-size:14px}
-.foot .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
-.foot h4{color:var(--tx);font-size:12px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:10px}
-.foot p{margin-bottom:6px}
-.foot a{text-decoration:none}.foot a:hover{color:var(--tx)}
-@media(max-width:760px){.foot .wrap{grid-template-columns:1fr}}
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45);color:#fff}
-body.in-app .wa-float{display:none}
 /* APP */
 .app-loading{display:grid;place-items:center;min-height:100vh;color:var(--mu)}
 .app-h{position:sticky;top:0;z-index:20;background:rgba(11,12,14,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:16px;padding:10px 20px}
@@ -297,12 +179,6 @@ body.in-app .wa-float{display:none}
 #toast.on{opacity:1;transform:translateX(-50%)}
 .demo-note{position:fixed;left:12px;bottom:12px;font-size:11.5px;color:var(--mu);background:var(--p1);border:1px solid var(--ln);border-radius:8px;padding:5px 9px;z-index:10}
 @media(max-width:860px){.demo-note{display:none}}
-/* ASISTENTE */
-.as-btn{position:fixed;right:18px;bottom:18px;z-index:31;display:flex;align-items:center;gap:9px;background:var(--y);color:#111;font-weight:700;font-size:14.5px;border-radius:999px;padding:13px 18px 13px 14px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
-.as-btn i{width:28px;height:28px;border-radius:50%;background:#111;color:var(--y);display:grid;place-items:center;flex:none}
-.wa-float{bottom:84px!important;width:50px!important;height:50px!important}
-body.in-app .as-btn,body.as-open .as-btn{display:none}
-.as{position:fixed;right:18px;bottom:18px;z-index:40;width:380px;max-width:calc(100vw - 24px);height:min(600px,calc(100vh - 36px));background:var(--p1);border:1px solid var(--ln);border-radius:20px;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:up .2s}
 @media(max-width:560px){.as{right:0;left:0;bottom:0;width:100%;max-width:none;height:88vh;border-radius:20px 20px 0 0}}
 .as-h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--ln)}
 .as-h b{display:block;font-size:15px}.as-h small{color:var(--g);font-size:12px}
@@ -313,13 +189,6 @@ body.in-app .as-btn,body.as-open .as-btn{display:none}
 .bub.typ{color:var(--mu)}
 .as-cta{align-self:flex-start;display:flex;gap:8px;flex-wrap:wrap}
 .as-chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
-.as-f{display:flex;gap:8px;padding:12px;border-top:1px solid var(--ln);padding-bottom:calc(12px + env(safe-area-inset-bottom))}
-.as-f input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:11px 13px;outline:none;font-size:15px}
-.as-f input:focus{border-color:var(--y)}
-.as-f button{width:46px;border-radius:12px;background:var(--y);color:#111;display:grid;place-items:center;flex:none}
-.as-f button:disabled{opacity:.5}
-@media print{.as,.as-btn{display:none}}
-
 /* ===== Garaje Trujillo ===== */
 :root{--bg:#0c1520;--p1:#132030;--p2:#1a2a3d;--ln:#26384e;--tx:#eef2f6;--mu:#8fa1b5;--y:#e5483e;--y2:#f0625a}
 body{font-family:Inter,"Noto Sans Arabic",system-ui,sans-serif}
@@ -347,34 +216,47 @@ body{font-family:Inter,"Noto Sans Arabic",system-ui,sans-serif}
 [dir=rtl] .tab .badge{left:auto;right:calc(50% + 4px)}
 [dir=rtl] .row>span:first-child{text-align:right}
 [dir=rtl] .v-h h1,[dir=rtl] .login-box h1{font-family:"Noto Sans Arabic",sans-serif;font-weight:700;letter-spacing:0;font-size:32px}
+.form-m .lbl{display:block}
+.bub.usr2{background:var(--p2);border:1px solid var(--ln);align-self:stretch;max-width:100%}
+.bub.bot{align-self:stretch;max-width:100%;background:transparent}
+.ll-res{font-size:11.5px;font-weight:700;border:1px solid;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.cita.ll-pend{border-color:rgba(255,182,72,.45)}
+.as-box{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.as-box-h{display:flex;gap:12px;align-items:center}
+.as-box-h b{display:block;font-size:15px}.as-box-h small{color:var(--mu);font-size:13px}
+.as-dot{width:12px;height:12px;border-radius:50%;background:#ffb648;flex:none;box-shadow:0 0 0 4px rgba(255,182,72,.18)}
+.as-dot.on{background:var(--g);box-shadow:0 0 0 4px rgba(63,191,95,.2)}
+.as-steps{margin:10px 0 0 18px;display:grid;gap:8px;font-size:14px;color:#cfd8e2}
+.orig{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--p2);border:1px solid var(--ln);color:var(--mu)}
+.orig.tel{color:#5b9bff;border-color:rgba(91,155,255,.4)}
+.hsearch{display:flex;gap:8px;align-items:center;background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:4px 12px;margin-bottom:10px}
+.hsearch input{flex:1;min-width:0;background:none;border:0;outline:none;padding:9px 0;color:var(--tx)}
+[dir=rtl] .as-steps{margin:10px 18px 0 0}
+
 </style>
 </head>
-<body>
-<div id="web"></div>
-<div id="app" hidden></div>
+<body class="in-app">
+<div id="app"></div>
 <div id="modal-root"></div>
 <div id="toast"></div>
 <script>
 /* ====== CONFIGURACIÓN DEL TALLER (cambiar por los datos reales) ====== */
 const CONFIG={
   nombre:'Garaje Trujillo',
-  telefono:'945 28 29 39',            // teléfono del taller
-  whatsapp:'34600000000',            // WhatsApp del taller con prefijo 34
-  direccion:'Dirección del taller',
-  horarioTexto:['Lunes a viernes','9:00 – 13:30 y 15:30 – 19:00'],
-  horas:['09:00','10:00','11:00','12:00','15:30','16:30','17:30'], // huecos de cita
+  telefono:'945 28 29 39',            // teléfono fijo del taller
+  direccion:'Fermín Lasuen Kalea 15, Vitoria-Gasteiz',
+  horas:['09:00','10:00','11:00','12:00','15:00','16:00','17:00','18:00','19:00'],
   diasLaborables:[1,2,3,4,5],        // 1=lunes … 5=viernes
-  capacidadPorHora:2,                // coches que pueden entrar a la misma hora
-  diasVista:12
+  numeroAsistente:'',                // número del asistente de llamadas (cuando esté dado de alta)
+  segundosDesvio:20                  // si nadie coge en estos segundos, contesta el asistente
 };
-const SERVICIOS=['Diagnosis / testigo encendido','No arranca / batería','Alternador / no carga','Motor de arranque','Climatización / aire','Luces / iluminación','Furgoneta / camper','Otro'];
+const SERVICIOS=['Hace ruido al frenar','Se ha encendido un testigo','No arranca o le cuesta','Le toca la revisión','Tiene que pasar la ITV','Hace un ruido raro','Otro'];
 
 /* ====== servidor (Supabase de Galerna Method) ====== */
 const SB_URL='https://hhygriqkhlcmeicjqqbp.supabase.co',SB_KEY='sb_publishable__qWkQiiWPohi6r3Te_GFQg_hm69zIDm';
 const ON_SITE=/(^|\.)galernamethod\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-const TALLER_PATH=/\/taller\/?(index\.html)?$/.test(location.pathname);
-const URL_TALLER=ON_SITE?'taller/':'#taller',URL_WEB=ON_SITE?'../':'#inicio',URL_FORM=ON_SITE?'../#cita':'#reservar';
-let SB=null,SESSION=null,HUECOS={},CHAN=null,STAFF=null;
+const URL_WEB='../',URL_FORM='../#cita';
+let SB=null,SESSION=null,CHAN=null,STAFF=null;
 /* ====== utilidades ====== */
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -431,29 +313,33 @@ const P={
 const LOGO=`<span class="logo-ic" style="font-weight:800;font-size:18px">T</span>`;
 
 /* ====== datos ====== */
-const S={citas:[],trabajos:[],equipo:[],presupuestos:[]};
+const S={citas:[],trabajos:[],equipo:[],presupuestos:[],llamadas:[]};
 let MODE='local',DB=null,READY=false;
-const LSKEY='trj_demo_v1',USERKEY='trj_user';
+const LSKEY='trj_demo_v2',USERKEY='trj_user';
 
 function nextWorkday(n){let d=new Date(),c=0;while(c<n){d=addDays(d,1);if(CONFIG.diasLaborables.includes(d.getDay()))c++}return ymd(d)}
 function seedData(){
- const t=today(),d1=nextWorkday(1),d2=nextWorkday(2),now=new Date().toISOString();
+ const t=today(),d1=nextWorkday(1),d2=nextWorkday(2),now=new Date().toISOString(),h=n=>new Date(Date.now()-n*60000).toISOString();
  return{
-  equipo:[{id:'w_roberto',nombre:'Roberto',rol:'jefe',color:'#f5b82e',orden:0},{id:'w_luis',nombre:'Luis',rol:'tecnico',color:'#3fbf5f',orden:1},{id:'w_pepe',nombre:'Pepe',rol:'tecnico',color:'#3b82f6',orden:2}],
+  equipo:[{id:'w_jefe',nombre:'Jefe',rol:'jefe',color:'#e5483e',orden:0},{id:'w_yassin',nombre:'Yassin',rol:'tecnico',color:'#3fbf5f',orden:1},{id:'w_salah',nombre:'Salah',rol:'tecnico',color:'#3b82f6',orden:2}],
   trabajos:[
-   {id:'t_demo1',titulo:'Cambiar alternador',vehiculo:'Seat León 2015',matricula:'1234 ABC',cliente:'Manolo',telefono:'600555444',asignado:'w_pepe',estado:'en_curso',urgente:true,fecha:t,notas:[{autor:'Roberto',texto:'No carga: 12,1 V con el motor en marcha. Alternador pedido.',ts:now}],creado:now,presupuesto:'380'},
-   {id:'t_demo2',titulo:'Batería',vehiculo:'Renault Clio 2018',matricula:'5678 DFG',cliente:'Ana García',telefono:'611222333',asignado:'w_pepe',estado:'por_hacer',urgente:false,fecha:t,notas:[],creado:now},
-   {id:'t_demo3',titulo:'Testigo de motor encendido',vehiculo:'Ford Transit 2019',matricula:'9012 KLM',cliente:'Iñaki',telefono:'622333444',asignado:'w_luis',estado:'por_hacer',urgente:false,fecha:t,notas:[],creado:now},
-   {id:'t_demo4',titulo:'Instalación solar camper',vehiculo:'VW California 2017',matricula:'3456 HJK',cliente:'Leire',telefono:'633444555',asignado:'',estado:'por_hacer',urgente:false,fecha:d1,notas:[{autor:'Roberto',texto:'Placa 200 W + regulador MPPT + batería de litio 100 Ah.',ts:now}],creado:now},
-   {id:'t_demo5',titulo:'Luces de cruce no encienden',vehiculo:'Peugeot 308 2016',matricula:'7788 GBN',cliente:'Javi',telefono:'644555666',asignado:'w_luis',estado:'hecho',urgente:false,fecha:t,notas:[],creado:now,hechoEn:now}],
+   {id:'t_demo1',titulo:'Cambio de pastillas y discos delanteros',vehiculo:'Seat León 2015',matricula:'1234 ABC',cliente:'Manolo',telefono:'600555444',asignado:'w_yassin',estado:'en_curso',urgente:true,fecha:t,notas:[{autor:'Yassin',texto:'Discos por debajo del mínimo. Pedidos al proveedor.',ts:now}],creado:now,presupuesto:'240'},
+   {id:'t_demo2',titulo:'Revisión y cambio de aceite',vehiculo:'Renault Clio 2018',matricula:'5678 DFG',cliente:'Ana García',telefono:'611222333',asignado:'w_salah',estado:'por_hacer',urgente:false,fecha:t,notas:[],creado:now},
+   {id:'t_demo3',titulo:'Testigo de motor encendido',vehiculo:'Ford Transit 2019',matricula:'9012 KLM',cliente:'Iker',telefono:'622333444',asignado:'',estado:'por_hacer',urgente:false,fecha:d1,notas:[],creado:now},
+   {id:'t_demo4',titulo:'Pre-ITV',vehiculo:'Peugeot 308 2016',matricula:'7788 GBN',cliente:'Javi',telefono:'644555666',asignado:'w_salah',estado:'hecho',urgente:false,fecha:t,notas:[],creado:now,hechoEn:now}],
   citas:[
-   {id:'c_demo1',nombre:'Marta López',telefono:'655666777',vehiculo:'Citroën Berlingo 2020',matricula:'4321 LMN',servicio:'No arranca / batería',descripcion:'Por las mañanas le cuesta arrancar y a veces no arranca.',fecha:d1,hora:'09:00',estado:'pendiente',creada:now},
-   {id:'c_demo2',nombre:'Gorka',telefono:'666777888',vehiculo:'Toyota Auris 2014',matricula:'1122 FFH',servicio:'Climatización / aire',descripcion:'El aire no enfría.',fecha:d2,hora:'16:30',estado:'pendiente',creada:now}]
+   {id:'c_demo1',nombre:'Marta López',telefono:'655666777',vehiculo:'Citroën Berlingo 2020',matricula:'4321 LMN',servicio:'No arranca o le cuesta',descripcion:'Por las mañanas le cuesta arrancar.',fecha:d1,hora:'09:00',estado:'pendiente',creada:now},
+   {id:'c_demo2',nombre:'Gorka',telefono:'666777888',vehiculo:'Toyota Auris 2014',matricula:'',servicio:'Hace ruido al frenar',descripcion:'[Llamada] Chirrido al frenar desde hace una semana. Sin testigos.',fecha:d2,hora:'16:00',estado:'pendiente',creada:now}],
+  presupuestos:[],
+  llamadas:[
+   {id:'l_demo1',numero:'677888999',nombre:'Pili',vehiculo:'Opel Corsa 2012',motivo:'Quiere saber cuánto le costaría cambiar la correa de distribución. Tiene 160.000 km. Pide que le llaméis por la tarde.',resultado:'presupuesto',estado:'nueva',inicio:h(35),duracion:94},
+   {id:'l_demo2',numero:'666777888',nombre:'Gorka',vehiculo:'Toyota Auris 2014',motivo:'Chirrido al frenar. Cita reservada.',resultado:'cita',estado:'nueva',inicio:h(130),duracion:121},
+   {id:'l_demo3',numero:'688123456',nombre:'',vehiculo:'',motivo:'',resultado:'colgo',estado:'nueva',inicio:h(200),duracion:9}]
  };
 }
 function loadLocal(){let d=null;try{d=JSON.parse(localStorage.getItem(LSKEY))}catch(e){}
  if(!d||!Array.isArray(d.equipo)){d=seedData();try{localStorage.setItem(LSKEY,JSON.stringify(d))}catch(e){}}
- S.citas=d.citas||[];S.trabajos=d.trabajos||[];S.equipo=d.equipo||[]}
+ S.citas=d.citas||[];S.trabajos=d.trabajos||[];S.equipo=d.equipo||[];S.presupuestos=d.presupuestos||[];S.llamadas=d.llamadas||[]}
 function saveLocal(){try{localStorage.setItem(LSKEY,JSON.stringify(S))}catch(e){}}
 
 async function writeDoc(col,id,data,merge){
@@ -483,14 +369,8 @@ async function removeDoc(col,id){
  S[col]=S[col].filter(x=>x.id!==id);saveLocal();onData();
 }
 
-async function loadHuecos(){
- if(!SB)return;
- const {data,error}=await SB.rpc('trj_huecos',{desde:today(),hasta:ymd(addDays(new Date(),45))});
- if(error)return;
- HUECOS={};(data||[]).forEach(r=>HUECOS[r.fecha+'|'+r.hora]=r.n);onData();
-}
 async function sbLoadAll(){
- const tabs=['citas','trabajos','equipo','presupuestos'];
+ const tabs=['citas','trabajos','equipo','presupuestos','llamadas'];
  const rs=await Promise.all(tabs.map(t=>SB.from('trj_'+t).select('id,data')));
  rs.forEach((r,i)=>{if(!r.error)S[tabs[i]]=(r.data||[]).map(x=>({...x.data,id:x.id}))});
 }
@@ -500,7 +380,7 @@ async function sbStart(){
  await sbLoadAll();
  if(!CHAN){
   CHAN=SB.channel('trj-taller');
-  ['citas','trabajos','equipo','presupuestos'].forEach(t=>CHAN.on('postgres_changes',{event:'*',schema:'public',table:'trj_'+t},p=>{
+  ['citas','trabajos','equipo','presupuestos','llamadas'].forEach(t=>CHAN.on('postgres_changes',{event:'*',schema:'public',table:'trj_'+t},p=>{
    if(p.eventType==='DELETE'){S[t]=S[t].filter(x=>x.id!==(p.old&&p.old.id))}
    else if(p.new&&p.new.id){const row={...p.new.data,id:p.new.id},i=S[t].findIndex(x=>x.id===row.id);if(i>=0)S[t][i]=row;else S[t].push(row)}
    onData();
@@ -514,9 +394,8 @@ async function sbInit(){
  MODE='sb';
  if(!window.supabase){READY=true;onData();toast('No se pudo cargar. Revisa la conexión.');return}
  SB=window.supabase.createClient(SB_URL,SB_KEY);
- if(!TALLER_PATH){await loadHuecos();READY=true;onData();setInterval(loadHuecos,60000);window.addEventListener('focus',loadHuecos);return}
  const {data}=await SB.auth.getSession();SESSION=data.session;
- SB.auth.onAuthStateChange((ev,s)=>{SESSION=s;if(ev==='SIGNED_OUT'){S.citas=[];S.trabajos=[];S.equipo=[];STAFF=null;onData()}});
+ SB.auth.onAuthStateChange((ev,s)=>{SESSION=s;if(ev==='SIGNED_OUT'){S.citas=[];S.trabajos=[];S.equipo=[];S.presupuestos=[];S.llamadas=[];STAFF=null;onData()}});
  if(SESSION)await sbStart();
  READY=true;onData();
 }
@@ -529,7 +408,7 @@ async function initStore(){
  if(db){
   DB=db;MODE='db';
   const timer=setTimeout(()=>{if(!READY){READY=true;onData();toast('Sin conexión: los datos pueden no estar al día')}},10000);
-  ['citas','trabajos','equipo'].forEach(c=>{
+  ['citas','trabajos','equipo','presupuestos','llamadas'].forEach(c=>{
    db.collection(c).onSnapshot(snap=>{
     S[c]=snap.docs.map(d=>({...d.data(),id:d.id}));
     if(!READY&&!snap.metadata.fromCache){READY=true;clearTimeout(timer)}
@@ -541,213 +420,7 @@ async function initStore(){
   window.addEventListener('storage',e=>{if(e.key===LSKEY){loadLocal();onData()}});
  }
 }
-function onData(){
- if(!$('#app').hidden){renderApp();if(MODAL)renderModal()}
- else{renderDays();renderSlots();if(EST_Q)renderEstado()}
-}
-
-/* ====================== WEB ====================== */
-const BK={serv:'',day:'',slot:''};let EST_Q='';
-function webHTML(){
- const svc=[
-  [P.scan,'Diagnosis electrónica','Leemos las centralitas con equipos actualizados y buscamos el origen del fallo, no solo el código.'],
-  [P.battery,'Baterías','Comprobamos batería, carga y consumos parásitos. Si hay que cambiarla, ponemos la adecuada para tu coche.'],
-  [P.cog,'Alternadores','Revisión, reparación o sustitución cuando el coche no carga o se enciende el testigo de batería.'],
-  [P.key,'Motores de arranque','Si le cuesta arrancar o hace clic y no arranca, lo revisamos y lo dejamos fino.'],
-  [P.snow,'Climatización','Carga de gas, fugas y fallos eléctricos del aire acondicionado y el climatizador.'],
-  [P.bulb,'Iluminación','Faros, pilotos y luces que fallan, cableados y adaptaciones.']];
- const ok=sv(P.check,18);
- return `
-<nav class="nav"><div class="wrap">
- <a class="logo" href="#inicio">${LOGO}<div><b><span class="lg-l">AUTOELECTRICIDAD </span>ROBERTO</b><small>Electricidad y electrónica del automóvil</small></div></a>
- <div class="nav-links"><a href="#servicios">Servicios</a><a href="#como">Cómo trabajamos</a><a href="#estado">¿Cómo va mi coche?</a><a href="#contacto">Contacto</a></div>
- <a class="btn y" href="#reservar">Pedir cita</a>
- <a class="nav-taller" href="${URL_TALLER}" title="Acceso para el equipo del taller">${sv(P.wrench,15)}<span>Taller</span></a>
-</div></nav>
-<header class="hero" id="inicio"><div class="wrap"><div class="hero-card">
- <div>
-  <div class="kicker"><i></i>Especialistas en electricidad y electrónica del automóvil</div>
-  <h1 class="bb">Si tu coche tiene un fallo eléctrico, <em>lo encontramos.</em></h1>
-  <p class="lead">Diagnosis con equipos actualizados, baterías, alternadores, arranques, climatización e iluminación. Coches, furgonetas y campers. Te explicamos qué tiene el coche y cuánto cuesta antes de tocar nada.</p>
-  <div class="hero-cta"><a class="btn y" href="#reservar">Pedir cita ${sv(P.arrow,16)}</a><a class="btn" href="tel:${digits(CONFIG.telefono)}">${sv(P.phone,16)} Llamar al taller</a></div>
- </div>
- <div class="gauge-w">
-  <svg viewBox="0 0 240 240" role="img" aria-label="Voltímetro: 14,2 voltios, carga correcta">
-   <defs><linearGradient id="gg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f0571f"/><stop offset=".55" stop-color="#f08a24"/><stop offset="1" stop-color="#f5b82e"/></linearGradient></defs>
-   <circle cx="120" cy="120" r="112" fill="#0f1012" stroke="#23262b" stroke-width="2"/>
-   <circle cx="120" cy="120" r="88" fill="none" stroke="#24272c" stroke-width="12" stroke-linecap="round" stroke-dasharray="414.7 552.9" transform="rotate(135 120 120)"/>
-   <circle id="g-arc" cx="120" cy="120" r="88" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 552.9" transform="rotate(135 120 120)" style="transition:stroke-dasharray 1.6s cubic-bezier(.2,.8,.2,1)"/>
-   <g id="g-ticks" stroke="#3a3f46" stroke-width="2" stroke-linecap="round"></g>
-   <text id="g-val" x="120" y="130" text-anchor="middle" font-family="Bebas Neue, Impact, sans-serif" font-size="66" fill="#fff">12.6</text>
-   <text x="120" y="153" text-anchor="middle" font-size="9.5" letter-spacing="2" fill="#9aa1a9" font-family="Inter, sans-serif" font-weight="600">VOLTIOS · CARGA OK</text>
-   <path d="M126 164 l-14 19 h9 l-4 15 l15-21 h-9 l4-13z" fill="#f5b82e"/>
-  </svg>
-  <div class="chip-f" style="top:6%;left:-4%">Batería <b>12.6 V</b></div>
-  <div class="chip-f ok" style="bottom:8%;right:-4%">Sin códigos de avería ✓</div>
- </div>
-</div></div></header>
-
-<section class="s" id="servicios"><div class="wrap">
- <div class="s-h"><h2 class="bb">Lo que <em>arreglamos</em></h2><p>Todo lo que lleva corriente en tu vehículo. Si no sabes qué le pasa, empezamos por la diagnosis.</p></div>
- <div class="grid3">${svc.map(s=>`<div class="svc"><div class="ic-b">${sv(s[0],22)}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('')}</div>
- <div class="camper">
-  <div><div class="kicker"><i></i>Furgonetas y campers</div><h3 class="bb">Tu furgo, con <em style="font-style:normal;color:var(--y)">energía de verdad</em></h3><p>Montamos y reparamos la instalación eléctrica de furgonetas de trabajo y campers, para que tengas luz, nevera y enchufes sin quedarte tirado.</p><div style="margin-top:20px"><a class="btn y" href="#reservar" data-serv-pre="Furgoneta / camper">Pedir presupuesto</a></div></div>
-  <ul>${['Placas solares y reguladores','Baterías auxiliares y de litio','Cargadores e inversores 230 V','Iluminación, tomas USB y nevera','Revisión de instalaciones que fallan'].map(x=>`<li>${sv(P.check,18)}${x}</li>`).join('')}</ul>
- </div>
-</div></section>
-
-<section class="s" id="como"><div class="wrap">
- <div class="s-h"><h2 class="bb">Cómo <em>trabajamos</em></h2><p>Sin sorpresas en la factura.</p></div>
- <div class="steps">
-  <div class="step"><div class="n">01</div><h3>Diagnosis</h3><p>Revisamos el vehículo con equipos actualizados hasta dar con el origen del fallo.</p></div>
-  <div class="step"><div class="n">02</div><h3>Te lo explicamos</h3><p>Te contamos qué tiene y cuánto cuesta antes de tocar nada. Tú decides.</p></div>
-  <div class="step"><div class="n">03</div><h3>Reparamos y te avisamos</h3><p>Lo arreglamos y te escribimos cuando esté listo. Puedes seguir el estado desde esta web.</p></div>
- </div>
-</div></section>
-
-<section class="s" id="reservar"><div class="wrap"><div class="book">
- <div class="book-side">
-  <div class="kicker"><i></i>Cita online</div>
-  <h2 class="bb" style="margin-top:12px">Pide cita en <em>1 minuto</em></h2>
-  <p class="hint" style="font-size:15px">Elige día y hora entre los huecos libres del taller. Sin llamadas ni esperas.</p>
-  <ul><li>${ok}Solo ves horas disponibles de verdad</li><li>${ok}Presupuesto antes de reparar</li><li>${ok}Sigue tu reparación con la matrícula</li></ul>
- </div>
- <div class="form">
-  <form id="bk" novalidate>
-   <div class="fld"><span class="lbl">¿Qué le pasa al vehículo?</span><div class="chips" id="bk-serv">${SERVICIOS.map(s=>`<button type="button" class="chipb" data-serv="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>
-   <div class="grid2"><div class="fld"><label class="lbl" for="bk-veh">Marca y modelo</label><input id="bk-veh" type="text" name="vehiculo" placeholder="Ej. Seat León 2015" autocomplete="off"></div><div class="fld"><label class="lbl" for="bk-mat">Matrícula</label><input id="bk-mat" type="text" name="matricula" placeholder="1234 ABC" autocomplete="off" style="text-transform:uppercase"></div></div>
-   <div class="fld"><label class="lbl" for="bk-desc">Cuéntanos el problema <span class="hint">(opcional)</span></label><textarea id="bk-desc" name="descripcion" rows="3" placeholder="Ej. le cuesta arrancar por las mañanas y se enciende el testigo de batería"></textarea></div>
-   <div class="fld"><span class="lbl">Elige día</span><div class="days" id="bk-days"></div></div>
-   <div class="fld"><span class="lbl">Elige hora</span><div class="slots" id="bk-slots"></div></div>
-   <div class="grid2"><div class="fld"><label class="lbl" for="bk-nom">Tu nombre</label><input id="bk-nom" type="text" name="nombre" autocomplete="name"></div><div class="fld"><label class="lbl" for="bk-tel">Teléfono</label><input id="bk-tel" type="tel" name="telefono" autocomplete="tel" placeholder="6XX XXX XXX"></div></div>
-   <label class="chk"><input type="checkbox" name="rgpd" value="1"> Acepto que el taller use mis datos solo para gestionar esta cita y avisarme del estado del vehículo.</label>
-   <button type="submit" class="btn y big">Confirmar cita</button>
-   <p class="err" id="bk-err" role="alert"></p>
-  </form>
-  <div id="bk-ok" hidden></div>
- </div>
-</div></div></section>
-
-<section class="s" id="estado"><div class="wrap"><div class="estado">
- <div>
-  <div class="kicker"><i></i>Seguimiento</div>
-  <h2 class="bb">¿Cómo va <em>mi coche?</em></h2>
-  <p class="hint" style="font-size:15px">Escribe la matrícula y mira en qué punto está la reparación, sin tener que llamar.</p>
-  <form class="estado-f" id="f-estado"><input class="inp" name="q" placeholder="1234 ABC" autocomplete="off" aria-label="Matrícula"><button class="btn y">${sv(P.search,16)} Ver</button></form>
- </div>
- <div class="res-box" id="estado-res"><p class="hint">Aquí verás el estado: recibido en el taller, en reparación o listo para recoger.</p><p class="hint" style="margin-top:8px">Prueba con <button type="button" class="lk" data-try="1234 ABC">1234 ABC</button>.</p></div>
-</div></div></section>
-
-<footer class="foot" id="contacto"><div class="wrap">
- <div><a class="logo" href="#inicio">${LOGO}<div><b>AUTOELECTRICIDAD ROBERTO</b></div></a><p style="margin-top:14px;max-width:320px">Electricidad y electrónica del automóvil. Coches, furgonetas y campers.</p></div>
- <div><h4>Contacto</h4><p>${sv(P.phone,14)} <a href="tel:${digits(CONFIG.telefono)}">${esc(CONFIG.telefono)}</a></p><p>${sv(P.msg,14)} <a href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></p><p>${sv(P.pin,14)} ${esc(CONFIG.direccion)}</p></div>
- <div><h4>Horario</h4>${CONFIG.horarioTexto.map(h=>`<p>${esc(h)}</p>`).join('')}<p style="margin-top:14px"><a href="${URL_TALLER}">Acceso taller →</a></p></div>
-</div></footer>
-<button class="as-btn" id="as-open" type="button"><i>${sv(P.bolt,16)}</i>¿Qué le pasa a tu coche?</button>
-<a class="wa-float" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${sv(P.msg,26)}</a>`;
-}
-
-function slotCount(day,h){if(MODE==='sb')return HUECOS[day+'|'+h]||0;return S.citas.filter(c=>c.fecha===day&&c.hora===h&&c.estado!=='rechazada').length}
-function slotPast(day,h){if(day!==today())return false;const[H,M]=h.split(':').map(Number);const n=new Date();return H*60+M<=n.getHours()*60+n.getMinutes()+60}
-function freeSlots(day){return CONFIG.horas.filter(h=>!slotPast(day,h)&&slotCount(day,h)<CONFIG.capacidadPorHora).length}
-function bookDays(){const out=[];let d=new Date();for(let i=0;out.length<CONFIG.diasVista&&i<40;i++){if(CONFIG.diasLaborables.includes(d.getDay()))out.push(ymd(d));d=addDays(d,1)}return out}
-function renderDays(){
- const el=$('#bk-days');if(!el)return;
- const days=bookDays();
- if(!BK.day||!days.includes(BK.day)||!freeSlots(BK.day))BK.day=days.find(d=>freeSlots(d))||'';
- el.innerHTML=days.map(d=>{const dt=parseYmd(d),full=!freeSlots(d);return `<button type="button" class="day ${BK.day===d?'on':''}" data-day="${d}" ${full?'disabled':''}><small>${d===today()?'hoy':DIAS[dt.getDay()]}</small><b>${dt.getDate()}</b><small>${full?'lleno':MESES[dt.getMonth()]}</small></button>`}).join('');
-}
-function renderSlots(){
- const el=$('#bk-slots');if(!el)return;
- if(!BK.day){el.innerHTML='<p class="hint">No quedan huecos libres estos días. Llámanos.</p>';return}
- if(BK.slot&&(slotPast(BK.day,BK.slot)||slotCount(BK.day,BK.slot)>=CONFIG.capacidadPorHora))BK.slot='';
- el.innerHTML=CONFIG.horas.map(h=>{const n=slotCount(BK.day,h),past=slotPast(BK.day,h),full=n>=CONFIG.capacidadPorHora,dis=past||full;
-  return `<button type="button" class="slot ${BK.slot===h?'on':''}" data-slot="${h}" ${dis?'disabled':''}>${h}<small>${past?'—':full?'Completo':'Libre'}</small></button>`}).join('');
-}
-function renderServ(){document.querySelectorAll('#bk-serv .chipb').forEach(b=>b.classList.toggle('on',b.dataset.serv===BK.serv))}
-
-async function submitBooking(f){
- const err=$('#bk-err');err.textContent='';
- const fd=new FormData(f),v=k=>String(fd.get(k)||'').trim();
- const fail=m=>{err.textContent=m};
- if(!BK.serv)return fail('Elige qué le pasa al vehículo.');
- if(!v('vehiculo')||normPlate(v('matricula')).length<4)return fail('Indica el vehículo y la matrícula.');
- if(!BK.day||!BK.slot)return fail('Elige día y hora.');
- if(!v('nombre')||digits(v('telefono')).length<9)return fail('Pon tu nombre y un teléfono válido.');
- if(!fd.get('rgpd'))return fail('Acepta el uso de tus datos para gestionar la cita.');
- if(slotCount(BK.day,BK.slot)>=CONFIG.capacidadPorHora){BK.slot='';renderSlots();return fail('Esa hora se acaba de llenar. Elige otra.')}
- const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Enviando…';
- const c={nombre:v('nombre'),telefono:v('telefono'),vehiculo:v('vehiculo'),matricula:v('matricula').toUpperCase(),servicio:BK.serv,descripcion:v('descripcion'),fecha:BK.day,hora:BK.slot,estado:'pendiente',creada:new Date().toISOString()};
- try{
-  if(MODE==='sb'){const {error}=await SB.rpc('trj_reservar',{c});if(error){const full=/completo/.test(error.message);if(full){BK.slot='';await loadHuecos()}throw new Error(full?'Esa hora se acaba de llenar. Elige otra.':'')}loadHuecos()}
-  else await writeDoc('citas',uid('c'),c);
- }catch(e){btn.disabled=false;btn.textContent='Confirmar cita';return fail(e&&e.message?e.message:`No se pudo enviar la reserva. Llámanos al ${CONFIG.telefono}.`)}
- f.hidden=true;
- const ok=$('#bk-ok');ok.hidden=false;
- ok.innerHTML=`<div class="ok-card"><div class="ok-ic">${sv(P.check,30)}</div><h3>¡Cita reservada!</h3><p class="hint">Te esperamos. Si necesitas cambiarla, llámanos al ${esc(CONFIG.telefono)}.</p>
-  <div class="sum"><div><span>Día</span><b>${fechaLarga(c.fecha)}</b></div><div><span>Hora</span><b>${c.hora}</b></div><div><span>Vehículo</span><b>${esc(c.vehiculo)} ${plate(c.matricula)}</b></div><div><span>Motivo</span><b>${esc(c.servicio)}</b></div></div>
-  <p class="hint">Cuando el coche esté en el taller podrás ver cómo va en <a class="lk" href="#estado">¿Cómo va mi coche?</a> con tu matrícula.</p>
-  <button type="button" class="btn" style="margin-top:18px" id="bk-new">Pedir otra cita</button></div>`;
- ok.scrollIntoView({behavior:'smooth',block:'center'});
-}
-
-let EST_SEQ=0;
-async function renderEstado(){
- const el=$('#estado-res');if(!el||!EST_Q)return;
- const p=normPlate(EST_Q),seq=++EST_SEQ;
- if(p.length<4){el.innerHTML='<p class="hint">Escribe la matrícula completa.</p>';return}
- let t=null,c=null;
- if(MODE==='sb'){
-  el.innerHTML='<p class="hint">Buscando…</p>';
-  const {data,error}=await SB.rpc('trj_estado',{mat:EST_Q});if(seq!==EST_SEQ)return;
-  if(error){el.innerHTML='<p class="hint">No se pudo consultar ahora. Inténtalo en un momento.</p>';return}
-  if(data&&data.tipo==='trabajo')t=data;else if(data&&data.tipo==='cita')c=data;
- }else{
-  t=S.trabajos.filter(x=>normPlate(x.matricula)===p).sort((a,b)=>(b.creado||'').localeCompare(a.creado||''))[0];
-  c=S.citas.filter(x=>normPlate(x.matricula)===p&&x.estado==='pendiente').sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora))[0];
- }
- if(t){
-  const idx={por_hacer:0,en_curso:1,hecho:2}[t.estado]??0;
-  const steps=[['Recibido en el taller','Lo tenemos en cola para revisarlo.'],['En reparación','Un técnico está trabajando en tu vehículo.'],['Listo para recoger','Ya puedes pasar a por él.']];
-  el.innerHTML=`<h4>${esc(t.vehiculo||'Tu vehículo')} ${plate(t.matricula)}</h4><p class="hint">${esc(t.titulo)}</p>
-  <div class="tl">${steps.map((s,i)=>{const cls=i<idx||idx===2?'done':i===idx?'now':'';return `<div class="tl-i ${cls}"><div class="tl-dot">${cls==='done'?sv(P.check,14):''}</div><div><b>${s[0]}</b><small>${i===idx?s[1]:i<idx?'Hecho':'Pendiente'}</small></div></div>`}).join('')}</div>
-  ${idx===2?`<div class="ready">✓ Tu vehículo está listo. Horario: ${esc(CONFIG.horarioTexto.join(', '))}.</div>`:''}`;
- }else if(c){
-  el.innerHTML=`<h4>${esc(c.vehiculo)} ${plate(c.matricula)}</h4><p class="hint" style="margin-top:6px">Tenemos tu cita para el <b style="color:var(--tx)">${fechaLarga(c.fecha)}</b> a las <b style="color:var(--tx)">${esc(c.hora)}</b>. Cuando dejes el vehículo verás aquí cómo avanza la reparación.</p>`;
- }else{
-  el.innerHTML=`<h4>No encontramos esa matrícula</h4><p class="hint" style="margin-top:6px">Revisa que esté bien escrita o llámanos al ${esc(CONFIG.telefono)}.</p>`;
- }
-}
-
-function initGauge(){
- const g=$('#g-ticks');if(!g)return;
- let h='';for(let i=0;i<=8;i++){const a=(135+i*33.75)*Math.PI/180,r1=70,r2=i%2?74:78;h+=`<line x1="${120+r1*Math.cos(a)}" y1="${120+r1*Math.sin(a)}" x2="${120+r2*Math.cos(a)}" y2="${120+r2*Math.sin(a)}"/>`}
- g.innerHTML=h;
- setTimeout(()=>{$('#g-arc').setAttribute('stroke-dasharray',(414.7*0.8).toFixed(1)+' 552.9');
-  const v=$('#g-val'),t0=performance.now();
-  (function step(t){const k=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-k,3);v.textContent=(12.6+1.6*e).toFixed(1);if(k<1)requestAnimationFrame(step)})(t0);
- },350);
-}
-
-function bindWeb(){
- const w=$('#web');w.innerHTML=webHTML();
- w.addEventListener('click',e=>{
-  const s=e.target.closest('[data-serv]');if(s){BK.serv=s.dataset.serv;renderServ();return}
-  const pre=e.target.closest('[data-serv-pre]');if(pre){BK.serv=pre.dataset.servPre;renderServ();return}
-  const d=e.target.closest('[data-day]');if(d&&!d.disabled){BK.day=d.dataset.day;BK.slot='';renderDays();renderSlots();return}
-  const sl=e.target.closest('[data-slot]');if(sl&&!sl.disabled){BK.slot=sl.dataset.slot;renderSlots();return}
-  const tr=e.target.closest('[data-try]');if(tr){$('#f-estado [name=q]').value=tr.dataset.try;EST_Q=tr.dataset.try;renderEstado();return}
-  if(e.target.closest('#bk-new')){const f=$('#bk');f.reset();BK.serv='';BK.slot='';renderServ();renderDays();renderSlots();f.hidden=false;$('#bk-ok').hidden=true;const b=f.querySelector('button[type=submit]');b.disabled=false;b.textContent='Confirmar cita';}
- });
- w.addEventListener('submit',e=>{
-  e.preventDefault();
-  if(e.target.id==='bk')submitBooking(e.target);
-  if(e.target.id==='f-estado'){EST_Q=e.target.q.value;renderEstado()}
- });
- renderDays();renderSlots();initGauge();
-}
-
-
+function onData(){renderApp();if(MODAL)renderModal()}
 /* ====================== IDIOMAS (ES / FR / AR) ====================== */
 const I18N={"Mis trabajos": ["Mes travaux", "خدمتي"], "Libres": ["Libres", "بلا صاحب"], "Taller": ["Atelier", "الگاراج"], "Citas web": ["RDV web", "المواعيد"], "Equipo": ["Équipe", "الفريق"], "Por hacer": ["À faire", "باقي"], "En curso": ["En cours", "خدامين فيها"], "Hecho": ["Terminé", "سالات"], "Hecho!": ["Terminé", "ساليت"], "Hechos hoy": ["Terminés aujourd'hui", "سالاو اليوم"], "Empezar": ["Commencer", "بدا"], "Me lo quedo": ["Je le prends", "غادي ندّيها"], "URGENTE": ["URGENT", "مستعجلة"], "Hola, ": ["Bonjour, ", "السلام، "], "Nuevo trabajo": ["Nouveau travail", "خدمة جديدة"], "Nuevo": ["Nouveau", "جديد"], "No tienes nada en marcha ahora mismo.": ["Rien en cours pour l'instant.", "ما عندك حتى خدمة دابا."], "No tienes trabajos pendientes.": ["Aucun travail en attente.", "ما عندك حتى خدمة باقية."], "Mira en": ["Regarde dans", "شوف ف"], "Trabajos libres": ["Travaux libres", "خدمات بلا صاحب"], "Sin asignar. Quédate uno y pasa a tu lista.": ["Non attribués. Prends-en un et il passe dans ta liste.", "ما معطيين لحتى واحد. خود وحدة وتدوز للخدمة ديالك."], "No hay trabajos libres. Todo está repartido 👌": ["Aucun travail libre. Tout est réparti 👌", "ما كاين حتى خدمة بلا صاحب. كلشي مقسوم 👌"], "Sin asignar": ["Non attribué", "بلا صاحب"], "abierto": ["ouvert", "مفتوحة"], "abiertos": ["ouverts", "مفتوحين"], "hecho": ["terminé", "سالات"], "hechos": ["terminés", "سالاو"], " hoy": [" aujourd'hui", " اليوم"], "Sin trabajos abiertos": ["Aucun travail ouvert", "ما كاين حتى خدمة مفتوحة"], "Lo que reservan los clientes desde la web. Conviértelas en trabajo con un toque.": ["Les rendez-vous pris sur le site. Transforme-les en travail en un clic.", "المواعيد اللي خداو الكليان من الويب. ردّها خدمة بكليكة وحدة."], "Ver formulario": ["Voir le formulaire", "شوف الفورمولير"], "Pendientes": ["En attente", "كيتسناو"], "Crear trabajo": ["Créer le travail", "دير خدمة"], "Llamar": ["Appeler", "عيّط"], "No hay citas nuevas.": ["Pas de nouveaux rendez-vous.", "ما كاين حتى موعد جديد."], "Últimas gestionadas": ["Derniers traités", "آخر اللي تقاداو"], "Trabajo creado": ["Travail créé", "تدارت الخدمة"], "Rechazada": ["Refusé", "ترفض"], "Quién lleva qué y cómo va el día.": ["Qui fait quoi et comment se passe la journée.", "شكون خدام على شنو وكيف داير النهار."], "JEFE": ["CHEF", "المعلم"], "(tú)": ["(toi)", "(نتا)"], "por hacer": ["à faire", "باقي"], "en curso": ["en cours", "خدامين فيها"], "hechos hoy": ["terminés aujourd'hui", "سالاو اليوم"], "en 7 días": ["en 7 jours", "ف 7 أيام"], "¿Seguro? Pulsa otra vez": ["Sûr ? Appuie encore", "متأكد؟ ورك مرة أخرى"], "Quitar": ["Retirer", "حيّد"], "Nombre del nuevo técnico": ["Nom du nouveau mécanicien", "سمية الميكانيسيان الجديد"], "Añadir": ["Ajouter", "زيد"], "Al quitar a alguien, sus trabajos abiertos pasan a “Libres”.": ["Si tu retires quelqu’un, ses travaux ouverts passent dans « Libres ».", "إلا حيّدتي شي واحد، الخدمة ديالو كترجع ل«بلا صاحب»."], "¿Quién eres?": ["Qui es-tu ?", "شكون نتا؟"], "Elige tu nombre para ver tus trabajos.": ["Choisis ton nom pour voir tes travaux.", "ختار سميتك باش تشوف الخدمة ديالك."], "Jefe de taller": ["Chef d'atelier", "معلم الگاراج"], "Técnico": ["Mécanicien", "ميكانيسيان"], "Tu nombre": ["Ton nom", "سميتك"], "Aún no hay nadie en el equipo. El primero será el jefe de taller.": ["Personne dans l'équipe pour l'instant. Le premier sera le chef d'atelier.", "مازال ما كاين حتى واحد ف الفريق. اللول غادي يكون هو المعلم."], "← Volver a la web": ["← Retour au site", "← رجع للويب"], "Acceso taller": ["Accès atelier", "الدخول للگاراج"], "Entra con la cuenta del taller. Solo hace falta una vez en cada móvil.": ["Connecte-toi avec le compte de l'atelier. Une seule fois par téléphone.", "دخل بالكونط ديال الگاراج. مرة وحدة ف كل تيليفون."], "Correo": ["E-mail", "الإيميل"], "Contraseña": ["Mot de passe", "كلمة السر"], "Entrar": ["Entrer", "دخل"], "Entrando…": ["Connexion…", "كيدخل…"], "Correo o contraseña incorrectos.": ["E-mail ou mot de passe incorrect.", "الإيميل ولا كلمة السر غالطين."], "Esta cuenta no tiene acceso al taller.": ["Ce compte n'a pas accès à l'atelier.", "هاد الكونط ما عندوش الحق يدخل للگاراج."], "Cargando el taller…": ["Chargement de l'atelier…", "كيتحمّل الگاراج…"], "Ver web": ["Voir le site", "شوف الويب"], "Este trabajo ya no existe": ["Ce travail n'existe plus", "هاد الخدمة ما بقاتش"], "Avisar al cliente: ya está listo": ["Prévenir le client : c’est prêt", "علّم الكليان: الطوموبيل واجدة"], "Asignado": ["Attribué à", "عند"], "Vehículo": ["Véhicule", "الطوموبيل"], "Cliente": ["Client", "الكليان"], "Teléfono": ["Téléphone", "التيليفون"], "Fecha": ["Date", "النهار"], "Cita web": ["RDV web", "موعد ويب"], "Presupuesto": ["Devis", "الديفي"], "Terminado": ["Terminé le", "سالات"], "Notas del trabajo": ["Notes du travail", "الملاحظات"], "Sin notas. Apunta lo que vayas viendo: mediciones, piezas pedidas…": ["Pas de notes. Note ce que tu vois : mesures, pièces commandées…", "ما كاين حتى ملاحظة. كتب شنو لقيتي: القياسات، البياسات اللي طلبتي…"], "Añadir nota…": ["Ajouter une note…", "زيد ملاحظة…"], "Pulsa otra vez para borrar": ["Appuie encore pour supprimer", "ورك مرة أخرى باش تمسح"], "Eliminar trabajo": ["Supprimer le travail", "مسح الخدمة"], "Cerrar": ["Fermer", "سد"], "¿Qué hay que hacer?": ["Que faut-il faire ?", "شنو خاص يتدار؟"], "Ej. Cambiar pastillas de freno": ["Ex. Changer les plaquettes", "مثلا: بدّل البلاكيط ديال الفران"], "Matrícula": ["Immatriculation", "الماتريكولا"], "Asignar a": ["Attribuer à", "عطيها ل"], "Día": ["Jour", "النهار"], "Nota inicial": ["Note", "ملاحظة"], "Opcional": ["Facultatif", "إلا بغيتي"], "Marcar como urgente": ["Marquer comme urgent", "مستعجلة"], "Cita de ": ["RDV de ", "موعد ديال "], "Esta cita ya no existe": ["Ce rendez-vous n'existe plus", "هاد الموعد ما بقاش"], "Trabajo": ["Travail", "الخدمة"], "Rechazar cita": ["Refuser le RDV", "رفض الموعد"], "Cambiar de usuario": ["Changer d'utilisateur", "بدّل المستعمل"], "Cambiar de técnico": ["Changer de mécanicien", "بدّل الميكانيسيان"], "Salir de la cuenta del taller": ["Se déconnecter de l'atelier", "خرج من الكونط ديال الگاراج"], "Idioma": ["Langue", "اللغة"], "Trabajo en curso": ["Travail en cours", "بديتي الخدمة"], "✓ Trabajo marcado como hecho": ["✓ Travail terminé", "✓ الخدمة سالات"], "Añadido a tus trabajos": ["Ajouté à tes travaux", "تزادت للخدمة ديالك"], "Trabajo eliminado": ["Travail supprimé", "تمسحات الخدمة"], "Cita rechazada": ["RDV refusé", "ترفض الموعد"], "Técnico quitado del equipo": ["Mécanicien retiré", "تحيّد من الفريق"], "Guardado": ["Enregistré", "تسجّل"], "Trabajo creado a partir de la cita": ["Travail créé depuis le RDV", "تدارت الخدمة من الموعد"], " añadido al equipo": [" ajouté à l’équipe", " تزاد للفريق"], "No se pudo guardar. Revisa la conexión.": ["Impossible d'enregistrer. Vérifie la connexion.", "ما تسجلش. شوف الكونيكسيون."], "No se pudo borrar": ["Impossible de supprimer", "ما تمسحش"], "Hoy": ["Aujourd'hui", "اليوم"], "Mañana": ["Demain", "غدا"], "Ayer": ["Hier", "البارح"], "Hace ruido al frenar": ["Bruit au freinage", "صوت ف الفران"], "Se ha encendido un testigo": ["Un voyant s’est allumé", "شعل شي ضو ف التابلو"], "No arranca o le cuesta": ["Ne démarre pas", "ما بغاتش تناض"], "Le toca la revisión": ["Révision à faire", "جا وقت الريفيزيون"], "Tiene que pasar la ITV": ["Contrôle technique (ITV)", "خاصها تدوز الفيزيت (ITV)"], "Hace un ruido raro": ["Bruit bizarre", "كتصوّن شي صوت غريب"], "Otro": ["Autre", "حاجة أخرى"], "Taller mecánico": ["Atelier mécanique", "گاراج ميكانيك"], "Presupuestos": ["Devis", "الديفيات"], "Llamado": ["Appelé", "تعيّط ليه"], "Pasado a trabajo": ["Passé en travail", "ولّى خدمة"], "Descartado": ["Écarté", "ملغي"], "Ver conversación con el asistente": ["Voir la conversation avec l'assistant", "شوف الهضرة مع المساعد"], "Asistente": ["Assistant", "المساعد"], "Ya le he llamado": ["Déjà appelé", "عيّطت ليه"], "Pasar a trabajo": ["Passer en travail", "رجّعها خدمة"], "Descartar": ["Écarter", "لغي"], "Reabrir": ["Rouvrir", "عاود حلّها"], "Clientes que han pedido presupuesto en la web. Llámales cuanto antes.": ["Clients qui ont demandé un devis sur le site. Appelle-les vite.", "كليان طلبو ديفي من الويب. عيّط ليهم بالزربة."], "Nuevos": ["Nouveaux", "جداد"], "No hay presupuestos nuevos.": ["Pas de nouveaux devis.", "ما كاين حتى ديفي جديد."], "Llamados, pendientes de decidir": ["Appelés, en attente de réponse", "تعيّط ليهم، كيتسناو"], "Últimos cerrados": ["Derniers clôturés", "آخر اللي تسدّو"], "Presupuesto web": ["Devis web", "ديفي من الويب"]};
 let LANG=(()=>{try{return localStorage.getItem('trj_lang')||'es'}catch(e){return 'es'}})();
@@ -756,14 +429,14 @@ const DIAS_I={es:['dom','lun','mar','mié','jue','vie','sáb'],fr:['dim','lun','
 const DIASL_I={es:['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],fr:['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],ar:DIAS_I.ar};
 const MES_I={es:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],fr:['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'],ar:['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر']};
 const MESL_I={es:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],fr:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],ar:MES_I.ar};
-function applyLang(){const h=document.documentElement,inApp=!document.getElementById('app').hidden;h.lang=inApp?LANG:'es';h.dir=inApp&&LANG==='ar'?'rtl':'ltr'}
+function applyLang(){const h=document.documentElement;h.lang=LANG;h.dir=LANG==='ar'?'rtl':'ltr'}
 function setLang(l){LANG=l;try{localStorage.setItem('trj_lang',l)}catch(e){}applyLang();renderApp();if(MODAL)renderModal()}
 const langSel=()=>`<label class="lang"><span class="sr">${T('Idioma')}</span><select data-lang aria-label="Idioma / Langue / اللغة"><option value="es" ${LANG==='es'?'selected':''}>ES</option><option value="fr" ${LANG==='fr'?'selected':''}>FR</option><option value="ar" ${LANG==='ar'?'selected':''}>عربي</option></select></label>`;
 document.addEventListener('change',e=>{if(e.target.matches('[data-lang]'))setLang(e.target.value)});
 
 /* ====================== APP TALLER ====================== */
-const TABS=[{id:'mis',label:'Mis trabajos',ic:P.list},{id:'libres',label:'Libres',ic:P.wrench},{id:'taller',label:'Taller',ic:P.grid},{id:'citas',label:'Citas web',ic:P.cal},{id:'presu',label:'Presupuestos',ic:P.msg},{id:'equipo',label:'Equipo',ic:P.team}];
-let TAB=lsGet('trj_tab')||'mis';if(!TABS.some(t=>t.id===TAB))TAB='mis';
+const TABS=[{id:'mis',label:'Mis trabajos',ic:P.list},{id:'libres',label:'Libres',ic:P.wrench},{id:'taller',label:'Taller',ic:P.grid},{id:'citas',label:'Citas',ic:P.cal},{id:'llamadas',label:'Llamadas',ic:P.phone},{id:'presu',label:'Presupuestos',ic:P.msg}];
+let TAB=lsGet('trj_tab')||'mis';if(!TABS.some(t=>t.id===TAB)&&TAB!=='equipo')TAB='mis';
 let ME_ID=lsGet(USERKEY),MODAL=null,DEL_ARM=null,RM_ARM=null;
 const EST={por_hacer:'Por hacer',en_curso:'En curso',hecho:'Hecho'};
 const currentUser=()=>S.equipo.find(w=>w.id===ME_ID)||null;
@@ -805,25 +478,26 @@ function viewLibres(){
 function viewTaller(){
  const cols=[{id:'',nombre:T('Sin asignar'),color:'#6b7280'},...sortedEquipo()];
  const open=S.trabajos.filter(isOpen).length,hh=S.trabajos.filter(t=>t.estado==='hecho'&&isToday(t.hechoEn)).length;
- return `<div class="v-h"><div><h1>${T('Taller')}</h1><p>${pl(open,'abierto','abiertos')} · ${pl(hh,'hecho','hechos')}${T(' hoy')}</p></div><button class="btn y sm" data-act="new">${sv(P.plus,14)} ${T('Nuevo')}</button></div>
+ return `<div class="v-h"><div><h1>${T('Taller')}</h1><p>${pl(open,'abierto','abiertos')} · ${pl(hh,'hecho','hechos')}${T(' hoy')}</p></div><div style="display:flex;gap:8px"><button class="btn sm" data-tab="equipo">${sv(P.team,14)} ${T('Equipo')}</button><button class="btn y sm" data-act="new">${sv(P.plus,14)} ${T('Nuevo')}</button></div></div>
+ <div class="hsearch">${sv(P.search,16)}<input id="hist-q" type="search" value="${esc(HIST_Q)}" placeholder="${T('Busca por matrícula, cliente o teléfono')}" aria-label="${T('Historial de coches')}" autocomplete="off"></div><div id="hist-r" style="margin-bottom:14px">${histResults()}</div>
  <div class="board">${cols.map(c=>{const js=S.trabajos.filter(t=>asig(t)===c.id),ab=sortJobs(js.filter(isOpen)),h=js.filter(t=>t.estado==='hecho'&&isToday(t.hechoEn)).length;
   return `<div class="col"><div class="col-h"><i class="dot" style="--c:${c.color}"></i>${esc(c.nombre)}<small>${pl(ab.length,'abierto','abiertos')} · ${pl(h,'hecho','hechos')}</small></div>${ab.length?`<div class="list">${ab.map(t=>jobCard(t,'board')).join('')}</div>`:`<div class="empty" style="padding:14px">${T('Sin trabajos abiertos')}</div>`}</div>`}).join('')}</div>`;
 }
 function viewCitas(){
  const pend=S.citas.filter(c=>c.estado==='pendiente').sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora));
  const hist=S.citas.filter(c=>c.estado!=='pendiente').sort((a,b)=>(b.creada||'').localeCompare(a.creada||'')).slice(0,10);
- return `<div class="v-h"><div><h1>${T('Citas web')}</h1><p>${T('Lo que reservan los clientes desde la web. Conviértelas en trabajo con un toque.')}</p></div><a class="btn sm" href="${URL_FORM}">${T('Ver formulario')}</a></div>
+ return `<div class="v-h"><div><h1>${T('Citas')}</h1><p>${T('Las que reservan los clientes en la web o por teléfono con el asistente.')}</p></div><a class="btn sm" href="${URL_FORM}">${T('Ver formulario')}</a></div>
  <div class="sec-t">${T('Pendientes')} <i>${pend.length}</i></div>
- ${pend.length?`<div class="list cols">${pend.map(c=>{const tel=digits(c.telefono);return `<div class="cita">
-  <div class="cita-when"><div class="when"><small>${fmtFecha(c.fecha)}</small><b>${esc(c.hora)}</b></div><div><b>${esc(T(c.servicio))}</b><div class="job-meta" style="margin-top:4px"><span>${sv(P.car,14)} ${esc(c.vehiculo)}</span>${c.matricula?plate(c.matricula):''}</div></div></div>
-  ${c.descripcion?`<p>“${esc(c.descripcion)}”</p>`:''}
+ ${pend.length?`<div class="list cols">${pend.map(c=>{const tel=digits(c.telefono),ph=isPhone(c.descripcion),ds=cleanDesc(c.descripcion);return `<div class="cita">
+  <div class="cita-when"><div class="when"><small>${fmtFecha(c.fecha)}</small><b>${esc(c.hora)}</b></div><div><b>${esc(T(c.servicio))}</b> <span class="orig ${ph?'tel':''}">${ph?T('Por teléfono'):T('Web')}</span><div class="job-meta" style="margin-top:4px"><span>${sv(P.car,14)} ${esc(c.vehiculo)}</span>${c.matricula?plate(c.matricula):''}</div></div></div>
+  ${ds?`<p dir="auto">“${esc(ds)}”</p>`:''}
   <div class="job-meta"><span>${sv(P.user,14)} ${esc(c.nombre)}</span>${tel?`<span>${sv(P.phone,14)} ${esc(c.telefono)}</span>`:''}</div>
   <div class="job-acts"><button class="btn y sm" data-act="cita" data-id="${c.id}">${T('Crear trabajo')}</button>${tel?`<a class="btn sm" href="tel:${tel}">${T('Llamar')}</a>`:''}</div></div>`}).join('')}</div>`:`<div class="empty">${T('No hay citas nuevas.')}</div>`}
  ${hist.length?`<div class="sec-t">${T('Últimas gestionadas')}</div><div class="hist-w">${hist.map(c=>`<div class="hist"><b>${esc(c.nombre)}</b> ${c.matricula?plate(c.matricula):''}<span>${fmtFecha(c.fecha)} ${esc(c.hora)} · ${c.estado==='convertida'?`<b style="color:var(--g)">${T('Trabajo creado')}</b>`:`<b style="color:#ff8a8a">${T('Rechazada')}</b>`}</span></div>`).join('')}</div>`:''}`;
 }
 function viewEquipo(){
  const me=currentUser(),jefe=me.rol==='jefe',week=Date.now()-7*864e5;
- return `<div class="v-h"><div><h1>${T('Equipo')}</h1><p>${T('Quién lleva qué y cómo va el día.')}</p></div></div>
+ return `<div class="v-h"><div><h1>${T('Equipo')}</h1><p>${T('Quién lleva qué y cómo va el día.')}</p></div><button class="btn sm" data-tab="taller">${T('← Volver')}</button></div>
  <div class="list">${sortedEquipo().map(w=>{const js=S.trabajos.filter(t=>t.asignado===w.id);
   const ab=js.filter(t=>t.estado==='por_hacer').length,cu=js.filter(t=>t.estado==='en_curso').length,hh=js.filter(t=>t.estado==='hecho'&&isToday(t.hechoEn)).length,hs=js.filter(t=>t.estado==='hecho'&&t.hechoEn&&new Date(t.hechoEn).getTime()>week).length;
   return `<div class="worker"><span class="av" style="--c:${w.color}">${initial(w)}</span><div><div class="w-n">${esc(w.nombre)}${w.rol==='jefe'?`<small>${T('JEFE')}</small>`:''}${w.id===me.id?` <span class="hint">${T('(tú)')}</span>`:''}</div>
@@ -836,7 +510,7 @@ function presuCard(p){
  const ec={nuevo:['Nuevo','var(--y)'],llamado:['Llamado','#5b9bff'],convertido:['Pasado a trabajo','var(--g)'],descartado:['Descartado','var(--mu)']}[p.estado]||['',''];
  return `<div class="cita"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><b style="font-size:16px">${esc(p.nombre)}</b><div class="job-meta" style="margin-top:4px">${p.vehiculo?`<span>${sv(P.car,14)} ${esc(p.vehiculo)}</span>`:''}${p.matricula?plate(p.matricula):''}${p.km?`<span>${esc(p.km)} km</span>`:''}</div></div><span style="font-size:12px;font-weight:700;color:${ec[1]};white-space:nowrap">${T(ec[0])}</span></div>
  ${p.servicio&&p.servicio!=='Otro'?`<div class="job-meta" style="margin-top:0"><span class="st-pill por_hacer">${esc(T(p.servicio))}</span></div>`:''}
- <p dir="auto" style="color:var(--tx);font-size:14.5px;line-height:1.5">${esc(p.resumen)}</p>
+ ${isPhone(p.resumen)?`<div><span class="orig tel">${T('Por teléfono')}</span></div>`:''}<p dir="auto" style="color:var(--tx);font-size:14.5px;line-height:1.5">${esc(cleanDesc(p.resumen))}</p>
  ${(p.conversacion||[]).length?`<details><summary style="cursor:pointer;color:var(--mu);font-size:13px">${T('Ver conversación con el asistente')}</summary><div style="display:grid;gap:6px;margin-top:8px">${p.conversacion.map(m=>`<div style="font-size:13px;padding:7px 10px;border-radius:10px;background:${m.role==='user'?'var(--p2)':'transparent'};border:1px solid var(--ln)"><b style="color:var(--mu);font-size:11.5px">${m.role==='user'?T('Cliente'):T('Asistente')}</b><br><span dir="auto">${esc(m.content)}</span></div>`).join('')}</div></details>`:''}
  <div class="job-meta" style="margin-top:0"><span>${sv(P.phone,14)} ${esc(p.telefono)}</span><span>${sv(P.cal,14)} ${p.creada?fmtFecha(ymd(new Date(p.creada)))+' '+hm(p.creada):''}</span></div>
  <div class="job-acts" style="flex-wrap:wrap">${tel?`<a class="btn y sm" href="tel:${tel}" data-presu-call="${p.id}">${sv(P.phone,14)} ${T('Llamar')}</a><a class="btn sm" href="https://wa.me/${waNum(tel)}?text=${encodeURIComponent(wa)}" target="_blank" rel="noopener">WhatsApp</a>`:''}
@@ -851,7 +525,8 @@ function viewPresu(){
  ${ll.length?`<div class="sec-t">${T('Llamados, pendientes de decidir')} <i>${ll.length}</i></div><div class="list cols">${ll.map(presuCard).join('')}</div>`:''}
  ${ce.length?`<div class="sec-t">${T('Últimos cerrados')}</div><div class="list cols">${ce.map(presuCard).join('')}</div>`:''}`;
 }
-const VIEWS={mis:viewMis,libres:viewLibres,taller:viewTaller,citas:viewCitas,presu:viewPresu,equipo:viewEquipo};
+const isPhone=s=>/^\[Llamada\]/.test(String(s||''));const cleanDesc=s=>String(s||'').replace(/^\[Llamada\]\s*/,'');
+const VIEWS={mis:viewMis,libres:viewLibres,taller:viewTaller,citas:viewCitas,llamadas:()=>viewLlamadas(),presu:viewPresu,equipo:viewEquipo};
 
 function loginHTML(){
  return `<div class="login"><div class="login-lang">${langSel()}</div><div class="login-box"><span class="logo-ic" style="width:58px;height:58px;border-radius:15px;margin:0 auto">T</span>
@@ -875,9 +550,9 @@ function renderApp(){
  if(MODE==='sb'&&STAFF===false){root.innerHTML=sbLoginHTML(T('Esta cuenta no tiene acceso al taller.'));SB.auth.signOut();return}
  const me=currentUser();
  if(!me){root.innerHTML=loginHTML();return}
- const pend=S.citas.filter(c=>c.estado==='pendiente').length;
+ const BADGES={citas:S.citas.filter(c=>c.estado==='pendiente').length,llamadas:S.llamadas.filter(llNeeds).length,presu:S.presupuestos.filter(x=>x.estado==='nuevo').length};
  root.innerHTML=`<header class="app-h"><div class="app-brand">${LOGO}<div><b>GARAJE TRUJILLO</b><small>${T('Taller mecánico')}</small></div></div>
- <nav class="tabs">${TABS.map(t=>`<button class="tab ${TAB===t.id?'on':''}" data-tab="${t.id}">${sv(t.ic,18)}<span>${T(t.label)}</span>${({citas:pend,presu:S.presupuestos.filter(x=>x.estado==='nuevo').length})[t.id]?`<i class="badge">${({citas:pend,presu:S.presupuestos.filter(x=>x.estado==='nuevo').length})[t.id]}</i>`:''}</button>`).join('')}</nav>
+ <nav class="tabs">${TABS.map(t=>`<button class="tab ${TAB===t.id?'on':''}" data-tab="${t.id}">${sv(t.ic,18)}<span>${T(t.label)}</span>${BADGES[t.id]?`<i class="badge">${BADGES[t.id]}</i>`:''}</button>`).join('')}</nav>
  <div class="app-h-r">${langSel()}<a class="lnk hide-m" href="${URL_WEB}">${T('Ver web')}</a><button class="me" style="--c:${me.color}" data-act="cuenta" aria-label="Cuenta">${initial(me)}</button></div></header>
  <main class="app-main">${VIEWS[TAB]()}</main>
  ${MODE==='local'?'<div class="demo-note">Modo demo · los datos se guardan en este navegador</div>':''}`;
@@ -898,7 +573,7 @@ function modalJob(t){
   <div class="row"><span>${T('Vehículo')}</span><div class="r-v">${esc(t.vehiculo||'—')} ${t.matricula?plate(t.matricula):''}</div></div>
   <div class="row"><span>${T('Cliente')}</span><div class="r-v">${esc(t.cliente||'—')}</div></div>
   <div class="row"><span>${T('Teléfono')}</span><div class="r-v">${tel?`${esc(t.telefono)} <a class="mini" href="tel:${tel}">${T('Llamar')}</a><a class="mini wa" href="https://wa.me/${waNum(tel)}" target="_blank" rel="noopener">WhatsApp</a>`:'—'}</div></div>
-  <div class="row"><span>${T('Fecha')}</span><div class="r-v">${fmtFecha(t.fecha)}${t.hora?' · '+esc(t.hora):''}${t.origen==='web'?` <span class="mini">${T('Cita web')}</span>`:''}</div></div>
+  <div class="row"><span>${T('Fecha')}</span><div class="r-v">${fmtFecha(t.fecha)}${t.hora?' · '+esc(t.hora):''}${t.origen==='web'?` <span class="mini">${T('Cita web')}</span>`:t.origen==='telefono'||t.origen==='llamada'?` <span class="mini">${T('Llamada')}</span>`:''}</div></div>
   <div class="row"><span>${T('Presupuesto')}</span><div class="r-v"><input type="text" inputmode="decimal" placeholder="€" value="${esc(t.presupuesto||'')}" data-field="presupuesto" data-id="${t.id}"></div></div>
   ${t.estado==='hecho'&&t.hechoEn?`<div class="row"><span>${T('Terminado')}</span><div class="r-v">${fmtFecha(ymd(new Date(t.hechoEn)))} · ${hm(t.hechoEn)}${w?' · '+esc(w.nombre):''}</div></div>`:''}
  </div>
@@ -980,6 +655,10 @@ async function act(k,ds){
   case 'presu-trabajo':{const p=S.presupuestos.find(x=>x.id===ds.id);if(!p)return;
    await writeDoc('trabajos',uid('t'),{titulo:p.servicio&&p.servicio!=='Otro'?p.servicio:T('Presupuesto web'),vehiculo:p.vehiculo||'',matricula:p.matricula||'',cliente:p.nombre,telefono:p.telefono,asignado:'',estado:'por_hacer',urgente:false,fecha:today(),origen:'presupuesto',notas:[{autor:p.nombre+' (presupuesto web)',texto:p.resumen+(p.km?'\n'+p.km+' km':''),ts:p.creada||now}],creado:now});
    await patch('presupuestos',p.id,{estado:'convertido'});toast(T('Trabajo creado'));break}
+  case 'll-est':await patch('llamadas',ds.id,{estado:ds.v});toast(T('Guardado'));break;
+  case 'll-trabajo':{const l=S.llamadas.find(x=>x.id===ds.id);if(!l)return;const id=uid('t');
+   await writeDoc('trabajos',id,{titulo:l.resultado==='presupuesto'?T('Presupuesto'):T('Llamada del asistente'),vehiculo:l.vehiculo||'',matricula:l.matricula||'',cliente:l.nombre||'',telefono:l.numero||'',asignado:'',estado:'por_hacer',urgente:false,fecha:today(),origen:'llamada',notas:l.motivo?[{autor:(l.nombre||l.numero||'')+' (llamada)',texto:l.motivo,ts:l.inicio||now}]:[],creado:now});
+   await patch('llamadas',l.id,{trabajoId:id,estado:l.estado==='nueva'?'devuelta':l.estado});toast(T('Trabajo creado'));break}
   case 'cuenta':openModal({kind:'cuenta'});break;
   case 'logout':ME_ID=null;lsSet(USERKEY,null);closeModal();renderApp();break;
   case 'sb-out':ME_ID=null;lsSet(USERKEY,null);closeModal();await SB.auth.signOut();renderApp();break;
@@ -1027,8 +706,8 @@ document.addEventListener('submit',async e=>{
   }
   if(f.id==='f-cita'){
    const c=S.citas.find(x=>x.id===f.dataset.id);if(!c)return closeModal();
-   const notas=c.descripcion?[{autor:c.nombre+' (cliente, web)',texto:c.descripcion,ts:c.creada||now}]:[];
-   await writeDoc('trabajos',uid('t'),{titulo:v('titulo')||c.servicio,vehiculo:c.vehiculo,matricula:c.matricula,cliente:c.nombre,telefono:c.telefono,asignado:v('asignado'),estado:'por_hacer',urgente:!!fd.get('urgente'),fecha:c.fecha,hora:c.hora,origen:'web',citaId:c.id,notas,creado:now});
+   const notas=c.descripcion?[{autor:c.nombre+(isPhone(c.descripcion)?' (cliente, por teléfono)':' (cliente, web)'),texto:cleanDesc(c.descripcion),ts:c.creada||now}]:[];
+   await writeDoc('trabajos',uid('t'),{titulo:v('titulo')||c.servicio,vehiculo:c.vehiculo,matricula:c.matricula,cliente:c.nombre,telefono:c.telefono,asignado:v('asignado'),estado:'por_hacer',urgente:!!fd.get('urgente'),fecha:c.fecha,hora:c.hora,origen:isPhone(c.descripcion)?'telefono':'web',citaId:c.id,notas,creado:now});
    await patch('citas',c.id,{estado:'convertida'});
    closeModal();toast(T('Trabajo creado a partir de la cita'));
   }
@@ -1044,64 +723,109 @@ document.addEventListener('submit',async e=>{
  }catch(err){if(btn)btn.disabled=false}
 });
 
-
-/* ====================== ASISTENTE ====================== */
-const AS={open:false,msgs:[],busy:false};
-const AS_CHIPS=['Mi coche no arranca','Se enciende un testigo','¿Instaláis placas en campers?','El aire no enfría','¿Cuánto cuesta?'];
-function asReglas(t){
- const n=t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(),h=ks=>ks.some(k=>n.includes(k));
- if(h(['humo','quemado','chispa']))return{reply:`Si hay humo, chispas u olor a quemado, para el vehículo, quita el contacto y no lo uses hasta revisarlo. Llámanos al ${CONFIG.telefono}.`,servicio:'Diagnosis / testigo encendido'};
- if(h(['precio','cuesta','cuanto','presupuesto']))return{reply:'Depende de lo que tenga: primero lo diagnosticamos y te damos el presupuesto antes de tocar nada.',servicio:null};
- if(h(['no arranca','bateria']))return{reply:'Suele ser la batería, un consumo que la descarga o el motor de arranque. Tráelo y lo comprobamos.',servicio:'No arranca / batería'};
- if(h(['alternador','no carga']))return{reply:'Si se enciende el testigo de batería o no carga, lo normal es revisar el alternador y la correa.',servicio:'Alternador / no carga'};
- if(h(['aire','clima','enfria']))return{reply:'Revisamos el aire acondicionado: carga de gas, fugas y fallos eléctricos.',servicio:'Climatización / aire'};
- if(h(['luz','luces','faro','piloto']))return{reply:'Arreglamos faros, pilotos y cableados de iluminación.',servicio:'Luces / iluminación'};
- if(h(['camper','furgo','placa','solar','litio']))return{reply:'Montamos la instalación eléctrica de furgonetas y campers: placas solares, baterías auxiliares y de litio, inversores y más.',servicio:'Furgoneta / camper'};
- if(h(['testigo','centralita','fallo','averia']))return{reply:'Hacemos diagnosis electrónica con equipos actualizados para encontrar el origen del fallo.',servicio:'Diagnosis / testigo encendido'};
- return{reply:'Somos especialistas en electricidad del automóvil: diagnosis, baterías, alternadores, arranques, climatización, luces y campers. Cuéntame qué le pasa.',servicio:null};
-}
-function asRender(){
- let el=$('#as');
- if(!AS.open){if(el)el.remove();document.body.classList.remove('as-open');return}
- document.body.classList.add('as-open');
- if(!el){el=document.createElement('div');el.id='as';el.className='as';el.setAttribute('role','dialog');el.setAttribute('aria-label','Asistente del taller');document.body.appendChild(el);
-  el.innerHTML=`<div class="as-h"><span class="logo-ic">${sv(P.bolt,18)}</span><div style="flex:1"><b>Asistente de Roberto</b><small>● Responde al momento</small></div><button class="x" id="as-x" aria-label="Cerrar">${sv(P.x,16)}</button></div><div class="as-m" id="as-m"></div><div class="as-chips" id="as-chips"></div><form class="as-f" id="as-f"><input id="as-in" placeholder="Cuéntame qué le pasa…" autocomplete="off" maxlength="500"><button id="as-send" aria-label="Enviar">${sv(P.arrow,18)}</button></form>`;}
- const m=$('#as-m');
- m.innerHTML=`<div class="bub bot">¡Hola! Soy el asistente de ${esc(CONFIG.nombre)}. Cuéntame qué le pasa a tu coche, furgo o camper y te digo si te podemos ayudar.</div>`+
-  AS.msgs.map(x=>x.role==='user'?`<div class="bub usr">${esc(x.content)}</div>`:`<div class="bub bot">${esc(x.content)}</div>${x.servicio?`<div class="as-cta"><button class="btn y sm" data-as-cita="${esc(x.servicio)}">${sv(P.cal,15)} Pedir cita: ${esc(x.servicio)}</button></div>`:''}`).join('')+
-  (AS.busy?'<div class="bub bot typ">Escribiendo…</div>':'');
- m.scrollTop=m.scrollHeight;
- $('#as-chips').innerHTML=AS.msgs.length?'':AS_CHIPS.map(c=>`<button class="chipb" data-as-chip="${esc(c)}">${esc(c)}</button>`).join('');
- $('#as-send').disabled=AS.busy;
-}
-async function asSend(t){
- t=String(t||'').trim();if(!t||AS.busy)return;
- AS.msgs.push({role:'user',content:t});AS.busy=true;asRender();
- let r=null;
- if(ON_SITE){try{const res=await fetch(SB_URL+'/functions/v1/aer-asistente',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({messages:AS.msgs.slice(-8).map(x=>({role:x.role,content:x.content}))}),signal:AbortSignal.timeout?AbortSignal.timeout(30000):undefined});if(res.ok)r=await res.json()}catch(e){}}
- if(!r||!r.reply)r=asReglas(t);
- AS.msgs.push({role:'assistant',content:r.reply,servicio:r.servicio||null});AS.busy=false;asRender();
- const i=$('#as-in');if(i&&window.matchMedia('(min-width:561px)').matches)i.focus();
-}
-document.addEventListener('click',e=>{
- if(e.target.closest('#as-open')){AS.open=true;asRender();setTimeout(()=>{if(window.matchMedia('(min-width:561px)').matches)$('#as-in')?.focus()},50);return}
- if(e.target.closest('#as-x')){AS.open=false;asRender();return}
- const ch=e.target.closest('[data-as-chip]');if(ch){asSend(ch.dataset.asChip);return}
- const ci=e.target.closest('[data-as-cita]');if(ci){BK.serv=ci.dataset.asCita;renderServ();AS.open=false;asRender();document.getElementById('reservar').scrollIntoView({behavior:'smooth'});toast('Elige día y hora para tu cita');return}
+/* ====================== LLAMADAS (asistente de teléfono) ====================== */
+Object.assign(I18N,{
+ "Citas":["RDV","المواعيد"],
+ "Llamadas":["Appels","التيليفونات"],
+ "Las que reservan los clientes en la web o por teléfono con el asistente.":["Les RDV pris sur le site ou par téléphone avec l'assistant.","المواعيد اللي خداو الكليان ف الويب ولا ف التيليفون مع المساعد."],
+ "Por teléfono":["Par téléphone","ف التيليفون"],
+ "Web":["Site","الويب"],
+ "Llamadas que ha cogido el asistente cuando nadie podía contestar.":["Appels pris par l'assistant quand personne ne pouvait répondre.","التيليفونات اللي هز المساعد ملي ما كان حتى واحد يقدر يجاوب."],
+ "Asistente de llamadas":["Assistant téléphonique","مساعد التيليفون"],
+ "Activo":["Actif","خدام"],
+ "Pendiente de activar":["À activer","مازال ما تشعلش"],
+ "Coge el teléfono si nadie contesta en":["Répond si personne ne décroche en","كيهز التيليفون إلا ما جاوب حتى واحد ف"],
+ "segundos":["secondes","ثانية"],
+ "Cómo se activa":["Comment l'activer","كيفاش يتشعل"],
+ "Por devolver":["À rappeler","خاص نعيطو ليهم"],
+ "Hoy":["Aujourd'hui","اليوم"],
+ "Citas cogidas (7 días)":["RDV pris (7 jours)","مواعيد (7 أيام)"],
+ "No hay llamadas pendientes de devolver 👌":["Aucun appel à rappeler 👌","ما كاين حتى واحد خاصو تعيط ليه 👌"],
+ "Últimas llamadas":["Derniers appels","آخر التيليفونات"],
+ "Aún no ha entrado ninguna llamada.":["Aucun appel pour l'instant.","مازال ما دخل حتى تيليفون."],
+ "Cita reservada":["RDV réservé","الموعد تحجز"],
+ "Quiere presupuesto":["Veut un devis","بغا ديفي"],
+ "Devolver llamada":["Rappeler","عيّط ليه"],
+ "Solo información":["Information","غير سولات"],
+ "Colgó sin dejar datos":["A raccroché sans données","سد بلا ما يخلي معلومات"],
+ "Número oculto":["Numéro masqué","نمرة مخبية"],
+ "Ya le he devuelto la llamada":["Je l'ai rappelé","عيّطت ليه"],
+ "Devuelta":["Rappelé","تعيّط ليه"],
+ "Volver a pendientes":["Remettre à rappeler","رجعها للي باقين"],
+ "Ver conversación":["Voir la conversation","شوف الهضرة"],
+ "Llamada del asistente":["Appel de l'assistant","تيليفون من المساعد"],
+ "Llamada":["Appel","تيليفون"],
+ "Historial de coches":["Historique des voitures","تاريخ الطوموبيلات"],
+ "Busca por matrícula, cliente o teléfono":["Cherche par immatriculation, client ou téléphone","قلب بالماتريكولا، الكليان ولا التيليفون"],
+ "Sin resultados":["Aucun résultat","ما كاين والو"],
+ "trabajos":["travaux","خدمات"],
+ "trabajo":["travail","خدمة"],
+ "Último":["Dernier","اللخر"],
+ "← Volver":["← Retour","← رجع"]
 });
-document.addEventListener('submit',e=>{if(e.target.id==='as-f'){e.preventDefault();const i=$('#as-in');const v=i.value;i.value='';asSend(v)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&AS.open){AS.open=false;asRender()}});
 
-/* ---- rutas ---- */
-function route(){
- const h=location.hash.slice(1);if(ON_SITE&&!TALLER_PATH&&h==='taller'){location.replace('taller/');return}const inApp=TALLER_PATH||h==='taller';
- const was=!$('#app').hidden;
- $('#web').hidden=inApp;$('#app').hidden=!inApp;document.body.classList.toggle('in-app',inApp);
- if(inApp){AS.open=false;asRender();applyLang();renderApp();if(!was)window.scrollTo(0,0)}
- else{closeModal();if(was){renderDays();renderSlots();const el=h&&document.getElementById(h);setTimeout(()=>el?el.scrollIntoView():window.scrollTo(0,0),20)}}
+const LL_RES={
+ cita:['Cita reservada','var(--g)'],
+ presupuesto:['Quiere presupuesto','#5b9bff'],
+ devolver:['Devolver llamada','#ffb648'],
+ info:['Solo información','var(--mu)'],
+ colgo:['Colgó sin dejar datos','#ff8a8a']
+};
+const llNeeds=l=>l.estado==='nueva'&&l.resultado!=='cita'&&l.resultado!=='info';
+const durTxt=s=>{s=Math.round(+s||0);if(!s)return '';const m=Math.floor(s/60),r=s%60;return '<bdi>'+(m?`${m} min${r?' '+r+' s':''}`:`${r} s`)+'</bdi>'};
+function llamadaCard(l){
+ const tel=digits(l.numero),r=LL_RES[l.resultado]||LL_RES.devolver;
+ const nom=l.nombre||(tel?l.numero:T('Número oculto'));
+ const wa=`Hola${l.nombre?' '+l.nombre.split(' ')[0]:''}, te escribimos de ${CONFIG.nombre}. Hemos visto que nos has llamado${l.motivo?' por tu coche':''}. ¿En qué te podemos ayudar?`;
+ const conv=Array.isArray(l.conversacion)?l.conversacion:[];
+ return `<div class="cita ll ${llNeeds(l)?'ll-pend':''}">
+ <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div style="min-width:0"><b style="font-size:16px" dir="auto">${esc(nom)}</b>
+ <div class="job-meta" style="margin-top:4px"><span>${sv(P.clock,14)} ${l.inicio?fmtFecha(ymd(new Date(l.inicio)))+' '+hm(l.inicio):''}${l.duracion?' · '+durTxt(l.duracion):''}</span>${l.nombre&&tel?`<span>${sv(P.phone,14)} ${esc(l.numero)}</span>`:''}</div></div>
+ <span class="ll-res" style="color:${r[1]};border-color:${r[1]}">${T(r[0])}</span></div>
+ ${l.vehiculo||l.matricula?`<div class="job-meta" style="margin-top:0">${l.vehiculo?`<span>${sv(P.car,14)} ${esc(l.vehiculo)}</span>`:''}${l.matricula?plate(l.matricula):''}</div>`:''}
+ ${l.motivo?`<p dir="auto" style="color:var(--tx);font-size:14.5px;line-height:1.5">${esc(l.motivo)}</p>`:''}
+ ${conv.length?`<details><summary style="cursor:pointer;color:var(--mu);font-size:13px">${T('Ver conversación')}</summary><div style="display:grid;gap:6px;margin-top:8px">${conv.map(m=>`<div class="bub ${m.role==='user'?'usr2':'bot'}"><b style="color:var(--mu);font-size:11.5px">${m.role==='user'?T('Cliente'):T('Asistente')}</b><br><span dir="auto">${esc(m.content)}</span></div>`).join('')}</div></details>`:''}
+ <div class="job-acts" style="flex-wrap:wrap">${tel?`<a class="btn ${llNeeds(l)?'y':''} sm" href="tel:${tel}">${sv(P.phone,14)} ${T('Llamar')}</a><a class="btn sm" href="https://wa.me/${waNum(tel)}?text=${encodeURIComponent(wa)}" target="_blank" rel="noopener">WhatsApp</a>`:''}
+ ${l.estado==='nueva'&&l.resultado!=='cita'?`<button class="btn sm" data-act="ll-est" data-id="${l.id}" data-v="devuelta">${sv(P.check,14)} ${T('Ya le he devuelto la llamada')}</button>`:''}
+ ${l.estado==='devuelta'?`<span class="hint" style="align-self:center">✓ ${T('Devuelta')}</span><button class="btn sm" data-act="ll-est" data-id="${l.id}" data-v="nueva">${T('Volver a pendientes')}</button>`:''}
+ ${l.resultado!=='cita'&&!l.trabajoId?`<button class="btn g sm" data-act="ll-trabajo" data-id="${l.id}">${T('Crear trabajo')}</button>`:''}</div></div>`;
 }
-window.addEventListener('hashchange',route);
-bindWeb();route();initStore();
+function asistBox(){
+ const on=!!CONFIG.numeroAsistente,me=currentUser(),jefe=me&&me.rol==='jefe';
+ return `<div class="as-box"><div class="as-box-h"><span class="as-dot ${on?'on':''}"></span><div style="flex:1;min-width:0"><b>${T('Asistente de llamadas')}</b><small>${on?T('Activo'):T('Pendiente de activar')} · ${T('Coge el teléfono si nadie contesta en')} ${CONFIG.segundosDesvio} ${T('segundos')}</small></div></div>
+ ${jefe?`<details style="margin-top:10px"><summary style="cursor:pointer;color:var(--mu);font-size:13px">${T('Cómo se activa')}</summary><ol class="as-steps">
+ <li>El asistente tiene su propio número${on?`: <b>${esc(CONFIG.numeroAsistente)}</b>`:' (lo da de alta Galerna Method)'}.</li>
+ <li>En la línea del taller (${esc(CONFIG.telefono)}) se activa el <b>desvío si no contesta</b> hacia ese número, a los ${CONFIG.segundosDesvio} segundos. Se pide a la compañía de teléfono o, en un móvil, con el código <b>**61*NÚMERO**${CONFIG.segundosDesvio}#</b>.</li>
+ <li>Si coges tú antes, la llamada es normal. Si no, la coge el asistente: da cita, toma nota del presupuesto o apunta para devolver la llamada, y aparece aquí al momento.</li></ol></details>`:''}</div>`;
+}
+function viewLlamadas(){
+ const all=S.llamadas.slice().sort((a,b)=>(b.inicio||'').localeCompare(a.inicio||''));
+ const pend=all.filter(llNeeds),rest=all.filter(l=>!llNeeds(l)).slice(0,20),week=Date.now()-7*864e5;
+ const hoy=all.filter(l=>isToday(l.inicio)).length,citas=all.filter(l=>l.resultado==='cita'&&l.inicio&&new Date(l.inicio).getTime()>week).length;
+ return `<div class="v-h"><div><h1>${T('Llamadas')}</h1><p>${T('Llamadas que ha cogido el asistente cuando nadie podía contestar.')}</p></div></div>
+ ${asistBox()}
+ <div class="stats"><div class="stat"><b style="color:#ffb648">${pend.length}</b><span>${T('Por devolver')}</span></div><div class="stat"><b style="color:#5b9bff">${hoy}</b><span>${T('Hoy')}</span></div><div class="stat"><b style="color:var(--g)">${citas}</b><span>${T('Citas cogidas (7 días)')}</span></div></div>
+ <div class="sec-t">${T('Por devolver')} <i>${pend.length}</i></div>${pend.length?`<div class="list cols">${pend.map(llamadaCard).join('')}</div>`:`<div class="empty">${T('No hay llamadas pendientes de devolver 👌')}</div>`}
+ <div class="sec-t">${T('Últimas llamadas')}</div>${rest.length?`<div class="list cols">${rest.map(llamadaCard).join('')}</div>`:`<div class="empty">${T('Aún no ha entrado ninguna llamada.')}</div>`}`;
+}
+
+/* ---- historial de coches (búsqueda en Taller) ---- */
+let HIST_Q='';
+function histResults(){
+ const q=HIST_Q.trim();if(q.length<2)return '';
+ const nq=normPlate(q),dq=digits(q),lq=q.toLowerCase();
+ const hits=S.trabajos.filter(t=>(nq.length>=3&&normPlate(t.matricula).includes(nq))||(dq.length>=4&&digits(t.telefono).includes(dq))||String(t.cliente||'').toLowerCase().includes(lq));
+ if(!hits.length)return `<div class="empty" style="padding:14px">${T('Sin resultados')}</div>`;
+ const g={};hits.forEach(t=>{const k=normPlate(t.matricula)||('c:'+String(t.cliente||'').toLowerCase());(g[k]=g[k]||[]).push(t)});
+ return `<div class="list">${Object.values(g).map(arr=>{arr.sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||''));const f=arr[0];
+  return `<div class="cita"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div class="job-meta" style="margin:0">${f.matricula?plate(f.matricula):''}<span>${sv(P.car,14)} ${esc(f.vehiculo||'—')}</span><span>${sv(P.user,14)} ${esc(f.cliente||'—')}</span></div><span class="hint">${arr.length} ${T(arr.length===1?'trabajo':'trabajos')}</span></div>
+  <div class="hist-w" style="margin-top:4px">${arr.map(t=>`<div class="hist" data-open="${t.id}" style="cursor:pointer"><b>${esc(t.titulo)}</b><span>${fmtFecha(t.fecha)} · <span class="st-pill ${t.estado}">${T(EST[t.estado]||'')}</span>${t.presupuesto?' · '+esc(t.presupuesto)+' €':''}</span></div>`).join('')}</div></div>`}).join('')}</div>`;
+}
+document.addEventListener('input',e=>{if(e.target.id==='hist-q'){HIST_Q=e.target.value;const r=$('#hist-r');if(r)r.innerHTML=histResults()}});
+
+
+/* ---- arranque ---- */
+applyLang();renderApp();initStore();
 </script>
 <script id="upd-chk">/* Se recarga sola cuando hay una versión nueva (útil en apps añadidas a la pantalla de inicio) */
 (function(){var cur=(document.querySelector('meta[name=app-version]')||{}).content,busy=false,last=0;
