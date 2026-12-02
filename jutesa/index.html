@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jutesa · Instalaciones industriales</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1b2327">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Jutesa">
+<meta name="description" content="Jutesa Incat, Vitoria-Gasteiz. Tubería inoxidable, soldadura TIG, MIG y electrodo, calderería, gas, aire comprimido, calorifugado y mantenimiento industrial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: taller serio, directo, de gente que suelda bien
+   IDEA: el cordón de soldadura en inoxidable y su color de revenido (paja → bronce → azul)
+   PICTURE: tramo de tubería inox con bridas, cordones coloreados y antorcha TIG soltando chispas
+   COLOUR and TYPE: acero cepillado + grafito, acento revenido; Barlow Condensed + Barlow
+   LAYOUT: hero a sangre en grafito, bandas claras de acero, cierre grafito con contacto */
+:root{color-scheme:light dark;
+--bg:light-dark(#eceeef,#121618);--paper:light-dark(#ffffff,#1b2124);--ink:light-dark(#151b1e,#e9eced);
+--mute:light-dark(#566269,#9aa6ac);--line:light-dark(#d3d8db,#2a3236);
+--steel:#1b2327;--steel2:#263136;--gold:#d6a640;--bronze:#a8653a;--blue:#4f66d9;--hot:#ff7a3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:24px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.tint{height:6px;background:linear-gradient(90deg,#e9d9a8,var(--gold),var(--bronze),#7a4a8e,var(--blue),#9fb0f0)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--steel);color:#eef1f2;border-bottom:1px solid #000}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:700 28px/1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:.5px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--gold),var(--bronze),var(--blue),var(--gold));box-shadow:inset 0 0 0 6px var(--steel)}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:#c9d1d5;font-weight:500;padding:8px 0}
+.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:6px;font:600 16px Barlow,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.hot{background:var(--hot);color:#1a0d05}.btn.hot:hover{background:#ff9160}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* hero */
+.hero{background:var(--steel);color:#eef1f2;padding:clamp(36px,5vw,72px) max(5vw,16px) 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,80px)}
+.hero p{color:#bfc8cc;font-size:19px;max-width:34ch;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #36434a;margin-top:clamp(28px,4vw,56px)}
+.facts div{padding:18px 16px 22px 0;border-right:1px solid #36434a}
+.facts div:last-child{border:0}
+.facts b{display:block;font:700 clamp(28px,3.4vw,40px)/1 "Barlow Condensed",system-ui,sans-serif;color:#fff}
+.facts span{color:#9eabb1;font-size:15px}
+.scene{position:relative;aspect-ratio:7/5}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.spark{animation:fly 1.1s linear infinite;transform-box:fill-box}
+@keyframes fly{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+.arc{animation:flick .12s steps(2) infinite}
+@keyframes flick{50%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.spark,.arc{animation:none}.spark{opacity:0}}
+/* services */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.head p{color:var(--mute);max-width:52ch;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.svc{background:var(--paper);padding:26px 24px 28px;display:flex;flex-direction:column;gap:10px}
+.svc svg{width:44px;height:44px}
+.svc p{margin:0;color:var(--mute);font-size:16px}
+.svc .tag{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600;color:var(--bronze)}
+/* inox feature */
+.inox{background:var(--paper)}
+.inox .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.weld{display:grid;gap:14px}
+.wrow{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px;align-items:center;font-size:15px}
+.bead{height:30px;border-radius:15px;background:repeating-linear-gradient(100deg,#0000 0 9px,#0002 9px 11px),var(--g)}
+.inox ul{padding:0;margin:20px 0 0;list-style:none;display:grid;gap:10px}
+.inox li{padding-left:28px;position:relative}
+.inox li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:50%;background:conic-gradient(var(--gold),var(--blue),var(--gold))}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;position:relative}
+.step{border-top:6px solid;border-image:linear-gradient(90deg,var(--gold),var(--bronze)) 1;padding-top:20px}
+.step:nth-child(2){border-image:linear-gradient(90deg,var(--bronze),#7a4a8e) 1}
+.step:nth-child(3){border-image:linear-gradient(90deg,#7a4a8e,var(--blue)) 1}
+.step p{color:var(--mute);margin:8px 0 0}
+/* tracking */
+.track{background:var(--steel);color:#eef1f2}
+.track .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.track p.lead{color:#bfc8cc}
+.tform{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.tform input{flex:1 1 200px}
+input,select,textarea{font:16px Barlow,system-ui,sans-serif;min-height:48px;padding:10px 14px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);width:100%}
+.track input{background:#10171a;border-color:#3a474e;color:#fff}
+.tl{background:#10171a;border:1px solid #33414a;border-radius:12px;padding:22px}
+.tl h3{font-size:22px}
+.tl small{color:#93a1a8}
+.tl ol{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;padding-bottom:18px;position:relative}
+.tl li::after{content:"";position:absolute;left:10px;top:22px;bottom:0;width:2px;background:#33414a}
+.tl li:last-child::after{display:none}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid #4a5961;background:#10171a}
+.tl li.on .dot{background:var(--gold);border-color:var(--gold)}
+.tl li.now .dot{background:var(--hot);border-color:var(--hot);box-shadow:0 0 0 6px #ff7a3d33}
+.tl li b{display:block}.tl li span{color:#93a1a8;font-size:15px}
+.tl li:not(.on):not(.now) b{color:#7d8a90}
+/* clients */
+.logos{display:flex;flex-wrap:wrap;gap:10px 14px}
+.logos span{padding:10px 16px;border:1px solid var(--line);border-radius:6px;background:var(--paper);font:600 17px "Barlow Condensed",system-ui,sans-serif;letter-spacing:.3px;color:var(--mute)}
+/* quote form */
+.quote .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}
+form.q{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form.q label{display:grid;gap:6px;font-size:15px;font-weight:600}
+form.q .full{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex!important;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;font-weight:500!important;cursor:pointer}
+.chips input{width:auto;min-height:0}
+.chips label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ok{grid-column:1/-1;padding:16px;border-radius:8px;background:light-dark(#eef7e8,#1d2a1d);display:none}
+.contact dl{display:grid;gap:14px;margin:22px 0 0}
+.contact dt{font-size:14px;color:var(--mute)}.contact dd{margin:0;font-weight:600;font-size:18px}
+.cancha{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px dashed var(--line);border-radius:10px;padding:18px 20px;margin-top:28px}
+.cancha p{margin:0;color:var(--mute)}
+footer{background:#0d1113;color:#93a1a8;font-size:15px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+/* --- upgrades --- */
+.hero{position:relative;overflow:hidden}
+.hero>.wrap{position:relative;z-index:1}
+#embers{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero::before{content:"";position:absolute;right:-10%;top:-20%;width:70%;aspect-ratio:1;background:radial-gradient(circle,#4f66d933,#0000 60%);z-index:0}
+.hero h1 .hl{background:linear-gradient(90deg,#f0dfa8,var(--gold),var(--bronze),#8b6ad0,#8fa2ff,#f0dfa8);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:temper 8s linear infinite}
+@keyframes temper{to{background-position:300% 0}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.svc{position:relative;transition:transform .25s ease,box-shadow .25s ease}
+.svc::after{content:"";position:absolute;inset:0;border:2px solid transparent;border-image:linear-gradient(120deg,var(--gold),var(--bronze),#7a4a8e,var(--blue)) 1;opacity:0;transition:opacity .25s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 18px 40px #0002;z-index:1}
+.svc:hover::after{opacity:1}
+.svc svg{transition:transform .3s ease}.svc:hover svg{transform:rotate(-8deg) scale(1.12)}
+.marq{overflow:hidden;mask-image:linear-gradient(90deg,#0000,#000 10%,#000 90%,#0000)}
+.marq .logos{flex-wrap:nowrap;width:max-content;animation:slide 32s linear infinite}
+.marq:hover .logos{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.bead{background-size:200% 100%;position:relative;overflow:hidden}
+.bead::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0000 30%,#fff8 50%,#0000 70%);transform:translateX(-100%);animation:shine 3.2s ease-in-out infinite}
+.wrow:nth-child(2) .bead::after{animation-delay:.4s}.wrow:nth-child(3) .bead::after{animation-delay:.8s}.wrow:nth-child(4) .bead::after{animation-delay:1.2s}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+/* assistant */
+.as-btn{position:fixed;right:18px;bottom:18px;z-index:40;width:68px;height:68px;border-radius:50%;border:0;padding:0;background:var(--steel);box-shadow:0 12px 30px #0006;cursor:pointer;display:grid;place-items:center}
+.as-btn::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(var(--gold),var(--bronze),#7a4a8e,var(--blue),var(--gold));z-index:-1;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.face{width:44px;height:44px}
+.face .eye{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.as-hi{position:fixed;right:96px;bottom:30px;z-index:40;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:10px 14px;max-width:240px;font-size:15px;box-shadow:0 12px 30px #0003;transform:scale(.6);opacity:0;transform-origin:bottom right;transition:.35s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+.as-hi.on{transform:none;opacity:1;pointer-events:auto;cursor:pointer}
+.as{position:fixed;right:18px;bottom:100px;z-index:41;width:min(380px,calc(100vw - 24px));height:min(600px,calc(100dvh - 130px));background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 70px #0006;display:flex;flex-direction:column;overflow:hidden;transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;transition:.3s cubic-bezier(.2,.8,.2,1)}
+.as.open{transform:none;opacity:1;pointer-events:auto}
+.as-h{background:var(--steel);color:#eef1f2;padding:14px 16px;display:flex;gap:12px;align-items:center;position:relative}
+.as-h::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--bronze),#7a4a8e,var(--blue))}
+.as-h .face{width:40px;height:40px;flex:none}
+.as-h b{display:block;font:700 20px/1.1 "Barlow Condensed",system-ui,sans-serif}.as-h small{color:#9fdcb4;font-size:13px}
+.as-h small::before{content:"●";margin-right:5px}
+.as-x{margin-left:auto;background:#ffffff14;border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:22px;cursor:pointer}
+.as-b{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.m{max-width:86%;padding:10px 13px;border-radius:14px;font-size:15px;line-height:1.45;white-space:pre-line;animation:pop .35s cubic-bezier(.2,1.3,.4,1)}
+.m.bot{background:var(--paper);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.m.me{background:var(--steel);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.m .card{margin-top:8px;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:14px}
+.m .bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.m .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--bronze),var(--hot))}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.95)}}
+.typing{display:flex;gap:4px;padding:14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-5px);opacity:.4}}
+.qr{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start}
+.qr button{min-height:38px;padding:0 12px;border-radius:19px;border:1.5px solid var(--bronze);background:var(--paper);color:var(--ink);font:500 14px Barlow,system-ui,sans-serif;cursor:pointer;animation:pop .35s ease backwards}
+.qr button:hover{background:var(--bronze);color:#fff}
+.as-f{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--paper)}
+.as-f input{min-height:44px}
+.as-f button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--hot);cursor:pointer;display:grid;place-items:center}
+.m a.wa-l{display:inline-flex;margin-top:8px;padding:8px 12px;border-radius:8px;background:#25d366;color:#05351a;font-weight:600;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.marq .logos,.hero h1 .hl,.as-btn::before,.face .eye,.bead::after{animation:none}.m,.qr button{animation:none}}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.hero .wrap,.inox .wrap,.track .wrap,.quote .wrap{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}}
+@media(max-width:600px){.grid,.steps{grid-template-columns:minmax(0,1fr)}form.q{grid-template-columns:minmax(0,1fr)}.facts div{padding-right:8px}.wrow{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+</head>
+<body>
+<div style="background:#0d1113;color:#93a1a8;font-size:13px;text-align:center;padding:6px 12px">Propuesta de diseño para Jutesa · preparada por Galerna Method</div>
+<nav><div class="wrap">
+  <a class="logo" href="#inicio"><i></i>JUTESA</a>
+  <div class="links"><a href="#servicios">Servicios</a><a href="#inox">Inoxidable</a><a href="#proceso">Cómo trabajamos</a><a href="#seguimiento">Sigue tu trabajo</a><a href="#contacto">Contacto</a></div>
+  <a class="btn hot" href="#presupuesto">Pedir presupuesto</a>
+</div></nav>
+
+<header class="hero" id="inicio"><canvas id="embers" aria-hidden="true"></canvas><div class="wrap">
+  <div>
+    <h1>Tubería, <span class="hl">soldadura</span> y calderería industrial en Vitoria</h1>
+    <p>Instalamos y mantenemos lo que mueve tu planta: inoxidable, hierro, gas, aire comprimido y frío. Bien soldado a la primera.</p>
+    <div class="cta"><a class="btn hot" href="#presupuesto">Pedir presupuesto</a><a class="btn ghost" href="#seguimiento">Seguir mi trabajo</a></div>
+  </div>
+  <div class="scene" aria-label="Tramo de tubería de inoxidable con soldaduras y antorcha TIG">
+    <svg viewBox="0 0 700 500" role="img">
+      <defs>
+        <linearGradient id="pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f7"/><stop offset=".28" stop-color="#c4cbcf"/><stop offset=".55" stop-color="#8d979c"/><stop offset=".8" stop-color="#b9c1c5"/><stop offset="1" stop-color="#5d676c"/></linearGradient>
+        <linearGradient id="pipeV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d676c"/><stop offset=".25" stop-color="#b9c1c5"/><stop offset=".5" stop-color="#f4f6f7"/><stop offset=".75" stop-color="#8d979c"/><stop offset="1" stop-color="#4e575c"/></linearGradient>
+        <linearGradient id="heat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c4cbcf" stop-opacity="0"/><stop offset=".25" stop-color="#e2c97a"/><stop offset=".42" stop-color="#b9743f"/><stop offset=".5" stop-color="#6a4a8e"/><stop offset=".58" stop-color="#b9743f"/><stop offset=".75" stop-color="#e2c97a"/><stop offset="1" stop-color="#c4cbcf" stop-opacity="0"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#cfe0ff"/><stop offset=".6" stop-color="#6d8cff" stop-opacity=".35"/><stop offset="1" stop-color="#6d8cff" stop-opacity="0"/></radialGradient>
+        <g id="flange"><rect x="-14" y="-74" width="28" height="148" rx="4" fill="url(#pipeV)"/><circle cx="0" cy="-56" r="5" fill="#2b3337"/><circle cx="0" cy="56" r="5" fill="#2b3337"/><circle cx="0" cy="0" r="5" fill="#2b3337" opacity="0"/></g>
+        <g id="seam"><rect x="-10" y="-46" width="20" height="92" fill="url(#heat)"/><rect x="-3" y="-46" width="6" height="92" fill="#8c7a6a" opacity=".55"/></g>
+      </defs>
+      <!-- floor shadow -->
+      <ellipse cx="360" cy="468" rx="330" ry="18" fill="#000" opacity=".35"/>
+      <!-- support stands -->
+      <rect x="140" y="330" width="16" height="135" fill="#3a464c"/><rect x="520" y="330" width="16" height="135" fill="#3a464c"/>
+      <rect x="110" y="455" width="76" height="12" rx="3" fill="#2d373c"/><rect x="490" y="455" width="76" height="12" rx="3" fill="#2d373c"/>
+      <!-- vertical riser -->
+      <rect x="560" y="40" width="92" height="230" fill="url(#pipeV)"/>
+      <!-- elbow -->
+      <path d="M560 240 h92 v46 a90 90 0 0 1 -90 90 h-2 v-92 h0 z" fill="url(#pipeV)"/>
+      <path d="M560 284 h0 a2 2 0 0 0 2 0" fill="none"/>
+      <!-- main horizontal run -->
+      <rect x="20" y="284" width="545" height="92" fill="url(#pipe)"/>
+      <rect x="20" y="290" width="545" height="5" fill="#fff" opacity=".5"/>
+      <!-- seams -->
+      <use href="#seam" x="250" y="330"/><use href="#seam" x="420" y="330"/>
+      <g transform="translate(606 200) rotate(90)"><use href="#seam"/></g>
+      <!-- flanges -->
+      <use href="#flange" x="70" y="330"/><use href="#flange" x="606" y="70" transform="rotate(90 606 70)"/>
+      <!-- live weld: bead grows down the seam under the torch -->
+      <rect x="332" y="284" width="20" height="0" fill="url(#heat)"><animate attributeName="height" values="0;92;92;0" keyTimes="0;.8;.95;1" dur="5s" repeatCount="indefinite"/></rect>
+      <rect x="338" y="284" width="8" height="0" fill="#ffb35c" opacity=".9"><animate attributeName="height" values="0;92;92;0" keyTimes="0;.8;.95;1" dur="5s" repeatCount="indefinite"/><animate attributeName="fill" values="#fff2c4;#ffb35c;#b9743f;#8c7a6a" dur="5s" repeatCount="indefinite"/></rect>
+      <g><animateTransform attributeName="transform" type="translate" values="0 0;0 84;0 84;0 0" keyTimes="0;.8;.95;1" dur="5s" repeatCount="indefinite"/>
+      <!-- torch -->
+      <g transform="translate(330 214) rotate(-28)">
+        <rect x="-11" y="-150" width="22" height="104" rx="6" fill="#20282c"/>
+        <rect x="-15" y="-58" width="30" height="30" rx="4" fill="#3b464c"/>
+        <path d="M-12 -30 h24 l-6 34 h-12 z" fill="#c98b4b"/>
+        <rect x="-2" y="2" width="4" height="12" fill="#d9d9d9"/>
+        <path d="M0 -150 C 10 -200 60 -230 120 -236" stroke="#141a1d" stroke-width="10" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- arc -->
+      <circle class="arc" cx="342" cy="288" r="54" fill="url(#glow)"/>
+      <circle cx="342" cy="288" r="6" fill="#fff"/>
+      <g fill="#ffd28a">
+        <circle class="spark" cx="342" cy="288" r="2.4" style="--x:-90px;--y:-60px;animation-delay:0s"/>
+        <circle class="spark" cx="342" cy="288" r="2" style="--x:80px;--y:-90px;animation-delay:.2s"/>
+        <circle class="spark" cx="342" cy="288" r="1.8" style="--x:110px;--y:20px;animation-delay:.45s"/>
+        <circle class="spark" cx="342" cy="288" r="2.2" style="--x:-70px;--y:40px;animation-delay:.7s"/>
+        <circle class="spark" cx="342" cy="288" r="1.6" style="--x:20px;--y:-120px;animation-delay:.35s"/>
+        <circle class="spark" cx="342" cy="288" r="1.8" style="--x:-120px;--y:-10px;animation-delay:.85s"/>
+      </g>
+      </g>
+    </svg>
+  </div>
+</div>
+<div class="wrap"><div class="facts">
+  <div><b>+<span data-count="15">15</span> años</b><span>en instalaciones industriales</span></div>
+  <div><b>TIG · MIG · electrodo</b><span>inox, hierro y acero al carbono</span></div>
+  <div><b>Vitoria</b><span>taller propio en Arkatza</span></div>
+</div></div>
+</header>
+<div class="tint"></div>
+
+<section class="band" id="servicios"><div class="wrap">
+  <div class="head"><h2>Lo que hacemos</h2><p>Desde una reparación urgente en línea hasta la instalación completa de una sala de calderas. Un mismo equipo, de la medición al acabado.</p></div>
+  <div class="grid" id="svcs"></div>
+</div></section>
+
+<section class="band inox" id="inox"><div class="wrap">
+  <div>
+    <h2>Tubería de inoxidable, soldada como debe</h2>
+    <p>En inoxidable, el color del cordón cuenta la verdad de la soldadura: paja o dorado es un cordón limpio y bien protegido con gas; gris o negro es oxidación y corrosión futura. Trabajamos con protección de gas para que tus líneas duren.</p>
+    <ul><li>Tubería para agua, aire, procesos y vapor</li><li>Soldadura TIG para inox y espesores finos</li><li>MIG y electrodo para estructura y hierro</li><li>Montaje en planta o fabricación en taller</li></ul>
+  </div>
+  <div class="weld" aria-label="Escala de color del cordón en inoxidable">
+    <div class="wrow"><span>Paja — correcto</span><div class="bead" style="--g:linear-gradient(90deg,#d9dee0,#eadba6,#d9c07a,#eadba6,#d9dee0)"></div></div>
+    <div class="wrow"><span>Dorado — aceptable</span><div class="bead" style="--g:linear-gradient(90deg,#d9dee0,#d6a640,#b9853a,#d6a640,#d9dee0)"></div></div>
+    <div class="wrow"><span>Azul — revisar</span><div class="bead" style="--g:linear-gradient(90deg,#d9dee0,#a8653a,#4f66d9,#a8653a,#d9dee0)"></div></div>
+    <div class="wrow"><span>Gris — rechazar</span><div class="bead" style="--g:linear-gradient(90deg,#d9dee0,#7a7f82,#4a4e50,#7a7f82,#d9dee0)"></div></div>
+    <p class="note">Guía orientativa del color de revenido en acero inoxidable.</p>
+  </div>
+</div></section>
+
+<section class="band" id="proceso"><div class="wrap">
+  <div class="head"><h2>Cómo trabajamos</h2><p>Y en cada paso te llega un aviso: sabes quién va, cuándo empieza y cuándo está terminado.</p></div>
+  <div class="steps">
+    <div class="step"><h3>Inicio</h3><p>Visitamos, medimos y entendemos lo que necesita tu instalación. Presupuesto claro y fecha.</p></div>
+    <div class="step"><h3>Desarrollo</h3><p>El equipo asignado ejecuta el trabajo y te va informando del avance, con fotos si hace falta.</p></div>
+    <div class="step"><h3>Finalización</h3><p>Revisión final de calidad, pruebas de funcionamiento y entrega del trabajo terminado.</p></div>
+  </div>
+</div></section>
+
+<section class="band track" id="seguimiento"><div class="wrap">
+  <div>
+    <h2>Sigue tu trabajo en tiempo real</h2>
+    <p class="lead">Cada pedido tiene un código. Introdúcelo y verás en qué punto está, quién lo lleva y cuándo se termina. Además, te avisamos por WhatsApp en cada cambio.</p>
+    <form class="tform" id="tf"><input id="code" value="JT-2611" aria-label="Código de pedido"><button class="btn hot">Consultar</button></form>
+    <p class="note" style="color:#93a1a8">Prueba con JT-2611 o JT-2598 (pedidos de ejemplo).</p>
+  </div>
+  <div class="tl" id="tl" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="clientes"><div class="wrap">
+  <div class="head"><h2>Empresas que han confiado en nosotros</h2></div>
+  <div class="marq"><div class="logos" id="logos"></div></div>
+</div></section>
+
+<section class="band quote" id="presupuesto"><div class="wrap">
+  <div class="contact" id="contacto">
+    <h2>Cuéntanos qué necesitas</h2>
+    <p>Te respondemos en el día laborable. Si es urgente, llama directamente.</p>
+    <dl>
+      <div><dt>Teléfono</dt><dd>671 45 96 52</dd></div>
+      <div><dt>Email</dt><dd>info@jutesa.com</dd></div>
+      <div><dt>Taller</dt><dd>Calle Arkatza 1, pabellón 59 · 01006 Vitoria-Gasteiz</dd></div>
+    </dl>
+  </div>
+  <form class="q" id="qf">
+    <label>Nombre o empresa<input required id="qn" autocomplete="organization"></label>
+    <label>Teléfono<input required id="qt" type="tel" autocomplete="tel"></label>
+    <div class="full"><div style="font-size:15px;font-weight:600;margin-bottom:8px">Tipo de trabajo</div>
+      <div class="chips" id="qchips"></div></div>
+    <label class="full">Descripción<textarea rows="4" id="qd" placeholder="Ej.: 40 m de tubería inox DN50 para línea de agua, con 6 codos y 2 bridas"></textarea></label>
+    <label>Urgencia<select id="qu"><option>Normal</option><option>Esta semana</option><option>Urgente (parada de línea)</option></select></label>
+    <label>Adjuntar planos o fotos<input type="file" multiple></label>
+    <div class="full"><button class="btn hot" style="width:100%">Enviar solicitud</button></div>
+    <div class="ok" id="ok"></div>
+  </form>
+</div>
+<div class="wrap"><div class="cancha"><p><b style="color:var(--ink)">Cancha Jutesa</b> · cancha sintética y local para celebraciones y eventos privados.</p><a class="btn ghost" href="#contacto">Reservar la cancha</a></div></div>
+</section>
+
+<footer class="band"><div class="wrap"><span>© Jutesa Incat S.L. · Vitoria-Gasteiz</span><span>Aviso legal · Privacidad · Cookies</span></div></footer>
+<div class="as-hi" id="asHi">¡Hola! Soy Chispa 👋 ¿Te preparo un presupuesto en un minuto?</div>
+<button class="as-btn" id="asBtn" aria-label="Abrir asistente de Jutesa" aria-expanded="false"><svg class="face" viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="8" width="32" height="28" rx="10" fill="#2a363c" stroke="#8d979c" stroke-width="2"/><rect x="11" y="15" width="22" height="12" rx="6" fill="#0d1416"/><rect class="eye" x="15" y="18" width="4" height="6" rx="2" fill="#ffd28a"/><rect class="eye" x="25" y="18" width="4" height="6" rx="2" fill="#ffd28a"/><path d="M19 31h6" stroke="#d6a640" stroke-width="2" stroke-linecap="round"/><path d="M22 8V3" stroke="#8d979c" stroke-width="2"/><circle cx="22" cy="3" r="2.2" fill="#ff7a3d"/></svg></button>
+<section class="as" id="as" role="dialog" aria-label="Asistente de Jutesa">
+  <div class="as-h"><svg class="face" viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="8" width="32" height="28" rx="10" fill="#2a363c" stroke="#8d979c" stroke-width="2"/><rect x="11" y="15" width="22" height="12" rx="6" fill="#0d1416"/><rect class="eye" x="15" y="18" width="4" height="6" rx="2" fill="#ffd28a"/><rect class="eye" x="25" y="18" width="4" height="6" rx="2" fill="#ffd28a"/><path d="M19 31h6" stroke="#d6a640" stroke-width="2" stroke-linecap="round"/><path d="M22 8V3" stroke="#8d979c" stroke-width="2"/><circle cx="22" cy="3" r="2.2" fill="#ff7a3d"/></svg><div><b>Chispa · Asistente Jutesa</b><small>En línea</small></div><button class="as-x" id="asX" aria-label="Cerrar">×</button></div>
+  <div class="as-b" id="asB" aria-live="polite"></div>
+  <form class="as-f" id="asF"><input id="asI" placeholder="Escribe tu pregunta…" autocomplete="off" aria-label="Mensaje"><button aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1a0d05"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
+</section>
+
+<script>
+{
+const ic={
+ maint:'<circle cx="22" cy="22" r="8"/><path d="M22 6v6M22 32v6M6 22h6M32 22h6M10.7 10.7l4.2 4.2M29.1 29.1l4.2 4.2M10.7 33.3l4.2-4.2M29.1 14.9l4.2-4.2"/>',
+ weld:'<path d="M8 36l14-14M22 22l6-12 6 6-12 6"/><path d="M30 32l2 4M34 28l4 2M26 34l0 5" stroke="#d6a640"/>',
+ pipe:'<path d="M4 16h22a8 8 0 0 1 8 8v16"/><path d="M4 26h18a2 2 0 0 1 2 2v12"/><path d="M12 13v16M28 34h12"/>',
+ gas:'<path d="M22 6c6 8 10 12 10 19a10 10 0 0 1-20 0c0-5 3-8 5-11 1 4 3 5 5 5-2-5-1-9 0-13z"/>',
+ air:'<path d="M6 16h20a5 5 0 1 0-5-5M6 24h28a5 5 0 1 1-5 5M6 32h14"/>',
+ insul:'<rect x="6" y="14" width="32" height="16" rx="8"/><path d="M14 14v16M22 14v16M30 14v16"/>',
+ cald:'<path d="M8 38V16l14-8 14 8v22z"/><path d="M8 24h28M22 8v30"/>',
+ renew:'<circle cx="22" cy="16" r="6"/><path d="M22 4v3M22 25v3M10 16h3M31 16h3M8 40l6-12h16l6 12z"/>',
+ boiler:'<rect x="10" y="6" width="24" height="32" rx="4"/><circle cx="22" cy="18" r="5"/><path d="M16 30h12M22 38v4"/>'};
+const svcs=[
+ ['maint','Mantenimiento industrial','Preventivo y correctivo para que la planta no pare. Menos paradas, más vida útil de tus equipos.','Contratos de mantenimiento'],
+ ['weld','Soldadura TIG, MIG y electrodo','Uniones resistentes y limpias en inoxidable, hierro y acero, adaptadas a cada pieza y espesor.','En taller o en planta'],
+ ['pipe','Tubería hidráulica y neumática','Diseño e instalación de redes de tubería pensadas para tu proceso, seguras y eficientes.','Inox, hierro y acero'],
+ ['gas','Instalación de tubería de gas','Instalaciones de gas según la normativa vigente, con un equipo especializado.','Normativa vigente'],
+ ['air','Frío industrial y aire comprimido','Redes de aire comprimido y sistemas de refrigeración que rinden más y gastan menos energía.','Eficiencia energética'],
+ ['insul','Calorifugado','Aislamiento de tuberías, depósitos y equipos contra pérdidas de calor o frío y condensaciones.','Acabado profesional'],
+ ['cald','Calderería','Diseño, fabricación e instalación de estructuras metálicas a medida, resistentes y bien acabadas.','A medida'],
+ ['renew','Energía renovable','Soluciones renovables para industria que reducen consumo e impacto ambiental.','Industria sostenible'],
+ ['boiler','Sala de calderas','Instalación y puesta en marcha de salas de calderas, con todo bien dimensionado.','Llave en mano']];
+document.getElementById('svcs').innerHTML=svcs.map(s=>`<article class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ic[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p><span class="tag">${s[3]}</span></article>`).join('');
+document.getElementById('qchips').innerHTML=svcs.map((s,i)=>`<label><input type="checkbox" value="${s[1]}"${i==2?' checked':''}>${s[1]}</label>`).join('');
+document.getElementById('logos').innerHTML=['Ferrovial','Aernnova','Fagor Arrasate','Sarralle','Ondoan','Kelan','Giroa','Uriarte','Nortek Fluidos','Villaluenga Araba'].map(n=>`<span>${n}</span>`).join('');
+
+const orders={
+ 'JT-2611':{t:'Línea de agua inox DN50 · nave 3',who:'Andrés y Camilo',eta:'Jueves 3 dic',st:2,
+  ev:['Pedido recibido · 24 nov','Equipo asignado: Andrés y Camilo · 25 nov','En curso · soldadura del tramo principal','Pruebas de presión','Terminado y entregado']},
+ 'JT-2598':{t:'Red de aire comprimido · taller',who:'Wilmer',eta:'Entregado',st:5,
+  ev:['Pedido recibido · 12 nov','Equipo asignado: Wilmer · 13 nov','En curso · montaje de la red','Pruebas de fugas · 19 nov','Terminado y entregado · 20 nov']}};
+const tl=document.getElementById('tl'),code=document.getElementById('code');
+function show(c){
+  const o=orders[c.trim().toUpperCase()];
+  if(!o){tl.innerHTML='<h3>No encontramos ese código</h3><small>Revisa el código que te llegó por WhatsApp o escríbenos.</small>';return}
+  tl.innerHTML=`<small>${c.trim().toUpperCase()} · equipo: ${o.who}</small><h3>${o.t}</h3><small>Entrega prevista: ${o.eta}</small><ol>${o.ev.map((e,i)=>{const [b,...r]=e.split(' · ');return `<li class="${i<o.st?'on':i==o.st?'now':''}"><span class="dot"></span><div><b>${b}</b><span>${r.join(' · ')||(i==o.st?'Ahora mismo':'Pendiente')}</span></div></li>`}).join('')}</ol>`;
+}
+document.getElementById('tf').addEventListener('submit',e=>{e.preventDefault();show(code.value)});
+show('JT-2611');
+
+document.getElementById('qf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('qn').value.trim(),ok=document.getElementById('ok');
+  const tipos=[...document.querySelectorAll('#qchips input:checked')].map(i=>i.value);
+  const num='JT-'+(2612+Math.floor(Math.random()*40));
+  ok.style.display='block';
+  ok.textContent=`Gracias, ${n}. Tu solicitud ${num} (${tipos.join(', ')||'trabajo general'}) ha entrado en el sistema y la oficina ya la tiene. Te avisaremos por WhatsApp cuando esté asignada. (Demostración: no se envía nada.)`;
+});
+/* logos marquee: duplicate for seamless loop */
+const lg=document.getElementById('logos');lg.innerHTML+=lg.innerHTML;
+/* reveal on scroll */
+const rvEls=document.querySelectorAll('.head,.svc,.step,.weld,.inox .wrap>div:first-child,.tl,form.q,.contact,.cancha,.track .wrap>div:first-child');
+rvEls.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(el.classList.contains('svc')||el.classList.contains('step')?(i%3)*90:0)+'ms'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+rvEls.forEach(el=>io.observe(el));
+/* counter */
+const cn=document.querySelector('[data-count]');
+const cio=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;cio.disconnect();const end=+cn.dataset.count,t0=performance.now();
+ const step=t=>{const p=Math.min(1,(t-t0)/1400);cn.textContent=Math.round(end*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+cio.observe(cn);
+/* embers in hero */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('embers'),cx=cv.getContext('2d');let P=[],heroVis=true;
+const fit=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0)};
+const roE=new ResizeObserver(fit);roE.observe(cv);
+new IntersectionObserver(es=>{heroVis=es[0].isIntersecting}).observe(cv);
+const spawn=()=>{const w=cv.clientWidth,h=cv.clientHeight;return{x:w*(.45+Math.random()*.55),y:h+10,vx:(Math.random()-.5)*.4,vy:-(.4+Math.random()*1.1),r:.6+Math.random()*1.8,l:0,m:200+Math.random()*260}};
+function tick(){if(heroVis){const w=cv.clientWidth,h=cv.clientHeight;cx.clearRect(0,0,w,h);
+ if(P.length<70)P.push(spawn());
+ P.forEach(p=>{p.x+=p.vx+Math.sin(p.l/30)*.25;p.y+=p.vy;p.l++;const a=Math.max(0,1-p.l/p.m);
+  cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=`rgba(255,${150+Math.round(80*a)},80,${a*.8})`;cx.shadowColor='#ff8a3d';cx.shadowBlur=8;cx.fill()});
+ P=P.filter(p=>p.l<p.m&&p.y>-10)}requestAnimationFrame(tick)}
+if(!reduce)requestAnimationFrame(tick);
+
+/* ---------- Chispa, el asistente ---------- */
+const as=document.getElementById('as'),asB=document.getElementById('asB'),asBtn=document.getElementById('asBtn'),asHi=document.getElementById('asHi'),asI=document.getElementById('asI');
+const WA='https://wa.me/34638429161';
+let flow=null,lead={},started=false;
+const escH=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const scroll=()=>{asB.scrollTop=asB.scrollHeight};
+function me(t){const d=document.createElement('div');d.className='m me';d.textContent=t;asB.appendChild(d);scroll()}
+function bot(html,qr,delay){return new Promise(res=>{
+  const ty=document.createElement('div');ty.className='m bot typing';ty.innerHTML='<i></i><i></i><i></i>';asB.appendChild(ty);scroll();
+  setTimeout(()=>{ty.remove();const d=document.createElement('div');d.className='m bot';d.innerHTML=html;asB.appendChild(d);
+   if(qr&&qr.length){const q=document.createElement('div');q.className='qr';q.innerHTML=qr.map((x,i)=>`<button type="button" style="animation-delay:${i*60}ms">${escH(x)}</button>`).join('');
+    q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;q.remove();handle(b.textContent)});asB.appendChild(q)}
+   scroll();res()},delay??(450+Math.min(900,html.length*6)))})}
+const MENU=['Pedir presupuesto','Seguir mi pedido','Tengo una avería urgente','Ver servicios','Hablar con una persona'];
+async function hello(){await bot('¡Hola! Soy <b>Chispa</b>, el asistente de Jutesa.\nTe ayudo con presupuestos, el estado de tu trabajo o cualquier duda sobre instalaciones.',null,500);await bot('¿Qué necesitas?',MENU,500)}
+function openAs(){as.classList.add('open');asBtn.setAttribute('aria-expanded','true');asHi.classList.remove('on');if(!started){started=true;hello()}setTimeout(()=>asI.focus(),300)}
+function closeAs(){as.classList.remove('open');asBtn.setAttribute('aria-expanded','false')}
+asBtn.addEventListener('click',()=>as.classList.contains('open')?closeAs():openAs());
+asHi.addEventListener('click',openAs);
+document.getElementById('asX').addEventListener('click',closeAs);
+setTimeout(()=>{if(!started)asHi.classList.add('on')},3500);
+setTimeout(()=>asHi.classList.remove('on'),14000);
+document.getElementById('asF').addEventListener('submit',e=>{e.preventDefault();const v=asI.value.trim();if(!v)return;asI.value='';handle(v)});
+
+const SV=svcs.map(s=>s[1]);
+function statusCard(c){const o=orders[c];const pct=Math.round(o.st/(o.ev.length-1)*100);const now=o.ev[Math.min(o.st,o.ev.length-1)].split(' · ')[0];
+ return `<div class="card"><b>${escH(c)}</b> · ${escH(o.t)}<br>Estado: <b>${escH(now)}</b><br>Equipo: ${escH(o.who)} · Entrega: ${escH(o.eta)}<div class="bar"><i style="width:${pct}%"></i></div></div>`}
+async function handle(t){
+  me(t);const l=t.toLowerCase();
+  /* step-by-step quote flow */
+  if(flow=='tipo'){lead.tipo=t;flow='desc';return bot('Perfecto. Cuéntame un poco el trabajo: medidas, material, dónde es…\n<i>Ej.: 20 m de tubería inox DN50 en nave de Júndiz</i>')}
+  if(flow=='desc'){lead.desc=t;flow='urg';return bot('¿Para cuándo lo necesitas?',['Sin prisa','Esta semana','Urgente: tengo la línea parada'])}
+  if(flow=='urg'){lead.urg=t;flow='nom';return bot('Genial. ¿A nombre de quién o de qué empresa?')}
+  if(flow=='nom'){lead.nom=t;flow='tel';return bot('¿Y un teléfono con WhatsApp para enviarte el presupuesto y los avisos?')}
+  if(flow=='tel'){
+    if(!/\d{6,}/.test(t.replace(/\s/g,'')))return bot('Ese número no me cuadra 🤔 ¿Me lo pasas otra vez?');
+    lead.tel=t;flow=null;const code='JT-'+(2612+Math.floor(Math.random()*60));
+    orders[code]={t:lead.desc,who:'pendiente de asignar',eta:'por confirmar',st:0,ev:['Pedido recibido · hoy','Equipo asignado','En curso','Pruebas','Terminado y entregado']};
+    await bot(`¡Listo, ${escH(lead.nom)}! Tu solicitud ya está en la oficina.<div class="card"><b>${code}</b><br>${escH(lead.tipo)}<br>${escH(lead.desc)}<br>Plazo: ${escH(lead.urg)}<br>WhatsApp: ${escH(lead.tel)}</div>`);
+    return bot(`Te escribiremos por WhatsApp en cuanto el trabajo esté asignado, y con cada avance. Guarda el código <b>${code}</b> para seguirlo cuando quieras.${/urgente/i.test(lead.urg)?'\n\nComo es urgente, llama también al <b>671 45 96 52</b> para que lo vean ya.':''}\n<span class="note">Demostración: no se envía nada.</span>`,['Seguir mi pedido','Ver servicios'])}
+  if(flow=='code'){
+    const c=(t.match(/jt-?\s?\d{4}/i)||[''])[0].replace(/jt-?\s?/i,'JT-').toUpperCase();flow=null;
+    if(orders[c])return bot('Aquí lo tienes:'+statusCard(c),['Pedir presupuesto','Hablar con una persona']);
+    flow='code';return bot('No encuentro ese código. Viene en el WhatsApp que te mandamos, tipo <b>JT-2611</b>. Prueba otra vez:')}
+  /* intents */
+  if(/presupuesto|precio|cu[aá]nto|cotiz|oferta/.test(l)){flow='tipo';lead={};return bot('¡Vamos! En 4 preguntas lo tengo. ¿Qué tipo de trabajo es?',SV)}
+  if(/segui|estado|pedido|c[oó]digo|jt-?\s?\d/.test(l)){
+    const m=t.match(/jt-?\s?\d{4}/i);if(m){flow='code';return handle(m[0])}
+    flow='code';return bot('Dime tu código de pedido (por ejemplo <b>JT-2611</b>):')}
+  if(/aviso urgente/.test(l)){flow='desc';lead={tipo:'Avería urgente',urg:'Urgente'};return bot('Cuéntame qué ha fallado y dónde estáis:')}
+  if(/aver[ií]a|urgent|parad|fuga|rotura|emergencia/.test(l))return bot('Vaya, vamos a por ello. Para urgencias lo más rápido es llamar al <b>671 45 96 52</b> y contar qué ha pasado.\nSi prefieres, te abro un aviso urgente aquí mismo.',['Abrir aviso urgente','Hablar con una persona']);
+  if(/servicio|hac[eé]is|qu[eé] hac/.test(l))return bot('Esto es lo que hacemos. Toca uno y te cuento:',SV);
+  const sv=svcs.find(s=>l==s[1].toLowerCase())||svcs.find(s=>/calderer|calorif|renovable|caldera|mantenim|gas|aire|fr[ií]o|neum|hidr/.test(l)&&new RegExp(l.match(/calderer|calorif|renovable|caldera|mantenim|gas|aire|fr[ií]o|neum|hidr/)[0]).test(s[1].toLowerCase()));
+  if(sv)return bot(`<b>${escH(sv[1])}</b>\n${escH(sv[2])}`,['Pedir presupuesto','Ver servicios']);
+  if(/inox|acero|tub/.test(l))return bot('Sí, la tubería inoxidable es nuestro día a día: agua, aire, procesos y vapor, soldada en TIG con protección de gas para que el cordón quede limpio y no se oxide.',['Pedir presupuesto','Ver servicios']);
+  if(/soldad|tig|mig|electrodo/.test(l))return bot('Soldamos en TIG, MIG y electrodo: inox, hierro y acero, en nuestro taller o en tu planta.',['Pedir presupuesto']);
+  if(/d[oó]nde|direcci|ubicaci|taller|est[aá]is/.test(l))return bot('Estamos en <b>Calle Arkatza 1, pabellón 59</b>, 01006 Vitoria-Gasteiz. Trabajamos en tu planta o en nuestro taller.',['Pedir presupuesto','Hablar con una persona']);
+  if(/horario|hora|abr/.test(l))return bot('Escríbenos o déjame tu solicitud y te responden en el día laborable. Para algo urgente, llama al 671 45 96 52.',['Pedir presupuesto']);
+  if(/cancha|evento|cumple|fiesta|f[uú]tbol/.test(l))return bot('¡También tenemos la Cancha Jutesa! Cancha sintética con local para celebraciones y eventos privados. Escríbenos por WhatsApp para ver fechas.',['Hablar con una persona']);
+  if(/persona|humano|hablar|llamar|whats|contact|tel[eé]fono|email/.test(l))return bot(`Claro. Puedes llamar al <b>671 45 96 52</b>, escribir a <b>info@jutesa.com</b> o abrir WhatsApp:<br><a class="wa-l" href="${WA}">Abrir WhatsApp</a>`);
+  if(/hola|buenas|kaixo|ey/.test(l))return bot('¡Hola! ¿En qué te ayudo?',MENU);
+  if(/gracias|perfecto|vale|ok/.test(l))return bot('¡A ti! Aquí me tienes para lo que necesites 🔧',MENU);
+  return bot('No sé si te he entendido bien. ¿Es alguna de estas cosas?',MENU);
+}
+
+}
+</script>
+</body>
+</html>

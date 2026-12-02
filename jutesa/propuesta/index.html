@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta Jutesa · Galerna</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1b2327">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Propuesta Jutesa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: propuesta seria y clara para el dueño de un taller industrial; conclusión primero
+   IDEA: el recorrido de un trabajo como una línea de tubería soldada, de punta a punta, sin manos en medio
+   PICTURE: la línea del trabajo (pedido → trabajador → cliente → factura → cobro → banco) con cordones de revenido
+   COLOUR and TYPE: grafito y acero, acento revenido (paja → bronce → azul); Barlow Condensed + Barlow
+   LAYOUT: portada grafito con la línea; luego documento calmado con secciones que dicen su idea en el título */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef0f1,#111517);--paper:light-dark(#fff,#1a2023);--ink:light-dark(#151b1e,#e9eced);
+--mute:light-dark(#566269,#9aa6ac);--line:light-dark(#d6dbde,#2a3337);--soft:light-dark(#f5f6f7,#161b1e);
+--steel:#1b2327;--gold:#d6a640;--bronze:#a8653a;--blue:#4f66d9;--hot:#ff7a3d;--ok:#2f9e5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}h3{font-size:22px}
+p{margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.lead{font-size:19px;color:var(--mute);max-width:62ch}
+.tint{height:6px;background:linear-gradient(90deg,#e9d9a8,var(--gold),var(--bronze),#7a4a8e,var(--blue),#9fb0f0)}
+.toc{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:18px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
+.toc a{flex:none;text-decoration:none;font-weight:600;font-size:15px;color:var(--mute);padding:6px 0}
+.toc a:hover{color:var(--ink)}
+/* cover */
+.cover{background:var(--steel);color:#eef1f2;padding:clamp(32px,5vw,64px) max(5vw,16px) clamp(28px,4vw,48px);position:relative;overflow:hidden}
+.cover::before{content:"";position:absolute;right:-15%;top:-30%;width:60%;aspect-ratio:1;background:radial-gradient(circle,#4f66d930,#0000 60%)}
+.cover .wrap{position:relative}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:#9eabb1;font-size:15px;margin-bottom:22px}
+.meta b{color:#eef1f2;font-weight:600}
+.cover h1{font-size:clamp(40px,6vw,72px);max-width:16ch}
+.cover h1 span{background:linear-gradient(90deg,#f0dfa8,var(--gold),var(--bronze),#8b6ad0,#8fa2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover p{color:#bfc8cc;font-size:19px;max-width:56ch;margin:18px 0 0}
+.flow{position:relative;margin-top:clamp(28px,4vw,48px)}
+.flow svg{width:100%;height:auto;display:block}
+.flow .lbl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
+.flow .lbl div{font-size:14px;color:#c9d1d5;line-height:1.3}
+.flow .lbl b{display:block;color:#fff;font:700 18px/1.1 "Barlow Condensed",system-ui,sans-serif;margin-bottom:3px}
+.flow .lbl small{color:#8d9aa0}
+.bead{animation:weld 1s ease}
+.bead:nth-of-type(2){animation-delay:.4s}.bead:nth-of-type(3){animation-delay:.8s}.bead:nth-of-type(4){animation-delay:1.2s}.bead:nth-of-type(5){animation-delay:1.6s}.bead:nth-of-type(6){animation-delay:2s}
+@keyframes weld{0%,30%{stroke:#fff6d8;stroke-width:16}}
+@media(prefers-reduced-motion:reduce){.bead{animation:none}}
+/* summary */
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:22px}
+.sum div{background:var(--paper);padding:18px 20px}
+.sum b{display:block;font:700 clamp(26px,3vw,34px)/1.05 "Barlow Condensed",system-ui,sans-serif;white-space:nowrap}
+.sum span{color:var(--mute);font-size:15px}
+/* before/after */
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:20px}
+.ba>div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px}
+.ba h3{margin-bottom:10px}
+.ba ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.ba li{padding-left:26px;position:relative;font-size:16px}
+.ba .no li::before{content:"";position:absolute;left:2px;top:.55em;width:12px;height:2px;background:var(--mute)}
+.ba .yes{border-color:color-mix(in srgb,var(--bronze) 50%,var(--line))}
+.ba .yes li::before{content:"";position:absolute;left:0;top:.38em;width:14px;height:14px;border-radius:50%;background:conic-gradient(var(--gold),var(--bronze),var(--blue),var(--gold))}
+/* modules */
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.mod{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px}
+.mod .k{font-size:13px;font-weight:700;color:var(--bronze)}
+.mod h3{font-size:21px}
+.mod p{margin:0;color:var(--mute);font-size:15.5px}
+.grp{font:700 15px Barlow,system-ui,sans-serif;color:var(--mute);margin:26px 0 -6px}
+/* admin role */
+.role{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:18px}
+.meter{display:grid;gap:12px}
+.mrow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.5em;gap:12px;align-items:center;font-size:15px}
+.mbar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;display:flex}
+.mbar i{display:block;height:100%}
+.mbar .a{background:var(--mute)}.mbar .b{background:linear-gradient(90deg,var(--gold),var(--bronze))}
+.mrow b{text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:16px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* phases */
+.ph{display:grid;gap:0;margin-top:20px;border-left:3px solid var(--line);margin-left:8px}
+.phi{position:relative;padding:0 0 26px 28px}
+.phi::before{content:"";position:absolute;left:-11px;top:4px;width:19px;height:19px;border-radius:50%;background:var(--paper);border:3px solid var(--bronze)}
+.phi:first-child::before{background:var(--gold);border-color:var(--gold)}
+.phi .w{font-size:14px;font-weight:700;color:var(--bronze)}
+.phi h3{margin:2px 0 6px}
+.phi p{color:var(--mute);margin:0;font-size:16px}
+/* price */
+.price{background:var(--steel);color:#eef1f2}
+.price .lead{color:#b5c0c5}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px}
+.pc{background:#232d32;border:1px solid #34424a;border-radius:14px;padding:22px}
+.pc .was{color:#8d9aa0;text-decoration:line-through;font-size:18px}
+.pc .now{font:700 clamp(40px,5vw,56px)/1 "Barlow Condensed",system-ui,sans-serif;color:#fff;display:block;margin:4px 0 6px;white-space:nowrap}
+.pc .now small{font-size:22px;color:#c9d1d5}
+.pc p{color:#c3ccd0;font-size:15.5px;margin:0}
+.pc ul{margin:12px 0 0;padding-left:18px;color:#c3ccd0;font-size:15.5px}
+.pc li{margin-bottom:4px}
+.terms{margin-top:16px;color:#aab5ba;font-size:15px}
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);margin-top:20px;align-items:start}
+.calc label{display:grid;gap:6px;font-size:15px;font-weight:600;margin-bottom:14px}
+.calc input[type=range]{width:100%;accent-color:var(--bronze);min-height:32px}
+.calc output{font-variant-numeric:tabular-nums;font-weight:700}
+.bars{display:grid;gap:14px}
+.bar3 .t{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:5px}
+.bar3 .t b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{height:26px;border-radius:6px;background:var(--soft);overflow:hidden}
+.track i{display:block;height:100%;border-radius:6px;transition:width .35s ease}
+.res{margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--soft);font-size:16px}
+.res b{font-size:20px}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+/* need + cta */
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin-top:16px;padding:0;list-style:none}
+.need li{padding:12px 0;border-bottom:1px solid var(--line)}
+.need b{display:block}.need span{color:var(--mute);font-size:15px}
+.cta{background:var(--paper);border-top:6px solid;border-image:linear-gradient(90deg,var(--gold),var(--bronze),#7a4a8e,var(--blue)) 1}
+.ctag{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--hot);color:#1a0d05}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+.sig{color:var(--mute);font-size:15px;margin-top:14px}
+.sig b{color:var(--ink)}
+a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:860px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.role,.pgrid,.calc,.ba{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mods,.sum,.need{grid-template-columns:minmax(0,1fr)}.flow .lbl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.flow svg{display:none}.mrow{grid-template-columns:7.5em minmax(0,1fr) 3em}}
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="wrap">
+    <div class="meta"><span>Propuesta para <b>Jutesa Incat · Julián</b></span><span>Preparada por <b>Jon · Galerna Method</b></span><span id="fecha"></span></div>
+    <h1>Que Jutesa crezca <span>sin tener que contratar más oficina</span></h1>
+    <p>Un sistema que lleva la empresa de punta a punta: desde que entra un trabajo hasta que el dinero está en el banco. El equipo trabaja desde el móvil, el cliente está informado y la administración solo revisa y aprueba.</p>
+    <div class="flow" aria-label="Recorrido de un trabajo">
+      <svg viewBox="0 0 1000 70" role="img" aria-hidden="true">
+        <defs><linearGradient id="pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f2"/><stop offset=".35" stop-color="#aeb7bb"/><stop offset=".7" stop-color="#6b767b"/><stop offset="1" stop-color="#4a5459"/></linearGradient>
+        <linearGradient id="heat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eadba6"/><stop offset=".45" stop-color="#b9743f"/><stop offset=".6" stop-color="#6a4a8e"/><stop offset="1" stop-color="#4f66d9"/></linearGradient></defs>
+        <rect x="0" y="22" width="1000" height="28" rx="4" fill="url(#pipe)"/>
+        <rect x="0" y="25" width="1000" height="3" fill="#fff" opacity=".55"/>
+        <g fill="none" stroke-width="12" stroke-linecap="round">
+          <path class="bead" stroke="#e8d48f" d="M12 16v40"/><path class="bead" stroke="#d6a640" d="M180 16v40"/><path class="bead" stroke="#b9743f" d="M347 16v40"/>
+          <path class="bead" stroke="#8a5a8e" d="M515 16v40"/><path class="bead" stroke="#6a5ad0" d="M683 16v40"/><path class="bead" stroke="#4f66d9" d="M851 16v40"/>
+        </g>
+      </svg>
+      <div class="lbl">
+        <div><b>Entra el trabajo</b>web, WhatsApp o presupuesto aceptado</div>
+        <div><b>Al trabajador</b>a su móvil, solo lo suyo</div>
+        <div><b>Cliente avisado</b>de camino, empezado, terminado</div>
+        <div><b>Factura TicketBAI</b>se prepara sola al terminar</div>
+        <div><b>Cobro</b>recordatorios automáticos</div>
+        <div><b>Banco</b>se concilia solo</div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="tint"></div>
+<nav class="toc" aria-label="Secciones"><div class="wrap">
+  <a href="#resumen">Resumen</a><a href="#hoy">Antes y después</a><a href="#incluye">Qué incluye</a><a href="#oficina">La oficina</a><a href="#fases">Calendario</a><a href="#inversion">Inversión</a><a href="#comparar">Comparativa</a><a href="#necesito">Qué necesito</a>
+</div></nav>
+
+<section class="band" id="resumen"><div class="wrap">
+  <h2>En resumen: un solo sistema para pedidos, equipo, clientes y administración</h2>
+  <p class="lead">Ya lo has visto funcionando en la demo. Esto es lo que montamos, en qué orden y cuánto cuesta.</p>
+  <div class="sum">
+    <div><b>10 semanas</b><span>de la firma a todo en automático, en tres fases</span></div>
+    <div><b>3 semanas</b><span>para tener ya pedidos, app de trabajadores, fichaje y web</span></div>
+    <div><b>1 persona</b><span>en administración basta, aunque crezca el volumen de trabajo</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="hoy" style="padding-top:0"><div class="wrap">
+  <h2>Hoy la oficina va detrás del trabajo; con el sistema, el trabajo se gestiona solo</h2>
+  <div class="ba">
+    <div class="no"><h3>Cómo funciona una empresa como Jutesa sin sistema</h3><ul>
+      <li>Los trabajos se reparten por WhatsApp, uno a uno</li>
+      <li>Los clientes llaman para preguntar cómo va lo suyo</li>
+      <li>Los presupuestos y las facturas se hacen a mano</li>
+      <li>Hay que acordarse de reclamar cada factura que no se paga</li>
+      <li>Las facturas de proveedores llegan en papel, PDF o foto y hay que pasarlas</li>
+      <li>El fichaje va en una app aparte, sin relación con los trabajos ni con las horas que se facturan</li>
+      <li>Las horas se recogen a final de mes para la gestoría</li>
+      <li>Cuando crece el trabajo, la única salida es contratar a otra persona</li></ul></div>
+    <div class="yes"><h3>Con el sistema de Jutesa</h3><ul>
+      <li>Julián mete el trabajo desde su móvil y le llega a cada trabajador</li>
+      <li>El cliente recibe por WhatsApp cada paso, sin que nadie escriba</li>
+      <li>El presupuesto se acepta con un toque y el trabajo se crea solo</li>
+      <li>Al terminar, la factura se prepara sola y se emite con TicketBAI</li>
+      <li>Los recordatorios de cobro salen solos y el banco se concilia solo</li>
+      <li>Las facturas de proveedores se leen solas y se asignan a su obra</li>
+      <li>El fichaje está dentro del mismo sistema: una app menos y las horas ligadas a cada obra</li>
+      <li>Las horas salen del fichaje y van a la gestoría con un botón</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="incluye" style="background:var(--soft)"><div class="wrap">
+  <h2>Qué incluye: nueve piezas conectadas entre sí</h2>
+  <p class="lead">Todo con la marca de Jutesa, en el móvil y en el ordenador. Lo que pasa en una pieza actualiza las demás.</p>
+  <div class="grp">Trabajo y equipo</div>
+  <div class="mods">
+    <div class="mod"><span class="k">Para Julián</span><h3>App del jefe</h3><p>Mete trabajos, ve el estado de todos, reasigna, escribe al cliente y ve dónde está cada uno y el dinero por cobrar.</p></div>
+    <div class="mod"><span class="k">Para el equipo</span><h3>App de trabajadores</h3><p>Cada uno ve solo lo suyo. "Voy de camino", "Empiezo", "Terminado" y fotos del avance.</p></div>
+    <div class="mod"><span class="k">Sustituye vuestra app de fichaje</span><h3>Fichaje en obra</h3><p>Se ficha al empezar cada trabajo, con hora y lugar, en la misma app. Pasamos el historial de vuestra app actual para no perder ningún registro.</p></div>
+  </div>
+  <div class="grp">Clientes</div>
+  <div class="mods">
+    <div class="mod"><span class="k">Imagen</span><h3>Web nueva + asistente</h3><p>Todo lo que hace Jutesa, presupuestos en un minuto con el asistente y seguimiento del trabajo por código.</p></div>
+    <div class="mod"><span class="k">WhatsApp</span><h3>Avisos automáticos</h3><p>El cliente sabe quién va, cuándo empieza y cuándo está terminado. Menos llamadas a la oficina.</p></div>
+    <div class="mod"><span class="k">Ventas</span><h3>Presupuestos por WhatsApp</h3><p>Se envían con un toque y el cliente los acepta desde el móvil. Al aceptar, el trabajo se crea y se reparte.</p></div>
+  </div>
+  <div class="grp">Administración</div>
+  <div class="mods">
+    <div class="mod"><span class="k">TicketBAI · Álava</span><h3>Facturación</h3><p>La factura se prepara sola desde el presupuesto o el parte. Se revisa, se emite con TicketBAI y le llega al cliente.</p></div>
+    <div class="mod"><span class="k">Dinero</span><h3>Cobros y banco</h3><p>Recordatorios por fases (amable, firme y aviso a Julián) y conciliación automática con los movimientos del banco.</p></div>
+    <div class="mod"><span class="k">Gastos y personal</span><h3>Proveedores, horas y papeles</h3><p>Facturas de proveedor leídas solas, horas del mes para la gestoría y aviso antes de que caduquen homologaciones, reconocimientos, ITV y seguros.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="oficina"><div class="wrap">
+  <h2>La administración pasa de teclear a revisar</h2>
+  <div class="role">
+    <div>
+      <p>No se trata de quitar a nadie. La persona que lleva hoy la administración deja de pasar datos, perseguir facturas y apuntar horas, y se dedica a revisar lo que el sistema prepara: una "bandeja de hoy" con solo lo que necesita una decisión.</p>
+      <p>Así puede llevar mucho más volumen de trabajo con el mismo horario. Cuando Jutesa crezca, no hará falta contratar a otra persona para la oficina.</p>
+    </div>
+    <div>
+      <div class="meter" id="meter" aria-label="Tiempo de cada tarea: a mano frente a con el sistema"></div>
+      <div class="legend" style="margin-top:12px"><span><i style="background:var(--mute)"></i>A mano</span><span><i style="background:linear-gradient(90deg,var(--gold),var(--bronze))"></i>Con el sistema</span></div>
+      <p class="note">Minutos por tarea, estimación orientativa. Lo medimos con Jutesa durante la fase de validación.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="fases" style="background:var(--soft)"><div class="wrap">
+  <h2>Calendario: funcionando a las 3 semanas, completo en 10</h2>
+  <p class="lead">Cada fase arranca con todo pasando por una aprobación humana. Cuando se comprueba que va bien, pasa a automático.</p>
+  <div class="ph">
+    <div class="phi"><span class="w">Semanas 1 a 3</span><h3>Fase 1 · Trabajo, equipo y clientes</h3><p>App de Julián, app de trabajadores, fichaje en obra (con el historial de vuestra app actual), avisos por WhatsApp al cliente y web nueva con asistente.</p></div>
+    <div class="phi"><span class="w">Semanas 4 a 6</span><h3>Fase 2 · Presupuestos, facturas y cobros</h3><p>Presupuestos que se aceptan por WhatsApp, facturación con TicketBAI y recordatorios de cobro.</p></div>
+    <div class="phi"><span class="w">Semanas 7 a 10</span><h3>Fase 3 · Banco, proveedores y personal</h3><p>Conciliación bancaria, lectura de facturas de proveedores, horas para la gestoría y control de caducidades.</p></div>
+    <div class="phi" style="padding-bottom:0"><span class="w">Cada mes</span><h3>Mejora continua</h3><p>Una reunión al mes: qué se ha automatizado, horas ahorradas, incidencias y la siguiente mejora.</p></div>
+  </div>
+</div></section>
+
+<section class="band price" id="inversion"><div class="wrap">
+  <h2>Inversión</h2>
+  <p class="lead">Precio cerrado, sin sorpresas. Todos los importes son sin IVA.</p>
+  <div class="pgrid">
+    <div class="pc"><span class="was">9.000 €</span><span class="now">5.900 €</span><p>Puesta en marcha del sistema completo</p>
+      <ul><li>2.000 € al firmar</li><li>2.000 € al entregar la fase 1</li><li>1.900 € al entregar la fase 3</li></ul></div>
+    <div class="pc"><span class="was">1.900 €/mes</span><span class="now">1.490 € <small>/mes</small></span><p>Desde el mes siguiente a la entrega de la fase 1</p>
+      <ul><li>Alojamiento, mantenimiento y copias de seguridad</li><li>Cambios y mejoras cada mes, y reunión mensual</li><li>Soporte directo con Jon: problemas resueltos en menos de 24 h</li></ul></div>
+  </div>
+  <p class="terms">Permanencia de 12 meses. Los costes de terceros (software garante de TicketBAI y mensajes de WhatsApp de Meta) se repercuten a precio de coste y se detallan antes de firmar. Comprobaremos si hay alguna ayuda foral vigente para implantar TicketBAI o digitalizar la empresa.</p>
+</div></section>
+
+<section class="band" id="comparar"><div class="wrap">
+  <h2>Comparado con contratar a otra persona para la oficina</h2>
+  <p class="lead">Mueve los valores para ver tu caso. El sistema, además, sustituye a la app de fichaje que pagáis ahora y hace cosas que una persona no puede hacer: avisos al instante, la web y la app de todo el equipo.</p>
+  <div class="calc">
+    <div>
+      <label>Sueldo bruto anual de una persona de administración <output id="oS"></output><input type="range" id="sS" min="18000" max="32000" step="500" value="22000"></label>
+      <label>Coste de empresa sobre el sueldo (Seguridad Social y otros) <output id="oP"></output><input type="range" id="sP" min="25" max="40" step="1" value="31"></label>
+      <p class="note">Valores de ejemplo: cámbialos por los de Jutesa.</p>
+    </div>
+    <div class="bars" id="bars"></div>
+  </div>
+</div></section>
+
+<section class="band" id="necesito" style="padding-top:0"><div class="wrap">
+  <h2>Qué necesito de Jutesa para arrancar</h2>
+  <ul class="need">
+    <li><b>Certificado digital de la empresa</b><span>Izenpe o FNMT, para emitir facturas con TicketBAI</span></li>
+    <li><b>Número de WhatsApp de la empresa</b><span>Desde él salen los avisos y los presupuestos a los clientes</span></li>
+    <li><b>Tarifas y servicios</b><span>Precio por hora y materiales habituales, para los presupuestos</span></li>
+    <li><b>Datos del equipo</b><span>Nombre, puesto y móvil de cada trabajador</span></li>
+    <li><b>Exportación de la app de fichaje actual</b><span>Para pasar el historial al sistema: el registro de jornada hay que guardarlo 4 años</span></li>
+    <li><b>Acceso de lectura al banco</b><span>Para conciliar los cobros automáticamente</span></li>
+    <li><b>Contacto de la gestoría</b><span>Para enviarle las horas cada mes</span></li>
+  </ul>
+</div></section>
+
+<section class="band cta"><div class="wrap">
+  <div class="ctag">
+    <div><h2 style="margin-bottom:6px">Siguiente paso: firmar y arrancar la fase 1</h2><p class="lead" style="margin:0">Si lo firmamos esta semana, en tres semanas tu equipo ya trabaja con su app.</p></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ghost" href="../sistema/">Probar el sistema</a><a class="btn ghost" href="../">Ver la web nueva</a><a class="btn" href="https://wa.me/34638429161">Hablar con Jon por WhatsApp</a></div>
+  </div>
+  <p class="sig"><b>Jon · Galerna Method</b> · 638 429 161 · jon@galernamethod.com</p>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const eur=n=>{try{return n.toLocaleString('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0,useGrouping:'always'})}catch(e){return Math.round(n)+' €'}};
+$('#fecha').textContent=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+const T=[['Repartir un trabajo',10,1],['Avisar al cliente',5,0],['Hacer un presupuesto',30,8],['Hacer una factura',15,2],['Reclamar un impago',10,1],['Pasar una factura de proveedor',8,1],['Horas del mes',120,5]];
+$('#meter').innerHTML=T.map(t=>{const mx=30,w=Math.min(t[1],mx)/mx*100,s=t[2]/Math.min(t[1],mx)*w;return `<div class="mrow"><span>${t[0]}</span><div class="mbar" style="width:${w}%"><i class="b" style="width:${t[2]/t[1]*100}%"></i><i class="a" style="flex:1"></i></div><b>${t[1]}→${t[2]}</b></div>`}).join('')+'<p class="note" style="margin:0">"Horas del mes" es una tarea mensual; la barra se corta en 30 min.</p>';
+const SET=5900,MES=1490;
+function calc(){
+  const s=+$('#sS').value,p=+$('#sP').value,emp=s*(1+p/100);
+  $('#oS').textContent=eur(s);$('#oP').textContent=p+' %';
+  const y1=SET+MES*11,y2=MES*12,mx=Math.max(emp,y1);
+  const row=(l,v,c)=>`<div class="bar3"><div class="t"><span>${l}</span><b>${eur(v)}</b></div><div class="track"><i style="width:${v/mx*100}%;background:${c}"></i></div></div>`;
+  $('#bars').innerHTML=row('Contratar a otra persona · cada año',emp,'var(--mute)')+row('Sistema · primer año (puesta en marcha + 11 meses)',y1,'linear-gradient(90deg,var(--gold),var(--bronze))')+row('Sistema · a partir del segundo año',y2,'linear-gradient(90deg,var(--gold),var(--bronze))')+
+   `<div class="res">Desde el segundo año, Jutesa se ahorra <b>${eur(Math.max(0,emp-y2))}</b> al año frente a contratar${emp>y1?`, y ya el primer año <b>${eur(emp-y1)}</b>`:''}.</div>`;
+}
+$('#sS').addEventListener('input',calc);$('#sP').addEventListener('input',calc);calc();
+}
+</script>
+</body>
+</html>
