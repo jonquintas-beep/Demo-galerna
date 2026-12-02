@@ -614,7 +614,7 @@ function inbox(){
 const TABS=[['resumen','Bandeja de hoy'],['presupuestos','Presupuestos'],['facturas','Facturas'],['cobros','Cobros y banco'],['proveedores','Proveedores y gastos'],['horas','Horas y gestoría'],['docs','Documentos']];
 function renderA(){
   const badge={resumen:inbox().length,facturas:S.invoices.filter(i=>i.st=='borrador').length,cobros:unpaid().filter(i=>due(i)>0).length};
-  $('#aside').innerHTML=`<div class="who">Administración · trabaja sola y te deja solo lo que necesita una persona.</div>`+TABS.map(([k,l])=>`<button data-tab="${k}" aria-pressed="${A.tab==k}">${l}${badge[k]?`<span class="bd">${badge[k]}</span>`:''}</button>`).join('');
+  $('#aside').innerHTML=`<div class="who">Administración · el sistema prepara el trabajo y la oficina lo revisa y aprueba.</div>`+TABS.map(([k,l])=>`<button data-tab="${k}" aria-pressed="${A.tab==k}">${l}${badge[k]?`<span class="bd">${badge[k]}</span>`:''}</button>`).join('');
   $('#amain').innerHTML=({resumen:aRes,presupuestos:aPres,facturas:aFac,cobros:aCob,proveedores:aProv,horas:aHoras,docs:aDocs})[A.tab]();
 }
 const thisMonth=t=>{const d=new Date(t),n=new Date();return d.getMonth()==n.getMonth()&&d.getFullYear()==n.getFullYear()};
