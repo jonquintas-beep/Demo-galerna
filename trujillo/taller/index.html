@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="20261201112242">
+<meta name="app-version" content="20261202101812">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Garaje Trujillo · Taller</title>
 <meta name="robots" content="noindex, nofollow">
@@ -430,7 +430,7 @@ const DIASL_I={es:['domingo','lunes','martes','miércoles','jueves','viernes','s
 const MES_I={es:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],fr:['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'],ar:['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر']};
 const MESL_I={es:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],fr:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],ar:MES_I.ar};
 function applyLang(){const h=document.documentElement;h.lang=LANG;h.dir=LANG==='ar'?'rtl':'ltr'}
-function setLang(l){LANG=l;try{localStorage.setItem('trj_lang',l)}catch(e){}applyLang();renderApp();if(MODAL)renderModal()}
+function setLang(l){setTimeout(()=>{if(PUSH_ST==='on'&&SWREG)SWREG.pushManager.getSubscription().then(x=>x&&pushGuardar(x)).catch(()=>{})},0);LANG=l;try{localStorage.setItem('trj_lang',l)}catch(e){}applyLang();renderApp();if(MODAL)renderModal()}
 const langSel=()=>`<label class="lang"><span class="sr">${T('Idioma')}</span><select data-lang aria-label="Idioma / Langue / اللغة"><option value="es" ${LANG==='es'?'selected':''}>ES</option><option value="fr" ${LANG==='fr'?'selected':''}>FR</option><option value="ar" ${LANG==='ar'?'selected':''}>عربي</option></select></label>`;
 document.addEventListener('change',e=>{if(e.target.matches('[data-lang]'))setLang(e.target.value)});
 
@@ -554,7 +554,7 @@ function renderApp(){
  root.innerHTML=`<header class="app-h"><div class="app-brand">${LOGO}<div><b>GARAJE TRUJILLO</b><small>${T('Taller mecánico')}</small></div></div>
  <nav class="tabs">${TABS.map(t=>`<button class="tab ${TAB===t.id?'on':''}" data-tab="${t.id}">${sv(t.ic,18)}<span>${T(t.label)}</span>${BADGES[t.id]?`<i class="badge">${BADGES[t.id]}</i>`:''}</button>`).join('')}</nav>
  <div class="app-h-r">${langSel()}<a class="lnk hide-m" href="${URL_WEB}">${T('Ver web')}</a><button class="me" style="--c:${me.color}" data-act="cuenta" aria-label="Cuenta">${initial(me)}</button></div></header>
- <main class="app-main">${VIEWS[TAB]()}</main>
+ <main class="app-main">${pushBanner()}${VIEWS[TAB]()}</main>
  ${MODE==='local'?'<div class="demo-note">Modo demo · los datos se guardan en este navegador</div>':''}`;
 }
 
@@ -610,7 +610,7 @@ function modalCuenta(){
  const me=currentUser();
  return `<div class="sh-h"><h2>${T('Hola, ')}${esc(me?me.nombre:'')}</h2>${xBtn}</div><span class="lbl">${T('Idioma')}</span><div class="langs">${['es','fr','ar'].map(l=>`<button class="btn sm ${LANG===l?'y':''}" data-setlang="${l}">${{es:'Español',fr:'Français',ar:'العربية (الدارجة)'}[l]}</button>`).join('')}</div><span class="lbl">${T('Cambiar de usuario')}</span>
  <div class="who" style="margin-bottom:18px">${sortedEquipo().map(w=>`<button data-login="${w.id}" style="${w.id===ME_ID?'border-color:var(--y)':''}"><span class="av" style="--c:${w.color}">${initial(w)}</span>${esc(w.nombre)}</button>`).join('')}</div>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="logout">${T('Cambiar de técnico')}</button>${MODE==='sb'?`<button class="btn danger sm" data-act="sb-out">${T('Salir de la cuenta del taller')}</button>`:''}</div>`;
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="logout">${T('Cambiar de técnico')}</button>${MODE==='sb'?`<button class="btn danger sm" data-act="sb-out">${T('Salir de la cuenta del taller')}</button>`:''}</div>${pushCuenta()}`;
 }
 function openModal(m){MODAL=m;DEL_ARM=null;renderModal()}
 function closeModal(){MODAL=null;DEL_ARM=null;$('#modal-root').innerHTML=''}
@@ -660,6 +660,9 @@ async function act(k,ds){
    await writeDoc('trabajos',id,{titulo:l.resultado==='presupuesto'?T('Presupuesto'):T('Llamada del asistente'),vehiculo:l.vehiculo||'',matricula:l.matricula||'',cliente:l.nombre||'',telefono:l.numero||'',asignado:'',estado:'por_hacer',urgente:false,fecha:today(),origen:'llamada',notas:l.motivo?[{autor:(l.nombre||l.numero||'')+' (llamada)',texto:l.motivo,ts:l.inicio||now}]:[],creado:now});
    await patch('llamadas',l.id,{trabajoId:id,estado:l.estado==='nueva'?'devuelta':l.estado});toast(T('Trabajo creado'));break}
   case 'cuenta':openModal({kind:'cuenta'});break;
+  case 'push-on':await pushOn();break;
+  case 'push-off':await pushOff();break;
+  case 'push-skip':lsSet('trj_push_skip','1');renderApp();break;
   case 'logout':ME_ID=null;lsSet(USERKEY,null);closeModal();renderApp();break;
   case 'sb-out':ME_ID=null;lsSet(USERKEY,null);closeModal();await SB.auth.signOut();renderApp();break;
   case 'rm-worker':{
@@ -824,8 +827,68 @@ function histResults(){
 document.addEventListener('input',e=>{if(e.target.id==='hist-q'){HIST_Q=e.target.value;const r=$('#hist-r');if(r)r.innerHTML=histResults()}});
 
 
+/* ---- avisos push (citas, presupuestos y llamadas nuevas) ---- */
+Object.assign(I18N,{"Avisos en este dispositivo":["Alertes sur cet appareil","التنبيهات ف هاد الجهاز"],"Activar avisos":["Activer les alertes","شعّل التنبيهات"],"Desactivar avisos":["Désactiver les alertes","طفي التنبيهات"],"Ahora no":["Pas maintenant","ماشي دابا"],"Avisos activados en este dispositivo":["Alertes activées sur cet appareil","التنبيهات خدامين ف هاد الجهاز"],"Avisos desactivados":["Alertes désactivées","التنبيهات طافيين"],"Te llegará un aviso con cada cita, presupuesto o llamada que haya que devolver, aunque la app esté cerrada.":["Tu recevras une alerte pour chaque RDV, devis ou appel à rappeler, même app fermée.","غادي يجيك تنبيه مع كل موعد، ديفي ولا عيط خاصو يتعاود، واخا البرنامج مسدود."],"¿Quieres que te avise cuando entre una cita o una llamada?":["Veux-tu être prévenu quand arrive un RDV ou un appel ?","بغيتي نعلمك ملي يدخل شي موعد ولا شي عيط؟"],"Este navegador no permite avisos.":["Ce navigateur ne permet pas les alertes.","هاد المتصفح ما كيقبلش التنبيهات."],"En iPhone, primero añade la app a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrela desde ahí.":["Sur iPhone, ajoute d’abord l’app à l’écran d’accueil (Partager → Sur l’écran d’accueil) et ouvre-la depuis là.","ف الآيفون، زيد البرنامج للشاشة الرئيسية (Partager → Écran d’accueil) وحلّو من تمّا."],"Los avisos están bloqueados. Actívalos en los ajustes del navegador para este sitio.":["Les alertes sont bloquées. Active-les dans les réglages du navigateur pour ce site.","التنبيهات مبلوكيين. شعلهم ف الإعدادات ديال المتصفح لهاد السيت."],"No se pudieron activar los avisos.":["Impossible d’activer les alertes.","ما قدرناش نشعلو التنبيهات."]});
+const PUSH_PUB='BClop8wmVX6MM-GlD54gFnGlUxDZU_mvDRis8CfBXxoKthTVO2wPRWthuyDUNezc3G8ZGnWf4CsDUXVH9VE3FYM';
+let PUSH_ST='?',SWREG=null;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function pushSoporte(){
+ if(!('serviceWorker' in navigator))return 'no';
+ if(isIOS()&&!standalone())return 'ios';
+ if(!('PushManager' in window)||!('Notification' in window))return 'no';
+ if(Notification.permission==='denied')return 'denegado';
+ return 'ok';
+}
+function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+async function subId(sub){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sub.endpoint)));return 'p_'+[...h].slice(0,16).map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function pushGuardar(sub){
+ if(MODE!=='sb'||!SESSION)return;const me=currentUser();
+ await SB.from('trj_push').upsert({id:await subId(sub),data:{sub:sub.toJSON(),lang:LANG,worker:ME_ID||'',nombre:me?me.nombre:'',ua:navigator.userAgent.slice(0,140),app:location.origin+location.pathname,actualizado:new Date().toISOString()},updated_at:new Date().toISOString()});
+}
+async function pushInit(){
+ if(!('serviceWorker' in navigator))return;
+ try{SWREG=await navigator.serviceWorker.register('sw.js');}catch(e){return}
+ navigator.serviceWorker.addEventListener('message',ev=>{const t=ev.data&&ev.data.tab;if(t&&TABS.some(x=>x.id===t)){TAB=t;lsSet('trj_tab',TAB);closeModal();renderApp()}});
+ if(pushSoporte()!=='ok'){PUSH_ST='off';renderApp();return}
+ const sub=await SWREG.pushManager.getSubscription();
+ PUSH_ST=sub&&Notification.permission==='granted'?'on':'off';
+ if(PUSH_ST==='on')pushGuardar(sub).catch(()=>{});
+ renderApp();
+}
+async function pushOn(){
+ try{
+  if(!SWREG)SWREG=await navigator.serviceWorker.register('sw.js');
+  const perm=await Notification.requestPermission();
+  if(perm!=='granted'){toast(T('Los avisos están bloqueados. Actívalos en los ajustes del navegador para este sitio.'));PUSH_ST='off';renderModal();renderApp();return}
+  await navigator.serviceWorker.ready;
+  const sub=(await SWREG.pushManager.getSubscription())||await SWREG.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(PUSH_PUB)});
+  await pushGuardar(sub);PUSH_ST='on';toast(T('Avisos activados en este dispositivo'));
+ }catch(e){console.error(e);toast(T('No se pudieron activar los avisos.'))}
+ renderModal();renderApp();
+}
+async function pushOff(){
+ try{const sub=SWREG&&await SWREG.pushManager.getSubscription();
+  if(sub){if(MODE==='sb')await SB.from('trj_push').delete().eq('id',await subId(sub));await sub.unsubscribe()}}catch(e){console.error(e)}
+ PUSH_ST='off';toast(T('Avisos desactivados'));renderModal();renderApp();
+}
+function pushBanner(){
+ if(MODE!=='sb'||PUSH_ST!=='off'||pushSoporte()!=='ok'||lsGet('trj_push_skip'))return '';
+ return `<div class="cita" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px;border-color:var(--y)"><span>🔔 ${T('¿Quieres que te avise cuando entre una cita o una llamada?')}</span><span style="display:flex;gap:8px"><button class="btn y sm" data-act="push-on">${T('Activar avisos')}</button><button class="btn sm" data-act="push-skip">${T('Ahora no')}</button></span></div>`;
+}
+function pushCuenta(){
+ if(MODE!=='sb')return '';
+ const s=pushSoporte();let body;
+ if(s==='ios')body=`<p class="hint">${T('En iPhone, primero añade la app a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrela desde ahí.')}</p>`;
+ else if(s==='denegado')body=`<p class="hint">${T('Los avisos están bloqueados. Actívalos en los ajustes del navegador para este sitio.')}</p>`;
+ else if(s==='no')body=`<p class="hint">${T('Este navegador no permite avisos.')}</p>`;
+ else body=`<p class="hint">${T('Te llegará un aviso con cada cita, presupuesto o llamada que haya que devolver, aunque la app esté cerrada.')}</p>`+(PUSH_ST==='on'?`<p style="margin:6px 0">✓ ${T('Avisos activados en este dispositivo')}</p><button class="btn sm" data-act="push-off">${T('Desactivar avisos')}</button>`:`<button class="btn y sm" data-act="push-on">🔔 ${T('Activar avisos')}</button>`);
+ return `<span class="lbl" style="margin-top:18px">${T('Avisos en este dispositivo')}</span><div style="margin-bottom:6px">${body}</div>`;
+}
+{const h=location.hash.slice(1);if(TABS.some(t=>t.id===h)){TAB=h;lsSet('trj_tab',TAB);history.replaceState(null,'',location.pathname)}}
+
 /* ---- arranque ---- */
-applyLang();renderApp();initStore();
+applyLang();renderApp();initStore().then(pushInit).catch(()=>{});
 </script>
 <script id="upd-chk">/* Se recarga sola cuando hay una versión nueva (útil en apps añadidas a la pantalla de inicio) */
 (function(){var cur=(document.querySelector('meta[name=app-version]')||{}).content,busy=false,last=0;
