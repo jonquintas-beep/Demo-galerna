@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K2 · Más que un gimnasio</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0d10">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="K2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: de montañeros: cercano, orgulloso, sin postureo
+   IDEA: una expedición al K2: del campo base a la cumbre, cada campo es una parte del gimnasio
+   PICTURE: la montaña al amanecer, un escalador sube solo y el altímetro marca 8.611 m
+   COLOUR and TYPE: noche de alta montaña, naranja K2 #ff8000, nieve; Anton + Archivo
+   LAYOUT: hero en bucle, todo incluido, reservas de las 4 actividades, historia, instalaciones, app */
+:root{color-scheme:dark;--bg:#0c0d10;--bg2:#121317;--card:#17181d;--line:#2a2b31;--ink:#f3f1ee;--mut:#a3a2a6;--or:#ff8000;--or2:#ffa040;--snow:#eef2f6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;text-wrap:balance;margin:0;text-transform:uppercase}
+h2{font-size:clamp(36px,5.4vw,64px)}
+h3{font-size:26px}
+p{margin:0}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);font-size:17px;max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--or);color:#160b00;text-decoration:none;border:0;font:800 16px Archivo,sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{background:var(--or2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #ffffff45}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--or);color:var(--or)}
+:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.demo{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#000c;color:var(--mut);font-size:13px;text-align:center;padding:6px 70px 6px 12px}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:24px;padding:12px max(4vw,16px);background:linear-gradient(#0c0d10f0,#0c0d1000)}
+.logo{display:flex;align-items:center;gap:10px;font:28px Anton,sans-serif;text-decoration:none}
+.logo svg{width:40px;height:34px}
+nav .links{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
+nav .links a{text-decoration:none;color:#d9d6d2}
+nav .links a:hover{color:var(--or)}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:900px){nav .links{display:none}nav .btn{margin-left:auto}}
+/* hero */
+#hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#07080b}
+#sky{position:absolute;inset:0;background:linear-gradient(180deg,#05060a 0%,#121526 55%,#2a1a14 100%)}
+#dawn{position:absolute;inset:0;background:linear-gradient(180deg,#1b2340 0%,#ff9a3d 70%,#ffd08a 100%);opacity:0}
+#mt{position:absolute;inset:0;width:100%;height:100%}
+.hcopy{position:absolute;left:max(5vw,16px);top:50%;transform:translateY(-46%);max-width:520px;z-index:2}
+.hcopy .k{font:clamp(18px,1.6vw,20px)/1.2 Archivo,sans-serif;font-weight:800;color:var(--or);margin-bottom:12px}
+.hcopy h1{font-size:clamp(52px,7.6vw,110px);line-height:.92}
+.hcopy p{font-size:18px;color:#ddd9d3;margin-top:16px;max-width:42ch}
+.hcopy .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.alti{position:absolute;right:max(4vw,16px);bottom:64px;z-index:2;background:#0b0c10cc;border:1px solid var(--line);border-radius:18px;padding:14px 18px;backdrop-filter:blur(8px);min-width:220px}
+.alti span{display:block;color:var(--mut);font-size:13px}
+.alti b{display:block;font:44px Anton,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.alti b small{font:600 16px Archivo,sans-serif;color:var(--mut);margin-left:4px}
+.alti .camp{font-weight:800;color:var(--or);min-height:1.5em}
+.alti .tr{height:4px;background:#ffffff14;border-radius:2px;margin-top:8px;overflow:hidden}
+.alti .tr i{display:block;height:100%;width:0;background:var(--or)}
+@media(max-width:760px){
+ .hcopy{top:84px;transform:none;right:16px}
+ .hcopy h1{font-size:48px}.hcopy p{font-size:16px;margin-top:10px}.hcopy .row{margin-top:14px}
+ #mt{top:38%;height:62%}
+ .alti{display:none}
+}
+/* marquee */
+.mqw{overflow:hidden;padding:24px 0;margin:-34px 0 -14px;position:relative;z-index:3}
+.marq{background:var(--or);color:#160b00;white-space:nowrap;padding:14px 0;transform:rotate(-1.4deg);margin:0 -2vw}
+.marq div{display:inline-block;font:clamp(24px,3vw,40px) Anton,sans-serif;text-transform:uppercase;animation:mq 40s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* incluido */
+.inc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:40px}
+@media(max-width:900px){.inc{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,34px)}
+.incl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin-top:18px}
+@media(max-width:520px){.incl{grid-template-columns:minmax(0,1fr)}}
+.incl div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.incl svg{width:26px;height:26px;stroke:var(--or);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.incl b{display:block}
+.incl span{color:var(--mut);font-size:15px}
+.big4{background:linear-gradient(160deg,#ff8000,#c45200);color:#1a0c00;border:0}
+.big4 h3{font-size:clamp(30px,3.6vw,44px)}
+.big4 p{color:#2a1400;margin-top:8px}
+.b4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.b4 a{background:#1a0c00;color:var(--ink);border-radius:16px;padding:16px;text-decoration:none;font:24px Anton,sans-serif;text-transform:uppercase;transition:transform .2s}
+.b4 a:hover{transform:translateY(-3px)}
+.b4 a small{display:block;font:500 13px Archivo,sans-serif;color:var(--or2);text-transform:none;margin-top:4px}
+/* reservas */
+#reservas{background:var(--bg2)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px}
+.acts button,.days button{min-height:48px;padding:0 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Archivo,sans-serif;cursor:pointer}
+.acts button[aria-selected=true],.days button[aria-selected=true]{background:var(--or);color:#160b00;border-color:var(--or)}
+.days{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:6px}
+.days button{flex:none;min-width:78px;padding:0 10px;line-height:1.15}
+.days button small{display:block;font-size:12px;opacity:.75}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.mine{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600}
+.mine b{color:var(--or)}
+.sched{margin-top:10px;border-top:1px solid var(--line)}
+.cl{display:grid;grid-template-columns:120px minmax(0,1fr) 220px auto;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.cl .h{font:40px Anton,sans-serif;color:var(--or);white-space:nowrap}
+.cl .n{font-weight:800;font-size:19px}
+.cl .c{color:var(--mut);font-size:15px}
+.cap2{font-size:14px;color:var(--mut)}
+.cap2 .tr{height:6px;border-radius:3px;background:#ffffff12;margin-top:6px;overflow:hidden}
+.cap2 .tr i{display:block;height:100%;background:var(--or)}
+.cl .btn{min-height:44px;font-size:15px;min-width:130px}
+.cl .btn.done{background:#2c2620;color:var(--or2)}
+.cl .btn.full{background:#222;color:var(--mut);cursor:default}
+@media(max-width:760px){.cl{grid-template-columns:80px minmax(0,1fr);gap:8px 14px}.cl .h{font-size:28px;grid-row:span 2}.cl .cap2,.cl .btn{grid-column:2}.cl .btn{justify-self:start}}
+.free{margin-top:22px;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:54px;transform:translate(-50%,30px);opacity:0;z-index:70;background:#17181d;border:1px solid var(--or);border-radius:16px;padding:14px 20px;max-width:min(440px,92vw);transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* historia */
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:34px;height:2px;background:linear-gradient(90deg,var(--or),#ff800020)}
+@media(max-width:860px){.tl{grid-template-columns:minmax(0,1fr)}.tl::before{display:none}}
+.tl article{position:relative}
+.tl .y{font:clamp(40px,4.4vw,58px) Anton,sans-serif;color:var(--or);background:var(--bg);padding-right:12px;display:inline-block;position:relative}
+.tl h3{font-size:22px;margin-top:10px}
+.tl p{color:var(--mut);margin-top:6px}
+/* zonas */
+#zonas{position:relative;background:var(--bg2)}
+.zwrap{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.zhead{padding:0 max(5vw,16px);margin-bottom:28px}
+#track{display:flex;gap:24px;padding:0 max(5vw,16px);will-change:transform;width:max-content}
+.zone{width:min(78vw,700px);height:min(54vh,440px);border-radius:28px;position:relative;overflow:hidden;background:linear-gradient(135deg,#1d1e24,#0f1013);border:1px solid var(--line);padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:flex-end}
+.zone .bgw{position:absolute;right:-2%;top:-8%;font:clamp(110px,16vw,220px) Anton,sans-serif;color:transparent;-webkit-text-stroke:2px #ff800030;text-transform:uppercase;line-height:1;white-space:nowrap}
+.zone svg{position:absolute;right:6%;top:10%;width:38%;height:55%}
+.zone h3{font-size:clamp(30px,3.8vw,48px)}
+.zone p{color:#cfccc8;max-width:46ch;margin-top:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chips span{border:1px solid #ffffff2a;border-radius:999px;padding:6px 14px;font-size:14px}
+/* app */
+.appg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+@media(max-width:860px){.appg{grid-template-columns:minmax(0,1fr)}}
+.feat{display:grid;gap:18px;margin-top:30px}
+.feat div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.feat svg{width:44px;height:44px;stroke:var(--or);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.feat b{display:block;font-size:18px}
+.feat span{color:var(--mut)}
+.phone{width:min(330px,86vw);margin:0 auto;aspect-ratio:9/19;border-radius:46px;background:#050505;padding:12px;box-shadow:0 40px 90px #ff800030,0 0 0 2px #2d2c2a;transform:rotate(-4deg);transition:transform .6s}
+.phone:hover{transform:rotate(0)}
+.scr{height:100%;border-radius:36px;background:linear-gradient(180deg,#1d1610,#0d0d0f 45%);padding:34px 18px 18px;overflow:hidden;display:flex;flex-direction:column;gap:12px;font-size:14px}
+.scr .hi{font:26px Anton,sans-serif}
+.scr .hi small{display:block;font:500 13px Archivo,sans-serif;color:var(--mut)}
+.tile{background:#211d1a;border-radius:18px;padding:14px}
+.tile.or{background:var(--or);color:#160b00}
+.tile .t{font-weight:800}
+.tile .s{opacity:.75;font-size:13px}
+.chk{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #ffffff10}
+.chk:last-child{border:0}
+.chk i{font-style:normal;color:var(--or)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:70px;margin-top:10px}
+.chart i{flex:1;background:linear-gradient(#ffa040,#c45200);border-radius:5px 5px 2px 2px;height:0;transition:height 1s cubic-bezier(.2,.7,.2,1)}
+/* horario + matrícula */
+.hours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+@media(max-width:860px){.hours{grid-template-columns:minmax(0,1fr)}}
+.hours h3{font-size:24px;color:var(--or)}
+.hours dl{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:8px 16px;margin:14px 0 0}
+.hours dt{color:var(--mut)}.hours dd{margin:0;text-align:right;white-space:nowrap;font-weight:600}
+#alta{background:var(--or);color:#160b00;position:relative;overflow:hidden}
+#alta .bgw{position:absolute;right:-2vw;bottom:-5vw;font:clamp(180px,28vw,400px) Anton,sans-serif;color:transparent;-webkit-text-stroke:3px #00000020;line-height:.8;pointer-events:none}
+.trial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;position:relative}
+@media(max-width:860px){.trial{grid-template-columns:minmax(0,1fr)}}
+#alta h2{font-size:clamp(44px,7vw,92px)}
+#alta .lead{color:#3a1c00}
+form{background:#0c0d10;color:var(--ink);border-radius:26px;padding:clamp(22px,3vw,34px);display:grid;gap:14px}
+form label{font-weight:600;font-size:15px;display:grid;gap:6px}
+form input,form select{min-height:50px;border-radius:14px;border:1px solid var(--line);background:#17181d;color:var(--ink);padding:0 14px;font:16px Archivo,sans-serif}
+.ok{display:none;background:#17181d;border:1px solid var(--or);border-radius:16px;padding:16px}
+.ok.on{display:block}
+.ok a{color:var(--or2);font-weight:800}
+footer{padding:48px max(5vw,16px) 90px;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between}
+footer b{color:var(--ink);display:block;margin-bottom:6px}
+/* asistente */
+.fab{position:fixed;right:18px;bottom:36px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--or);border:0;cursor:pointer;box-shadow:0 10px 30px #ff800066;display:grid;place-items:center}
+.fab svg{width:30px;height:30px;fill:#160b00}
+.fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--or);animation:pulse 2s infinite}
+@keyframes pulse{to{transform:scale(1.35);opacity:0}}
+.chat{position:fixed;right:18px;bottom:110px;z-index:60;width:min(360px,calc(100vw - 36px));background:#131418;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px #000a;transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;transition:.25s}
+.chat.on{transform:none;opacity:1;pointer-events:auto}
+.chat header{background:var(--or);color:#160b00;padding:10px 8px 10px 16px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.chat header button{background:none;border:0;font:800 22px Archivo,sans-serif;cursor:pointer;min-width:44px;min-height:44px}
+.msgs{padding:14px;display:grid;gap:8px;max-height:300px;overflow-y:auto}
+.msg{background:#22232a;border-radius:14px 14px 14px 4px;padding:10px 12px;max-width:88%;font-size:15px}
+.msg.me{justify-self:end;background:var(--or);color:#160b00;border-radius:14px 14px 4px 14px}
+.qr{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+.qr button,.qr a{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--or);background:transparent;color:var(--or2);font:600 14px Archivo,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+@media(prefers-reduced-motion:reduce){.marq div,.fab::after{animation:none}.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#hero" aria-label="K2, inicio"><svg viewBox="0 0 48 40"><path d="M2 38 L18 10 L24 18 L30 4 L46 38Z" fill="#ff8000"/><path d="M30 4 L25 15 L28 13 L31 17 L33 11Z" fill="#f3f1ee"/></svg>K2</a>
+  <div class="links"><a href="#incluido">Todo incluido</a><a href="#reservas">Reservas</a><a href="#historia">Historia</a><a href="#zonas">Instalaciones</a><a href="#app">App</a><a href="#horario">Horario</a></div>
+  <a class="btn" href="#alta">Matrícula gratis</a>
+</nav>
+
+<section id="hero" aria-label="Presentación">
+  <div id="sky"></div><div id="dawn"></div>
+  <svg id="mt" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="fL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3f52"/><stop offset="1" stop-color="#14161e"/></linearGradient>
+      <linearGradient id="fR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1f2b"/><stop offset="1" stop-color="#0b0c11"/></linearGradient>
+      <linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8c2d4"/></linearGradient>
+      <radialGradient id="sunG"><stop offset="0" stop-color="#fff2d0"/><stop offset=".35" stop-color="#ffb04a"/><stop offset="1" stop-color="#ff8000" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g id="stars" fill="#fff"></g>
+    <circle id="sun" cx="1080" cy="560" r="160" fill="url(#sunG)"/>
+    <g id="mtn" transform="translate(380 110) scale(.86)">
+      <path d="M-420 800 L-200 600 L-80 650 L60 520 L160 590 L230 560 L330 400 L410 300 L470 250 L520 140 L560 200 L610 180 L700 330 L780 300 L900 470 L1000 430 L1200 800Z" fill="url(#fL)"/>
+      <path d="M520 140 L560 200 L610 180 L700 330 L780 300 L900 470 L1000 430 L1200 800 L560 800 L600 520 L540 330Z" fill="url(#fR)" opacity=".9"/>
+      <path id="litFace" d="M520 140 L470 250 L410 300 L330 400 L380 390 L430 340 L470 330 L500 260 L540 330Z" fill="#ff9a3d" opacity="0"/>
+      <path d="M520 140 L470 250 L455 285 L478 270 L492 292 L510 255 L540 300 L548 250 L560 200 L540 185Z" fill="url(#snowG)"/>
+      <path d="M610 180 L640 230 L625 228 L612 205 L598 215 L590 196Z M700 330 L720 360 L700 355Z M330 400 L355 385 L345 410Z" fill="#dfe6f0" opacity=".85"/>
+      <path id="routeBg" d="M120 700 L210 640 L250 585 L300 520 L345 450 L395 380 L430 320 L462 262 L490 205 L520 145" fill="none" stroke="#ffffff40" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+      <path id="route" d="M120 700 L210 640 L250 585 L300 520 L345 450 L395 380 L430 320 L462 262 L490 205 L520 145" fill="none" stroke="#ff8000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g id="camps"></g>
+      <g id="flag" transform="translate(520 145) scale(0)"><path d="M0 0 V-46" stroke="#f3f1ee" stroke-width="3"/><path d="M0 -46 L34 -38 L0 -28Z" fill="#ff8000"/></g>
+      <g id="climber"><circle r="16" fill="#ff8000" opacity=".25"/><circle cy="-11" r="5" fill="#f3f1ee"/><path d="M0 -6 L0 6 M0 6 L-5 15 M0 6 L6 14 M0 -2 L8 -9 M0 -2 L-7 2" stroke="#f3f1ee" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M-3 -6 h-6 v10 h6z" fill="#ff8000"/></g>
+    </g>
+    <path d="M-200 800 L0 700 L180 740 L360 690 L560 760 L760 700 L980 750 L1400 690 L1400 800Z" fill="#07080b"/>
+    <g id="snow" fill="#fff"></g>
+  </svg>
+  <div class="hcopy">
+    <div class="k">Vitoria-Gasteiz · desde 1995</div>
+    <h1>Más que un gimnasio</h1>
+    <p>Lo fundaron montañeros en los pabellones de la antigua fábrica de Torrot. Por eso se llama K2.</p>
+    <div class="row"><a class="btn" href="#alta">Matrícula gratis</a><a class="btn ghost" href="#reservas">Reservar clase</a></div>
+  </div>
+  <div class="alti" aria-hidden="true"><span>Altitud</span><b id="alt">5.000<small>m</small></b><div class="camp" id="campN">Campo base</div><div class="tr"><i id="altB"></i></div></div>
+</section>
+
+<div class="mqw"><div class="marq" aria-hidden="true"><div>Body Pump · Spinning · Yoga · Zumba · Body Combat · TRX · Krav Magá · Boxeo · Kick Boxing · Jiu Jitsu · Capoeira · Aikido · AquaGym · Body Balance · Espalda sana · Hipopresivos · Body Pump · Spinning · Yoga · Zumba · Body Combat · TRX · Krav Magá · Boxeo · Kick Boxing · Jiu Jitsu · Capoeira · Aikido · AquaGym · Body Balance · Espalda sana · Hipopresivos · </div></div></div>
+
+<section class="band" id="incluido">
+  <div class="wrap">
+    <h2 class="rv">Casi todo está incluido. Casi.</h2>
+    <p class="lead rv">Con tu cuota entras a todo el gimnasio sin pedir permiso a nadie. Solo cuatro actividades necesitan reserva, porque las plazas son limitadas.</p>
+    <div class="inc">
+      <div class="panel rv">
+        <h3>Entra sin reservar</h3>
+        <div class="incl" id="incl"></div>
+      </div>
+      <div class="panel big4 rv">
+        <h3>Solo estas cuatro se reservan</h3>
+        <p>Plazas limitadas. Las reservas desde la app o aquí mismo, en dos toques.</p>
+        <div class="b4" id="b4"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="reservas">
+  <div class="wrap">
+    <h2 class="rv">Reserva tu plaza</h2>
+    <p class="lead rv">Elige actividad y día. Te guardamos el sitio y te llega el recordatorio por WhatsApp.</p>
+    <div class="acts" role="tablist" id="acts"></div>
+    <div class="days" role="tablist" id="days"></div>
+    <div class="rhead"><b id="actName">Escalada</b><span class="mine">Tus reservas: <b id="mineN">0</b></span></div>
+    <div class="sched" id="sched"></div>
+    <p class="free">El resto de clases colectivas son de entrada libre. Horarios y plazas de ejemplo para esta demo.</p>
+  </div>
+</section>
+
+<section class="band" id="historia">
+  <div class="wrap">
+    <h2 class="rv">De fábrica de bicis a campo base</h2>
+    <p class="lead rv">Un gimnasio con nombre de ochomil no sale de la nada.</p>
+    <div class="tl">
+      <article class="rv"><span class="y">Torrot</span><h3>Una fábrica de bicicletas</h3><p>Los pabellones de la calle Comandante Izarduy fueron la fábrica de Torrot.</p></article>
+      <article class="rv"><span class="y">1995</span><h3>La compran montañeros</h3><p>Un grupo de socios montañeros convierte ocho pabellones en gimnasio y lo bautiza con el nombre de su montaña: K2.</p></article>
+      <article class="rv"><span class="y">2012</span><h3>Techo solar</h3><p>Más de 370 m² de placas en la cubierta, una de las mayores cubiertas solares urbanas de España.</p></article>
+      <article class="rv"><span class="y">Hoy</span><h3>6.500 m² de deporte</h3><p>Abierto 363 días al año, con piscinas, spa, rocódromo, pistas y más de treinta actividades.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="zonas" aria-label="Instalaciones">
+  <div class="zwrap">
+    <div class="zhead"><h2>6.500 m² para moverte</h2><p class="lead">Sigue deslizando y recorre el K2 por dentro.</p></div>
+    <div id="track"></div>
+  </div>
+</section>
+
+<section class="band" id="app">
+  <div class="wrap appg">
+    <div>
+      <h2 class="rv">Tu monitor, también en el bolsillo</h2>
+      <p class="lead rv">En el K2 el monitor te hace la rutina y te sigue, sin pagar extra. La app lo deja todo a mano: la rutina de hoy, tus progresos y tus reservas.</p>
+      <div class="feat">
+        <div class="rv"><svg viewBox="0 0 44 44"><path d="M10 8h24v28H10zM16 16h12M16 22h12M16 28h7"/></svg><p><b>La rutina de tu monitor</b><span>Ejercicios con vídeo, series, pesos y notas. Marcas lo que haces y él lo ve.</span></p></div>
+        <div class="rv"><svg viewBox="0 0 44 44"><path d="M8 34l9-10 7 6 12-16"/><path d="M28 14h8v8"/></svg><p><b>Seguimiento real</b><span>Medidas, récords y revisiones con tu monitor, todo en un sitio.</span></p></div>
+        <div class="rv"><svg viewBox="0 0 44 44"><rect x="6" y="8" width="32" height="30" rx="5"/><path d="M6 17h32M14 4v8M30 4v8M16 27l4 4 8-8"/></svg><p><b>Escalada, Pilates, CrossFit e Hyrox</b><span>Reserva, cancela o entra en lista de espera sin llamar a recepción.</span></p></div>
+        <div class="rv"><svg viewBox="0 0 44 44"><path d="M8 36l3-8a14 14 0 1 1 5 5z"/></svg><p><b>Avisos por WhatsApp</b><span>Recordatorio antes de cada clase y aviso si se libera una plaza.</span></p></div>
+      </div>
+    </div>
+    <div class="phone rv" aria-hidden="true">
+      <div class="scr">
+        <div class="hi">Kaixo, Leire<small>Jueves · revisión con tu monitor el lunes</small></div>
+        <div class="tile or"><div class="t">Rutina de hoy · Pierna</div><div class="s">6 ejercicios · 50 min · de tu monitor</div></div>
+        <div class="tile"><div class="chk"><span>Sentadilla 4×8</span><i>✓</i></div><div class="chk"><span>Peso muerto rumano 3×10</span><i>✓</i></div><div class="chk"><span>Zancadas 3×12</span><span>—</span></div></div>
+        <div class="tile"><div class="t">Asistencia · 8 semanas</div><div class="chart" id="chart"><i data-h="40"></i><i data-h="55"></i><i data-h="50"></i><i data-h="70"></i><i data-h="65"></i><i data-h="80"></i><i data-h="90"></i><i data-h="100"></i></div></div>
+        <div class="tile"><div class="t">Escalada iniciación · 19:00</div><div class="s">Plaza reservada · rocódromo</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="horario" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2 class="rv">Abierto 363 días al año</h2>
+    <div class="hours">
+      <div class="panel rv"><h3>Gimnasio</h3><dl><dt>Lunes a viernes</dt><dd>06:30 – 22:30</dd><dt>Sábados</dt><dd>08:00 – 14:30</dd><dt></dt><dd>16:30 – 20:00</dd><dt>Domingos y festivos</dt><dd>09:00 – 14:30</dd></dl></div>
+      <div class="panel rv"><h3>Piscina</h3><dl><dt>Lunes a viernes</dt><dd>06:30 – 22:00</dd><dt>Sábados</dt><dd>08:00 – 14:00</dd><dt></dt><dd>16:30 – 19:30</dd><dt>Domingos y festivos</dt><dd>09:00 – 14:00</dd></dl></div>
+      <div class="panel rv"><h3>Oficina</h3><dl><dt>Lunes a viernes</dt><dd>09:00 – 21:00</dd><dt>Teléfono</dt><dd>945 230 536</dd><dt>Correo</dt><dd>hola@gimnasiok2.com</dd></dl></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="alta">
+  <div class="bgw" aria-hidden="true">K2</div>
+  <div class="wrap trial">
+    <div>
+      <h2>Tu campo base te espera</h2>
+      <p class="lead">Matrícula gratis para nuevos socios. Déjanos tus datos y te llamamos para enseñarte el K2 y dejarte la rutina hecha con un monitor.</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Nombre<input id="fn" autocomplete="given-name" placeholder="Cómo te llamas"></label>
+      <label>Teléfono<input id="ft" type="tel" autocomplete="tel" placeholder="600 000 000"></label>
+      <label>Lo que más te tira<select id="fo"><option>Sala y rutina con monitor</option><option>Escalada</option><option>Piscina y spa</option><option>Clases colectivas</option><option>Pilates</option><option>CrossFit o Hyrox</option></select></label>
+      <button class="btn" type="submit">Quiero apuntarme</button>
+      <div class="ok" id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Gimnasio K2</b>C/ Comandante Izarduy 18<br>01006 Vitoria-Gasteiz</div>
+    <div><b>Contacto</b>945 230 536<br>hola@gimnasiok2.com</div>
+    <div><b>Propuesta</b>Web y app de reservas<br>Diseño: Galerna Method</div>
+  </div>
+</footer>
+<div class="demo">Demo de Galerna Method para K2 · horarios de clases y reservas de ejemplo</div>
+
+<div class="toast" id="toast" role="status"></div>
+<button class="fab" id="fab" aria-label="Abrir asistente"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg></button>
+<div class="chat" id="chat" role="dialog" aria-label="Asistente del K2">
+  <header>Asistente K2 <button type="button" id="cx" aria-label="Cerrar">×</button></header>
+  <div class="msgs" id="msgs"></div>
+  <div class="qr" id="qr"></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+const eOut=t=>1-((1-t)**3);
+const NS='http://www.w3.org/2000/svg';
+const wa=t=>'https://wa.me/34638429161?text='+encodeURIComponent(t);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+
+/* ---------- montaña ---------- */
+const mt=$('#mt'),route=$('#route'),L=route.getTotalLength();
+route.style.strokeDasharray=L;
+const CAMPS=[['Campo base','Sala fitness',0],['Campo 1','Clases colectivas',.2],['Campo 2','Piscinas y spa',.4],['Campo 3','Rocódromo y boulder',.6],['Campo 4','Tu monitor',.8],['Cumbre','8.611 m',1]];
+const cG=$('#camps');
+const camps=CAMPS.map(([n,s,q],i)=>{
+  const p=route.getPointAtLength(L*q);const side=1;
+  const g=document.createElementNS(NS,'g');
+  const lx=side>0?18:-18,anchor=side>0?'start':'end';
+  g.innerHTML=`<circle cx="${p.x}" cy="${p.y}" r="7" fill="#0c0d10" stroke="#ff8000" stroke-width="3"/><g class="lab" opacity="0" transform="translate(${p.x+lx} ${p.y})"><text x="0" y="-4" text-anchor="${anchor}" font-family="Anton" font-size="22" fill="#f3f1ee" style="paint-order:stroke" stroke="#07080b" stroke-width="5">${n.toUpperCase()}</text><text x="0" y="16" text-anchor="${anchor}" font-size="15" fill="#ff8000" style="paint-order:stroke;font-family:Archivo,Arial,sans-serif;font-weight:800" stroke="#07080b" stroke-width="4">${s}</text></g>`;
+  cG.appendChild(g);return {q,dot:g.firstChild,lab:g.querySelector('.lab'),n};
+});
+let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const stars=$('#stars');for(let i=0;i<90;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',rnd()*1200);c.setAttribute('cy',rnd()*420);c.setAttribute('r',(rnd()*1.4+.3).toFixed(2));c.setAttribute('opacity',(rnd()*.7+.2).toFixed(2));stars.appendChild(c)}
+const snowG=$('#snow');const flakes=[];for(let i=0;i<70;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',(rnd()*2.2+.6).toFixed(1));c.setAttribute('opacity',(rnd()*.6+.2).toFixed(2));snowG.appendChild(c);flakes.push({c,x:rnd()*1400,y:rnd()*800,v:20+rnd()*50,w:rnd()*6})}
+const climber=$('#climber'),flag=$('#flag'),sun=$('#sun'),dawn=$('#dawn'),lit=$('#litFace'),alt=$('#alt'),altB=$('#altB'),campN=$('#campN');
+/* línea de tiempo: andar 1.5 s entre campos, parar 0.6 s en cada uno */
+const TL=[[0,0]];let tt=1;TL.push([tt,0]);
+for(let i=1;i<CAMPS.length;i++){tt+=1.5;TL.push([tt,CAMPS[i][2]]);if(i<CAMPS.length-1){tt+=.6;TL.push([tt,CAMPS[i][2]])}}
+const SUMMIT=tt;tt+=4;TL.push([tt,1]);const CYC=tt+1;
+function qAt(s){s%=CYC;if(s>SUMMIT+4)return 1;for(let i=1;i<TL.length;i++){if(s<=TL[i][0]){const[a,pa]=TL[i-1],[b,pb]=TL[i];return pa+(pb-pa)*ease((s-a)/(b-a))}}return 1}
+function fitMt(){const m=innerWidth<760;mt.setAttribute('viewBox',m?'390 150 500 640':'0 0 1200 800');mt.setAttribute('preserveAspectRatio',m?'xMidYMax meet':'xMidYMax slice')}
+fitMt();addEventListener('resize',fitMt);
+const t0=performance.now();let lastNow=t0;
+function drawMt(now){
+  const s=(now-t0)/1000,q=reduce?1:qAt(s),dt=Math.min(.05,(now-lastNow)/1000);lastNow=now;
+  const fade=reduce?0:clamp((s%CYC-(SUMMIT+4))/1,0,1);
+  route.style.strokeDashoffset=L*(1-q);
+  const p=route.getPointAtLength(L*q);
+  climber.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+  climber.style.opacity=1-fade;
+  let cur=camps[0];camps.forEach(c=>{const on=q>=c.q-.001;c.dot.setAttribute('fill',on?'#ff8000':'#0c0d10');c.lab.setAttribute('opacity',on?(1-fade).toFixed(2):0);if(on)cur=c});
+  campN.textContent=cur.n;
+  alt.firstChild.nodeValue=fmt(5000+3611*q);altB.style.width=(q*100)+'%';
+  const d=clamp((q-.55)/.45,0,1);
+  dawn.style.opacity=(d*.85*(1-fade)).toFixed(2);
+  lit.setAttribute('opacity',(d*.45*(1-fade)).toFixed(2));
+  sun.setAttribute('cy',(620-330*eOut(d)).toFixed(1));sun.setAttribute('opacity',(d*(1-fade)).toFixed(2));
+  stars.setAttribute('opacity',(1-d*.9).toFixed(2));
+  const f=q>=1?eOut(clamp((s%CYC-SUMMIT)/.5,0,1))*(1-fade):0;
+  flag.setAttribute('transform',`translate(520 145) scale(${f.toFixed(3)})`);
+  if(!reduce)flakes.forEach(k=>{k.y+=k.v*dt;k.x-=(k.v*.6+k.w)*dt;if(k.y>820||k.x<-60){k.y=-10;k.x=rnd()*1500}k.c.setAttribute('cx',k.x.toFixed(1));k.c.setAttribute('cy',k.y.toFixed(1))});
+}
+
+/* ---------- incluido ---------- */
+const INC=[['Sala fitness','Musculación y cardio, sin límite'],['Rutina y seguimiento','Tu monitor te la hace y la revisa'],['Clases colectivas','Body Pump, Spinning, Yoga, Zumba y muchas más'],['Piscinas','Dos piscinas climatizadas'],['Spa del vestuario','Sauna, baño turco y jacuzzi'],['Pádel, squash y basket','Pistas incluidas en la cuota'],['Artes marciales','Boxeo, Krav Magá, Jiu Jitsu, Kick Boxing'],['Rocódromo libre','Pared, boulder y Kilter Board']];
+const tick='<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="11"/><path d="M8 13l3.5 3.5L18 10"/></svg>';
+$('#incl').innerHTML=INC.map(([b,s])=>`<div>${tick}<p><b>${b}</b><span>${s}</span></p></div>`).join('');
+const ACT=[
+ {id:'escalada',n:'Escalada',d:'Cursos de iniciación y técnica',slots:[['10:00','Escalada adultos · iniciación','Rocódromo · 90 min',8],['17:30','Escalada infantil','Rocódromo · 60 min',10],['19:00','Escalada adultos · técnica','Rocódromo · 90 min',8],['20:30','Boulder y Kilter Board','Zona boulder · 60 min',10]]},
+ {id:'pilates',n:'Pilates',d:'Suelo y Reformer',slots:[['09:15','Pilates suelo','Sala 2 · 55 min',14],['13:00','Pilates Reformer','Sala Reformer · 50 min',6],['18:15','Pilates Reformer','Sala Reformer · 50 min',6],['19:30','Pilates suelo','Sala 2 · 55 min',14]]},
+ {id:'crossfit',n:'CrossFit',d:'Box de crosstraining',slots:[['07:00','CrossFit WOD','Box · 60 min',12],['14:00','CrossFit técnica','Box · 60 min',12],['19:00','CrossFit WOD','Box · 60 min',12],['20:15','CrossFit WOD','Box · 60 min',12]]},
+ {id:'hyrox',n:'Hyrox',d:'Carrera y estaciones',slots:[['08:00','Hyrox fundamentos','Box · 60 min',12],['18:00','Hyrox simulacro','Box y pista · 75 min',12],['20:30','Hyrox fuerza','Box · 60 min',12]]}
+];
+$('#b4').innerHTML=ACT.map(a=>`<a href="#reservas" data-a="${a.id}">${a.n}<small>${a.d}</small></a>`).join('');
+
+/* ---------- reservas ---------- */
+const DN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d});
+let act=0,day=0;const booked=new Set();
+function render(){
+  $('#acts').innerHTML=ACT.map((a,i)=>`<button role="tab" data-i="${i}" aria-selected="${i===act}">${a.n}</button>`).join('');
+  $('#days').innerHTML=days.map((d,i)=>`<button role="tab" data-i="${i}" aria-selected="${i===day}">${i?DN[d.getDay()]:'Hoy'}<small>${d.getDate()}/${d.getMonth()+1}</small></button>`).join('');
+  const a=ACT[act],dw=days[day].getDay();$('#actName').textContent=a.n+' · '+(day?DN[dw]+' '+days[day].getDate():'hoy');
+  const list=dw===0?a.slots.slice(0,1):dw===6?a.slots.slice(0,2):a.slots;
+  $('#sched').innerHTML=list.map((c,j)=>{
+    const key=`${act}-${day}-${j}`,me=booked.has(key);
+    const taken=Math.min(c[3],Math.round(c[3]*(.4+((act*5+day*3+j*7)%7)/10)))-(me?0:0);
+    const left=Math.max(0,c[3]-taken-(me?1:0)),full=left===0&&!me;
+    return `<div class="cl"><div class="h">${c[0]}</div><div><div class="n">${c[1]}</div><div class="c">${c[2]}</div></div><div class="cap2">${full?'Completa · lista de espera':left+' plazas libres de '+c[3]}<div class="tr"><i style="width:${(c[3]-left)/c[3]*100}%"></i></div></div><button class="btn${me?' done':''}${full?' ghost':''}" data-k="${key}" data-full="${full}">${me?'Cancelar':full?'Lista de espera':'Reservar'}</button></div>`}).join('');
+  $('#mineN').textContent=booked.size;
+}
+let tmr;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>e.classList.remove('on'),2600)}
+$('#acts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;act=+b.dataset.i;render()});
+$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.i;render()});
+$('#sched').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k,row=b.closest('.cl'),h=row.querySelector('.h').textContent,n=row.querySelector('.n').textContent;
+  if(booked.has(k)){booked.delete(k);toast(`Reserva cancelada: ${n} a las ${h}.`)}
+  else if(b.dataset.full==='true'){toast(`Te apuntamos a la lista de espera de ${n}. Si se libera una plaza, te avisamos por WhatsApp.`);return}
+  else{booked.add(k);toast(`Reservado: ${n} a las ${h}. Te llegará el recordatorio por WhatsApp.`)}
+  render()});
+$('#b4').addEventListener('click',e=>{const a=e.target.closest('a[data-a]');if(!a)return;act=ACT.findIndex(x=>x.id===a.dataset.a);render()});
+render();
+
+/* ---------- instalaciones ---------- */
+const Z=[
+ {w:'Roca',t:'Rocódromo y boulder',d:'Pared de escalada, zona de boulder y Kilter Board. El rincón donde empezó todo para muchos escaladores de Vitoria.',c:['Rocódromo','Boulder','Kilter Board']},
+ {w:'Agua',t:'Dos piscinas climatizadas',d:'Dos temperaturas de agua e iluminación regulable. Natación, AquaGym, AquaFitness y matronatación.',c:['Natación','AquaGym','Matronatación']},
+ {w:'Spa',t:'Spa en el vestuario',d:'Sauna, baño turco, jacuzzi y tumbonas calefactadas. Y en la zona spa, jacuzzi de piedra, hammam y duchas escocesas.',c:['Sauna','Hammam','Jacuzzi de piedra']},
+ {w:'Fitness',t:'Gran sala fitness',d:'Musculación y cardio con monitores en sala que te hacen la rutina y te la siguen sin coste extra.',c:['Rutina incluida','Seguimiento','Entrenador personal']},
+ {w:'Pistas',t:'Pádel, squash y basket',d:'Pista de pádel exterior, squash, media cancha cubierta y cancha completa exterior de baloncesto.',c:['Pádel','Squash','Baloncesto']},
+ {w:'Bar',t:'Café-bar y solárium',d:'Terraza interior, solárium y terraza de piscina con tumbonas para cuando la cumbre ya está hecha.',c:['Café-bar','Solárium','Terraza']}
+];
+const art=['<path d="M40 280 L150 30 L260 280Z" fill="#ff800018"/><circle cx="120" cy="120" r="9"/><circle cx="170" cy="170" r="9"/><circle cx="130" cy="220" r="9"/><circle cx="190" cy="100" r="9"/>','<path d="M20 120c40-30 80-30 120 0s80 30 120 0M20 180c40-30 80-30 120 0s80 30 120 0M20 240c40-30 80-30 120 0s80 30 120 0"/>','<path d="M90 120c-20-30 20-50 0-80M150 120c-20-30 20-50 0-80M210 120c-20-30 20-50 0-80"/><rect x="40" y="150" width="220" height="110" rx="40" fill="#ff800018"/>','<path d="M30 150h240M60 100v100M90 80v140M210 80v140M240 100v100"/>','<circle cx="150" cy="150" r="110" fill="#ff800012"/><path d="M40 150h220M150 40v220"/><circle cx="150" cy="150" r="40"/>','<path d="M90 110h120v60a60 60 0 0 1-120 0z" fill="#ff800018"/><path d="M210 125h20a25 25 0 0 1 0 50h-20M70 260h160"/>'];
+const track=$('#track'),zs=$('#zonas');
+track.innerHTML=Z.map((z,i)=>`<article class="zone"><span class="bgw" aria-hidden="true">${z.w}</span><svg viewBox="0 0 300 300" fill="none" stroke="#ff8000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${art[i]}</svg><h3>${z.t}</h3><p>${z.d}</p><div class="chips">${z.c.map(c=>`<span>${c}</span>`).join('')}</div></article>`).join('');
+function sizeZ(){zs.style.height=(innerHeight+Math.max(0,track.scrollWidth-innerWidth))+'px'}
+sizeZ();addEventListener('resize',sizeZ);
+
+/* ---------- loop ---------- */
+const hero=$('#hero');
+function frame(now){
+  if(hero.getBoundingClientRect().bottom>0)drawMt(now);
+  const zr=zs.getBoundingClientRect();
+  if(zr.top<innerHeight&&zr.bottom>0){const zp=clamp(-zr.top/Math.max(1,zr.height-innerHeight),0,1);track.style.transform=`translateX(${(-zp*Math.max(0,track.scrollWidth-innerWidth)).toFixed(1)}px)`}
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.classList.contains('phone'))document.querySelectorAll('#chart i').forEach((b,i)=>setTimeout(()=>b.style.height=b.dataset.h+'%',i*90))}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%4)*80+'ms';io.observe(e)});
+
+/* ---------- formulario ---------- */
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#fn').value.trim(),t=$('#ft').value.trim(),o=$('#fo').value,ok=$('#ok');ok.classList.add('on');
+  if(!n||t.replace(/\D/g,'').length<9){ok.textContent='Pon tu nombre y un teléfono de 9 cifras y te llamamos.';return}
+  ok.innerHTML='';const p=document.createElement('p');p.textContent=`¡Gracias, ${n}! Envíanos este mensaje y te damos hora para enseñarte el K2.`;
+  const a=document.createElement('a');a.href=wa(`Hola! Soy ${n} (${t}). Quiero apuntarme al K2 con la matrícula gratis. Me interesa: ${o}.`);a.target='_blank';a.rel='noopener';a.textContent='Enviar por WhatsApp →';
+  ok.append(p,a);
+});
+
+/* ---------- asistente ---------- */
+const chat=$('#chat'),msgs=$('#msgs'),qr=$('#qr');
+const A={
+ '¿Qué hay que reservar?':'Solo Escalada, Pilates, CrossFit e Hyrox. Todo lo demás (sala, clases colectivas, piscina, spa, pistas) entra con tu cuota sin reservar.',
+ 'Horario':'El gimnasio abre de lunes a viernes de 6:30 a 22:30. Sábados de 8:00 a 14:30 y de 16:30 a 20:00, y domingos de 9:00 a 14:30.',
+ '¿Me hacen la rutina?':'Sí. Un monitor te hace la rutina y te la va revisando, incluido en la cuota. La tienes en la app.',
+ 'Matrícula':'Para nuevos socios la matrícula es gratis. Déjanos tu nombre y te enseñamos el K2.'
+};
+function say(t,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+let started=false;
+$('#fab').addEventListener('click',()=>{chat.classList.toggle('on');if(!started){started=true;say('Kaixo! Soy el asistente del K2. ¿En qué te ayudo?');qr.innerHTML=Object.keys(A).map(k=>`<button type="button">${k}</button>`).join('')+`<a href="${wa('Hola! Quiero información del K2.')}" target="_blank" rel="noopener">Hablar por WhatsApp</a>`}});
+$('#cx').addEventListener('click',()=>chat.classList.remove('on'));
+qr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;say(b.textContent,true);setTimeout(()=>say(A[b.textContent]),450)});
+}
+</script>
+</body>
+</html>
