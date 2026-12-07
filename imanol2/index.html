@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Imanol Loizaga 2</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F3B24">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Imanol 2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: calma de monte; un criterio claro, cero ruido, frases de una línea
+   IDEA: abrir y ya saber dónde correr hoy; todo lo demás a un toque, como Strava pero sin ritmos
+   PICTURE: la propuesta del día con su trazado, y un mapa de Bizkaia con los 20 tramos coloreados según el tiempo de hoy
+   COLOUR and TYPE: verde bosque y lima de la app de Imanol; Sora títulos, Manrope texto; tamaño de letra ajustable
+   LAYOUT: móvil, una columna; barra inferior de 5 con botón central Correr; fichas en hoja deslizante */
+:root{color-scheme:light dark;font-size:16px;
+--page:light-dark(#E2ECDB,#0C1911);--g1:light-dark(#DCEBC4,#1E4A2E);--g2:light-dark(#D2E4D3,#2A4A12);
+--card:light-dark(#FAFCF6,#16301F);--card2:light-dark(#E5EEDD,#1E3A28);
+--ink:light-dark(#0F2A1A,#EEF6EC);--sub:light-dark(#3F5A48,#B4CDB8);--faint:light-dark(#5E7564,#8FAA95);
+--line:light-dark(rgba(15,42,26,.14),rgba(200,240,190,.15));
+--pri:light-dark(#0F3B24,#B5E34A);--deep:light-dark(#0F3B24,#08140D);--pri2:#1C5434;
+--lime:light-dark(#A3D139,#B5E34A);--lime-soft:light-dark(#E7F3CB,rgba(181,227,74,.16));--on-lime:#0F2A1A;
+--ok:light-dark(#23784F,#7EE08F);--mid:light-dark(#A45B0C,#F2C35E);--no:light-dark(#9A3A2E,#FF9F94);
+--mid-soft:light-dark(#F8E6CF,rgba(242,195,94,.15));--no-soft:light-dark(#F8DEDA,rgba(255,143,134,.14));
+--display:"Sora","Segoe UI",system-ui,sans-serif;--body:"Manrope","Segoe UI",system-ui,sans-serif}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+.shards{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.shards svg{width:100%;height:135%;display:block;will-change:transform}
+:root.big{font-size:18.5px}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{font:1rem/1.5 var(--body);color:var(--ink);background:radial-gradient(1200px 700px at 85% -10%,var(--g1),transparent 60%),radial-gradient(900px 700px at -10% 110%,var(--g2),transparent 60%),var(--page);background-attachment:fixed;min-height:100vh;overflow-x:clip}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.12;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s .15s cubic-bezier(.5,0,.2,1) forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.rain line{animation:fall .8s linear infinite}@keyframes fall{from{transform:translate(6px,-24px)}to{transform:translate(-6px,30px)}}
+.wind path{stroke-dasharray:.22 .78;animation:gust 3.2s linear infinite}@keyframes gust{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.view:not([hidden])>*{animation:rise .5s both cubic-bezier(.2,.7,.2,1)}.view>*:nth-child(2){animation-delay:.05s}.view>*:nth-child(3){animation-delay:.1s}.view>*:nth-child(4){animation-delay:.15s}.view>*:nth-child(5){animation-delay:.2s}.view>*:nth-child(n+6){animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.burst{position:fixed;left:50%;top:45%;z-index:99;pointer-events:none}.burst i{position:absolute;width:0;height:0;border-left:var(--s) solid transparent;border-right:var(--s) solid transparent;border-bottom:calc(var(--s)*1.7) solid var(--c);animation:boom 1.5s cubic-bezier(.15,.6,.3,1) forwards}
+@keyframes boom{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.draw{stroke-dashoffset:0}.burst{display:none}}
+</style>
+</head>
+<body>
+<div class="shards" id="shards" aria-hidden="true"></div>
+
+<style>
+.side{display:none}
+@media(min-width:1100px){.side{display:flex;flex-direction:column;gap:18px;position:fixed;top:0;bottom:0;left:max(32px,calc(50% - 600px));width:400px;justify-content:center}
+ .side .sb{font:700 1.2rem var(--display);color:var(--pri);letter-spacing:.02em}.side .sb i{font-style:normal;display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:7px;background:var(--lime);color:var(--on-lime);margin-left:6px}
+ .side h2{font-size:2.6rem;font-weight:600;color:var(--pri)}.side p{margin:0;font-size:1.1rem;color:var(--sub)}
+ .side ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-weight:700}.side li{display:flex;gap:10px;align-items:center}.side li::before{content:"";width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid var(--lime)}
+ .side small{color:var(--faint);font-weight:700}
+ .app{margin-left:calc(50% - 120px)!important}body .tabs{justify-content:flex-start;padding-left:calc(50% - 104px)}body .tabs nav{max-width:448px}body .sheet{justify-content:flex-start;padding-left:calc(50% - 120px)}}
+.app{max-width:480px;margin:0 auto;padding:env(safe-area-inset-top,0) 16px 120px}
+.top{display:flex;align-items:center;gap:10px;padding:16px 0 10px}
+.wm{flex:1;font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--pri);letter-spacing:.02em;line-height:1.1}
+.wm i{font-style:normal;display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:7px;background:var(--lime);color:var(--on-lime);margin-left:5px;font-size:.85em}
+.wm small{display:block;font-family:var(--body);font-weight:600;font-size:.78rem;color:var(--sub);letter-spacing:0}
+.wxp{display:flex;align-items:center;gap:6px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 12px 0 8px;font-weight:800;font-size:.95rem}
+.wxp svg{width:30px;height:30px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--deep);color:#EEF6EC;display:grid;place-items:center;font:600 .9rem var(--display);border:2px solid var(--lime)}
+.view{display:flex;flex-direction:column;gap:16px}.view[hidden]{display:none}
+.card{background:rgba(250,252,246,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:22px;padding:18px}
+.h2{font-size:1.3rem;font-weight:600}
+.note{font-size:.85rem;color:var(--faint);margin:0}
+.lbl{font-size:.85rem;font-weight:800;color:var(--sub);margin:0 0 8px}
+.big-btn{min-height:58px;width:100%;border:0;border-radius:18px;background:var(--lime);color:var(--on-lime);font:700 1.1rem var(--display);display:flex;align-items:center;justify-content:center;gap:10px}
+.ghost{min-height:50px;border-radius:16px;border:1px solid var(--line);background:var(--card2);font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink);text-decoration:none;padding:0 12px;text-align:center}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;margin:0 -16px;padding-inline:16px;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:800;font-size:.95rem;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--deep);color:#EEF6EC;border-color:var(--deep)}
+.dot{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:6px;vertical-align:.05em}
+.st-ok{color:var(--ok)}.st-mid{color:var(--mid)}.st-no{color:var(--no)}
+.badge{display:inline-flex;align-items:center;font-size:.8rem;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.b-ok{background:var(--lime-soft);color:var(--ok)}.b-cerrado{background:var(--no-soft);color:var(--no)}.st-cerrado{color:var(--no)}.b-mid{background:var(--mid-soft);color:var(--mid)}.b-no{background:var(--no-soft);color:var(--no)}
+</style>
+
+<aside class="side" aria-hidden="true"><div class="sb">IMANOL LOIZAGA<i>2</i></div><h2>La guía viva para correr en Bizkaia</h2><p>Abres la app y ya sabes dónde correr hoy, con el tiempo real de cada zona.</p><ul><li>Tramos elegidos por Imanol</li><li>Previsión real de 7 días</li><li>Sin ritmos, sin muro, sin likes</li><li>Panel para Imanol y su newsletter</li></ul><small>Demo · Galerna Method</small></aside>
+<div class="app">
+<header class="top">
+  <div class="wm">IMANOL LOIZAGA<i>2</i><small>Dónde correr hoy en Bizkaia</small></div>
+  <button class="wxp" id="wxPill" type="button" aria-label="Tiempo de hoy"></button>
+  <button class="av" type="button" data-go="cuaderno" aria-label="Tu cuaderno y ajustes">MA</button>
+</header>
+<p class="sr" aria-live="polite" id="live"></p>
+<style>
+.mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--card2);border-radius:14px;padding:4px;margin-bottom:14px}
+.mode button{min-height:40px;border:0;border-radius:10px;background:transparent;font-weight:800;font-size:.85rem;color:var(--sub)}
+.mode button[aria-pressed=true]{background:var(--deep);color:#EEF6EC}
+body.coach .tabs,body.coach #v-hoy,body.coach #v-mapa,body.coach #v-grupo,body.coach #v-cuaderno{display:none!important}
+</style>
+<div class="mode" role="group" aria-label="Vista"><button type="button" data-mode="run" aria-pressed="true">App del corredor</button><button type="button" data-mode="coach" aria-pressed="false">Panel de Imanol</button></div>
+
+<!-- ================= HOY ================= -->
+<style>
+.hello h1{font-size:1.7rem;font-weight:600}
+.hello p{margin:4px 0 0;color:var(--sub);font-weight:600}
+.sum{display:block;position:relative;overflow:hidden;border-radius:24px;min-height:210px;padding:0;color:#fff;background:#CFE5B8;box-shadow:0 14px 34px rgba(15,59,36,.22)}
+.sum .pano{position:absolute;inset:0}.sum .pano svg{width:100%;height:100%;display:block}
+.sum .ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(6,24,14,.84))}
+.sum .zn{position:absolute;left:14px;top:12px;background:rgba(255,255,255,.88);color:var(--pri);font-weight:800;font-size:.8rem;border-radius:999px;padding:5px 12px}
+.sum .tx{position:absolute;left:16px;right:16px;bottom:14px}.sum .tx .src{font-size:.72rem;font-weight:700;color:#B9CDB4;margin-top:4px}
+.hrs{gap:4px}.hrs .h{flex:none;width:58px;border-radius:14px;background:rgba(250,252,246,.92);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:6px 2px;font-size:.8rem;font-weight:800}.hrs .h svg{width:28px;height:28px}.hrs .h small{font-size:.7rem;color:var(--sub);font-weight:700}.hrs .h.nt{background:var(--deep);color:#CFE3D2;border-color:var(--deep)}.hrs .h.nt small{color:#8FAA95}.hrs .h.best{outline:2px solid var(--lime)}
+.days .dch{flex:none;scroll-snap-align:start;min-width:86px;border-radius:18px;border:1px solid var(--line);background:rgba(250,252,246,.92);padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:1px;font-weight:800;font-size:.9rem}.days .dch svg{width:36px;height:36px}.days .dch small{font-size:.72rem;color:var(--sub);font-weight:700;white-space:nowrap}.days .dch[aria-pressed=true]{background:var(--deep);color:#EEF6EC;border-color:var(--deep)}.days .dch[aria-pressed=true] small{color:#C8F25A}
+.sum .tx b{font:300 2.8rem/1 var(--display);margin-right:8px}
+.sum .tx .c{font-weight:800}
+.sum .tx p{margin:4px 0 0;font-size:.92rem;color:#E3EEDD}
+.sum .tx .lt{color:#C8F25A;font-weight:800;margin-top:2px}
+.sumz{display:flex;gap:12px;align-items:center;background:var(--deep);color:#EEF6EC;border-radius:20px;padding:14px 16px}.sumz svg{width:48px;height:48px;flex:none}.sumz b{font:300 1.6rem/1 var(--display)}.sumz p{margin:2px 0 0;color:#CFE3D2;font-size:.92rem}
+.sum svg{width:48px;height:48px;flex:none}
+.sum b{font-family:var(--display);font-size:1.6rem;font-weight:300;line-height:1}
+.sum p{margin:2px 0 0;font-size:.92rem;color:#CFE3D2}
+.ask{display:flex;flex-direction:column;gap:12px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--card2);border-radius:16px;padding:5px}
+.seg button{min-height:48px;border:0;border-radius:12px;background:transparent;font-weight:800;font-size:.95rem;line-height:1.15;padding:4px}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15);color:var(--pri)}
+.sw{display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:56px;border-radius:16px;padding:8px 8px 8px 14px;background:var(--lime-soft);border:0;width:100%;text-align:left}
+.sw b{display:block;font-family:var(--display);font-weight:600;font-size:1rem}
+.sw span{font-size:.85rem;color:var(--sub)}
+.tog{flex:none;width:58px;height:34px;border-radius:999px;background:var(--faint);position:relative;transition:background .2s}
+.tog::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
+[aria-checked=true] .tog{background:var(--pri2)}[aria-checked=true] .tog::after{transform:translateX(24px);background:#B5E34A}
+.hero{padding:0;overflow:hidden}
+.art{position:relative;aspect-ratio:16/10;background:#CFE5B8}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art .tag{position:absolute;left:12px;top:12px;background:#B5E34A;color:#0B1A10;font-weight:800;font-size:.8rem;border-radius:999px;padding:5px 11px}
+.hb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.hb h2{font-size:1.5rem;font-weight:600}
+.hb .z{margin:4px 0 0;color:var(--sub);font-weight:700;font-size:.92rem}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+.facts div{background:var(--card2);border-radius:14px;padding:8px 4px}
+.facts b{display:block;font-family:var(--display);font-size:1.05rem;font-weight:600;white-space:nowrap}
+.facts span{font-size:.78rem;color:var(--sub);font-weight:700}
+.why{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.why li{display:flex;gap:10px;font-size:.98rem}
+.why li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--lime);margin-top:.45em}
+.why li.w::before{background:var(--mid)}
+.alts h2{font-size:1.1rem;font-weight:600;margin-bottom:10px}
+.mini{flex:none;width:72%;max-width:260px;scroll-snap-align:start;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.mini b{font-family:var(--display);font-weight:600;font-size:1rem;line-height:1.2}.mini .mt{display:block;height:96px;margin:-14px -14px 6px;border-radius:18px 18px 0 0;overflow:hidden}.mini .mt svg{width:100%;height:100%;display:block}.mini{padding-top:14px;overflow:hidden}
+.mini>span:not(.mt):not(.badge){font-size:.85rem;color:var(--sub)}.mini .badge{align-self:flex-start}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px}
+.how b{display:block;font-family:var(--display);font-weight:600;font-size:.95rem}
+.how span{font-size:.8rem;color:var(--sub)}
+</style>
+
+<section class="view" id="v-hoy">
+  <div class="hello"><h1 id="hi">Hola, Marta</h1><p id="hiDate"></p></div>
+  <button class="sum" id="sum" type="button" style="border:0;text-align:left;width:100%"></button>
+  <style>
+  .wear .hs{margin-top:0}
+  .wear .chip{display:flex;align-items:center;gap:8px;cursor:default;background:var(--card)}
+  .wear .chip svg{width:20px;height:20px;fill:none;stroke:var(--pri);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <div class="hs days" id="days" role="group" aria-label="Elegir día"></div>
+  <div id="hrsW"><p class="lbl">Próximas horas</p><div class="hs hrs" id="hrs"></div></div>
+  <div class="wear"><p class="lbl">Qué ponerte hoy</p><div class="hs" id="wear"></div></div>
+
+  <div class="ask">
+    <div><p class="lbl">Tengo</p><div class="seg" id="qT" role="group" aria-label="Tiempo disponible"><button type="button" data-v="30">30 min</button><button type="button" data-v="45">45 min</button><button type="button" data-v="60">1 hora o más</button></div></div>
+    <div><p class="lbl">Quiero</p><div class="seg" id="qI" role="group" aria-label="Qué buscas"><button type="button" data-v="cabeza">Despejar la cabeza</button><button type="button" data-v="piernas">Mover las piernas</button><button type="button" data-v="explorar">Descubrir sitios</button></div></div>
+    <button class="sw" id="uns" type="button" role="switch" aria-checked="true"><div><b>Modo Unsocial</b><span id="unsTxt">Sin ritmos, sin ruido, sin gente de más</span></div><i class="tog"></i></button>
+  </div>
+
+  <article class="card hero" id="hero"></article>
+
+  <div class="alts"><h2 id="altH">También te encajan hoy</h2><div class="hs" id="alts"></div></div>
+
+  <div><p class="lbl">Así funciona</p><div class="how"><div><b>Antes</b><span>Te decimos dónde</span></div><div><b>Durante</b><span>Móvil al bolsillo</span></div><div><b>Después</b><span>3 toques y listo</span></div></div></div>
+</section>
+
+<!-- ================= MAPA ================= -->
+<style>
+.mapc{padding:0;overflow:hidden}
+.mapc svg{display:block;width:100%;height:auto;background:#C7DFB2}.pin:hover path,.pin:focus path{transform-box:fill-box;transform-origin:bottom;transform:scale(1.2)}
+.mapc .lg{display:flex;flex-wrap:wrap;gap:6px 14px;padding:12px 16px;font-size:.85rem;font-weight:700;color:var(--sub)}
+.pin{cursor:pointer}
+.pin circle.h{fill:transparent}
+.srch{display:flex;align-items:center;gap:8px;min-height:52px;border-radius:16px;border:1px solid var(--line);background:var(--card);padding:0 14px}
+.srch input{flex:1;border:0;background:transparent;font:1rem var(--body);color:var(--ink);min-height:48px;outline:none}
+.list{display:flex;flex-direction:column;gap:8px}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:12px 14px;min-height:64px}
+.it .th{width:66px;height:66px;border-radius:16px;overflow:hidden;position:relative;display:block}.it .th svg{width:100%;height:100%;display:block}.it .th i{position:absolute;left:5px;top:5px;font:700 .7rem var(--display);font-style:normal;background:rgba(255,255,255,.9);color:var(--pri);border-radius:8px;padding:1px 6px}
+.it .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 .85rem var(--display);background:var(--card2)}
+.it b{display:block;font-family:var(--display);font-weight:600;font-size:1rem;line-height:1.2}
+.it span{font-size:.85rem;color:var(--sub)}
+.empty{color:var(--sub);text-align:center;padding:20px}
+</style>
+<section class="view" id="v-mapa" hidden>
+  <h1 class="h2" id="mapH">Los 20 tramos de Bizkaia</h1>
+  <div class="card mapc"><svg id="bizMap" viewBox="0 0 400 360" role="img" aria-label="Mapa de Bizkaia con los tramos"></svg>
+    <div class="lg"><span><i class="dot" style="background:var(--ok)"></i>Bien hoy</span><span><i class="dot" style="background:var(--mid)"></i>Con pegas</span><span><i class="dot" style="background:var(--no)"></i>Mejor otro día</span></div></div>
+  <label class="srch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Buscar tramo</span><input id="q" type="search" placeholder="Busca un sitio: Galea, Urkiola…"></label>
+  <div class="hs" id="flt"></div>
+  <div class="list" id="list"></div>
+</section>
+
+<!-- ================= GRUPO ================= -->
+<style>
+.letter{background:var(--deep);color:#EEF6EC;border-radius:22px;padding:18px}
+.letter h2{font-size:1.2rem;font-weight:600}
+.letter p{margin:8px 0 0;color:#CFE3D2}
+.letter small{display:block;margin-top:10px;color:#B5E34A;font-weight:800;font-size:.85rem}
+.so{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:16px}
+.so .tp{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.so h3{font-size:1.05rem;font-weight:600}.so{overflow:hidden}.sob{margin:-16px -16px 2px;height:120px}.sob svg{width:100%;height:100%;display:block}
+.so .m{margin:2px 0 0;font-size:.9rem;color:var(--sub);font-weight:700}
+.so p.r{margin:0;font-size:.95rem}
+.faces{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--sub);font-weight:700}
+.faces i{width:30px;height:30px;border-radius:50%;background:var(--pri2);color:#EEF6EC;border:2px solid var(--card);font-style:normal;font-size:.7rem;font-weight:800;display:grid;place-items:center;margin-left:-10px}
+.faces i:first-child{margin-left:0}
+.join{min-height:48px;border-radius:14px;border:0;background:var(--deep);color:#EEF6EC;font-weight:800;padding:0 16px;white-space:nowrap}
+.join[aria-pressed=true]{background:var(--lime);color:var(--on-lime)}
+</style>
+<section class="view" id="v-grupo" hidden>
+  <h1 class="h2">Gente de la newsletter</h1>
+  <div class="letter"><h2>La carta del jueves</h2><p id="letterTx">Esta semana entra viento sur y el monte va a estar seco hasta el domingo. Buen momento para La Galea por la tarde y para Urkiola el sábado temprano, antes de que suba la gente.</p><small>Imanol · texto de ejemplo</small></div>
+  <button class="big-btn" id="propose" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Proponer una salida</button>
+  <p class="note">Sin muro, sin likes, sin ritmos. Se espera al último. Salidas de ejemplo.</p>
+  <div class="list" id="sl"></div>
+</section>
+
+<!-- ================= CUADERNO ================= -->
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.stats b{font-family:var(--display);font-size:1.5rem;font-weight:600;display:block;line-height:1.1}
+.stats span{font-size:.8rem;color:var(--sub);font-weight:700}
+.bar{height:12px;border-radius:999px;background:var(--card2);overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--lime);border-radius:999px;transition:width .6s}
+.en{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;text-align:left;width:100%;border:0;background:none;border-top:1px solid var(--line);padding:12px 0 0}
+.en .dt{font-family:var(--display);text-align:center;background:var(--card2);border-radius:14px;padding:6px 0;line-height:1.1}
+.en .dt b{display:block;font-size:1.25rem;font-weight:600}
+.en .dt span{font-size:.7rem;color:var(--sub);font-weight:800}
+.en h3{font-size:1rem;font-weight:600}
+.en .m{font-size:.85rem;color:var(--sub);margin:2px 0 6px}
+.en q{display:block;margin-top:4px;font-size:.92rem;font-style:italic;quotes:"“" "”"}
+.pill{display:inline-block;font-size:.78rem;font-weight:800;border-radius:999px;padding:3px 9px;margin:0 4px 4px 0;background:var(--lime-soft);color:var(--ok)}
+.pill.w{background:var(--mid-soft);color:var(--mid)}
+.set{display:flex;flex-direction:column;gap:10px}
+.set .r{display:flex;min-width:0;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
+.set .r b{font-weight:800}
+.set .r span{display:block;font-size:.85rem;color:var(--sub)}
+.sw2{border:0;background:none;padding:6px 0 6px 6px;min-height:44px;flex:none;display:flex;align-items:center}.sw2 .tog{display:block}.toast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));z-index:95;width:min(440px,calc(100% - 20px));transform:translate(-50%,-140%);transition:transform .45s cubic-bezier(.2,.8,.2,1);background:rgba(250,252,246,.97);backdrop-filter:blur(10px);border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.2);padding:12px 14px;display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:center}.toast.on{transform:translate(-50%,0)}.toast .ic{width:42px;height:42px;border-radius:11px;background:var(--deep);display:grid;place-items:center;color:#C8F25A;font:700 .8rem var(--display)}.toast b{font-size:.8rem;color:var(--sub);display:block}.toast p{margin:2px 0 0;font-size:.95rem;font-weight:600}
+.set .seg{grid-template-columns:repeat(2,minmax(0,1fr));width:180px;flex:none}
+.set .seg button{min-height:40px}
+</style>
+<section class="view" id="v-cuaderno" hidden>
+  <h1 class="h2">Tu cuaderno</h1>
+  <div class="stats" id="st"></div>
+  <style>
+  .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;margin-top:10px}
+  .wk div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.78rem;font-weight:800;color:var(--sub)}
+  .wk i{width:34px;height:34px;border-radius:50%;background:var(--card2);display:block}
+  .wk i.on{background:var(--lime);box-shadow:inset 0 0 0 3px var(--card)}
+  .wk div.today{color:var(--pri)}
+  .pass{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+  .stamp{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;color:var(--faint)}
+  .stamp b{font:600 .74rem/1.15 var(--display);overflow-wrap:anywhere}
+  .stamp span{font-size:.72rem;font-weight:800;margin-top:3px}
+  .stamp .mi{width:44%;height:auto;margin-bottom:4px;opacity:.3;filter:grayscale(1)}.stamp.on .mi{opacity:1;filter:none}
+.stamp.on{border:3px solid var(--pri);color:var(--pri);background:var(--lime-soft);transform:rotate(-6deg)}
+  </style>
+  <div class="card"><h2 class="h2" style="font-size:1.1rem">Esta semana</h2><div class="wk" id="wk"></div></div>
+  <div class="card"><h2 class="h2" style="font-size:1.1rem">Tu pasaporte de Bizkaia</h2><div class="bar"><i id="discBar"></i></div><p class="note" id="discN"></p><div class="pass" id="pass"></div></div>
+  <div class="card"><h2 class="h2" style="font-size:1.1rem">Tus salidas</h2><p class="note">Privado, solo lo ves tú. Las de partida son de ejemplo.</p><div id="ent" style="display:flex;flex-direction:column;gap:12px;margin-top:12px"></div></div>
+  <div class="card set"><h2 class="h2" style="font-size:1.1rem">Ajustes</h2>
+    <div class="r"><div><b>Tamaño de letra</b><span>Para leer sin gafas</span></div><div class="seg" id="fs"><button type="button" data-v="n">Normal</button><button type="button" data-v="g">Grande</button></div></div>
+    <div class="r"><div><b>Tu sitio para mañana</b><span>Aviso la tarde de antes</span></div><button class="sw2" type="button" role="switch" data-av="man" aria-checked="true" aria-label="Aviso con tu sitio para mañana"><i class="tog"></i></button></div>
+    <div class="r"><div><b>Tramos cerrados</b><span>Si cierran uno de tus favoritos</span></div><button class="sw2" type="button" role="switch" data-av="cer" aria-checked="true" aria-label="Aviso de tramos cerrados"><i class="tog"></i></button></div>
+    <div class="r"><div><b>La carta del jueves</b><span>Cuando Imanol la publica</span></div><button class="sw2" type="button" role="switch" data-av="car" aria-checked="false" aria-label="Aviso de la carta del jueves"><i class="tog"></i></button></div>
+    <div class="r"><div><b>Así llega el aviso</b><span>Ejemplo con la previsión real</span></div><button class="ghost" id="notiBtn" type="button">Ver</button></div>
+    <div class="r"><div><b>Simular el tiempo</b><span>Solo para enseñar la demo</span></div><button class="ghost" id="tuneBtn" type="button">Cambiar</button></div>
+    <div class="r"><div><b>Cómo funciona</b><span>Ver la bienvenida otra vez</span></div><button class="ghost" id="onbBtn" type="button">Ver</button></div>
+  </div>
+</section>
+
+<!-- ================= PANEL DE IMANOL ================= -->
+<style>
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.kpi b{display:block;font:600 1.7rem/1.1 var(--display)}
+.kpi span{font-size:.82rem;color:var(--sub);font-weight:700}
+.kpi em{font-style:normal;font-size:.78rem;font-weight:800;color:var(--ok)}
+.hb2{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.hb2 .r{display:grid;grid-template-columns:minmax(0,9em) 1fr 3em;gap:10px;align-items:center;font-size:.9rem;font-weight:700}
+.hb2 .r .t{height:14px;border-radius:999px;background:var(--card2);overflow:hidden}
+.hb2 .r .t i{display:block;height:100%;border-radius:999px}
+.hb2 .r .v{text-align:right;font-variant-numeric:tabular-nums}
+.insight{background:var(--lime-soft);border-radius:16px;padding:12px 14px;font-size:.95rem;margin-top:12px}
+.insight b{font-family:var(--display);font-weight:600}
+.cl{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.cl .r{display:flex;align-items:center;gap:10px;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;min-height:52px}
+.cl .r b{font-weight:700;font-size:.95rem;display:block}
+.cl .r span{font-size:.8rem;color:var(--no);font-weight:700}
+.cl .x2{min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-weight:800;font-size:.82rem;padding:0 12px;white-space:nowrap}
+.cl .x2[aria-pressed=true]{background:var(--no-soft);color:var(--no);border-color:transparent}
+#v-coach textarea{width:100%;min-height:110px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:1rem/1.5 var(--body);padding:12px;resize:vertical;margin:10px 0}
+</style>
+<section class="view" id="v-coach" hidden>
+  <div><h1 class="h2">Hola, Imanol</h1><p class="note">Lo que pasa esta semana con la gente de tu newsletter. Cifras de ejemplo.</p></div>
+  <div class="kpi" id="kpi"></div>
+  <div class="card"><h2 class="h2" style="font-size:1.1rem">La semana en Bizkaia</h2><p class="note">Previsión real de Open-Meteo y cuántos de los 20 tramos están bien cada día.</p><div class="hb2" id="week"></div><div class="insight" id="wkIns"></div></div>
+  <div class="card"><h2 class="h2" style="font-size:1.1rem">Cómo vuelve tu gente</h2><div class="hb2" id="mood"></div><div class="insight" id="ins"></div></div>
+  <div class="card"><h2 class="h2" style="font-size:1.1rem">Lo que dice tu gente del camino</h2><p class="note">Avisos de los últimos días. Si uno es grave, cierra el tramo abajo.</p><div class="rep" id="cRep" style="margin-top:10px"></div></div>
+  <div class="card"><h2 class="h2" style="font-size:1.1rem">Tramos más corridos</h2><div class="hb2" id="topT"></div></div>
+  <div class="card"><h2 class="h2" style="font-size:1.1rem">La carta del jueves</h2><p class="note">Lo que escribas aquí aparece en la pestaña Grupo de todos.</p><textarea id="letterEd" aria-label="Texto de la carta"></textarea><button class="big-btn" type="button" id="letterOk">Publicar la carta</button></div>
+  <div class="card"><h2 class="h2" style="font-size:1.1rem">Tus tramos</h2><p class="note">Añade tramos nuevos, cambia tus consejos o cierra uno (obras, árboles caídos, temporal) y la app deja de proponerlo al momento.</p><button class="big-btn" type="button" id="addT" style="margin-top:12px"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Añadir un tramo</button><div class="cl" id="closeL"></div></div>
+</section>
+
+<!-- ================= BARRA INFERIOR ================= -->
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:0 10px calc(8px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none}
+.tabs nav{pointer-events:auto;max-width:470px;width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;background:var(--deep);border-radius:24px;padding:6px 4px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.tabs button{border:0;background:none;color:#A9C4AE;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;justify-content:center;font-size:.72rem;font-weight:800;border-radius:16px}
+.tabs button[aria-current=page]{color:#B5E34A;background:rgba(181,227,74,.14)}
+.tabs .run{margin-top:-26px}
+.tabs .run span.c::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #B5E34A;animation:pulse 2.6s ease-out infinite}@keyframes pulse{to{transform:scale(1.55);opacity:0}}
+.tabs .run span.c{position:relative;width:64px;height:64px;border-radius:50%;background:#B5E34A;color:#0B1A10;display:grid;place-items:center;box-shadow:0 0 0 5px var(--deep)}
+.tabs .run svg{width:28px;height:28px;fill:#0B1A10;stroke:none}
+.tabs .run{color:#EEF6EC}
+</style>
+<div class="tabs"><nav aria-label="Secciones">
+  <button type="button" data-go="hoy" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Hoy</button>
+  <button type="button" data-go="mapa"><svg class="i" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Tramos</button>
+  <button type="button" class="run" id="runTab"><span class="c"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>Correr</button>
+  <button type="button" data-go="grupo"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M15.5 20c0-2.5 1.5-4.5 4-4.5"/></svg>Grupo</button>
+  <button type="button" data-go="cuaderno"><svg class="i" viewBox="0 0 24 24"><path d="M6 4h10a3 3 0 0 1 3 3v13H9a3 3 0 0 1-3-3zM6 17a3 3 0 0 1 3-3h10"/></svg>Cuaderno</button>
+</nav></div>
+</div>
+
+<!-- ================= HOJAS ================= -->
+<style>
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(6,16,10,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sh{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--page);border-radius:26px 26px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.grab{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.grab::before{content:"";width:44px}
+.grab i{width:44px;height:5px;border-radius:9px;background:var(--line)}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--card2);display:grid;place-items:center}
+.sh h2{font-size:1.45rem;font-weight:600}
+.sh .sub{margin:4px 0 0;color:var(--sub);font-weight:700}
+.surf{display:flex;height:12px;border-radius:999px;overflow:hidden;margin-top:12px;gap:2px}.surf i{display:block;height:100%}.sl2{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:.78rem;font-weight:800;color:var(--sub)}.sl2 i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.rep{display:flex;flex-direction:column;gap:8px}.rp{background:var(--card2);border-radius:14px;padding:10px 12px;font-size:.92rem}.rp b{font-weight:800}.rp small{display:block;color:var(--sub);font-weight:700;font-size:.78rem;margin-bottom:2px}.rp.w{background:var(--mid-soft)}.rp.n{background:var(--no-soft)}
+.prof svg{width:100%;height:86px;display:block}.prof .px{display:flex;justify-content:space-between;font-size:.75rem;font-weight:800;color:var(--sub);margin-top:2px}
+.como{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.como div{background:var(--card2);border-radius:12px;padding:8px 10px}.como span{display:block;font-size:.72rem;font-weight:800;color:var(--sub)}.como b{font-size:.88rem}
+.story{border-left:3px solid var(--lime);padding:2px 0 2px 12px;margin:0}
+.tip{background:var(--lime-soft);border-radius:16px;padding:12px 14px}
+.tip b{font-family:var(--display);font-weight:600}
+.sh .inp{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:1rem var(--body);padding:0 12px}.sh label{display:block}
+.sh textarea,.sh select{width:100%;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:1rem var(--body);padding:12px}
+.sh textarea{min-height:64px;resize:vertical}.sh select{min-height:50px}
+.face{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.face.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.face button{min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.face button i{width:14px;height:14px;border-radius:50%}
+.face button[aria-pressed=true]{border-color:var(--pri);background:var(--lime-soft)}
+.postal{border-radius:22px;overflow:hidden;background:#FAFCF6;box-shadow:0 16px 36px rgba(15,59,36,.22);transform:rotate(-1.2deg);border:6px solid #fff}
+.postal .pa{position:relative;aspect-ratio:16/9}.postal .pa svg{width:100%;height:100%;display:block}
+.postal .pd{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.9);color:var(--pri);font-weight:800;font-size:.78rem;border-radius:999px;padding:4px 10px}
+.postal .pt{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px}
+.postal .pt b{font:600 1.15rem var(--display);color:var(--pri)}
+.postal .pt span{font-size:.88rem;color:var(--sub);font-weight:700}
+.postal .pt q{font-style:italic;font-size:.95rem;margin-top:4px}
+.postal .pt small{margin-top:6px;font-size:.7rem;font-weight:800;letter-spacing:.04em;color:var(--faint)}
+.fb{background:var(--deep);color:#EEF6EC;border-radius:20px;padding:18px}
+.fb h3{font-size:1.2rem;font-weight:600;color:#B5E34A}.fb p{margin:8px 0 0;color:#CFE3D2}
+.tg{display:grid;gap:14px}
+.tg label{display:grid;grid-template-columns:80px 1fr 64px;gap:10px;align-items:center;font-weight:700}
+.tg input{accent-color:var(--pri2);width:100%}.tg output{text-align:right;font-weight:800;white-space:nowrap}
+</style>
+<div class="sheet" id="sheet" hidden><div class="sh" id="shBody" role="dialog" aria-modal="true" aria-labelledby="shT"></div></div>
+
+<!-- ================= MODO BOLSILLO ================= -->
+<style>
+.pocket{position:fixed;inset:0;z-index:80;background:#06100A;color:#EEF6EC;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(40px + env(safe-area-inset-top,0px)) 24px calc(32px + env(safe-area-inset-bottom,0px));text-align:center}
+.pocket[hidden]{display:none}
+.pocket .where{font-size:1rem;color:#8FAA95;font-weight:700}
+.clock{font-family:var(--display);font-weight:300;font-size:clamp(64px,22vw,112px);color:#D8E9D4;font-variant-numeric:tabular-nums;line-height:1}
+.pact{max-width:320px;font-size:1.05rem;color:#B4CDB8;margin:0}
+.pact b{display:block;font-family:var(--display);font-weight:600;color:#B5E34A;margin-bottom:6px}
+.pk{display:flex;gap:10px;width:100%;max-width:360px}
+.pk button{flex:1;min-height:64px;border-radius:20px;border:1px solid #24402F;background:transparent;color:#B4CDB8;font-weight:800;font-size:1.05rem}
+.pk .end{background:#B5E34A;color:#0B1A10;border-color:#B5E34A}
+.pfx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}.pocket>*:not(.pfx){position:relative;z-index:1}.pfx i{position:absolute;bottom:-40px;width:0;height:0;border-left:var(--s) solid transparent;border-right:var(--s) solid transparent;border-bottom:calc(var(--s)*1.7) solid var(--c);opacity:.5;animation:fl var(--d) linear infinite}@keyframes fl{to{transform:translateY(-115vh) rotate(260deg)}}
+.breathe{width:12px;height:12px;border-radius:50%;background:#B5E34A;margin:0 auto 22px;animation:br 4s ease-in-out infinite}
+@keyframes br{50%{transform:scale(2.4);opacity:.3}}
+</style>
+<div class="pocket" id="pocket" hidden role="dialog" aria-label="Corriendo">
+  <div class="pfx" id="pfx" aria-hidden="true"></div>
+  <div class="where" id="pkWhere"></div>
+  <div><div class="breathe"></div><div class="clock" id="clock" aria-live="off">00:00</div><p id="half" aria-live="polite" style="margin:18px 0 0;color:#B5E34A;font-weight:800;min-height:1.5em"></p></div>
+  <p class="pact" id="pkPact"></p>
+  <div class="pk"><button type="button" id="pause">Pausa</button><button type="button" class="end" id="end">Terminar</button></div>
+</div>
+
+<!-- ================= BIENVENIDA ================= -->
+<style>
+.onb{position:fixed;inset:0;z-index:90;background:radial-gradient(900px 600px at 85% -10%,var(--g1),transparent 60%),radial-gradient(800px 600px at -10% 110%,var(--g2),transparent 60%),var(--page);color:var(--ink);display:flex;flex-direction:column;padding:calc(24px + env(safe-area-inset-top,0px)) 22px calc(24px + env(safe-area-inset-bottom,0px))}
+.onb[hidden]{display:none}
+.onb>*{position:relative;z-index:1}.onb .obg{position:absolute;inset:0;z-index:0}.onb .obg svg{width:100%;height:100%}
+.onb .skip{align-self:flex-end;min-height:44px;border:0;background:none;color:var(--sub);font-weight:800}
+.onb .pg{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;max-width:420px;margin:0 auto;width:100%}
+.onb .oart{border-radius:26px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 18px 40px rgba(15,59,36,.25);margin-bottom:4px}.onb .oart svg{width:100%;height:100%;display:block}
+.onb .num{width:56px;height:56px;border-radius:50%;background:var(--deep);color:#B5E34A;display:grid;place-items:center;font:700 1.4rem var(--display)}
+.onb h2{font-size:2rem;font-weight:600;color:var(--pri)}
+.onb p{margin:0;font-size:1.1rem;color:var(--sub)}
+.onb .dots{display:flex;gap:8px;justify-content:center;margin:16px 0}
+.onb .dots i{width:9px;height:9px;border-radius:9px;background:#B9CDB4;transition:width .2s}
+.onb .dots i.on{width:28px;background:var(--pri)}
+.onb .zs{display:flex;flex-wrap:wrap;gap:8px}
+.onb .zs button{min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;padding:0 16px}
+.onb .zs button[aria-pressed=true]{background:var(--deep);color:#EEF6EC;border-color:var(--deep)}
+</style>
+<div class="onb" id="onb" hidden role="dialog" aria-modal="true" aria-label="Bienvenida">
+  <div class="obg" id="obg" aria-hidden="true"></div>
+  <button class="skip" id="onbSkip" type="button">Saltar</button>
+  <div class="pg" id="onbPg"></div>
+  <div class="dots" id="onbDots"></div>
+  <button class="big-btn" id="onbNext" type="button" style="max-width:420px;margin:0 auto">Siguiente</button>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('il2.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('il2.'+k,JSON.stringify(v))}catch(e){}}};
+
+const ZONAS={
+ bilbao:{n:'Bilbao',wx:{sky:1,wind:14,temp:11}},
+ uribe:{n:'Getxo y Uribe Kosta',wx:{sky:1,wind:30,temp:12}},
+ ezkerralde:{n:'Margen Izquierda',wx:{sky:1,wind:22,temp:11}},
+ durango:{n:'Duranguesado',wx:{sky:0,wind:10,temp:8}},
+ gorbeia:{n:'Gorbeia',wx:{sky:0,wind:18,temp:5}},
+ urdaibai:{n:'Urdaibai y Lekeitio',wx:{sky:2,wind:26,temp:12}}
+};
+const T=[
+ {id:1,n:'Ribera de la ría',z:'bilbao',km:'5–9 km',d:10,tipo:'paseo',suelo:'asfalto',viento:1,barro:0,gente:3,sombra:0,vistas:1,mn:25,mx:60,bus:'Metro Moyua o Abando, o tranvía hasta Uribitarte.',lat:43.2655,lng:-2.9285,rel:'De Uribitarte a Deusto. Donde hoy corres había muelles y el astillero Euskalduna; es el tramo más llano de Bilbao.',tip:'Con lluvia, la madera de los puentes resbala: acorta zancada al cruzar.'},
+ {id:2,n:'Artxanda por las pistas',z:'bilbao',km:'6–10 km',d:220,tipo:'pista',suelo:'pista',viento:2,barro:1,gente:2,sombra:1,vistas:2,mn:35,mx:75,bus:'Funicular de Artxanda, salida desde Castaños.',lat:43.2716,lng:-2.9213,rel:'El funicular sube a Artxanda desde 1915. Arriba, pistas anchas entre pinos con Bilbao a tus pies.',tip:'Sube en funicular y empieza en llano. Si subes corriendo, anda a ratos: nadie mide nada.'},
+ {id:3,n:'Kobetamendi',z:'bilbao',km:'5–8 km',d:180,tipo:'monte',suelo:'pista',viento:3,barro:2,gente:1,sombra:0,vistas:2,mn:30,mx:55,bus:'Bilbobus hasta Basurto y subida a pie.',lat:43.2585,lng:-2.9605,rel:'El monte del BBK Live. El resto del año es casi solo de paseantes con perro y algún corredor.',tip:'Arriba no hay dónde cubrirse: si sopla, gira antes de la campa y baja por el pinar.'},
+ {id:4,n:'Pagasarri',z:'bilbao',km:'9–12 km',d:600,tipo:'monte',suelo:'sendero',viento:2,barro:3,gente:2,sombra:1,vistas:2,mn:60,mx:110,bus:'Bilbobus hasta Larraskitu.',lat:43.2448,lng:-2.9352,rel:'La subida de domingo de toda la vida en Bilbao, desde Larraskitu. Arriba esperan la fuente y el refugio.',tip:'Anda las rampas fuertes. Con barro, baja con pasos cortos mirando dos metros por delante.'},
+ {id:5,n:'Ribera del Nervión',z:'bilbao',km:'4–8 km',d:20,tipo:'paseo',suelo:'asfalto',viento:0,barro:0,gente:1,sombra:1,vistas:0,mn:25,mx:55,bus:'Metro Basauri.',lat:43.2375,lng:-2.8855,rel:'Ribera industrial recuperada como paseo en Basauri. Va resguardada entre laderas y casi no le llega el viento.',tip:'Para soltar piernas: los últimos 5 minutos un poco más alegre, solo por sensación.'},
+ {id:6,n:'Parque de Lamiako',z:'uribe',km:'4–7 km',d:5,tipo:'paseo',suelo:'asfalto',viento:2,barro:0,gente:1,sombra:0,vistas:1,mn:20,mx:45,bus:'Metro Lamiako.',lat:43.3138,lng:-2.9935,rel:'Antiguas marismas de la ría en Leioa convertidas en parque. Llano, abierto y con garzas en marea baja.',tip:'Con viento de cara a la ida, vuelve con él a favor y el final se hace fácil.'},
+ {id:7,n:'Las Arenas al Puerto Viejo',z:'uribe',km:'5–9 km',d:60,tipo:'paseo',suelo:'asfalto',viento:2,barro:0,gente:3,sombra:0,vistas:2,mn:25,mx:60,bus:'Metro Areeta o Algorta.',lat:43.3497,lng:-3.0118,rel:'El paseo de las Grandes Villas lleva hasta las casas de pescadores del Puerto Viejo de Algorta.',tip:'Las escaleras del Puerto Viejo valen como cuestas cortas. Súbelas suelto.'},
+ {id:8,n:'Acantilados de La Galea',z:'uribe',km:'6–11 km',d:120,tipo:'pista',suelo:'sendero',viento:3,barro:1,gente:1,sombra:0,vistas:2,mn:35,mx:70,bus:'Metro Bidezabal.',lat:43.3712,lng:-3.0305,rel:'Del molino de Aixerrota a los acantilados hacia Azkorri, con el mar abierto todo el rato.',tip:'Aléjate del borde con viento fuerte. La hierba mojada engaña más que el barro.'},
+ {id:9,n:'Senda Sopela–Barrika',z:'uribe',km:'6–10 km',d:140,tipo:'pista',suelo:'sendero',viento:3,barro:2,gente:1,sombra:0,vistas:2,mn:35,mx:70,bus:'Metro Larrabasterra.',lat:43.3880,lng:-2.9950,rel:'Senda sobre el flysch y las playas de surf. Lo de mirar al mar mientras corres va en serio.',tip:'Hay tramos estrechos con raíces: sube rodillas y no busques ritmo.'},
+ {id:10,n:'Gorliz: paseo y faro',z:'uribe',km:'5–8 km',d:150,tipo:'pista',suelo:'pista',viento:3,barro:1,gente:1,sombra:1,vistas:2,mn:30,mx:55,bus:'Metro Plentzia y 10 minutos andando.',lat:43.4168,lng:-2.9420,rel:'Del paseo de la playa a la subida del faro, pasando junto a los búnkeres que quedan en el monte.',tip:'La subida al faro es continua: busca un esfuerzo que te deje hablar.'},
+ {id:11,n:'Lagos de La Arboleda',z:'ezkerralde',km:'5–9 km',d:120,tipo:'pista',suelo:'pista',viento:2,barro:2,gente:1,sombra:1,vistas:2,mn:30,mx:60,bus:'Funicular de Larreineta desde Trapagaran.',lat:43.2918,lng:-3.0498,rel:'Poblado minero con lagunas que llenaron las antiguas minas a cielo abierto. Otra Bizkaia a veinte minutos de Bilbao.',tip:'Rodea las lagunas en llano y deja la cuesta del poblado para el final, si te apetece.'},
+ {id:12,n:'Vía Verde Montes de Hierro',z:'ezkerralde',km:'6–14 km',d:40,tipo:'via',suelo:'pista',viento:1,barro:0,gente:0,sombra:1,vistas:1,mn:30,mx:100,bus:'Mejor en coche: aparca en Sopuerta.',lat:43.2632,lng:-3.1528,rel:'Antiguo trazado del tren minero. Pendiente suave, túneles y casi nadie entre semana.',tip:'Date la vuelta en el minuto que te pida el cuerpo, no en el que tocaba.'},
+ {id:13,n:'Vía Verde de Arrazola',z:'durango',km:'5–8 km',d:60,tipo:'via',suelo:'pista',viento:1,barro:0,gente:1,sombra:1,vistas:2,mn:25,mx:55,bus:'Bizkaibus hasta Atxondo.',lat:43.1222,lng:-2.6398,rel:'El tren minero de Arrazola subía por este valle. Hoy es un paseo suave a los pies del Anboto.',tip:'La ida sube tan poco que apenas se nota. Disfruta la bajada al volver.'},
+ {id:14,n:'Urkiola',z:'durango',km:'6–9 km',d:300,tipo:'monte',suelo:'sendero',viento:3,barro:2,gente:2,sombra:1,vistas:2,mn:40,mx:75,bus:'Mejor en coche: parking del santuario.',lat:43.0995,lng:-2.6448,rel:'Del santuario a Saibigain, entre hayedos y campas con el Anboto enfrente. El sábado temprano está vacío.',tip:'Con frío y viento, lleva una capa más: arriba la sensación baja varios grados.'},
+ {id:15,n:'Gorbeia desde Pagomakurre',z:'gorbeia',km:'8–14 km',d:450,tipo:'monte',suelo:'pista',viento:3,barro:2,gente:1,sombra:1,vistas:2,mn:55,mx:120,bus:'En coche hasta el área de Pagomakurre (Zeanuri).',lat:43.0745,lng:-2.7905,rel:'La puerta norte del Gorbeia: pista entre hayas hasta las campas, con la cruz a lo lejos.',tip:'Aquí el tiempo cambia rápido. Si se cierra la niebla, vuelve por la misma pista.'},
+ {id:16,n:'Hayedo de Otzarreta',z:'gorbeia',km:'4–7 km',d:120,tipo:'bosque',suelo:'sendero',viento:0,barro:2,gente:1,sombra:2,vistas:1,mn:25,mx:50,bus:'En coche, carretera de Zeanuri a Barazar.',lat:43.0455,lng:-2.7685,rel:'Hayas trasmochas junto al río, uno de los bosques más fotografiados de Bizkaia. Entre las ramas no entra ni el viento.',tip:'Suelo de hojas y raíces: mira dónde pisas y para cuando el bosque te lo pida.'},
+ {id:17,n:'Ribera Gernika–Forua',z:'urdaibai',km:'5–9 km',d:15,tipo:'paseo',suelo:'asfalto',viento:1,barro:0,gente:1,sombra:1,vistas:1,mn:25,mx:55,bus:'Euskotren hasta Gernika.',lat:43.3168,lng:-2.6782,rel:'Bidegorri junto a la ría de Urdaibai, reserva de la biosfera. Junco, garzas y la marea que entra y sale.',tip:'Llano perfecto para correr sin mirar nada. Si llueve, aquí no hay barro.'},
+ {id:18,n:'Lekeitio: Isuntza y Karraspio',z:'urdaibai',km:'4–8 km',d:50,tipo:'paseo',suelo:'asfalto',viento:2,barro:0,gente:2,sombra:0,vistas:2,mn:25,mx:50,bus:'Bizkaibus hasta Lekeitio.',lat:43.3645,lng:-2.5048,rel:'Con marea baja se puede pasar andando a la isla de San Nicolás. Se corre por la playa y el puerto.',tip:'Mira la tabla de mareas antes de bajar a la arena. Si sube, vuelve por el paseo.'},
+ {id:19,n:'Monte Serantes',z:'ezkerralde',km:'7–10 km',d:430,tipo:'monte',suelo:'sendero',viento:3,barro:2,gente:1,sombra:0,vistas:2,mn:45,mx:80,bus:'Metro Santurtzi.',lat:43.3290,lng:-3.0570,rel:'El monte que vigila el Abra, con los restos del fuerte en la cima y los barcos entrando al puerto.',tip:'Si hoy es para despejarte, quédate en la primera loma, que ya tiene vistas.'},
+ {id:20,n:'Paseo Santurtzi–Portugalete',z:'ezkerralde',km:'4–7 km',d:10,tipo:'paseo',suelo:'asfalto',viento:2,barro:0,gente:2,sombra:0,vistas:2,mn:20,mx:45,bus:'Metro Santurtzi o Portugalete.',lat:43.3290,lng:-3.0330,rel:'Paseo junto al Abra con el Puente Bizkaia al fondo. Llano y con olor a sardinas en Santurtzi.',tip:'Cierra la salida cruzando el Puente Bizkaia en la barquilla.'}
+];
+{const sv=store.get('tramos',null);if(Array.isArray(sv)&&sv.length){T.length=0;T.push(...sv)}}
+{const LUZ=[1,5,6,7,17,20],SUP={asfalto:[90,10,0],pista:[15,75,10],sendero:[5,30,65]},SX={2:[20,70,10],4:[10,30,60],8:[20,30,50],10:[40,40,20],11:[10,70,20],14:[5,35,60],16:[0,20,80]};
+ T.forEach(r=>{if(r.luz==null)r.luz=LUZ.includes(r.id);if(r.perro==null)r.perro=true;if(!r.sup)r.sup=SX[r.id]||SUP[r.suelo]||SUP.pista})}
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.toLocaleDateString('en-CA')};
+let REP=store.get('rep',null)||[{tid:4,f:ago(1),e:'Mucho barro',t:'La bajada desde la fuente, muy resbaladiza.',who:'Iker',demo:1},{tid:12,f:ago(2),e:'Obstáculo',t:'Árbol caído pasado el segundo túnel. Se pasa por un lado.',who:'Mikel',demo:1},{tid:8,f:ago(1),e:'Charcos',t:'Charcos junto al molino, el resto bien.',who:'Leire',demo:1},{tid:14,f:ago(3),e:'Seco',t:'',who:'Ane',demo:1},{tid:13,f:ago(0),e:'Seco',t:'Perfecta, ni un charco.',who:'Unai',demo:1}];
+const REPK={'Seco':-.5,'Charcos':.5,'Algo de barro':.6,'Mucho barro':1.6,'Obstáculo':1.1};
+const daysAgo=f=>Math.round((new Date(todayISO()+'T12:00')-new Date(f+'T12:00'))/864e5);
+const lastRep=id=>REP.filter(x=>x.tid===id&&daysAgo(x.f)<=3).sort((a,b)=>a.f<b.f?1:-1)[0];
+const agoTxt=f=>{const n=daysAgo(f);return n<=0?'hoy':n===1?'ayer':`hace ${n} días`};
+let OFF=store.get('off',[]);
+const ZC={bilbao:[43.263,-2.935],uribe:[43.35,-3.01],ezkerralde:[43.30,-3.03],durango:[43.17,-2.63],gorbeia:[43.10,-2.75],urdaibai:[43.317,-2.678]};
+const TIPO={paseo:'Paseo llano',pista:'Pista',monte:'Monte',bosque:'Bosque',via:'Vía verde'};
+const SKY=['Seco','Llovizna','Lluvia'];
+const byId=id=>T.find(x=>x.id===id);
+
+const S={zona:store.get('zona','bilbao'),t:45,i:'cabeza',uns:true,wx:null,ranked:[],cur:null,run:null,flt:'todos'};
+S.day=0;S.sim=false;
+const SNAP={"t":"2026-12-07T12:00","z":[{"c":[11.6,10.3,0,0,4.1,11.9],"d":{"t":["2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13"],"wc":[3,61,3,3,3,51,53,51,51],"tx":[14.8,13.2,13.8,12.3,11.1,12.7,14.4,12.9,15.8],"tn":[7.7,8.5,7.3,7.3,5.8,6.3,9.1,7.9,8.1],"p":[0,0.5,0,0,0,0.2,6.7,2.1,0.6],"pp":[18,63,0,0,0,3,40,45,15],"w":[8.5,7.8,8.7,7,9,10.7,22,4.6,4.9],"g":[14,19.1,17.3,14.8,21.6,20.5,46.8,13,18.4],"sr":["08:28","08:29","08:30","08:30","08:31","08:32","08:33","08:34","08:35"],"ss":["17:36","17:36","17:36","17:36","17:35","17:36","17:36","17:36","17:36"]},"h":{"t0":"2026-12-07T12:00","n":30,"pp":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"p":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"T":[11.6,13.3,13.5,13.6,13.4,12.5,11.3,10.4,9.5,9.1,8.4,8.8,8.9,8.3,7.7,7.8,7.9,7.8,7.7,7.3,8,8.2,8.6,9.6,10.4,11.3,11.6,12.2,12.1,11.8],"w":[4.1,3.7,4.2,4.9,7,7.9,8,6.8,4.7,2.5,3.3,3,2.1,4.3,5.5,5,5.7,6,5.2,4.9,5.5,4.2,3.7,3.1,1.8,3,5.1,4.3,6,7],"wc":[0,0,0,0,0,0,0,0,0,0,3,3,3,3,3,3,3,3,2,3,3,3,3,3,3,3,3,3,3,3]}},{"c":[10.3,9.1,0,0,5,13],"d":{"t":["2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13"],"wc":[3,53,3,3,3,51,53,51,51],"tx":[13.7,12,12.3,11.3,10.8,12.4,13.9,12.7,14.6],"tn":[4.2,6.4,3.3,6.3,6.1,6.6,9.6,7.9,7.9],"p":[0,0.2,0,0,0,0.2,4.9,2.4,0.8],"pp":[20,85,0,0,3,7,42,48,20],"w":[10.7,12,11.1,8.4,12.6,13,23.6,7.6,5.4],"g":[13.7,20.9,18,15.1,23.7,24.8,50,22,17.3],"sr":["08:28","08:29","08:30","08:31","08:32","08:33","08:34","08:35","08:35"],"ss":["17:36","17:36","17:36","17:36","17:36","17:36","17:36","17:36","17:36"]},"h":{"t0":"2026-12-07T12:00","n":30,"pp":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"p":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"T":[10.3,11.7,12,12.1,12,11,9.1,7.7,6.3,5.7,5.8,6.2,6.8,7.2,7.3,7.5,7.5,7.5,6.8,6.4,6.4,6.8,7.5,8.5,9.5,10.2,10.7,11.3,11.2,10.7],"w":[5,8,2.9,7,6.1,7.4,7.6,6.2,4.1,3.4,4.1,4.1,6.6,6.4,6.1,6.4,6.3,6.4,7.6,8.4,8.1,7.9,7.9,4.3,3.3,2.6,3,6.7,6.2,4.6],"wc":[0,0,0,0,0,0,0,0,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2,3,3,3,3,3,3]}},{"c":[10.5,10.2,0,0,0.7,3.6],"d":{"t":["2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13"],"wc":[3,55,3,3,3,51,53,51,51],"tx":[13.9,12.3,12,11.5,11.1,12.7,14.5,13.3,15.2],"tn":[5.4,6.8,4.4,7.2,6.4,6.8,10.2,8.5,8.5],"p":[0,0.7,0,0,0,0.2,4.9,2.4,0.8],"pp":[18,63,0,0,0,3,35,40,15],"w":[6.3,6.4,10,5.6,8.3,13,23.6,7.6,5.4],"g":[10.1,13.3,19.4,14.8,17.6,24.8,50,22,17.3],"sr":["08:28","08:29","08:30","08:31","08:32","08:33","08:34","08:34","08:35"],"ss":["17:36","17:36","17:36","17:36","17:36","17:36","17:36","17:36","17:36"]},"h":{"t0":"2026-12-07T12:00","n":30,"pp":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"p":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"T":[10.5,11.7,11.7,11.9,11.4,10.4,9.4,8.9,8.2,7.7,7.5,7.8,7.9,8.1,8,8,7.9,7.9,7.9,7.7,7.2,7.4,8.1,9.7,10.4,10.9,11.1,11.5,11.1,10.5],"w":[0.7,5.5,7.2,6.6,9.2,10,7.9,6.8,7.3,5.5,1.8,2.6,2.2,1.6,3.9,2.3,2.4,2,4.7,3.6,5.6,1.9,2.1,0.8,4.4,4.6,1.8,4.5,4.6,3.8],"wc":[0,0,0,0,0,0,1,1,0,1,3,3,3,3,3,3,3,3,3,1,3,3,3,3,3,3,3,3,3,3]}},{"c":[9.9,8.8,0,0,2.6,7.6],"d":{"t":["2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13"],"wc":[51,63,3,3,3,51,61,51,3],"tx":[12.7,12.1,12.9,10.6,9.8,11.8,13.3,12.2,14.7],"tn":[2.1,5.4,3.5,6,4.5,6.9,9.2,9.2,9.5],"p":[0,1.1,0,0,0,0.3,8,0.9,0],"pp":[5,38,0,0,3,2,31,35,18],"w":[9.1,7.1,8.5,9.4,9.4,8.4,14.7,5.5,8.8],"g":[17.3,13.7,17.6,19.4,19.8,21.2,40.7,20.9,26.3],"sr":["08:26","08:27","08:28","08:29","08:30","08:31","08:32","08:32","08:33"],"ss":["17:35","17:35","17:35","17:35","17:35","17:35","17:35","17:35","17:35"]},"h":{"t0":"2026-12-07T12:00","n":30,"pp":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"p":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"T":[9.9,11.9,12.7,12.8,12.7,11.7,9.5,8.2,6.7,5.7,5.8,5.9,6.2,6.3,6.4,6.5,6.3,6.2,6,6.1,6.2,6.2,6.8,7.7,8.7,9.7,10.4,10.5,10.6,10.2],"w":[2.6,4,8.3,6.6,6.9,8.5,5.5,1.1,0.5,0.5,1.1,2.3,1.8,1.6,2.2,2.3,0.4,1.8,2.7,2.9,2.3,0.8,1.5,1.5,1.6,2.7,8.8,9.4,8,7.3],"wc":[0,0,0,0,0,0,0,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}},{"c":[11.3,9.6,0,0,6.3,15.8],"d":{"t":["2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13"],"wc":[3,51,3,3,51,51,63,51,51],"tx":[12.5,11.5,13.6,10.3,9.1,12,12.4,12,14.6],"tn":[2.9,5.6,5.1,5.6,6,7.2,9,9,9],"p":[0,1.7,0,0,0.1,0.5,13.4,0.9,0.6],"pp":[10,40,0,0,0,3,30,35,18],"w":[5.7,6.3,7.7,6.4,6.1,12.7,16.7,5,7.6],"g":[14,14.8,18,17.3,17.3,33.8,50,19.1,25.6],"sr":["08:26","08:27","08:28","08:29","08:30","08:31","08:32","08:33","08:33"],"ss":["17:36","17:36","17:35","17:35","17:35","17:35","17:35","17:36","17:36"]},"h":{"t0":"2026-12-07T12:00","n":30,"pp":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"p":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"T":[11.3,13,13.6,12.8,12.6,11.4,9.6,7.8,6.3,6.1,5.8,5.9,6.2,6.4,6.5,6.5,6.5,6.4,6.3,6.3,6,5.6,6,7.5,8.8,9.7,10.2,10.3,10.1,9.3],"w":[6.3,3.5,4.1,5.2,3.4,3.3,3.6,1.1,0.8,2.1,1.5,0.5,1.4,1.6,2.2,1.3,0.5,0.8,1.4,1.8,2.4,2.9,2.8,1.3,2,4.3,6.4,5.9,5.6,5.5],"wc":[0,0,0,0,0,0,0,1,3,3,3,3,3,3,3,3,3,3,3,3,3,2,1,0,3,3,3,3,3,3]}},{"c":[8.5,8.6,0,0,4.6,10.4],"d":{"t":["2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13"],"wc":[3,51,3,3,3,51,55,51,51],"tx":[13.5,11.8,12.1,11.5,10.8,12.6,13.7,12.9,15],"tn":[3.8,4.9,2.9,6.1,4.8,6.7,9.7,8.4,8],"p":[0.5,0.2,0,0,0,0.3,6.5,1.5,0.2],"pp":[25,65,0,0,10,10,39,43,19],"w":[5,10.5,9.4,6,9.3,9.3,17.2,5.9,7.4],"g":[13.7,19.4,18.7,13,24.8,20.2,41.4,21.2,25.2],"sr":["08:27","08:28","08:29","08:30","08:31","08:31","08:32","08:33","08:34"],"ss":["17:35","17:35","17:34","17:34","17:34","17:34","17:34","17:35","17:35"]},"h":{"t0":"2026-12-07T12:00","n":30,"pp":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"p":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"T":[8.5,11.4,11.7,12,11.4,10.2,8.1,6.8,5.7,4.9,5.3,5.9,6.3,6.5,6.9,7.1,7.1,6.6,6.1,6.4,6.5,6.3,7.4,8.9,10.3,10.9,11.2,11.5,11.3,10.6],"w":[4.6,9.4,7.2,7,9.4,8.2,5.8,3.9,1.3,2.4,1,1.8,0.8,3.9,3.2,2.9,1.8,3.8,4.1,3.6,2.9,3.6,3.3,2.8,4.3,2.5,1.1,1.5,6,4],"wc":[0,0,0,0,0,0,1,1,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]};
+const OM='https://api.open-meteo.com/v1/forecast?latitude=43.263,43.35,43.30,43.17,43.10,43.317&longitude=-2.935,-3.01,-3.03,-2.63,-2.75,-2.678&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset&hourly=precipitation_probability,precipitation,temperature_2m,wind_speed_10m,weather_code&forecast_hours=30&past_days=2&forecast_days=7&timezone=Europe%2FMadrid';
+let WXD=SNAP,WXLIVE=false,WXC={};const ZK=Object.keys(ZONAS);
+const skyOf=(c,p,pp)=>(c>=61&&c<=67||c>=80&&c<=82||p>=2)?2:(c>=51&&c<=57||p>=.3||pp>=45)?1:0;
+function todayISO(){return new Date().toLocaleDateString('en-CA')}
+function wxBase(){const t=WXD.z[0].d.t,k=t.indexOf(todayISO());return k>=2?k:2}
+function nDays(){return Math.min(7,WXD.z[0].d.t.length-wxBase())}
+const wxStale=()=>WXD.z[0].d.t.indexOf(todayISO())!==2;
+function wxFor(zk,day){const key=zk+day;if(WXC[key])return WXC[key];const z=WXD.z[ZK.indexOf(zk)],D=z.d,i=wxBase()+day;const mud=(D.p[i-1]||0)+(D.p[i-2]||0)+(D.p[i]||0)*.5;let w;
+ if(day===0&&!wxStale()){const c=z.c,pp3=Math.max(...z.h.pp.slice(0,3));w={temp:Math.round(c[0]),feel:Math.round(c[1]),wind:Math.round(c[4]),gust:Math.round(c[5]),sky:skyOf(c[3],c[2]*3,pp3),code:c[3],pp:pp3}}
+ else w={temp:Math.round(D.tx[i]),wind:Math.round(D.w[i]),gust:Math.round(D.g[i]),sky:skyOf(D.wc[i],D.p[i],D.pp[i]),code:D.wc[i],pp:D.pp[i],rain:D.p[i]};if(D.pp[i]<35&&D.p[i]<2)w.sky=Math.min(w.sky,1);
+ Object.assign(w,{mud,tmin:D.tn[i],tmax:D.tx[i],sr:D.sr[i],ss:D.ss[i],date:D.t[i],fog:w.code===45||w.code===48});return WXC[key]=w}
+const wet=w=>Math.max(w.sky,w.mud>=6?2:w.mud>=1.5?1:0);
+const wEff=w=>Math.max(w.wind,(w.gust||0)*.7);
+const wxR=(r,d=S.day)=>S.sim?S.wx:wxFor(r.z,d);
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const skyTxt=w=>w.fog?'Niebla':w.sky===2?'Lluvia':w.sky===1?'Chubascos':['Despejado','Poco nuboso','Nubes y claros','Nublado'][Math.min(w.code||0,3)];
+const wxSrc=()=>{if(S.sim)return 'Tiempo simulado para la demo';if(WXLIVE)return 'En directo · Open-Meteo · '+WXD.t.slice(11)+' h';const d=new Date(WXD.t.slice(0,10)+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'}).replace('.','');return wxStale()?`Previsión real de Open-Meteo descargada el ${d}`:`Previsión real · Open-Meteo · ${WXD.t.slice(11)} h`};
+function setWx(){if(!S.sim)S.wx=wxFor(S.zona,S.day)}
+function dayName(day,long){if(day===0)return 'hoy';const d=new Date(WXD.z[0].d.t[wxBase()+day]+'T12:00:00');return d.toLocaleDateString('es-ES',{weekday:long?'long':'short'}).replace('.','')}
+function bestHour(day){const z=WXD.z[ZK.indexOf(S.zona)],H=z.h,b=new Date(H.t0+':00Z'),w=wxFor(S.zona,day);const sr=+w.sr.slice(0,2)+1,ss=+w.ss.slice(0,2)-1;let best=null;
+ for(let k=0;k<H.n;k++){const t=new Date(b.getTime()+k*36e5);if(t.toISOString().slice(0,10)!==w.date)continue;const h=t.getUTCHours();if(h<sr||h>ss)continue;const sc=H.pp[k]*1.5+H.w[k]+(H.T[k]<6?(6-H.T[k])*2:0)+H.p[k]*20;if(!best||sc<best.sc)best={sc,h:String(h).padStart(2,'0')+':00',T:Math.round(H.T[k]),pp:H.pp[k]}}return best}
+async function liveWx(){try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);const j=await fetch(OM,{signal:ctl.signal}).then(r=>r.json());if(!Array.isArray(j)||!j[0].current)return;const R=a=>a.map(v=>v==null?0:Math.round(v*10)/10);
+ WXD={t:j[0].current.time,z:j.map(l=>({c:[l.current.temperature_2m,l.current.apparent_temperature,l.current.precipitation,l.current.weather_code,l.current.wind_speed_10m,l.current.wind_gusts_10m],d:{t:l.daily.time,wc:l.daily.weather_code,tx:R(l.daily.temperature_2m_max),tn:R(l.daily.temperature_2m_min),p:R(l.daily.precipitation_sum),pp:l.daily.precipitation_probability_max.map(v=>v||0),w:R(l.daily.wind_speed_10m_max),g:R(l.daily.wind_gusts_10m_max),sr:l.daily.sunrise.map(x=>x.slice(11)),ss:l.daily.sunset.map(x=>x.slice(11))},h:{t0:l.hourly.time[0],n:l.hourly.time.length,pp:l.hourly.precipitation_probability.map(v=>v||0),p:R(l.hourly.precipitation),T:R(l.hourly.temperature_2m),w:R(l.hourly.wind_speed_10m),wc:l.hourly.weather_code}}))};
+ WXLIVE=true;WXC={};setWx();refresh()}catch(e){}}
+setWx();
+let BOOK=store.get('book',[
+ {f:'2026-12-02',tid:17,min:38,c:'Más limpia',p:'Normales',u:'Cumplido',txt:'Marea baja y garzas. Me dio igual la llovizna.'},
+ {f:'2026-11-29',tid:13,min:42,c:'Más limpia',p:'Ligeras',u:'Cumplido',txt:'El Anboto con nubes. No miré el reloj ni una vez.'},
+ {f:'2026-11-25',tid:1,min:31,c:'Igual',p:'Normales',u:'A medias',txt:''},
+ {f:'2026-11-20',tid:8,min:55,c:'Más limpia',p:'Pesadas',u:'Cumplido',txt:'Viento de cara en los acantilados, pero mereció la pena.'}]);
+const OUT=[
+ {tid:14,d:'Sáb 6 dic',h:'8:30',n:6,r:'Salimos del santuario. Subida andando lo que haga falta.',ini:['IR','JO','AN']},
+ {tid:12,d:'Dom 7 dic',h:'9:30',n:4,r:'Ida y vuelta a la vuelta que diga el grupo. Café en Sopuerta.',ini:['MI','UN']},
+ {tid:17,d:'Mié 10 dic',h:'19:00',n:3,r:'Rodaje tranquilo con frontal por el bidegorri.',ini:['LE']},
+ {tid:7,d:'Jue 11 dic',h:'7:15',n:5,r:'Antes del trabajo. Amanecer en el Puerto Viejo.',ini:['AI','KO','NE']}];
+let CLOSED=store.get('closed',{});let FAV=store.get('fav',[]);
+if(store.get('big',false))document.documentElement.classList.add('big');
+const say=t=>{$('#live').textContent=t};
+
+/* ---------- tiempo ---------- */
+const icon=w=>{
+ const cloud='<path d="M16 38a10 10 0 0 1 1-20 13 13 0 0 1 25 3 8.5 8.5 0 0 1-1 17z" fill="#CFE3D2"/>';
+ const sun='<circle cx="20" cy="18" r="9" fill="#B5E34A"/>';
+ const drops=n=>[...Array(n)].map((_,i)=>`<path d="M${18+i*7} 43l-3 7" stroke="#6FB8E0" stroke-width="3" stroke-linecap="round"/>`).join('');
+ return `<svg viewBox="0 0 56 56" aria-hidden="true">${w.sky===0&&(w.code||0)<3?(w.night?'<path d="M26 8a13 13 0 1 0 14 19A11 11 0 0 1 26 8z" fill="#EEF6EC"/>':(w.code||0)<=1&&w.sky===0?'<circle cx="28" cy="26" r="13" fill="#B5E34A"/>':sun):''}${w.sky===0&&(w.code||0)<=1?'':cloud}${w.sky===1?drops(2):w.sky===2?drops(4):''}</svg>`;
+};
+const windTxt=w=>w<12?'sin viento':w<25?'viento moderado':w<40?'viento fuerte':'viento muy fuerte';
+function advice(){const w=S.wx,e=wEff(w);
+ if(w.fog)return 'Niebla: mejor sitios que conozcas y sin cumbres.';
+ if(w.sky===2)return 'Lluvia: paseo o vía verde, nada de barro.';
+ if(w.mud>=6)return 'Ha llovido estos días: el monte estará embarrado.';
+ if(e>=30)return 'Viento fuerte: evita la costa y las cimas.';
+ if(w.sky===1)return 'Puede chispear: lleva un chubasquero fino.';
+ if(w.mud>=1.5)return 'Llovió hace poco: algo de barro en sendero y monte.';
+ if(w.temp<=5)return 'Frío: busca un sitio sin viento.';
+ if(w.mud<.5)return 'Lleva días sin llover: suelo firme, buen momento para el monte.';
+ return 'Buen día para correr casi en cualquier sitio.'}
+function sun(){const d=new Date(),N=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),lat=43.26*Math.PI/180,lng=-2.93;
+ const g=2*Math.PI/365*(N-1),eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),dec=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g);
+ const ha=Math.acos(Math.cos(90.833*Math.PI/180)/(Math.cos(lat)*Math.cos(dec))-Math.tan(lat)*Math.tan(dec))*180/Math.PI,off=-d.getTimezoneOffset();
+ const t=m=>{m=Math.round(m+off);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};const set=720-4*(lng-ha)-eq,rise=720-4*(lng+ha)-eq;
+ const nowM=d.getHours()*60+d.getMinutes();return {rise:t(rise),set:t(set),left:Math.round(set+off-nowM)}}
+function wear(){const w=S.wx,r=S.cur?S.cur.r:null,L=[],sv=sun();
+ const ic={top:'<path d="M8 4l-4 3 2 4 2-1v10h8V10l2 1 2-4-4-3-2 2h-4z"/>',rain:'<path d="M4 12a8 8 0 0 1 16 0zM12 12v6a2 2 0 0 0 4 0"/>',shoe:'<path d="M3 16v-4l5-1 3 3 9 1v3H3z"/>',lamp:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/>',hand:'<path d="M7 20v-8l-2-3 2-1 3 3V5h2v6h1V6h2v6h1V8h2v8a4 4 0 0 1-4 4z"/>',cap:'<path d="M4 15a8 8 0 0 1 16 0zM4 15h16v2H4z"/>'};
+ L.push(['top',w.temp<=6?'Manga larga y cortavientos':w.temp<=12?'Manga larga fina':'Camiseta']);
+ if(w.sky>0)L.push(['rain','Chubasquero ligero']);
+ if(w.temp<=4)L.push(['hand','Guantes finos']);
+ if(w.wind>=25)L.push(['cap','Gorro o cinta']);
+ if(r)L.push(['shoe',(r.suelo==='sendero'||r.barro>=2&&w.sky>0)?'Zapatilla de trail':'Zapatilla de asfalto']);
+ if(sv.left>0&&sv.left<(S.t===60?75:S.t)+30)L.push(['lamp','Frontal: anochece pronto']);
+ $('#wear').innerHTML=L.map(x=>`<span class="chip"><svg viewBox="0 0 24 24">${ic[x[0]]}</svg>${x[1]}</span>`).join('');}
+const viable=d=>T.filter(r=>cond(r,d)==='ok').length;
+function drawHours(){const ok=S.day===0&&!S.sim&&!wxStale();$('#hrsW').hidden=!ok;if(!ok)return;const z=WXD.z[ZK.indexOf(S.zona)],H=z.h,b=new Date(H.t0+':00Z'),w=wxFor(S.zona,0),bh=bestHour(0),n1=wxFor(S.zona,Math.min(1,nDays()-1));
+ $('#hrs').innerHTML=[...Array(Math.min(14,H.n)).keys()].map(k=>{const t=new Date(b.getTime()+k*36e5),h=t.getUTCHours(),ds=t.toISOString().slice(0,10),dd=ds===w.date?w:n1,night=h<+dd.sr.slice(0,2)||h>=+dd.ss.slice(0,2),hh=String(h).padStart(2,'0')+':00';
+  return `<div class="h${night?' nt':''}${bh&&hh===bh.h&&ds===w.date?' best':''}"><span>${k===0?'Ahora':hh}</span>${icon({sky:skyOf(H.wc[k],H.p[k],H.pp[k]),code:H.wc[k],night})}<span>${Math.round(H.T[k])}°</span><small>${H.pp[k]}%</small></div>`}).join('')}
+function drawDays(){drawHours();$('#days').innerHTML=[...Array(nDays()).keys()].map(d=>{const w=wxFor(S.zona,d);return `<button class="dch" type="button" data-day="${d}" aria-pressed="${d===S.day}">${cap(dayName(d))}${icon(w)}<span>${Math.round(w.tmax)}° / ${Math.round(w.tmin)}°</span><small>${w.pp}% lluvia</small><small>${S.sim?'':viable(d)+' viables'}</small></button>`}).join('')}
+function drawWx(){const w=S.wx;const sv=sun();
+ $('#wxPill').innerHTML=icon(w)+w.temp+'°';
+ const ZT={bilbao:'pista',uribe:'paseo',ezkerralde:'pista',durango:'monte',gorbeia:'monte',urdaibai:'paseo'},zi=Object.keys(ZONAS).indexOf(S.zona);
+ const pr={id:100+zi*3,z:S.zona,tipo:ZT[S.zona],sombra:S.zona==='gorbeia'?1:0,vistas:2,noRoute:true};
+ let lt;if(S.day===0){const bh=bestHour(0);if(sv.left>0&&bh)lt=`Mejor hora hoy: ${bh.h} · ${bh.T}° · ${bh.pp}% lluvia`;else if(sv.left>0)lt=`Anochece a las ${sv.set} · quedan ${sv.left>=60?Math.floor(sv.left/60)+' h '+(sv.left%60)+' min':sv.left+' min'} de luz`;else{const b1=bestHour(1);lt=b1?`Ya es de noche · mañana, mejor a las ${b1.h} (${b1.T}°)`:`Ya es de noche · amanece a las ${sv.rise}`}}
+ else{const bh=bestHour(S.day);lt=bh?`Mejor hora: ${bh.h} · ${bh.T}° · ${bh.pp}% lluvia`:`Luz de ${w.sr} a ${w.ss}`}
+ const big=S.day===0||S.sim?`<b>${w.temp}°</b>`:`<b>${Math.round(w.tmax)}°</b><span class="c" style="opacity:.8;margin-right:8px">/ ${Math.round(w.tmin)}°</span>`;
+ const sub=S.day===0||S.sim?`${skyTxt(w)} · ${windTxt(wEff(w))}`:`${skyTxt(w)} · ${w.pp}% lluvia`;
+ $('#sum').innerHTML=`<span class="pano">${art(pr,420,230)}</span><span class="ov"></span><span class="zn">${ZONAS[S.zona].n}${S.day?' · '+cap(dayName(S.day,1)):''}</span><span class="tx"><span>${big}<span class="c">${sub}</span></span><p>${advice()}</p><p class="lt">${lt}</p><p class="src">${wxSrc()}</p></span>`;
+ $('#sum').setAttribute('aria-label',`Tiempo en ${ZONAS[S.zona].n} ${S.day?'el '+dayName(S.day,1):'ahora'}: ${skyTxt(w)}, ${w.temp} grados. ${advice()} ${lt}. Toca para cambiar de zona.`);
+ drawDays();
+}
+function cond(r,d){if(CLOSED[r.id])return 'cerrado';const w=wxR(r,d),wt=wet(w);const p=r.barro*(wt===2?1.4:wt*.6)+r.viento*wEff(w)/18+(w.fog&&r.tipo==='monte'?1.5:0)+(w.temp<=4?r.viento*.4:0)+(()=>{const x=lastRep(r.id);return x?REPK[x.e]:0})();return p<1.6?'ok':p<3.6?'mid':'no'}
+const COND={ok:'Bien hoy',mid:'Con pegas',no:'Mejor otro día',cerrado:'Cerrado'};
+
+/* ---------- motor ---------- */
+function score(r){const w=wxR(r),wt=wet(w);let s=CLOSED[r.id]?-999:0;const why=[];
+ s+=r.z===S.zona?30:-25;
+ if(wt>0){s-=r.barro*(wt===2?12:5);
+  if(r.suelo==='asfalto'&&w.sky===2){s+=8;why.push([3,'Con lluvia aquí no hay barro.'])}
+  if(r.sombra===2){s+=5;why.push([2,'Los árboles te tapan de la lluvia.'])}
+  if(r.barro>=2)why.push([1,w.sky?'Ojo: hay tramos de barro con el suelo mojado.':'Ha llovido estos días: habrá barro en tramos.',1]);
+ }else if((r.tipo==='monte'||r.suelo==='sendero')&&!(lastRep(r.id)&&lastRep(r.id).e!=='Seco')){s+=6;why.push([2,w.mud<.5?'Lleva días sin llover: sendero seco y firme.':'Suelo seco: buen día para sendero.'])}
+ s-=r.viento*wEff(w)/6;if(w.fog&&r.tipo==='monte'){s-=12;why.push([1,'Niebla prevista: arriba no se verá nada.',1])}
+ if(wEff(w)>=22&&r.viento<=1)why.push([4,`Va resguardado del ${windTxt(wEff(w))}.`]);
+ if(wEff(w)>=22&&r.viento>=3)why.push([1,'Zona muy expuesta al viento hoy.',1]);
+ if(w.temp>=22){s+=r.sombra*6;if(r.sombra)why.push([2,'Hace calor y aquí hay sombra.'])}
+ if(w.temp<=5){s-=r.viento*3;if(r.viento<=1)why.push([2,'Con este frío, mejor sin viento.'])}
+ const T0=S.t===60?70:S.t;
+ if(T0>=r.mn&&T0<=r.mx){s+=15;why.push([3,`Cabe en tu tiempo: ${S.t===60?'1 hora o más':S.t+' minutos'}.`])}else s-=Math.min(Math.abs(T0-r.mn),Math.abs(T0-r.mx))/2;
+ const seen=BOOK.some(b=>b.tid===r.id);
+ if(S.i==='cabeza'){s+=r.sombra*4+(3-r.gente)*3+(['bosque','monte','via'].includes(r.tipo)?5:0);if(r.gente<=1)why.push([3,'Poca gente: buen sitio para vaciar la cabeza.'])}
+ if(S.i==='piernas'){s+=(r.suelo!=='sendero'?8:-4)+(r.d<100?8:-6);if(r.d<100)why.push([3,'Llano y fácil de correr.'])}
+ if(S.i==='explorar'){s+=r.vistas*6+(seen?-4:10);if(!seen)why.push([4,'Aún no lo has corrido: sitio nuevo para ti.']);if(r.vistas===2)why.push([2,'De los que tienen mejores vistas.'])}
+ {const x=lastRep(r.id);if(x){s-=REPK[x.e]*10;why.push([x.e==='Seco'?3:4,`Parte de ${agoTxt(x.f)}: ${x.e.toLowerCase()}${x.t?'. '+x.t:''}`,x.e==='Seco'?0:1])}}
+ if(S.uns){s-=r.gente*6;if(r.gente>=3)why.push([1,'Suele haber gente: elige bien la hora.',1])}
+ return {r,s,why:why.sort((a,b)=>b[0]-a[0])};
+}
+function rank(){S.ranked=T.map(score).sort((a,b)=>b.s-a.s);S.cur=S.ranked[0]}
+
+/* ---------- dibujo del trazado ---------- */
+function rnd(seed){let x=seed;return()=>((x=(x*9301+49297)%233280)/233280)}
+function poly(pts,fill,op){return `<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${fill}"${op?` opacity="${op}"`:''}/>`}
+function ridge(R,W,H,L,x0,x1,taper){const pts=[];for(let i=0;i<=L.n;i++){const t=taper?Math.pow(1-i/L.n,.7):1;pts.push([x0+(x1-x0)*i/L.n,L.base-L.amp*t*(.3+R()*.7)])}
+ let o='';for(let i=0;i<L.n;i++){const p=pts[i],q=pts[i+1],dx=q[0]-p[0],my=Math.max(p[1],q[1]);const m=[(p[0]+q[0])/2+(R()-.5)*dx*.5,my+(H-my)*(.25+R()*.4)],b1=[p[0],H+2],b2=[q[0],H+2];const c=()=>L.cols[Math.floor(R()*L.cols.length)];
+  o+=poly([p,q,m],L.top||c())+poly([p,m,b1],c())+poly([q,b2,m],c())+poly([b1,m,b2],c())}
+ return {o,pts}}
+function art(r,W=400,H=225,mini=false){const R=rnd(r.id*13+7),w=r.noRoute?S.wx:wxR(r),sv=sun();
+ const night=!S.day&&sv.left<=0,dusk=!S.day&&!night&&sv.left<80,uid='a'+r.id+(mini?'m':'')+Math.floor(Math.random()*1e6);
+ const sky=night?['#0E2418','#1F4A2E']:dusk?['#F6E2B4','#D6EABD']:w.sky===2?['#DDE6D6','#C8DBBB']:['#F1F8E6','#CFE5B8'];
+ let o=`<defs><linearGradient id="${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#${uid})"/>`;
+ const sx=W*(.7+R()*.18),sy=H*(dusk?.42:.24);
+ if(w.sky<2)o+=night?`<circle cx="${sx}" cy="${sy}" r="${H*.07}" fill="#EEF6EC" opacity=".9"/>`:`<circle cx="${sx}" cy="${sy}" r="${H*.2}" fill="${dusk?'#F2C35E':'#E3F29A'}" opacity=".3"/><circle cx="${sx}" cy="${sy}" r="${H*.11}" fill="${dusk?'#F2B84B':'#DDF08C'}"/>`;
+ for(let k=0;k<w.sky*2;k++){const cx=W*(.1+R()*.8),cy=H*(.12+R()*.18),s=H*(.06+R()*.05);for(let j=0;j<5;j++){const x=cx+(R()-.5)*s*3,y=cy+(R()-.5)*s;o+=poly([[x-s,y+s*.5],[x+R()*s*.4,y-s*.7],[x+s,y+s*.5]],night?'#2A4A36':'#F7FAF2',.85)}}
+ const mt=r.tipo==='monte'||r.tipo==='bosque'?1:r.tipo==='pista'?.7:.38;
+ const coast=['uribe','urdaibai'].includes(r.z)||r.id===19||r.id===20;
+ const C=night?[['#1E4A2E','#24563A','#2A5E3F'],['#163A25','#1A4029','#1D4530'],['#0C1F14','#102818','#132D1C']]:[['#B9D3A8','#A9C79A','#C5DCB3','#B0CDA0'],['#6FA06E','#5E9461','#7FAE76','#88B87A'],['#2F6A45','#1C5434','#3E7A52','#265F3D']];
+ o+=ridge(R,W,H,{base:H*.6,amp:H*.4*mt+H*.08,n:6,cols:C[0]},-10,W+10).o;
+ let front;
+ if(coast){const sea=night?['#123247','#173B52','#0F2C40']:['#9FD0E0','#8CC3D9','#B3DBE8','#7FB9D0'];
+  o+=`<rect x="0" y="${H*.7}" width="${W}" height="${H*.3}" fill="${sea[1]}"/>`;
+  for(let i=0;i<14;i++){const x=R()*W,y=H*(.72+R()*.26),s=8+R()*22;o+=poly([[x,y],[x+s,y+s*.3],[x-s*.4,y+s*.4]],sea[Math.floor(R()*4)],.9)}
+  front=ridge(R,W,H,{base:H*.8,amp:H*.42*Math.max(mt,.55),n:7,cols:C[2]},-10,W*.62,true)}
+ else{o+=ridge(R,W,H,{base:H*.74,amp:H*.3*mt+H*.05,n:8,cols:C[1]},-10,W+10).o;front=ridge(R,W,H,{base:H*.9,amp:H*.2*mt+H*.04,n:10,cols:C[2]},-10,W+10)}
+ o+=front.o;
+ if(['bosque','via','pista'].includes(r.tipo)||r.sombra)front.pts.forEach((p,i)=>{if(i%2||p[0]<0||p[0]>W)return;const t=10+R()*10,y=p[1]+3;o+=poly([[p[0]-t*.35,y],[p[0],y-t],[p[0]+t*.35,y]],night?'#06100A':'#0B2A18')+poly([[p[0]-t*.28,y-t*.45],[p[0],y-t*1.4],[p[0]+t*.28,y-t*.45]],night?'#06100A':'#0F3B24')});
+ if(!r.noRoute){const rp=front.pts.filter(p=>p[0]>=W*.04&&p[0]<=W*.96).map(p=>[p[0],p[1]+H*.07]);
+ const path='M'+rp.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+ o+=`<path d="${path}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="${mini?5:8}" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 2)"/><path class="draw" pathLength="1" d="${path}" fill="none" stroke="#C8F25A" stroke-width="${mini?3:5}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const s0=rp[0],e0=rp[rp.length-1];
+ o+=`<circle cx="${s0[0]}" cy="${s0[1]}" r="${mini?5:8}" fill="#06100A" stroke="#C8F25A" stroke-width="3"/><path d="M${e0[0]} ${e0[1]}v-${mini?12:20}l${mini?9:14} ${mini?4:6}-${mini?9:14} ${mini?4:6}" fill="#C8F25A" stroke="#06100A" stroke-width="1.5" stroke-linejoin="round"/>`;}
+ if(w.sky>0){o+='<g class="rain">';for(let i=0;i<(w.sky===2?40:18)*(mini?.5:1);i++){const x=R()*W*1.1,y=R()*H;o+=`<line x1="${x.toFixed(0)}" y1="${y.toFixed(0)}" x2="${(x-4).toFixed(0)}" y2="${(y+12).toFixed(0)}" stroke="${night?'#7FB9D0':'#5E95B0'}" stroke-width="1.6" stroke-linecap="round" opacity=".55" style="animation-delay:-${(R()*.9).toFixed(2)}s"/>`}o+='</g>'}
+ if(w.wind>=22&&!mini){o+='<g class="wind">';for(let i=0;i<3;i++){const y=H*(.2+i*.15),x=W*(.1+R()*.3);o+=`<path pathLength="1" d="M${x} ${y} q${W*.15} -${H*.06} ${W*.3} 0 t${W*.3} 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7" style="animation-delay:-${(i*.9).toFixed(1)}s"/>`}o+='</g>'}
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${o}</svg>`}
+
+/* ---------- HOY ---------- */
+const factsHTML=r=>`<div class="facts"><div><b>${r.km}</b><span>distancia</span></div><div><b>+${r.d} m</b><span>desnivel</span></div><div><b>${TIPO[r.tipo].split(' ')[0]}</b><span>terreno</span></div></div>`;
+const whyHTML=o=>{const w=o.why.slice(0,3);return `<ul class="why">${(w.length?w:[[0,'La que mejor encaja con lo que has marcado.']]).map(x=>`<li class="${x[2]?'w':''}">${x[1]}</li>`).join('')}</ul>`};
+function drawHoy(){
+ rank();const o=S.cur,r=o.r;
+ $('#hero').innerHTML=`<div class="art">${art(r)}<span class="tag">Tu sitio para ${S.day?'el '+dayName(S.day,1):'hoy'}</span></div>
+ <div class="hb"><div><h2>${r.n}</h2><p class="z">${ZONAS[r.z].n}${r.z!==S.zona?' · un poco más lejos':''} · <span class="st-${cond(r)}">${COND[cond(r)]}</span></p></div>
+ ${factsHTML(r)}${whyHTML(o)}
+ <button class="big-btn" type="button" data-run="${r.id}"><svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M8 5v14l11-7z"/></svg>Empezar aquí</button>
+ <div class="row2"><a class="ghost" href="${gm(r)}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Cómo llegar</a><button class="ghost" type="button" data-open="${r.id}">Ver más</button></div></div>`;
+ $('#alts').innerHTML=S.ranked.slice(1,4).map(x=>`<button class="mini" type="button" data-open="${x.r.id}"><span class="mt">${art(x.r,260,110,true)}</span><span class="badge b-${cond(x.r)}">${COND[cond(x.r)]}</span><b>${x.r.n}</b><span>${x.r.km} · ${TIPO[x.r.tipo]}</span></button>`).join('');
+ wear();say('Propuesta de hoy: '+r.n);
+}
+const gm=r=>`https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lng}`;
+const am=r=>`https://maps.apple.com/?daddr=${r.lat},${r.lng}`;
+function seg(id,key){const bs=$$('#'+id+' button');const sync=()=>bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v==S[key])));sync();
+ bs.forEach(b=>b.addEventListener('click',()=>{S[key]=key==='t'?+b.dataset.v:b.dataset.v;sync();drawHoy()}))}
+seg('qT','t');seg('qI','i');
+$('#uns').addEventListener('click',()=>{S.uns=!S.uns;$('#uns').setAttribute('aria-checked',S.uns);$('#unsTxt').textContent=S.uns?'Sin ritmos, sin ruido, sin gente de más':'Apagado: no te importa cruzarte con gente';drawHoy()});
+const now=new Date();const hr=now.getHours();
+$('#hi').textContent=(hr<13?'Buenos días':hr<20?'Buenas tardes':'Buenas noches')+', Marta';
+$('#hiDate').textContent=now.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())+' · '+ZONAS[S.zona].n;
+
+/* ---------- MAPA ---------- */
+const prj=(lat,lng)=>[(lng+3.26)/0.9*400,(43.49-lat)/0.47*360];
+const COAST=[[-3.26,43.352],[-3.15,43.343],[-3.1,43.346],[-3.05,43.336],[-3.02,43.342],[-3.016,43.362],[-3.03,43.378],[-2.99,43.396],[-2.95,43.41],[-2.94,43.427],[-2.88,43.43],[-2.81,43.436],[-2.76,43.457],[-2.72,43.426],[-2.695,43.408],[-2.686,43.36],[-2.676,43.36],[-2.665,43.405],[-2.62,43.407],[-2.58,43.387],[-2.53,43.376],[-2.5,43.371],[-2.45,43.332],[-2.36,43.318]];
+function pip(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+function drawMap(){const W=400,H=360,R=rnd(77);
+ const sea=COAST.map(([g,a])=>prj(a,g)).concat([[420,-20],[-20,-20]]);
+ const peaks=[[43.03,-2.80,.9],[43.10,-2.64,.8],[43.21,-2.6,.55],[43.2,-2.93,.5],[43.17,-3.12,.5],[43.33,-3.06,.3]].map(([a,g,h])=>[...prj(a,g),h]);
+ const cols=18,rows=17,gx=W/cols,gy=H/rows,G=[];
+ for(let j=0;j<=rows;j++){G[j]=[];for(let i=0;i<=cols;i++){const e=(i>0&&i<cols&&j>0&&j<rows)?.38:0;G[j][i]=[i*gx+(R()-.5)*gx*e*2,j*gy+(R()-.5)*gy*e*2]}}
+ const SEA=['#A9D3E3','#9CCCDF','#B7DCE9','#93C5DA','#A2CFE1'],LAND=['#D6E8C5','#C7DFB2','#B3D29C','#98C385','#7CB06F','#5F9862','#4A8657','#3A7449','#2C6340'];
+ let o='';const tri=(a,b,c)=>{const cx=(a[0]+b[0]+c[0])/3,cy=(a[1]+b[1]+c[1])/3;let f;
+  if(pip(cx,cy,sea))f=SEA[Math.floor(R()*SEA.length)];
+  else{let e=.04+.22*(cy/H)+R()*.12;for(const[px,py,h]of peaks){const d2=((cx-px)**2+(cy-py)**2)/(48*48);e+=h*.75*Math.exp(-d2)}f=LAND[Math.max(0,Math.min(LAND.length-1,Math.floor(e*LAND.length)))]}
+  o+=`<polygon points="${[a,b,c].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${f}" stroke-width=".6"/>`};
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const a=G[j][i],b=G[j][i+1],c=G[j+1][i],d=G[j+1][i+1];if((i+j)%2){tri(a,b,d);tri(a,d,c)}else{tri(a,b,c);tri(b,d,c)}}
+ const cpath='M'+COAST.map(([g,a])=>prj(a,g).map(v=>v.toFixed(1)).join(' ')).join(' L');
+ const ria='M'+[prj(43.335,-3.03),prj(43.31,-2.995),prj(43.28,-2.96),prj(43.262,-2.93),prj(43.245,-2.9)].map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L');
+ const lab=(t,lat,lng,big)=>{const[x,y]=prj(lat,lng);return `<text x="${x}" y="${y}" font-size="${big?12:11}" font-weight="800" fill="#0F3B24" stroke="rgba(255,255,255,.85)" stroke-width="3" paint-order="stroke" font-family="Manrope,sans-serif">${t}</text>`};
+ const col={ok:'#23784F',mid:'#C27012',no:'#B03A2E',cerrado:'#7D8C80'};
+ const pins=T.map(r=>{const[x,y]=prj(r.lat,r.lng);const k=cond(r),c=col[k];return `<g class="pin" data-open="${r.id}" tabindex="0" role="button" aria-label="${esc(r.n)}, ${COND[k]}"><ellipse cx="${x}" cy="${y}" rx="5" ry="2" fill="rgba(0,0,0,.3)"/><path d="M${x} ${y}l-6 -9a9 9 0 1 1 12 0z" fill="${c}" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><text x="${x}" y="${y-12}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff" font-family="Manrope,sans-serif" pointer-events="none">${r.id}</text><circle cx="${x}" cy="${y-10}" r="16" fill="transparent"/></g>`}).join('');
+ $('#bizMap').innerHTML=`${o}<path d="${cpath}" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/><path d="${ria}" fill="none" stroke="#7FBCD6" stroke-width="4" stroke-linecap="round"/>${lab('Mar Cantábrico',43.47,-3.2,1)}${lab('Bilbao',43.225,-3.03)}${lab('Gorbeia',43.0,-2.95)}${lab('Urdaibai',43.27,-2.75)}${pins}`;
+}
+const FLT=[['todos','Todos'],['bien','Bien hoy'],['llano','Llano'],['monte','Monte'],['nuevo','Sin estrenar'],['cerca','En mi zona'],['fav','Favoritos'],['luz','Con luz de noche'],['perro','Con perro']];
+$('#flt').innerHTML=FLT.map(f=>`<button class="chip" type="button" data-f="${f[0]}">${f[1]}</button>`).join('');
+function drawList(){
+ $$('#flt .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.flt)));
+ const q=$('#q').value.trim().toLowerCase();const seen=new Set(BOOK.map(b=>b.tid));
+ const L=T.filter(r=>{if(q&&!(r.n+' '+ZONAS[r.z].n).toLowerCase().includes(q))return false;
+  return S.flt==='todos'||S.flt==='bien'&&cond(r)==='ok'||S.flt==='llano'&&r.d<100||S.flt==='monte'&&(r.tipo==='monte'||r.tipo==='bosque')||S.flt==='nuevo'&&!seen.has(r.id)||S.flt==='cerca'&&r.z===S.zona||S.flt==='fav'&&FAV.includes(r.id)||S.flt==='luz'&&r.luz||S.flt==='perro'&&r.perro});
+ $('#list').innerHTML=L.length?L.map(r=>`<button class="it" type="button" data-open="${r.id}"><span class="th">${art(r,150,150,true)}<i>${r.id}</i></span><span><b>${r.n}</b><span>${ZONAS[r.z].n} · ${r.km} · ${TIPO[r.tipo]}</span></span><span class="badge b-${cond(r)}">${COND[cond(r)]}</span></button>`).join(''):'<p class="empty">Nada con ese filtro. Prueba con “Todos”.</p>';
+}
+$('#flt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){S.flt=b.dataset.f;drawList()}});
+$('#q').addEventListener('input',drawList);
+$('#bizMap').addEventListener('keydown',e=>{const g=e.target.closest('.pin');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openTramo(+g.dataset.open)}});
+
+/* ---------- GRUPO ---------- */
+function drawOut(){
+ $('#sl').innerHTML=OUT.map((o,i)=>{const t=byId(o.tid);return `<article class="so"><div class="sob">${art(t,420,130,true)}</div><div class="tp"><div><h3>${esc(t.n)}</h3><p class="m">${esc(o.d)} · ${esc(o.h)}</p></div><button class="join" type="button" data-j="${i}" aria-pressed="${!!o.me}">${o.me?'Voy':'Me apunto'}</button></div><p class="r">${esc(o.r)}</p><div class="faces">${o.ini.map(x=>`<i>${esc(x)}</i>`).join('')}<span>${o.n} van</span></div><button class="ghost" type="button" data-open="${t.id}">Ver el tramo</button></article>`}).join('');
+}
+$('#sl').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;const o=OUT[+b.dataset.j];o.me=!o.me;o.n+=o.me?1:-1;if(o.me&&!o.ini.includes('MA'))o.ini.unshift('MA');if(!o.me)o.ini=o.ini.filter(x=>x!=='MA');drawOut();say(o.me?'Te has apuntado':'Te has desapuntado')});
+$('#propose').addEventListener('click',()=>sheet(`<h2 id="shT">Proponer una salida</h2><p class="sub" style="margin-top:-8px">La verá la gente de la newsletter. Sin ritmos.</p>
+ <label><span class="lbl">Dónde</span><select id="pT">${T.map(r=>`<option value="${r.id}"${S.cur&&S.cur.r.id===r.id?' selected':''}>${esc(r.n)}</option>`).join('')}</select></label>
+ <div class="row2"><label><span class="lbl">Día</span><select id="pD"><option>Sáb 6 dic</option><option>Dom 7 dic</option><option>Mié 10 dic</option><option>Jue 11 dic</option></select></label><label><span class="lbl">Hora</span><select id="pH"><option>7:30</option><option>8:30</option><option selected>9:30</option><option>18:30</option><option>19:30</option></select></label></div>
+ <label><span class="lbl">Una frase (opcional)</span><textarea id="pX" maxlength="120" placeholder="Por ejemplo: ritmo de charla, café al final"></textarea></label>
+ <button class="big-btn" type="button" id="pOk">Publicar salida</button>`));
+
+/* ---------- CUADERNO ---------- */
+function drawBook(){
+ const n=BOOK.length,min=BOOK.reduce((a,b)=>a+b.min,0),seen=new Set(BOOK.map(b=>b.tid));
+ const pk=BOOK.filter(b=>b.u!=='Sin pacto'),ok=pk.filter(b=>b.u==='Cumplido').length;
+ $('#st').innerHTML=`<div><b>${n}</b><span>salidas</span></div><div><b>${Math.floor(min/60)}h ${min%60}′</b><span>corriendo</span></div><div><b>${pk.length?Math.round(ok/pk.length*100):0}%</b><span>pacto cumplido</span></div>`;
+ $('#discBar').style.width=(seen.size/T.length*100)+'%';
+ $('#discN').textContent=`${seen.size} de ${T.length} tramos corridos. Te quedan ${T.length-seen.size} por descubrir.${OFF.length?` Tienes ${OFF.length} guardado${OFF.length>1?'s':''} para usar sin cobertura.`:''}`;
+ const mon=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+ $('#ent').innerHTML=n?BOOK.map(b=>{const[y,m,d]=b.f.split('-');const t=byId(b.tid);return `<button class="en" type="button" data-open="${b.tid}"><span class="dt"><b>${+d}</b><span>${mon[+m-1]}</span></span><span><h3>${esc(t.n)}</h3><span class="m" style="display:block">${b.min} min · ${TIPO[t.tipo]}</span><span class="pill${b.c==='Cargada'?' w':''}">Cabeza ${esc(b.c.toLowerCase())}</span><span class="pill${b.p==='Pesadas'?' w':''}">Piernas ${esc(b.p.toLowerCase())}</span>${b.u!=='Sin pacto'?`<span class="pill${b.u==='A medias'?' w':''}">Pacto ${esc(b.u.toLowerCase())}</span>`:''}${b.txt?`<q>${esc(b.txt)}</q>`:''}</span></button>`}).join(''):'<p class="empty">Aún no hay salidas. Pulsa Correr para la primera.</p>';
+ const D=['L','M','X','J','V','S','D'],td=new Date(),dow=(td.getDay()+6)%7;
+ $('#wk').innerHTML=D.map((l,i)=>{const dd=new Date(td);dd.setDate(td.getDate()-dow+i);const ds=dd.toLocaleDateString('en-CA');const on=BOOK.some(b=>b.f===ds);return `<div class="${i===dow?'today':''}"><i class="${on?'on':''}" aria-label="${on?'Salida':'Sin salida'}"></i>${l}</div>`}).join('');
+ $('#pass').innerHTML=Object.entries(ZONAS).map(([k,v])=>{const all=T.filter(t=>t.z===k),got=all.filter(t=>seen.has(t.id)).length;return `<div class="stamp${got?' on':''}"><svg class="mi" viewBox="0 0 40 24" aria-hidden="true"><polygon points="2,22 14,6 26,22" fill="#3E7A52"/><polygon points="14,22 26,2 38,22" fill="#1C5434"/><polygon points="22,9 26,2 30,9" fill="#C8F25A"/></svg><b>${v.n}</b><span>${got}/${all.length}</span></div>`}).join('');
+ $$('#fs button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='g')===document.documentElement.classList.contains('big'))));
+}
+$('#fs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.classList.toggle('big',b.dataset.v==='g');store.set('big',b.dataset.v==='g');drawBook()});
+
+/* ---------- hoja genérica ---------- */
+let lastFocus=null;
+function sheet(html){lastFocus=document.activeElement;$('#shBody').innerHTML=`<div class="grab"><i></i><button class="x" type="button" data-close aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>${html}`;$('#sheet').hidden=false;setTimeout(()=>{const f=$('#shBody h2');if(f){f.tabIndex=-1;f.focus()}},30)}
+function closeSheet(){$('#sheet').hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('[data-close]'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
+
+function profile(r){const R=rnd(r.id*31+5),W=360,H=86,N=40,pk=r.d<100?0:1,pts=[];for(let i=0;i<=N;i++){const x=i/N,base=pk?Math.sin(Math.min(x,1-x)*Math.PI)*.85:0;pts.push([x*W,H-14-(base+R()*.12+(pk?0:.25))*(H-30)*(pk?1:.5)])}
+ const a='M0 '+(H-12)+' L'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+` L${W} ${H-12}Z`,l='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L'),mid=pts[N/2];
+ const km=parseFloat(String(r.km).split(/[–-]/).pop())||8;
+ return `<div class="prof"><p class="lbl">Perfil · ida y vuelta</p><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Perfil del tramo: ${r.d} metros de desnivel"><path d="${a}" fill="var(--lime-soft)"/><path d="${l}" fill="none" stroke="var(--pri2)" stroke-width="2.2" vector-effect="non-scaling-stroke"/><line x1="${mid[0]}" x2="${mid[0]}" y1="${mid[1]}" y2="${H-12}" stroke="var(--pri2)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></svg><div class="px"><span>Salida</span><span>Giro · ${(km/2).toFixed(1).replace('.',',')} km</span><span>Llegada</span></div><div class="surf" aria-label="Terreno: ${r.sup[0]}% asfalto, ${r.sup[1]}% pista, ${r.sup[2]}% sendero">${r.sup.map((v,i)=>v?`<i style="width:${v}%;background:${['#7D8C80','#A3D139','#2F6A45'][i]}"></i>`:'').join('')}</div><div class="sl2">${['Asfalto','Pista','Sendero'].map((n,i)=>r.sup[i]?`<span><i style="background:${['#7D8C80','#A3D139','#2F6A45'][i]}"></i>${n} ${r.sup[i]}%</span>`:'').join('')}${r.luz?'<span>· Iluminado</span>':''}</div></div>`}
+function openTramo(id){const r=byId(id);const o=score(r);const g=OUT.find(x=>x.tid===id);const k=cond(r);
+ sheet(`<div class="art" style="border-radius:20px;overflow:hidden">${art(r)}</div>
+ <div style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between"><div><h2 id="shT">${esc(r.n)}</h2><p class="sub">${ZONAS[r.z].n} · <span class="st-${k}">${COND[k]}</span></p></div><button class="x" type="button" data-fav="${r.id}" aria-pressed="${FAV.includes(r.id)}" aria-label="Guardar en favoritos" style="flex:none;color:${FAV.includes(r.id)?'var(--no)':'var(--sub)'}"><svg class="i" viewBox="0 0 24 24" style="fill:${FAV.includes(r.id)?'currentColor':'none'}"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button></div>
+ ${CLOSED[r.id]?`<div class="tip" style="background:var(--no-soft);color:var(--no)"><b>Aviso de Imanol.</b> ${esc(CLOSED[r.id])}. Mejor otro sitio estos días.</div>`:''}
+ ${factsHTML(r)}${profile(r)}
+ <div class="como">${[['Suelo',{asfalto:'Asfalto',pista:'Pista de tierra',sendero:'Sendero'}[r.suelo]],['Viento',['Resguardado','Algo','Expuesto','Muy expuesto'][r.viento]],['Con lluvia',['Sin barro','Poco barro','Barro','Mucho barro'][r.barro]],['Gente',['Casi nadie','Poca','Normal','Mucha'][r.gente]],['Sombra',['Ninguna','Algo','Bosque'][r.sombra]],['Vistas',['Normales','Bonitas','Muy bonitas'][r.vistas]]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>
+ <div><p class="lbl">${S.day?'El '+dayName(S.day,1):'Hoy'}, con lo que has marcado</p>${whyHTML(o)}</div>
+ <div class="tip" style="background:var(--card2)"><b>Con tus ${S.t===60?'60 min o más':S.t+' min'}:</b> ida y vuelta, date la vuelta hacia el minuto ${Math.round((S.t===60?65:S.t)/2)}. Sin mirar ritmos: te avisamos en la pantalla.</div>
+ <p class="story">${esc(r.rel)}</p><div class="tip"><b>Consejo de Imanol.</b> ${esc(r.tip)}</div>
+ <div><p class="lbl">Llegar al inicio</p><p style="margin:0">${esc(r.bus)}</p></div>
+ <div class="row2"><a class="ghost" href="${gm(r)}" target="_blank" rel="noopener">Google Maps</a><a class="ghost" href="${am(r)}" target="_blank" rel="noopener">Apple Maps</a></div>
+ <div class="row2"><button class="ghost" type="button" data-off="${r.id}" aria-pressed="${OFF.includes(r.id)}">${OFF.includes(r.id)?'Guardado sin conexión':'Guardar sin conexión'}</button><button class="ghost" type="button" data-gpx="${r.id}">Pasar al reloj</button></div>
+ <div class="rep"><p class="lbl" style="margin:0">Estado del camino</p>${(()=>{const L=REP.filter(x=>x.tid===r.id).sort((a,b)=>a.f<b.f?1:-1).slice(0,3);return L.length?L.map(x=>`<div class="rp ${x.e==='Mucho barro'?'n':x.e==='Seco'?'':'w'}"><small>${agoTxt(x.f)} · ${esc(x.who)}${x.demo?' · ejemplo':''}</small><b>${esc(x.e)}</b>${x.t?' · '+esc(x.t):''}</div>`).join(''):'<p class="note">Nadie ha avisado todavía. Si pasas por aquí, cuéntalo.</p>'})()}<button class="ghost" type="button" data-rep="${r.id}">Avisar de cómo está</button></div>
+ ${g?`<div class="tip" style="background:var(--card2)"><b>${g.n} de la newsletter</b> salen por aquí el ${esc(g.d.toLowerCase())} a las ${esc(g.h)}.</div>`:''}
+ <button class="big-btn" type="button" data-run="${r.id}"><svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M8 5v14l11-7z"/></svg>Empezar aquí</button>`)}
+
+function zoneSheet(){sheet(`<h2 id="shT">¿Dónde estás hoy?</h2><p class="sub" style="margin-top:-8px">En la app instalada se elige sola con el GPS.</p>
+ <div style="display:flex;flex-wrap:wrap;gap:8px">${Object.entries(ZONAS).map(([k,v])=>`<button class="chip" type="button" data-z="${k}" aria-pressed="${k===S.zona}">${v.n}</button>`).join('')}</div>
+ <div class="sumz" style="margin-top:4px">${icon(S.wx)}<div><b>${S.wx.temp}°</b> ${SKY[S.wx.sky].toLowerCase()} · ${windTxt(S.wx.wind)}<p>${advice()}</p></div></div>
+ <p class="note">${wxSrc()}</p>`)}
+function simOn(){if(!S.sim){S.wx={...S.wx,gust:0,fog:false};S.sim=true}}
+function tuneSheet(){sheet(`<h2 id="shT">Simular el tiempo</h2><p class="sub" style="margin-top:-8px">Para enseñar cómo cambia la propuesta.</p>
+ <div class="seg" id="tSky">${SKY.map((s,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===S.wx.sky}">${s}</button>`).join('')}</div>
+ <div class="tg"><label>Viento <input type="range" id="tW" min="0" max="60" step="2" value="${S.wx.wind}"><output id="oW">${S.wx.wind} km/h</output></label>
+ <label>Temp. <input type="range" id="tT" min="-2" max="32" value="${S.wx.temp}"><output id="oT">${S.wx.temp}°</output></label></div>
+ <button class="big-btn" type="button" data-close>Ver la propuesta</button><button class="ghost" type="button" data-real data-close>Volver al tiempo real</button>`)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;S.day=+b.dataset.day;S.sim=false;setWx();refresh();say('Previsión para '+(S.day?'el '+dayName(S.day,1):'hoy'))});
+$('#wxPill').addEventListener('click',zoneSheet);$('#sum').addEventListener('click',zoneSheet);$('#tuneBtn').addEventListener('click',tuneSheet);
+
+$('#shBody').addEventListener('click',e=>{
+ if(e.target.closest('[data-real]')){S.sim=false;setWx();refresh()}
+ const z=e.target.closest('[data-z]');if(z){S.zona=z.dataset.z;store.set('zona',S.zona);S.sim=false;setWx();refresh();zoneSheet();return}
+ const s=e.target.closest('#tSky [data-s]');if(s){simOn();S.wx.sky=+s.dataset.s;$$('#tSky button').forEach(b=>b.setAttribute('aria-pressed',String(b===s)));refresh();return}
+ if(e.target.id==='pOk'){OUT.unshift({tid:+$('#pT').value,d:$('#pD').value,h:$('#pH').value,n:1,me:true,r:$('#pX').value.trim()||'Ritmo de charla. Se espera al último.',ini:['MA']});drawOut();closeSheet();say('Salida publicada');return}
+ const fv=e.target.closest('[data-fav]');if(fv){const id=+fv.dataset.fav;FAV=FAV.includes(id)?FAV.filter(x=>x!==id):[...FAV,id];store.set('fav',FAV);say(FAV.includes(id)?'Guardado en favoritos':'Quitado de favoritos');openTramo(id);if(!$('#v-mapa').hidden)drawList();return}
+ const of=e.target.closest('[data-off]');if(of){const id=+of.dataset.off;OFF=OFF.includes(id)?OFF.filter(x=>x!==id):[...OFF,id];store.set('off',OFF);of.setAttribute('aria-pressed',String(OFF.includes(id)));of.textContent=OFF.includes(id)?'Guardado sin conexión':'Guardar sin conexión';say(OFF.includes(id)?'Ficha, mapa y ruta guardados para usar sin cobertura':'Quitado del móvil');return}
+ const rb=e.target.closest('[data-rep]');if(rb){const id=+rb.dataset.rep;sheet(`<h2 id="shT">¿Cómo está ${esc(byId(id).n)}?</h2><p class="sub" style="margin-top:-8px">Lo verá la gente que mire este tramo estos días.</p><div class="face" data-k="e" role="group" aria-label="Estado">${Object.keys(REPK).map(v=>`<button type="button" data-v="${v}" aria-pressed="false">${v}</button>`).join('')}</div><label><span class="lbl">Detalle (opcional)</span><textarea id="repT" maxlength="120" placeholder="Por ejemplo: barro en la bajada final"></textarea></label><p class="note" id="repE" aria-live="polite"></p><button class="big-btn" type="button" id="repOk" data-id="${id}">Enviar aviso</button>`);C.e=null;return}
+ if(e.target.id==='repOk'){if(!C.e){$('#repE').textContent='Elige cómo está el camino.';return}const id=+e.target.dataset.id;REP.unshift({tid:id,f:todayISO(),e:C.e,t:$('#repT').value.trim(),who:'Tú'});store.set('rep',REP);WXC={};refresh();openTramo(id);say('Aviso enviado. Gracias');return}
+ const gp=e.target.closest('[data-gpx]');if(gp){gp.textContent='En la app instalada se manda a Garmin, Coros, Suunto o Apple Watch';return}
+});
+$('#shBody').addEventListener('input',e=>{if(e.target.id==='tW'){simOn();S.wx.wind=+e.target.value;$('#oW').textContent=S.wx.wind+' km/h';refresh()}if(e.target.id==='tT'){simOn();S.wx.temp=+e.target.value;$('#oT').textContent=S.wx.temp+'°';refresh()}});
+
+/* ---------- navegación ---------- */
+function go(n){$$('.tabs [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===n?'page':'false'));['hoy','mapa','grupo','cuaderno'].forEach(v=>$('#v-'+v).hidden=v!==n);if(n==='mapa'){drawMap();drawList()}if(n==='cuaderno')drawBook();scrollTo({top:0})}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+ const o=e.target.closest('[data-open]');if(o){openTramo(+o.dataset.open);return}
+ const r=e.target.closest('[data-run]');if(r){closeSheet();startRun(+r.dataset.run);return}
+});
+$('#runTab').addEventListener('click',()=>{const r=S.cur.r;sheet(`<h2 id="shT">¿Salimos?</h2>
+ <button class="it" type="button" data-run="${r.id}"><span class="n" style="background:var(--lime);color:var(--on-lime)">${r.id}</span><span><b>${esc(r.n)}</b><span>Tu propuesta de hoy</span></span><span class="badge b-${cond(r)}">${COND[cond(r)]}</span></button>
+ <button class="it" type="button" data-run="0"><span class="n">·</span><span><b>Correr sin ruta</b><span>Donde estés, solo el cronómetro</span></span></button>
+ <button class="ghost" type="button" data-go="mapa" data-close>Elegir otro tramo</button>`)});
+
+/* ---------- modo bolsillo ---------- */
+const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
+let tick=null,wl=null;const el=()=>{const r=S.run;return Math.floor((r.acc+(r.paused?0:Date.now()-r.t0))/1000)};
+function startRun(id){{const R=rnd(Date.now()%9973),C=['#1C5434','#2F6A45','#3E7A52','#B5E34A','#6FA06E'];$('#pfx').innerHTML=[...Array(16)].map(()=>`<i style="left:${(R()*100).toFixed(0)}%;--s:${(4+R()*10).toFixed(0)}px;--c:${C[Math.floor(R()*C.length)]};--d:${(14+R()*16).toFixed(0)}s;animation-delay:-${(R()*20).toFixed(0)}s"></i>`).join('')}S.run={t0:Date.now(),acc:0,paused:false,tid:id};
+ $('#pkWhere').textContent=id?byId(id).n:'Salida libre';
+ $('#pkPact').innerHTML=S.uns?'<b>Pacto Unsocial</b>Hoy no miras el ritmo ni el móvil. Corre por cómo te sientes y vuelve cuando te apetezca.':'<b>Salida libre</b>Corre a tu manera. El reloj, si lo llevas, es cosa tuya.';
+ $('#pause').textContent='Pausa';$('#clock').textContent='00:00';$('#pocket').hidden=false;$('#end').focus();
+ $('#half').textContent='';const tgt=(S.t===60?65:S.t)*30;try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(x=>wl=x).catch(()=>{})}catch(e){}
+ tick=setInterval(()=>{const s=el();$('#clock').textContent=fmt(s);if(s>=tgt&&!$('#half').textContent)$('#half').textContent='Mitad de tu tiempo: buen momento para dar la vuelta'},1000)}
+$('#pause').addEventListener('click',()=>{const r=S.run;if(r.paused){r.t0=Date.now();r.paused=false;$('#pause').textContent='Pausa'}else{r.acc+=Date.now()-r.t0;r.paused=true;$('#pause').textContent='Seguir'}});
+$('#end').addEventListener('click',()=>{clearInterval(tick);try{wl&&wl.release()}catch(e){}S.run.sec=el();$('#pocket').hidden=true;openClose()});
+
+/* ---------- cierre ---------- */
+const C={};
+const FACE={'Más limpia':'var(--ok)','Igual':'var(--faint)','Cargada':'var(--mid)','Ligeras':'var(--ok)','Normales':'var(--faint)','Pesadas':'var(--mid)','Cumplido':'var(--ok)','A medias':'var(--mid)'};
+function openClose(){C.c=C.p=C.e=null;C.u=S.uns?null:'Sin pacto';const sec=S.run.sec;
+ const g=(k,t,o)=>`<div><p class="lbl">${t}</p><div class="face${o.length===2?' two':''}" data-k="${k}" role="group" aria-label="${t}">${o.map(v=>`<button type="button" data-v="${v}" aria-pressed="false"><i style="background:${FACE[v]}"></i>${v}</button>`).join('')}</div></div>`;
+ sheet(`<div><h2 id="shT">¿Qué tal ha ido?</h2><p class="sub">${esc(S.run.tid?byId(S.run.tid).n:'Salida libre')} · ${sec<60?sec+' s':Math.round(sec/60)+' min'}</p></div>
+ ${g('c','Cabeza',['Más limpia','Igual','Cargada'])}${g('p','Piernas',['Ligeras','Normales','Pesadas'])}${S.uns?g('u','Pacto Unsocial',['Cumplido','A medias']):''}${S.run.tid?g('e','¿Cómo estaba el camino? (opcional)',Object.keys(REPK)):''}
+ <label><span class="lbl">Una línea para ti (opcional)</span><textarea id="line" maxlength="140" placeholder="Algo que quieras recordar de hoy"></textarea></label>
+ <button class="big-btn" id="save" type="button">Guardar</button><div id="fbBox" aria-live="polite"></div>`)}
+$('#shBody').addEventListener('click',e=>{
+ const b=e.target.closest('.face button');if(b){const k=b.parentElement.dataset.k;C[k]=b.dataset.v;[...b.parentElement.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));return}
+ if(e.target.id==='copyP'){const b=e.target;const ok=()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar para el grupo',1800)};try{navigator.clipboard.writeText(S.copyTxt).then(ok,()=>{b.insertAdjacentHTML('afterend',`<p class="note" style="grid-column:1/-1;user-select:all">${esc(S.copyTxt)}</p>`)})}catch(x){}return}
+ if(e.target.id==='save'){
+  if(!C.c||!C.p||!C.u){$('#fbBox').innerHTML='<p class="note">Falta marcar algo. Son tres toques.</p>';return}
+  const tid=S.run.tid||(S.cur&&S.cur.r.id);const first=!BOOK.some(x=>x.tid===tid);
+  if(C.e&&S.run.tid){REP.unshift({tid,f:todayISO(),e:C.e,t:'',who:'Tú'});store.set('rep',REP)}
+  BOOK.unshift({f:new Date().toLocaleDateString('en-CA'),tid,min:Math.max(1,Math.round(S.run.sec/60)),c:C.c,p:C.p,u:C.u,txt:$('#line').value.trim()});store.set('book',BOOK);
+  const f=feedback(first);e.target.remove();burst();
+  const t=byId(tid),bk=BOOK[0],fd=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+  S.copyTxt=`He corrido ${t.n} (${bk.min} min). Cabeza ${bk.c.toLowerCase()}, piernas ${bk.p.toLowerCase()}.${bk.u==='Cumplido'?' Sin mirar ritmos.':''}${bk.txt?' «'+bk.txt+'»':''} · Imanol Loizaga 2`;
+  $('#fbBox').innerHTML=`<div class="postal"><div class="pa">${art(t,420,236)}<span class="pd">${cap(fd)}</span></div><div class="pt"><b>${esc(t.n)}</b><span>${bk.min} min · Cabeza ${esc(bk.c.toLowerCase())} · Piernas ${esc(bk.p.toLowerCase())}</span>${bk.txt?`<q>${esc(bk.txt)}</q>`:''}<small>IMANOL LOIZAGA 2 · Bizkaia</small></div></div>
+  <div class="fb" style="margin-top:12px"><h3>${f[0]}</h3><p>${f[1]}</p></div>
+  <div class="row2" style="margin-top:12px"><button class="ghost" type="button" id="copyP">Copiar para el grupo</button><button class="big-btn" type="button" data-go="cuaderno" data-close style="min-height:50px;font-size:1rem">Ver mi cuaderno</button></div>`;
+  drawBook();drawHoy();
+ }
+});
+function burst(){const R=rnd(Date.now()%7919),C=['#C8F25A','#A3D139','#3E7A52','#1C5434','#6FA06E','#F2C35E'];const d=document.createElement('div');d.className='burst';d.innerHTML=[...Array(46)].map(()=>{const a=R()*6.283,v=120+R()*220;return `<i style="--s:${(4+R()*8).toFixed(0)}px;--c:${C[Math.floor(R()*C.length)]};--x:${(Math.cos(a)*v).toFixed(0)}px;--y:${(Math.sin(a)*v+80).toFixed(0)}px;--r:${(R()*720-360).toFixed(0)}deg"></i>`}).join('');document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
+function feedback(first){let h,p;
+ if(C.c==='Más limpia'){h='Eso era lo que buscabas.';p='Vuelves con la cabeza más ligera de lo que saliste.'}
+ else if(C.c==='Igual'){h='Salida hecha, que no es poco.';p='No todos los días despejan. Lo importante es haber salido.'}
+ else{h='Hoy ha costado.';p='También es información. Mañana te propondremos algo más corto y tranquilo.'}
+ if(C.p==='Pesadas')p+=' Piernas pesadas: mañana descanso o llano.';
+ if(C.p==='Ligeras'&&C.c!=='Cargada')p+=' Piernas ligeras: buena semana para un tramo de monte.';
+ if(C.u==='Cumplido')p+=' Pacto cumplido.';if(C.u==='A medias')p+=' La próxima, el móvil al bolsillo de atrás.';
+ if(first)p+=' Sitio nuevo en tu mapa de Bizkaia.';return [h,p]}
+
+/* ---------- bienvenida ---------- */
+const PAGES=[
+ ['1','Abre y ya sabes dónde correr','Miramos el tiempo de tu zona y te damos un sitio para hoy, con el porqué. Sin buscar, sin comparar.'],
+ ['2','Móvil al bolsillo','Pulsas Correr y la pantalla se apaga casi entera. Ni ritmos ni avisos. Solo correr.'],
+ ['3','Tres toques al volver','Cómo vuelve tu cabeza, cómo van tus piernas y listo. Lo guardas en tu cuaderno.'],
+ ['4','¿Por dónde sueles correr?','']];
+let pi=0;
+function drawOnb(){const p=PAGES[pi];
+ $('#onbPg').innerHTML=`<div class="oart">${art(byId([13,8,16,17][pi]),420,230)}</div><div class="num">${p[0]}</div><h2>${p[1]}</h2>${p[2]?`<p>${p[2]}</p>`:`<div class="zs">${Object.entries(ZONAS).map(([k,v])=>`<button type="button" data-oz="${k}" aria-pressed="${k===S.zona}">${v.n}</button>`).join('')}</div>`}`;
+ $('#onbDots').innerHTML=PAGES.map((_,i)=>`<i class="${i===pi?'on':''}"></i>`).join('');
+ $('#onbNext').textContent=pi===PAGES.length-1?'Empezar':'Siguiente';}
+function onbOpen(){$('#obg').innerHTML=$('#shards').innerHTML;pi=0;drawOnb();$('#onb').hidden=false;$('#onbNext').focus()}
+function onbEnd(){$('#onb').hidden=true;store.set('onb',1);refresh()}
+$('#onbNext').addEventListener('click',()=>{if(pi<PAGES.length-1){pi++;drawOnb()}else onbEnd()});
+$('#onbSkip').addEventListener('click',onbEnd);
+$('#onbPg').addEventListener('click',e=>{const b=e.target.closest('[data-oz]');if(!b)return;S.zona=b.dataset.oz;store.set('zona',S.zona);S.sim=false;setWx();drawOnb()});
+$('#onbBtn').addEventListener('click',onbOpen);
+{const AV=store.get('av',{man:true,cer:true,car:false});$$('[data-av]').forEach(b=>{b.setAttribute('aria-checked',String(!!AV[b.dataset.av]));b.addEventListener('click',()=>{AV[b.dataset.av]=!AV[b.dataset.av];b.setAttribute('aria-checked',String(AV[b.dataset.av]));store.set('av',AV)})})}
+function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.innerHTML=`<span class="ic">IL2</span><div><b>Imanol Loizaga 2 · ahora</b><p>${msg}</p></div>`;requestAnimationFrame(()=>t.classList.add('on'));clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),5200)}
+$('#notiBtn').addEventListener('click',()=>{const keep=S.day;const d=nDays()>1?1:0;S.day=d;setWx();rank();const r=S.cur.r,w=S.wx;S.day=keep;setWx();rank();const bh=bestHour(d);toast(`${d?'Mañana':'Hoy'}${bh?' a las '+bh.h:''}: ${esc(r.n)}. ${skyTxt(w)}, ${Math.round(w.tmax)}° y ${w.pp}% de lluvia.`)});
+
+/* ---------- panel de Imanol ---------- */
+const USE={13:21,1:19,8:17,17:14,2:12,7:11,14:9,5:8,20:7,12:6};
+function drawCoach(){
+ const nC=Object.keys(CLOSED).length;
+ $('#kpi').innerHTML=[['412','en la newsletter','+18 este mes'],['87','han salido esta semana','+12 vs. la anterior'],['143','salidas registradas','esta semana'],['78%','cumplen el pacto','+5 puntos']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span><br><em>${k[2]}</em></div>`).join('');
+ const row=(l,v,c)=>`<div class="r"><span>${l}</span><span class="t"><i style="width:${v}%;background:${c}"></i></span><span class="v">${v}%</span></div>`;
+ $('#mood').innerHTML=row('Cabeza más limpia',64,'var(--ok)')+row('Cabeza igual',28,'var(--faint)')+row('Cabeza cargada',8,'var(--mid)')+row('Piernas pesadas',31,'var(--mid)');
+ const fl=T.filter(r=>r.d<100&&!CLOSED[r.id]&&r.gente<=1).slice(0,2).map(r=>r.n);
+ $('#ins').innerHTML='<b>Idea para el jueves.</b> Casi un tercio vuelve con las piernas pesadas. Propón rodaje llano esta semana: '+esc(fl.join(' o '))+'.';
+ {const L=[...Array(nDays()).keys()].map(d=>{const pp=Math.round(WXD.z.reduce((a,z)=>a+z.d.pp[wxBase()+d],0)/WXD.z.length);return {d,n:viable(d),pp}});
+ $('#week').innerHTML=L.map(x=>`<div class="r"><span>${cap(dayName(x.d,1))} · ${x.pp}%</span><span class="t"><i style="width:${x.n/T.length*100}%;background:${x.n>=14?'var(--lime)':x.n>=8?'var(--mid)':'var(--no)'}"></i></span><span class="v">${x.n}</span></div>`).join('');
+ const b=[...L].sort((a,c)=>c.n-a.n)[0],w=[...L].sort((a,c)=>a.n-c.n)[0];
+ $('#wkIns').innerHTML=`<b>Para la carta.</b> El mejor día es ${b.d?'el '+dayName(b.d,1):'hoy'}, con ${b.n} tramos en buen estado. ${w.n<b.n?`El peor, ${w.d?'el '+dayName(w.d,1):'hoy'} (${w.pp}% de lluvia de media): buen día para rodaje por la ría o vía verde.`:''}`}
+ $('#cRep').innerHTML=REP.slice().sort((a,b)=>a.f<b.f?1:-1).slice(0,6).map(x=>`<div class="rp ${x.e==='Mucho barro'?'n':x.e==='Seco'?'':'w'}"><small>${agoTxt(x.f)} · ${esc(x.who)} · ${esc(byId(x.tid).n)}</small><b>${esc(x.e)}</b>${x.t?' · '+esc(x.t):''}</div>`).join('');
+ const mx=Math.max(...Object.values(USE));
+ $('#topT').innerHTML=Object.entries(USE).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([id,v])=>`<div class="r"><span>${esc(byId(+id).n)}</span><span class="t"><i style="width:${v/mx*100}%;background:var(--lime)"></i></span><span class="v">${v}</span></div>`).join('');
+ $('#letterEd').value=$('#letterTx').textContent;
+ $('#closeL').innerHTML=T.map(r=>`<div class="r"><div><b>${esc(r.n)}</b>${CLOSED[r.id]?`<span>${esc(CLOSED[r.id])}</span>`:`<span style="color:var(--sub)">${ZONAS[r.z].n} · ${esc(r.km)}</span>`}</div><div style="display:flex;gap:6px;flex:none"><button class="x2" type="button" data-ed="${r.id}">Editar</button><button class="x2" type="button" data-cl="${r.id}" aria-pressed="${!!CLOSED[r.id]}">${CLOSED[r.id]?'Cerrado':'Abierto'}</button></div></div>`).join('');
+}
+$('#addT').addEventListener('click',()=>editT(0));
+const LV=(n,o,v)=>`<label><span class="lbl">${n}</span><select data-f="${o}">${v.map((t,i)=>`<option value="${i}">${t}</option>`).join('')}</select></label>`;
+function editT(id){const r=id?byId(id):{n:'',z:S.zona,km:'',d:0,tipo:'paseo',suelo:'asfalto',viento:1,barro:0,gente:1,sombra:1,vistas:1,mn:25,mx:60,bus:'',rel:'',tip:''};
+ sheet(`<h2 id="shT">${id?'Editar tramo':'Nuevo tramo'}</h2>
+ <label><span class="lbl">Nombre</span><input class="inp" data-f="n" value="${esc(r.n)}" placeholder="Por ejemplo: Senda del Ibaizabal"></label>
+ <div class="row2"><label><span class="lbl">Zona</span><select data-f="z">${Object.entries(ZONAS).map(([k,v])=>`<option value="${k}"${k===r.z?' selected':''}>${v.n}</option>`).join('')}</select></label>
+ <label><span class="lbl">Terreno</span><select data-f="tipo">${Object.entries(TIPO).map(([k,v])=>`<option value="${k}"${k===r.tipo?' selected':''}>${v}</option>`).join('')}</select></label></div>
+ <div class="row2"><label><span class="lbl">Distancia</span><input class="inp" data-f="km" value="${esc(r.km)}" placeholder="5–8 km"></label><label><span class="lbl">Desnivel (m)</span><input class="inp" data-f="d" type="number" inputmode="numeric" min="0" value="${r.d}"></label></div>
+ <div class="row2">${LV('Viento','viento',['Resguardado','Algo','Expuesto','Muy expuesto'])}${LV('Barro con lluvia','barro',['Nada','Poco','Bastante','Mucho'])}</div>
+ <div class="row2">${LV('Gente','gente',['Casi nadie','Poca','Normal','Mucha'])}${LV('Sombra','sombra',['Ninguna','Algo','Bosque'])}</div>
+ <label><span class="lbl">Cómo llegar</span><input class="inp" data-f="bus" value="${esc(r.bus)}" placeholder="Metro, bus o dónde aparcar"></label>
+ <label><span class="lbl">Punto de inicio (coordenadas de Google Maps)</span><input class="inp" data-f="ll" value="${r.lat?r.lat+', '+r.lng:''}" placeholder="43.2630, -2.9350"></label>
+ <label><span class="lbl">La historia del sitio</span><textarea data-f="rel" maxlength="240">${esc(r.rel)}</textarea></label>
+ <label><span class="lbl">Tu consejo</span><textarea data-f="tip" maxlength="200">${esc(r.tip)}</textarea></label>
+ <p class="note" id="edErr" aria-live="polite"></p>
+ <button class="big-btn" type="button" id="edOk" data-id="${id}">${id?'Guardar cambios':'Añadir a la app'}</button>`);
+ ['viento','barro','gente','sombra'].forEach(k=>{const el=$(`#shBody select[data-f="${k}"]`);if(el)el.value=r[k]})}
+$('#shBody').addEventListener('click',e=>{if(e.target.id!=='edOk')return;const g=k=>$(`#shBody [data-f="${k}"]`).value.trim();
+ const n=g('n');if(!n){$('#edErr').textContent='Ponle un nombre al tramo.';return}
+ const id=+e.target.dataset.id,r=id?byId(id):{id:Math.max(...T.map(t=>t.id))+1,vistas:1};
+ const tipo=g('tipo'),d=Math.max(0,+g('d')||0),m=g('ll').match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,2}\.\d+)/);const zc=ZC[g('z')];
+ Object.assign(r,{n,z:g('z'),tipo,km:g('km')||'5–8 km',d,viento:+g('viento'),barro:+g('barro'),gente:+g('gente'),sombra:+g('sombra'),bus:g('bus')||'Consulta el punto de inicio en el mapa.',rel:g('rel')||'Tramo recomendado por Imanol.',tip:g('tip')||'Sal tranquilo y disfruta del sitio.',suelo:tipo==='paseo'?'asfalto':tipo==='monte'||tipo==='bosque'?'sendero':'pista',lat:m?+m[1]:(r.lat||zc[0]+(Math.random()-.5)*.03),lng:m?+m[2]:(r.lng||zc[1]+(Math.random()-.5)*.03)});
+ if(!r.mn){r.mn=20+Math.round(d/20);r.mx=r.mn+35}if(tipo==='monte')r.vistas=2;
+ if(!id)T.push(r);store.set('tramos',T);WXC={};closeSheet();drawCoach();refresh();say(id?'Tramo guardado':'Tramo añadido a la app')});
+$('#closeL').addEventListener('click',e=>{const ed=e.target.closest('[data-ed]');if(ed){editT(+ed.dataset.ed);return}const b=e.target.closest('[data-cl]');if(!b)return;const id=+b.dataset.cl;
+ if(CLOSED[id])delete CLOSED[id];else{const why=['Obras en el camino','Árboles caídos tras el temporal','Pista cortada','Barro muy profundo'];CLOSED[id]=why[id%why.length]}
+ store.set('closed',CLOSED);drawCoach();refresh();say(CLOSED[id]?'Tramo cerrado: ya no se propone':'Tramo abierto de nuevo')});
+$('#letterOk').addEventListener('click',()=>{const v=$('#letterEd').value.trim();if(!v)return;$('#letterTx').textContent=v;$('#letterOk').textContent='Publicada. Ya la ve todo el grupo';setTimeout(()=>$('#letterOk').textContent='Publicar la carta',2200)});
+$$('.mode button').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.mode==='coach';document.body.classList.toggle('coach',c);$$('.mode button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#v-coach').hidden=!c;if(c)drawCoach();else go('hoy');scrollTo({top:0})}));
+
+function refresh(){if($('#mapH'))$('#mapH').textContent=`Los ${T.length} tramos de Bizkaia`;COND.ok='Bien '+(S.day?'el '+dayName(S.day,1):'hoy');if($('#altH'))$('#altH').textContent='También te encajan '+(S.day?'el '+dayName(S.day,1):'hoy');drawWx();drawHoy();$('#hiDate').textContent=$('#hiDate').textContent.replace(/ · .*$/,' · '+ZONAS[S.zona].n);if(!$('#v-mapa').hidden){drawMap();drawList()}}
+function shards(){const W=innerWidth,H=Math.max(innerHeight,600)*1.35,R=rnd(42);const C=['#0F3B24','#1C5434','#3E7A52','#6FA06E','#9DB89A','#A3D139','#C5E07A','#B5D88A'];
+ const hubs=[[.95,.04,.26],[.05,.92,.26],[.98,.6,.12],[.02,.38,.1]];let o='';
+ for(let i=0;i<150;i++){let x,y;const r=R();if(r<.82){const h=hubs[Math.floor(R()*hubs.length)];const a=R()*6.283,d=Math.pow(R(),1.6)*h[2]*Math.max(W,H);x=h[0]*W+Math.cos(a)*d;y=h[1]*H+Math.sin(a)*d*.8}else{x=R()*W;y=R()*H}
+  const sz=4+Math.pow(R(),2.2)*20,rot=R()*360,c=C[Math.floor(R()*C.length)],op=(.25+R()*.45)*(r<.82?1:.4);
+  const p=[[0,-sz],[sz*(.6+R()*.5),sz*(.4+R()*.5)],[-sz*(.5+R()*.6),sz*(.3+R()*.6)]].map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ');
+  o+=`<polygon points="${p}" fill="${c}" opacity="${op.toFixed(2)}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${rot.toFixed(0)})"/>`}
+ $('#shards').innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${o}</svg>`}
+liveWx();shards();let shT,pr=0;addEventListener('scroll',()=>{if(pr)return;pr=requestAnimationFrame(()=>{pr=0;const v=$('#shards svg');if(v&&!matchMedia('(prefers-reduced-motion:reduce)').matches)v.style.transform=`translateY(${-Math.min(scrollY*.12,innerHeight*.3)}px)`})},{passive:true});addEventListener('resize',()=>{clearTimeout(shT);shT=setTimeout(shards,200)});
+refresh();drawOut();drawBook();
+if(!store.get('onb',0))onbOpen();
+}
+</script>
+</body>
+</html>
