@@ -163,6 +163,8 @@ nav .r{display:flex;align-items:center;gap:14px}
 .chk{display:grid!important;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:13px!important;font-weight:600!important;color:#CFCDBF!important;line-height:1.45;margin-top:14px}
 .chk input{width:20px!important;height:20px!important;margin-top:1px;accent-color:var(--sage-b);padding:0!important}
 .chk a,footer a,.fine a{color:var(--sage-b)}
+.gar{margin-top:14px;border:1.5px solid var(--sage-b);border-radius:14px;padding:12px 14px;background:rgba(188,203,134,.08);font-size:13px;line-height:1.5;color:#E9E6DA}
+.gar b{color:var(--sage-b);display:block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
 .err{color:#FF8A80;font-size:13.5px;font-weight:700;margin-top:10px;min-height:1px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .btn[disabled]{opacity:.6;cursor:wait}
@@ -320,10 +322,10 @@ nav .r{display:flex;align-items:center;gap:14px}
         <p class="left" data-i="lim">Plazas limitadas · no te quedes sin la tuya</p>
       </div>
     </div>
-    <div class="ref"><span class="ic">+1</span><div><h3 data-i="rfh">Trae a un amigo fundador</h3><p data-i="rfp">Al confirmar tu plaza te damos tu código. Por cada amigo que se haga fundador con él, un mes gratis. Si traes a dos, también la sudadera de fundador.</p></div></div>
+    <div class="ref"><span class="ic">+1</span><div><h3 data-i="rfh">Trae a un amigo fundador</h3><p data-i="rfp">Al confirmar tu plaza te damos tu código. Por cada amigo que se haga fundador con él, un mes gratis. Sin límite: cuantos más traigas, más meses.</p></div></div>
     <div class="biz">
-      <div><h3 data-i="bzh">¿Tienes un negocio en Amurrio?</h3><p data-i="bzp">Apadrina una máquina: tu logo en ella durante un año, mención en redes y en la inauguración. 500 €.</p></div>
-      <button type="button" class="btn r" data-buy="empresa|500|bz" data-i="bzb">Apadrinar</button>
+      <div><h3 data-i="bzh">Negocio fundador</h3><p data-i="bzp">¿Tienes un negocio en Amurrio o la comarca? Pon tu marca en el gimnasio desde el primer día: un cartel de tu negocio dentro de Gorobel Amurrio. <b>500 € al año, desde ya.</b></p></div>
+      <button type="button" class="btn r" data-buy="empresa|500|bz" data-i="bzb">Quiero mi cartel</button>
     </div>
   </div>
 </section>
@@ -446,8 +448,8 @@ nav .r{display:flex;align-items:center;gap:14px}
     lim:'Plaza mugatuak · ez geratu zurea gabe',lim2:'Plaza mugatuak · ez geratu zurea gabe',lim3:'Plaza mugatuak · ez geratu zurea gabe',
     rec:'Gomendatua',t2:'Sortzailea 9',m6:' · 9 hilabete',t2e:'44,1 €/hilean ateratzen da · gero, 50 €/hilean alta zauden bitartean',t2a:'Lehen 9 hilabeteak barne',t2b:'Asteko errutina pertsonalizatua appean',as1:'Laguntzailea 24 orduz appean',as2:'Laguntzailea 24 orduz appean',as3:'Laguntzailea 24 orduz appean',t3n:'Nutrizio-plan pertsonalizatua appean',
     t3:'Urrezko sortzailea',m12:' · 12 hilabete',t3e:'41,4 €/hilean ateratzen da · gero, 45 €/hilean alta zauden bitartean',t3a:'Urte oso bat barne',t3b:'Sortzaile kamiseta zenbakiduna',t3c:'Zure izena sortzaileen horman',t3d:'Asteko errutina pertsonalizatua appean',t3f:'Lehentasuna sortzaileen gauean',
-    rfh:'Ekarri lagun bat sortzaile',rfp:'Zure plaza baieztatzean zure kodea emango dizugu. Harekin sortzaile egiten den lagun bakoitzeko, hilabete bat doan. Bi ekartzen badituzu, sortzaile izerditakoa ere bai.',
-    bzh:'Negozio bat duzu Amurrion?',bzp:'Babestu makina bat: zure logoa bertan urtebetez, aipamena sare sozialetan eta inaugurazioan. 500 €.',bzb:'Babestu',
+    rfh:'Ekarri lagun bat sortzaile',rfp:'Zure plaza baieztatzean zure kodea emango dizugu. Harekin sortzaile egiten den lagun bakoitzeko, hilabete bat doan. Mugarik gabe: zenbat eta gehiago ekarri, orduan eta hilabete gehiago.',
+    bzh:'Negozio sortzailea',bzp:'Negozio bat duzu Amurrion edo eskualdean? Jarri zure marka gimnasioan lehen egunetik: zure negozioaren kartela Gorobel Amurrioren barruan. <b>500 € urtean, oraindik.</b>',bzb:'Nire kartela nahi dut',
     svg1:'BAZKIDE SORTZAILEA',ok1:'Zer eramaten duzu',ok2:'Zure zenbakia.<br><em>Betiko.</em>',
     p1b:'Kamiseta zenbakiduna',p1s:'Sortzaileek bakarrik dute. Zenbat eta lehenago erreserbatu, orduan eta zenbaki txikiagoa.',
     p2b:'Zure izena horman',p2s:'Gimnasioaren sarreran, atzetik datozen guztientzat.',
@@ -477,25 +479,25 @@ nav .r{display:flex;align-items:center;gap:14px}
   };
   var T={
     es:{res:'Reserva de plaza',biz:'Para negocios',name:'Nombre y apellido',bname:'Nombre del negocio y persona de contacto',tel:'Teléfono (WhatsApp)',size:'Talla de camiseta',code:'Código de un amigo (opcional)',
-      price:'Precio de la plaza',today:'Hoy no pagas nada',todayPay:'Pagas ahora con tarjeta, Apple Pay o Google Pay (pago seguro con Stripe) y la plaza queda reservada a tu nombre. Plazas limitadas.',sendPay:'Continuar al pago',payK:'Último paso',payH:'Paga tu plaza',payP:'Tus datos están guardados. Te llevamos al pago seguro de Stripe…',payB:'Pagar ahora',paidK:'¡Pago recibido!',paidH:'Ya eres fundador',paidP:'Tu plaza está reservada. Antes de abrir recibirás tu número de fundador y tu camiseta. Gracias por confiar en Gorobel.',send:'Reservar mi plaza',bsend:'Quiero apadrinar',sending:'Enviando…',
+      price:'Precio de la plaza',today:'Hoy no pagas nada',todayPay:'Pagas ahora con tarjeta, Apple Pay o Google Pay (pago seguro con Stripe) y la plaza queda reservada a tu nombre. Plazas limitadas.',sendPay:'Continuar al pago',bprice:'Negocio fundador',byear:' €/año',btoday:'Déjanos tus datos y te escribimos por WhatsApp para el pago y el logo del cartel.',garH:'Garantía por escrito',garP:'Pagas tu plan completo al reservar. Tus meses empiezan a contar el día que abramos. Si el gimnasio no llega a abrir, <b style="display:inline;font-size:inherit;letter-spacing:0;text-transform:none">te devolvemos el 100 % de lo que has pagado</b>.',garC:'He leído y entiendo las condiciones: pago ahora mi plan, los meses cuentan desde la apertura y, si no se abre, me devuelven el dinero.',eGar:'Marca la casilla de conformidad para continuar.',payK:'Último paso',payH:'Paga tu plaza',payP:'Tus datos están guardados. Te llevamos al pago seguro de Stripe…',payB:'Pagar ahora',paidK:'¡Pago recibido!',paidH:'Ya eres fundador',paidP:'Tu plaza está reservada. Antes de abrir recibirás tu número de fundador y tu camiseta. Gracias por confiar en Gorobel.',send:'Reservar mi plaza',bsend:'Quiero ser negocio fundador',sending:'Enviando…',
       cons:'Acepto que Gorobel guarde estos datos y me escriba por WhatsApp sobre mi plaza. <a href="#" data-priv>Privacidad</a>',
       eName:'Escribe tu nombre.',eTel:'Revisa el teléfono: necesitamos un número de WhatsApp.',eCons:'Marca la casilla para poder escribirte.',eNet:'No se ha podido enviar. Revisa la conexión e inténtalo otra vez.',
       okK:'¡Plaza reservada!',okH:'Ya casi eres fundador',okP:'Te escribimos por WhatsApp en los próximos días para confirmar tu plaza, el pago y tu número de camiseta.',
-      okBK:'¡Gracias!',okBH:'Te escribimos',okBP:'Te contactamos por WhatsApp para contarte cómo apadrinar la máquina y pedirte el logo.',close:'Cerrar',
+      okBK:'¡Gracias!',okBH:'Te escribimos',okBP:'Te escribimos por WhatsApp para pedirte el logo y contarte cómo se paga. El cartel va dentro del gimnasio durante un año.',close:'Cerrar',
       wOkK:'¡Apuntado!',wOkH:'Te avisamos<br>por WhatsApp',wOkP:'Serás de los primeros en saber cómo va todo.',
       live:function(n){return 'Ya somos '+n+' fundadores.'},
       privH:'Privacidad',privP:'<p><b>Responsable:</b> Gorobel, Amurrio.</p><p><b>Para qué:</b> gestionar tu reserva de plaza de socio fundador o avisarte de la apertura, y escribirte por WhatsApp para ello.</p><p><b>Base:</b> tu consentimiento, que puedes retirar cuando quieras.</p><p><b>Cuánto tiempo:</b> hasta la apertura y, si te haces socio, mientras lo seas.</p><p><b>Quién más los ve:</b> nadie. Se guardan en servidores de la Unión Europea. No los vendemos ni los cedemos.</p><p><b>Tus derechos:</b> puedes pedir verlos, corregirlos o borrarlos escribiéndonos por WhatsApp o en el gimnasio.</p>',
-      plans:{t1:'Fundador 6 · 6 meses',t2:'Fundador 9 · 9 meses',t3:'Fundador Oro · 12 meses',bz:'Apadrina una máquina'}},
+      plans:{t1:'Fundador 6 · 6 meses',t2:'Fundador 9 · 9 meses',t3:'Fundador Oro · 12 meses',bz:'Negocio fundador · 500 €/año'}},
     eu:{res:'Plaza erreserbatu',biz:'Negozioentzat',name:'Izen-abizenak',bname:'Negozioaren izena eta harremanetarako pertsona',tel:'Telefonoa (WhatsApp)',size:'Kamisetaren neurria',code:'Lagun baten kodea (aukerakoa)',
-      price:'Plazaren prezioa',today:'Gaur ez duzu ezer ordaintzen',todayPay:'Orain ordaintzen duzu txartelez, Apple Pay edo Google Pay bidez (ordainketa segurua Stripe bidez) eta plaza zure izenean geratzen da. Plaza mugatuak.',sendPay:'Ordainketara jarraitu',payK:'Azken urratsa',payH:'Ordaindu zure plaza',payP:'Zure datuak gordeta daude. Stripeko ordainketa segurura eramango zaitugu…',payB:'Orain ordaindu',paidK:'Ordainketa jasota!',paidH:'Sortzaile zara jada',paidP:'Zure plaza erreserbatuta dago. Ireki aurretik zure sortzaile zenbakia eta kamiseta jasoko dituzu. Eskerrik asko Gorobelengan konfiantza izateagatik.',send:'Nire plaza erreserbatu',bsend:'Babestu nahi dut',sending:'Bidaltzen…',
+      price:'Plazaren prezioa',today:'Gaur ez duzu ezer ordaintzen',todayPay:'Orain ordaintzen duzu txartelez, Apple Pay edo Google Pay bidez (ordainketa segurua Stripe bidez) eta plaza zure izenean geratzen da. Plaza mugatuak.',sendPay:'Ordainketara jarraitu',bprice:'Negozio sortzailea',byear:' €/urtean',btoday:'Utzi zure datuak eta WhatsApp bidez idatziko dizugu ordainketarako eta kartelaren logorako.',garH:'Idatzizko bermea',garP:'Plan osoa ordaintzen duzu erreserbatzean. Zure hilabeteak irekitzen dugun egunetik hasten dira kontatzen. Gimnasioa ez bada irekitzen, <b style="display:inline;font-size:inherit;letter-spacing:0;text-transform:none">ordaindutakoaren % 100 itzuliko dizugu</b>.',garC:'Baldintzak irakurri eta ulertu ditut: orain ordaintzen dut nire plana, hilabeteak irekieratik kontatzen dira eta, irekitzen ez bada, dirua itzuliko didate.',eGar:'Markatu adostasun-laukia jarraitzeko.',payK:'Azken urratsa',payH:'Ordaindu zure plaza',payP:'Zure datuak gordeta daude. Stripeko ordainketa segurura eramango zaitugu…',payB:'Orain ordaindu',paidK:'Ordainketa jasota!',paidH:'Sortzaile zara jada',paidP:'Zure plaza erreserbatuta dago. Ireki aurretik zure sortzaile zenbakia eta kamiseta jasoko dituzu. Eskerrik asko Gorobelengan konfiantza izateagatik.',send:'Nire plaza erreserbatu',bsend:'Negozio sortzaile izan nahi dut',sending:'Bidaltzen…',
       cons:'Onartzen dut Gorobelek datu hauek gordetzea eta WhatsApp bidez idaztea nire plazari buruz. <a href="#" data-priv>Pribatutasuna</a>',
       eName:'Idatzi zure izena.',eTel:'Begiratu telefonoa: WhatsApp zenbaki bat behar dugu.',eCons:'Markatu laukia idatzi ahal izateko.',eNet:'Ezin izan da bidali. Begiratu konexioa eta saiatu berriro.',
       okK:'Plaza erreserbatuta!',okH:'Ia sortzaile zara',okP:'Hurrengo egunetan WhatsApp bidez idatziko dizugu zure plaza, ordainketa eta kamisetaren zenbakia baieztatzeko.',
-      okBK:'Eskerrik asko!',okBH:'Idatziko dizugu',okBP:'WhatsApp bidez jarriko gara harremanetan makina nola babestu azaltzeko eta logoa eskatzeko.',close:'Itxi',
+      okBK:'Eskerrik asko!',okBH:'Idatziko dizugu',okBP:'WhatsApp bidez idatziko dizugu logoa eskatzeko eta nola ordaintzen den azaltzeko. Kartela urtebetez egongo da gimnasioaren barruan.',close:'Itxi',
       wOkK:'Apuntatuta!',wOkH:'WhatsApp bidez<br>abisatuko dizugu',wOkP:'Lehenengoen artean jakingo duzu dena nola doan.',
       live:function(n){return 'Dagoeneko '+n+' sortzaile gara.'},
       privH:'Pribatutasuna',privP:'<p><b>Arduraduna:</b> Gorobel, Amurrio.</p><p><b>Zertarako:</b> bazkide sortzaile plazaren erreserba kudeatzeko edo irekieraren berri emateko, eta horretarako WhatsApp bidez idazteko.</p><p><b>Oinarria:</b> zure baimena; nahi duzunean ken dezakezu.</p><p><b>Zenbat denbora:</b> irekiera arte eta, bazkide egiten bazara, bazkide zaren bitartean.</p><p><b>Nork gehiagok ikusten ditu:</b> inork ez. Europar Batasuneko zerbitzarietan gordetzen dira. Ez ditugu saltzen ezta lagatzen ere.</p><p><b>Zure eskubideak:</b> ikusteko, zuzentzeko edo ezabatzeko eska dezakezu, WhatsApp bidez edo gimnasioan.</p>',
-      plans:{t1:'Sortzailea 6 · 6 hilabete',t2:'Sortzailea 9 · 9 hilabete',t3:'Urrezko sortzailea · 12 hilabete',bz:'Babestu makina bat'}}
+      plans:{t1:'Sortzailea 6 · 6 hilabete',t2:'Sortzailea 9 · 9 hilabete',t3:'Urrezko sortzailea · 12 hilabete',bz:'Negozio sortzailea · 500 €/urtean'}}
   };
 
   var L='es', ES={}, ESPH={}, liveN=null;
@@ -545,7 +547,8 @@ nav .r{display:flex;align-items:center;gap:14px}
       (biz?'':'<label for="fs">'+t.size+'</label><select id="fs"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select>'+
       '<label for="fc">'+t.code+'</label><input id="fc" maxlength="40" autocomplete="off">')+
       '<div class="hp" aria-hidden="true"><input id="fh" tabindex="-1" autocomplete="off"></div>'+
-      '<div class="sum"><span>'+t.price+'</span><span>'+price+' €</span></div><p class="pv">'+(payUrl?t.todayPay:t.today)+'</p>'+
+      '<div class="sum"><span>'+(biz?t.bprice:t.price)+'</span><span>'+price+(biz?t.byear:' €')+'</span></div><p class="pv">'+(biz?t.btoday:(payUrl?t.todayPay:t.today))+'</p>'+
+      (payUrl?'<div class="gar"><b>'+t.garH+'</b>'+t.garP+'</div><label class="chk"><input type="checkbox" id="fg"><span>'+t.garC+'</span></label>':'')+
       '<label class="chk"><input type="checkbox" id="fk"><span>'+t.cons+'</span></label>'+
       '<button type="submit" class="btn p" id="pay">'+(biz?t.bsend:(payUrl?t.sendPay:t.send))+'</button><p class="err" id="fe" role="alert"></p></form>';
     sh.querySelector('.x').onclick=close;
@@ -555,9 +558,10 @@ nav .r{display:flex;align-items:center;gap:14px}
       if($('fh').value) return;
       if(n.length<2){er.textContent=t.eName;$('fn').focus();return;}
       if(!telOk(tel)){er.textContent=t.eTel;$('ft').focus();return;}
+      if(payUrl&&!$('fg').checked){er.textContent=t.eGar;return;}
       if(!$('fk').checked){er.textContent=t.eCons;return;}
       er.textContent=''; btn.disabled=true; var lbl=btn.textContent; btn.textContent=t.sending;
-      api('gor_reservas',{plan:plan,nombre:n,telefono:tel,talla:biz?null:$('fs').value,codigo_amigo:biz?null:($('fc').value.trim()||null),idioma:L,origen:ORIGEN,campana:CAMP,acepta_privacidad:true})
+      api('gor_reservas',{plan:plan,nombre:n,telefono:tel,talla:biz?null:$('fs').value,codigo_amigo:biz?null:($('fc').value.trim()||null),idioma:L,origen:ORIGEN,campana:CAMP,acepta_privacidad:true,acepta_condiciones:!!payUrl})
         .then(function(){
           fire('Lead',{content_name:plan,value:price,currency:'EUR'});
           if(!biz&&liveN!=null){liveN++;paintLive();}
@@ -722,17 +726,17 @@ nav .r{display:flex;align-items:center;gap:14px}
     es:'No hay entrenadores en sala: aquí entrenas a tu aire. Pero no vas solo: todos los fundadores tienen el <b>asistente 24 h de la app de Gorobel</b>, que te resuelve dudas y lleva tu progreso. Con el plan de 9 meses y el Oro tienes además una <b>rutina personalizada cada semana</b>, y el Oro desbloquea en la app el <b>plan de nutrición personalizado</b>: lo crea la app según tu objetivo, con las pautas de nuestro nutricionista.',
     eu:'Ez dago entrenatzailerik aretoan: zure erara entrenatzen duzu. Baina ez zaude bakarrik: sortzaile guztiek <b>Gorobelen appeko 24 orduko laguntzailea</b> dute, zalantzak argitzen dizkizuna eta zure aurrerapena jasotzen duena. 9 hilabeteko planarekin eta Urrezkoarekin, <b>asteko errutina pertsonalizatua</b> ere bai, eta Urrezkoak appean <b>nutrizio-plan pertsonalizatua</b> desblokeatzen du: appak sortzen du zure helburuaren arabera, gure nutrizionistaren jarraibideekin. Hutsetik hasten bazara ere bai.',q:['maquinas','precio']},
    {id:'amigo',k:['amigo','codigo','invitar','referido','pareja','lagun','kode','gonbidatu','bikote'],
-    es:'Al confirmar tu plaza te damos tu código. Por cada amigo que se haga fundador con él, <b>un mes gratis</b>. Si traes a dos, también la sudadera de fundador.',
-    eu:'Zure plaza baieztatzean zure kodea emango dizugu. Harekin sortzaile egiten den lagun bakoitzeko, <b>hilabete bat doan</b>. Bi ekartzen badituzu, sortzaile izerditakoa ere bai.',q:['reservar']},
+    es:'Al confirmar tu plaza te damos tu código. Por cada amigo que se haga fundador con él, <b>un mes gratis</b>. Sin límite: cuantos más traigas, más meses.',
+    eu:'Zure plaza baieztatzean zure kodea emango dizugu. Harekin sortzaile egiten den lagun bakoitzeko, <b>hilabete bat doan</b>. Mugarik gabe: zenbat eta gehiago ekarri, orduan eta hilabete gehiago.',q:['reservar']},
    {id:'regalo',k:['regal','opari'],
     es:'Sí, puedes regalar una plaza: al reservar, pon el nombre de esa persona y tu teléfono.',
     eu:'Bai, plaza bat opari egin dezakezu: erreserbatzean, jarri pertsona horren izena eta zure telefonoa.',q:['reservar']},
-   {id:'camiseta',k:['camiseta','sudadera','numero','muro','noche de fundadores','kamiseta','izerditako','zenbaki','horma'],
+   {id:'camiseta',k:['camiseta','numero','muro','noche de fundadores','kamiseta','izerditako','zenbaki','horma'],
     es:'Todos los fundadores tienen la misma <b>camiseta numerada</b> y su nombre en el muro de la entrada. Y antes de abrir, la <b>noche de fundadores</b>, solo para vosotros.',
     eu:'Sortzaile guztiek <b>kamiseta zenbakidun</b> bera eta beren izena sarrerako horman dituzte. Eta ireki aurretik, <b>sortzaileen gaua</b>, zuentzat bakarrik.',q:['precio','reservar']},
-   {id:'negocio',k:['negocio','empresa','apadrin','patrocin','logo','negozio','enpresa','babestu','babesle'],
-    es:'Si tienes un negocio en Amurrio puedes <b>apadrinar una máquina</b> por 500 €: tu logo en ella durante un año y mención en redes y en la inauguración.',
-    eu:'Amurrion negozioa baduzu, <b>makina bat babestu</b> dezakezu 500 €-tan: zure logoa bertan urtebetez, eta aipamena sare sozialetan eta inaugurazioan.',q:['apadrinar']},
+   {id:'negocio',k:['negocio','empresa','apadrin','patrocin','logo','cartel','marca','negozio','enpresa','babestu','babesle'],
+    es:'Si tienes un negocio en Amurrio o la comarca puedes ser <b>negocio fundador</b>: 500 € al año, desde ya, y ponemos un <b>cartel de tu negocio dentro del gimnasio</b>.',
+    eu:'Amurrion edo eskualdean negozioa baduzu, <b>negozio sortzailea</b> izan zaitezke: 500 € urtean, oraindik, eta <b>zure negozioaren kartela gimnasioaren barruan</b> jarriko dugu.',q:['apadrinar']},
    {id:'lucha',k:['lucha','boxeo','kick','jiu','bjj','mma','borroka','boxeoa'],
     es:'Este gimnasio nuevo es de <b>fuerza</b>, abierto 24 h. Para deportes de contacto, el Gorobel de siempre.',
     eu:'Gimnasio berri hau <b>indarrekoa</b> da, 24 orduz zabalik. Kontaktu-kiroletarako, betiko Gorobel.',q:['precio','horario']},
@@ -746,8 +750,8 @@ nav .r{display:flex;align-items:center;gap:14px}
     es:'¡A ti! Si te animas, reservar tu plaza son dos minutos.',eu:'Zuri! Animatzen bazara, plaza erreserbatzea bi minutu dira.',q:['reservar']}
   ];
   var CH={
-    es:{precio:'¿Cuánto cuesta?',matricula:'¿Y la matrícula?',pagar:'¿Pago ahora?',meses:'¿Cuándo abrís?',noabre:'¿Y si no abre?',maquinas:'¿Qué máquinas hay?',horario:'Horario',entrenador:'¿Hay entrenadores?',reservar:'Reservar mi plaza',apadrinar:'Apadrinar una máquina',lista:'Dejar mi WhatsApp'},
-    eu:{precio:'Zenbat balio du?',matricula:'Eta matrikula?',pagar:'Orain ordaindu?',meses:'Noiz irekiko duzue?',noabre:'Eta irekitzen ez bada?',maquinas:'Zer makina daude?',horario:'Ordutegia',entrenador:'Entrenatzailerik?',reservar:'Nire plaza erreserbatu',apadrinar:'Makina bat babestu',lista:'Nire WhatsAppa utzi'}
+    es:{precio:'¿Cuánto cuesta?',matricula:'¿Y la matrícula?',pagar:'¿Pago ahora?',meses:'¿Cuándo abrís?',noabre:'¿Y si no abre?',maquinas:'¿Qué máquinas hay?',horario:'Horario',entrenador:'¿Hay entrenadores?',reservar:'Reservar mi plaza',apadrinar:'Ser negocio fundador',lista:'Dejar mi WhatsApp'},
+    eu:{precio:'Zenbat balio du?',matricula:'Eta matrikula?',pagar:'Orain ordaindu?',meses:'Noiz irekiko duzue?',noabre:'Eta irekitzen ez bada?',maquinas:'Zer makina daude?',horario:'Ordutegia',entrenador:'Entrenatzailerik?',reservar:'Nire plaza erreserbatu',apadrinar:'Negozio sortzaile izan',lista:'Nire WhatsAppa utzi'}
   };
   var T={es:{fab:'¿Dudas?',sub:'Responde al momento',hi:'¡Hola! Soy el asistente de Gorobel Amurrio. Pregúntame lo que quieras sobre el gimnasio nuevo o los planes de fundador.',ph:'Escribe tu pregunta…',miss:'Eso no lo sé contestar seguro. Déjanos tu WhatsApp y te responde alguien del equipo.',pick:'Elige tu plan:'},
          eu:{fab:'Galderarik?',sub:'Berehala erantzuten du',hi:'Kaixo! Gorobel Amurrioko laguntzailea naiz. Galdetu nahi duzuna gimnasio berriari edo sortzaile planei buruz.',ph:'Idatzi zure galdera…',miss:'Horri ezin diot ziur erantzun. Utzi zure WhatsAppa eta taldeko norbaitek erantzungo dizu.',pick:'Aukeratu zure plana:'}};
