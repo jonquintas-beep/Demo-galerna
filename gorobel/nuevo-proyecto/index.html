@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gorobel · Apartado "Nuevo proyecto" para la web</title>
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0C0D0A">
+<link rel="icon" type="image/png" href="../icons/favicon.png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#f4f2ec;color:#1b1d16}.bar{background:#11140A;color:#EDEAE0;font-size:13px;padding:10px 16px;text-align:center;letter-spacing:.5px}
+.fake{padding:40px 20px;text-align:center;color:#8a8a80;font-size:14px;border-bottom:1px dashed #cfcbbd}
+.code{max-width:1100px;margin:40px auto;padding:0 20px}.code h3{font-size:18px;margin:0 0 6px}.code p{font-size:14px;color:#55584d;margin:0 0 14px;line-height:1.5}
+.code textarea{width:100%;height:220px;font:12px/1.4 ui-monospace,monospace;border:1px solid #cfcbbd;border-radius:10px;padding:12px;box-sizing:border-box;background:#fff}
+.code button{margin-top:10px;background:#11140A;color:#EDEAE0;border:0;border-radius:10px;padding:12px 20px;font-weight:700;cursor:pointer}</style></head><body>
+<div class="bar">VISTA PREVIA · Apartado "Nuevo proyecto" para gorobelgara.com</div>
+<div class="fake">… parte de arriba de la web de Gorobel …</div>
+<!-- GOROBEL · Nuevo proyecto Amurrio 24h — bloque para pegar en la web (HTML personalizado) -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<section class="gbn" id="nuevo-proyecto">
+<style>
+.gbn{--d:#0C0D0A;--s:#BCCB86;--r:#E8483B;--b:#EDEAE0;background:radial-gradient(circle at 85% 0%,#2a3020 0%,#12140E 45%,#0C0D0A 80%);color:var(--b);font-family:Montserrat,system-ui,sans-serif;padding:72px 20px;box-sizing:border-box}
+.gbn *{box-sizing:border-box;margin:0}
+.gbn .gbn-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+.gbn input{position:absolute;opacity:0;pointer-events:none}
+.gbn .gbn-lang{display:flex;gap:6px;margin-bottom:18px}
+.gbn .gbn-lang label{font-weight:800;font-size:13px;letter-spacing:2px;padding:6px 12px;border-radius:999px;border:1.5px solid #3a4030;cursor:pointer;color:#C9C6BB}
+.gbn .gbn-chip{display:inline-block;font-weight:800;font-size:13px;letter-spacing:2.5px;text-transform:uppercase;background:var(--r);color:#fff;padding:8px 16px;border-radius:999px}
+.gbn h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(44px,7vw,84px);line-height:.95;margin-top:16px;letter-spacing:.5px;color:var(--b)}
+.gbn h2 span,.gbn .g{color:var(--s)}
+.gbn .gbn-lead{font-size:18px;line-height:1.55;color:#C9C6BB;margin-top:18px;max-width:560px}
+.gbn ul{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.gbn li{background:#1B1E15;border:1.5px solid #2C3123;border-radius:16px;padding:14px 16px}
+.gbn li b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;text-transform:uppercase;letter-spacing:.5px;color:var(--s)}
+.gbn li small{display:block;font-size:14px;line-height:1.4;color:#C9C6BB;margin-top:4px}
+.gbn .gbn-f{margin-top:22px;border-left:4px solid var(--r);padding:4px 0 4px 16px;font-size:16px;line-height:1.5}
+.gbn .gbn-btn{display:inline-block;margin-top:26px;background:var(--s);color:#11140A;font-weight:800;font-size:18px;text-decoration:none;padding:16px 30px;border-radius:16px;box-shadow:0 10px 30px rgba(188,203,134,.25);transition:transform .15s}
+.gbn .gbn-btn:hover{transform:translateY(-2px)}
+.gbn .gbn-note{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#8f9482;margin-top:14px}
+.gbn .gbn-ph{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:#1B1E15 url(https://app.galernamethod.com/gorobel/nuevo-proyecto/foto.jpg) center/cover}
+.gbn .gbn-ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(12,13,10,.85))}
+.gbn .gbn-card{position:absolute;right:18px;bottom:18px;z-index:1;background:var(--b);color:var(--d);border:5px solid var(--d);border-radius:16px 16px 24px 24px;padding:12px 18px;text-align:center;transform:rotate(5deg);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.gbn .gbn-card i{display:block;font-style:normal;font-weight:800;font-size:12px;letter-spacing:4px}
+.gbn .gbn-card em{display:block;font-style:normal;font-family:Anton,Impact,sans-serif;font-size:48px;line-height:1}
+.gbn .eu{display:none!important}
+.gbn #gbn-eu:checked~.gbn-in .eu{display:block!important}
+.gbn #gbn-eu:checked~.gbn-in .gbn-chip .eu{display:inline!important}
+.gbn #gbn-eu:checked~.gbn-in .gbn-btn.eu{display:inline-block!important}
+.gbn #gbn-eu:checked~.gbn-in .es{display:none!important}
+.gbn #gbn-es:checked~.gbn-in label[for=gbn-es],.gbn #gbn-eu:checked~.gbn-in label[for=gbn-eu]{background:var(--s);color:#11140A;border-color:var(--s)}
+@media(max-width:820px){.gbn{padding:52px 18px}.gbn .gbn-in{grid-template-columns:minmax(0,1fr);gap:30px}.gbn .gbn-ph{order:-1;aspect-ratio:4/4.2}.gbn ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<input type="radio" name="gbn-l" id="gbn-es" checked><input type="radio" name="gbn-l" id="gbn-eu">
+<div class="gbn-in">
+ <div>
+  <div class="gbn-lang"><label for="gbn-es">ES</label><label for="gbn-eu">EU</label></div>
+  <span class="gbn-chip"><span class="es">Nuevo proyecto</span><span class="eu">Proiektu berria</span></span>
+  <h2 class="es">Abrimos en <span>Amurrio</span>, 24 horas</h2>
+  <h2 class="eu"><span>Amurrion</span> irekiko dugu, 24 orduz</h2>
+  <p class="gbn-lead es">Llevamos años construyendo Gorobel con la gente de aquí. Ahora damos un paso más: un gimnasio de fuerza y musculación en Amurrio, abierto 24 horas, 365 días.</p>
+  <p class="gbn-lead eu">Urteak daramatzagu Gorobel hemengo jendearekin eraikitzen. Orain pauso bat gehiago: indar eta muskulazio gimnasio bat Amurrion, 24 orduz zabalik, urteko 365 egunetan.</p>
+  <ul>
+   <li><b>24 h · 365</b><small class="es">Entras cuando quieras, a las 6 o a las 23.</small><small class="eu">Nahi duzunean sartu, 6etan edo 23etan.</small></li>
+   <li><b class="es">200 m² de fuerza</b><b class="eu">200 m² indarra</b><small class="es">Racks, barras, peso libre, poleas y cardio.</small><small class="eu">Rackak, barrak, pisu librea, poleak eta kardioa.</small></li>
+   <li><b>App Gorobel</b><small class="es">Tu rutina y un asistente que te dice qué toca hoy.</small><small class="eu">Zure errutina eta gaur zer egin esaten dizun laguntzailea.</small></li>
+   <li><b class="es">Comunidad</b><b class="eu">Komunitatea</b><small class="es">Retos, quedadas y la gente de siempre.</small><small class="eu">Erronkak, elkarretaratzeak eta betiko jendea.</small></li>
+  </ul>
+  <p class="gbn-f es"><b class="g">Antes de abrir buscamos a los socios fundadores:</b> camiseta numerada, tu nombre en el muro, precio de fundador mientras sigas de alta y matrícula incluida.</p>
+  <p class="gbn-f eu"><b class="g">Ireki aurretik bazkide sortzaileak bilatzen ari gara:</b> kamiseta zenbakiduna, zure izena horman, sortzaile prezioa alta ematen jarraitzen duzun bitartean eta matrikula barne.</p>
+  <a class="gbn-btn es" href="https://app.galernamethod.com/gorobel/fundadores/?lang=es&utm_source=web_gorobel&utm_campaign=fundadores_amurrio">Quiero ser fundador →</a>
+  <a class="gbn-btn eu" href="https://app.galernamethod.com/gorobel/fundadores/?lang=eu&utm_source=web_gorobel&utm_campaign=fundadores_amurrio">Sortzaile izan nahi dut →</a>
+  <p class="gbn-note es">Plazas limitadas en cada plan</p><p class="gbn-note eu">Plan bakoitzeko plaza mugatuak</p>
+ </div>
+ <div class="gbn-ph" role="img" aria-label="Equipo de Gorobel en Amurrio"><div class="gbn-card"><i>FUNDADOR</i><em>Nº001</em></div></div>
+</div>
+</section>
+<!-- /GOROBEL nuevo proyecto -->
+
+<div class="fake">… resto de la web …</div>
+<div class="code"><h3>Código para pegar en la web</h3><p>En WordPress: bloque "HTML personalizado". En Wix: "Insertar código → HTML". Se pega tal cual; trae su propio estilo y no toca el resto de la página.</p>
+<textarea id="t" readonly>&lt;!-- GOROBEL · Nuevo proyecto Amurrio 24h — bloque para pegar en la web (HTML personalizado) --&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Anton&amp;family=Montserrat:wght@500;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;section class=&quot;gbn&quot; id=&quot;nuevo-proyecto&quot;&gt;
+&lt;style&gt;
+.gbn{--d:#0C0D0A;--s:#BCCB86;--r:#E8483B;--b:#EDEAE0;background:radial-gradient(circle at 85% 0%,#2a3020 0%,#12140E 45%,#0C0D0A 80%);color:var(--b);font-family:Montserrat,system-ui,sans-serif;padding:72px 20px;box-sizing:border-box}
+.gbn *{box-sizing:border-box;margin:0}
+.gbn .gbn-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+.gbn input{position:absolute;opacity:0;pointer-events:none}
+.gbn .gbn-lang{display:flex;gap:6px;margin-bottom:18px}
+.gbn .gbn-lang label{font-weight:800;font-size:13px;letter-spacing:2px;padding:6px 12px;border-radius:999px;border:1.5px solid #3a4030;cursor:pointer;color:#C9C6BB}
+.gbn .gbn-chip{display:inline-block;font-weight:800;font-size:13px;letter-spacing:2.5px;text-transform:uppercase;background:var(--r);color:#fff;padding:8px 16px;border-radius:999px}
+.gbn h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(44px,7vw,84px);line-height:.95;margin-top:16px;letter-spacing:.5px;color:var(--b)}
+.gbn h2 span,.gbn .g{color:var(--s)}
+.gbn .gbn-lead{font-size:18px;line-height:1.55;color:#C9C6BB;margin-top:18px;max-width:560px}
+.gbn ul{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.gbn li{background:#1B1E15;border:1.5px solid #2C3123;border-radius:16px;padding:14px 16px}
+.gbn li b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;text-transform:uppercase;letter-spacing:.5px;color:var(--s)}
+.gbn li small{display:block;font-size:14px;line-height:1.4;color:#C9C6BB;margin-top:4px}
+.gbn .gbn-f{margin-top:22px;border-left:4px solid var(--r);padding:4px 0 4px 16px;font-size:16px;line-height:1.5}
+.gbn .gbn-btn{display:inline-block;margin-top:26px;background:var(--s);color:#11140A;font-weight:800;font-size:18px;text-decoration:none;padding:16px 30px;border-radius:16px;box-shadow:0 10px 30px rgba(188,203,134,.25);transition:transform .15s}
+.gbn .gbn-btn:hover{transform:translateY(-2px)}
+.gbn .gbn-note{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#8f9482;margin-top:14px}
+.gbn .gbn-ph{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:#1B1E15 url(https://app.galernamethod.com/gorobel/nuevo-proyecto/foto.jpg) center/cover}
+.gbn .gbn-ph:after{content:&quot;&quot;;position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(12,13,10,.85))}
+.gbn .gbn-card{position:absolute;right:18px;bottom:18px;z-index:1;background:var(--b);color:var(--d);border:5px solid var(--d);border-radius:16px 16px 24px 24px;padding:12px 18px;text-align:center;transform:rotate(5deg);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.gbn .gbn-card i{display:block;font-style:normal;font-weight:800;font-size:12px;letter-spacing:4px}
+.gbn .gbn-card em{display:block;font-style:normal;font-family:Anton,Impact,sans-serif;font-size:48px;line-height:1}
+.gbn .eu{display:none!important}
+.gbn #gbn-eu:checked~.gbn-in .eu{display:block!important}
+.gbn #gbn-eu:checked~.gbn-in .gbn-chip .eu{display:inline!important}
+.gbn #gbn-eu:checked~.gbn-in .gbn-btn.eu{display:inline-block!important}
+.gbn #gbn-eu:checked~.gbn-in .es{display:none!important}
+.gbn #gbn-es:checked~.gbn-in label[for=gbn-es],.gbn #gbn-eu:checked~.gbn-in label[for=gbn-eu]{background:var(--s);color:#11140A;border-color:var(--s)}
+@media(max-width:820px){.gbn{padding:52px 18px}.gbn .gbn-in{grid-template-columns:minmax(0,1fr);gap:30px}.gbn .gbn-ph{order:-1;aspect-ratio:4/4.2}.gbn ul{grid-template-columns:minmax(0,1fr)}}
+&lt;/style&gt;
+&lt;input type=&quot;radio&quot; name=&quot;gbn-l&quot; id=&quot;gbn-es&quot; checked&gt;&lt;input type=&quot;radio&quot; name=&quot;gbn-l&quot; id=&quot;gbn-eu&quot;&gt;
+&lt;div class=&quot;gbn-in&quot;&gt;
+ &lt;div&gt;
+  &lt;div class=&quot;gbn-lang&quot;&gt;&lt;label for=&quot;gbn-es&quot;&gt;ES&lt;/label&gt;&lt;label for=&quot;gbn-eu&quot;&gt;EU&lt;/label&gt;&lt;/div&gt;
+  &lt;span class=&quot;gbn-chip&quot;&gt;&lt;span class=&quot;es&quot;&gt;Nuevo proyecto&lt;/span&gt;&lt;span class=&quot;eu&quot;&gt;Proiektu berria&lt;/span&gt;&lt;/span&gt;
+  &lt;h2 class=&quot;es&quot;&gt;Abrimos en &lt;span&gt;Amurrio&lt;/span&gt;, 24 horas&lt;/h2&gt;
+  &lt;h2 class=&quot;eu&quot;&gt;&lt;span&gt;Amurrion&lt;/span&gt; irekiko dugu, 24 orduz&lt;/h2&gt;
+  &lt;p class=&quot;gbn-lead es&quot;&gt;Llevamos años construyendo Gorobel con la gente de aquí. Ahora damos un paso más: un gimnasio de fuerza y musculación en Amurrio, abierto 24 horas, 365 días.&lt;/p&gt;
+  &lt;p class=&quot;gbn-lead eu&quot;&gt;Urteak daramatzagu Gorobel hemengo jendearekin eraikitzen. Orain pauso bat gehiago: indar eta muskulazio gimnasio bat Amurrion, 24 orduz zabalik, urteko 365 egunetan.&lt;/p&gt;
+  &lt;ul&gt;
+   &lt;li&gt;&lt;b&gt;24 h · 365&lt;/b&gt;&lt;small class=&quot;es&quot;&gt;Entras cuando quieras, a las 6 o a las 23.&lt;/small&gt;&lt;small class=&quot;eu&quot;&gt;Nahi duzunean sartu, 6etan edo 23etan.&lt;/small&gt;&lt;/li&gt;
+   &lt;li&gt;&lt;b class=&quot;es&quot;&gt;200 m² de fuerza&lt;/b&gt;&lt;b class=&quot;eu&quot;&gt;200 m² indarra&lt;/b&gt;&lt;small class=&quot;es&quot;&gt;Racks, barras, peso libre, poleas y cardio.&lt;/small&gt;&lt;small class=&quot;eu&quot;&gt;Rackak, barrak, pisu librea, poleak eta kardioa.&lt;/small&gt;&lt;/li&gt;
+   &lt;li&gt;&lt;b&gt;App Gorobel&lt;/b&gt;&lt;small class=&quot;es&quot;&gt;Tu rutina y un asistente que te dice qué toca hoy.&lt;/small&gt;&lt;small class=&quot;eu&quot;&gt;Zure errutina eta gaur zer egin esaten dizun laguntzailea.&lt;/small&gt;&lt;/li&gt;
+   &lt;li&gt;&lt;b class=&quot;es&quot;&gt;Comunidad&lt;/b&gt;&lt;b class=&quot;eu&quot;&gt;Komunitatea&lt;/b&gt;&lt;small class=&quot;es&quot;&gt;Retos, quedadas y la gente de siempre.&lt;/small&gt;&lt;small class=&quot;eu&quot;&gt;Erronkak, elkarretaratzeak eta betiko jendea.&lt;/small&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;p class=&quot;gbn-f es&quot;&gt;&lt;b class=&quot;g&quot;&gt;Antes de abrir buscamos a los socios fundadores:&lt;/b&gt; camiseta numerada, tu nombre en el muro, precio de fundador mientras sigas de alta y matrícula incluida.&lt;/p&gt;
+  &lt;p class=&quot;gbn-f eu&quot;&gt;&lt;b class=&quot;g&quot;&gt;Ireki aurretik bazkide sortzaileak bilatzen ari gara:&lt;/b&gt; kamiseta zenbakiduna, zure izena horman, sortzaile prezioa alta ematen jarraitzen duzun bitartean eta matrikula barne.&lt;/p&gt;
+  &lt;a class=&quot;gbn-btn es&quot; href=&quot;https://app.galernamethod.com/gorobel/fundadores/?lang=es&amp;utm_source=web_gorobel&amp;utm_campaign=fundadores_amurrio&quot;&gt;Quiero ser fundador →&lt;/a&gt;
+  &lt;a class=&quot;gbn-btn eu&quot; href=&quot;https://app.galernamethod.com/gorobel/fundadores/?lang=eu&amp;utm_source=web_gorobel&amp;utm_campaign=fundadores_amurrio&quot;&gt;Sortzaile izan nahi dut →&lt;/a&gt;
+  &lt;p class=&quot;gbn-note es&quot;&gt;Plazas limitadas en cada plan&lt;/p&gt;&lt;p class=&quot;gbn-note eu&quot;&gt;Plan bakoitzeko plaza mugatuak&lt;/p&gt;
+ &lt;/div&gt;
+ &lt;div class=&quot;gbn-ph&quot; role=&quot;img&quot; aria-label=&quot;Equipo de Gorobel en Amurrio&quot;&gt;&lt;div class=&quot;gbn-card&quot;&gt;&lt;i&gt;FUNDADOR&lt;/i&gt;&lt;em&gt;Nº001&lt;/em&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;!-- /GOROBEL nuevo proyecto --&gt;
+</textarea><button onclick="var t=document.getElementById('t');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')};this.textContent='Copiado ✓'">Copiar código</button></div>
+</body></html>
