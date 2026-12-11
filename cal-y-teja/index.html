@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cal y Teja · Inmobiliaria</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#b8532d">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Cal y Teja">
+<meta name="claude:search" content="Web de demostración de una inmobiliaria ficticia de casas de pueblo, cortijos y fincas en la Alpujarra y la costa. Paisaje ilustrado de pueblos blancos, valoración de vivienda con estimación, listado en venta y alquiler, carrusel de pueblos, preguntas frecuentes y asistente de chat que responde al momento.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE website for a down-to-earth rural agency: warm, close, simple
+   IDEA a whitewashed village street: cal walls, teja roofs, a blue door, the sea at the end
+   PICTURE illustrated hillside village at golden hour across the hero; little drawn houses on every card
+   COLOUR+TYPE cal white, teja terracotta, olive, door blue; Sora + Manrope
+   LAYOUT sticky nav, hero scene with title and stats, then sections in a 1180px column, bands in olive */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#14170f);--ink:light-dark(#1f2416,#efeadf);--soft:light-dark(#5b5f4c,#b8b5a4);--olive:#5c6b35;--oliveD:#33401c;--teja:#b8532d;--door:#2f6d8c;--card:light-dark(#fff,#1d2117);--rule:light-dark(#e4ddcf,#2f3326)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+em{font-style:italic;color:var(--teja)}
+a{color:inherit}
+.demo{background:#1f2416;color:#efeadf;font-size:13px;text-align:center;padding:7px 16px}.demo b{color:#f2b38f}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.tw{max-width:1180px;margin:0 auto;padding:12px max(4vw,16px);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-family:Sora;font-weight:800;font-size:21px;display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto;font-weight:700;font-size:15px;align-items:center}
+nav a{text-decoration:none;opacity:.8}nav a:hover{opacity:1}
+.tel{white-space:nowrap;font-weight:700}
+.cta{background:var(--teja);color:#fff;border:0;border-radius:999px;padding:11px 20px;font:700 15px Manrope,system-ui,sans-serif;cursor:pointer;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.cta.ghost{background:transparent;color:#fff;border:2px solid #fff}
+.hero{position:relative;min-height:min(80vh,720px);color:#fff;overflow:hidden;display:flex;align-items:flex-end}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hw{position:relative;max-width:1180px;margin:0 auto;width:100%;padding:60px max(4vw,16px) 50px}
+.hero h1{font-size:clamp(36px,5.4vw,64px);max-width:13ch;text-shadow:0 2px 18px rgba(0,0,0,.3)}
+.hero h1 em{color:#ffd2b0}
+.hero p.sub{font-size:19px;margin:12px 0 22px;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px}
+.stats div{border-top:2px solid rgba(255,255,255,.6);padding-top:8px;min-width:120px}
+.stats b{font-family:Sora;font-size:30px;display:block}
+.stats span{font-size:14px;opacity:.9}
+.note{font-size:12px;color:var(--soft);margin-top:8px}
+.hero .note{color:#fff;opacity:.75}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(44px,6vw,84px) max(4vw,16px)}
+.k{color:var(--teja);font-weight:700;font-size:14px;margin:0 0 6px}
+.sec h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:10px}
+.lead{color:var(--soft);font-size:17px;max-width:62ch;margin:0 0 26px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.qa{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:22px;text-decoration:none;display:block}
+.qa .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--teja) 14%,transparent);color:var(--teja);font-size:22px;margin-bottom:12px}
+.qa h3{font-size:20px;margin-bottom:4px}.qa p{margin:0;color:var(--soft)}
+.vb h3{font-size:20px;margin:10px 0 6px}.vb p{margin:0;color:var(--soft)}
+.vb .n{font-family:Sora;font-size:34px;color:var(--teja);font-weight:800}
+.tabs{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:4px;margin-bottom:20px}
+.tabs button{font:700 15px Manrope,system-ui,sans-serif;border:0;background:transparent;color:var(--ink);padding:9px 18px;border-radius:999px;cursor:pointer;min-height:40px}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.card svg{display:block;width:100%;height:170px}
+.cb{padding:14px 16px 16px}.cb h3{font-size:18px;margin-bottom:4px}
+.price{font-family:Sora;font-weight:800;font-size:20px;white-space:nowrap}
+.meta{color:var(--soft);font-size:14px;display:flex;gap:12px;flex-wrap:wrap}
+.band{background:var(--oliveD);color:#efeadf}
+.band .lead{color:#cfd3bd}
+.sell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:start}
+.ticks{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+.ticks li{padding-left:30px;position:relative}.ticks li::before{content:"✓";position:absolute;left:0;color:#f2b38f;font-weight:800}
+.form{background:var(--card);color:var(--ink);border-radius:18px;padding:22px}
+.form h3{font-size:21px;margin-bottom:12px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+input,select{font:16px Manrope,system-ui,sans-serif;width:100%;padding:11px 12px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);margin-bottom:12px}
+.res{margin-top:12px;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--teja) 10%,transparent)}
+.res b{font-family:Sora;font-size:24px;color:var(--teja);white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.st{border-top:3px solid var(--teja);padding-top:12px}
+.st b{font-family:Sora;font-size:26px;color:var(--teja)}
+.st h3{font-size:17px;margin:4px 0}.st p{margin:0;color:var(--soft);font-size:15px}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.pueblo{flex:0 0 min(300px,82%);scroll-snap-align:start;border-radius:16px;color:#fff;padding:20px;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end}
+.pueblo h3{font-size:22px}.pueblo p{margin:4px 0 0;font-size:14px;opacity:.92}
+.arr{display:flex;gap:8px;margin:0 0 14px}
+.arr button{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+summary{font-weight:700;cursor:pointer;font-size:17px}
+details p{margin:8px 0 0;color:var(--soft)}
+.rev{border:2px dashed var(--rule);border-radius:16px;padding:26px;text-align:center;color:var(--soft)}
+.rev b{display:block;font-family:Sora;font-size:40px;color:var(--ink)}
+.intent{display:flex;gap:10px;flex-wrap:wrap}
+.intent button{font:700 15px Manrope,system-ui,sans-serif;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);border-radius:999px;padding:11px 18px;cursor:pointer;min-height:44px}
+.intent button:hover{border-color:var(--teja)}
+footer{background:#1f2416;color:#d9d5c7;font-size:14px}
+footer .wrap{padding-block:34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+footer b{color:#fff}
+.fab{position:fixed;right:18px;bottom:18px;z-index:9;display:grid;gap:10px}
+.fab button{width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);display:grid;place-items:center}
+.chatp{position:fixed;right:18px;bottom:150px;z-index:9;width:min(340px,calc(100vw - 36px));background:var(--card);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.3);overflow:hidden}
+.ch{background:#075e54;color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.ch button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+.cbd{padding:12px;display:grid;gap:8px;max-height:320px;overflow-y:auto;background:color-mix(in srgb,#ece5dd 55%,var(--card))}
+.msg{padding:9px 12px;border-radius:14px;font-size:15px;max-width:88%}
+.me{background:#dcf3d5;color:#1f2416;justify-self:end;border-bottom-right-radius:4px}
+.bot{background:var(--card);border-bottom-left-radius:4px}
+.t{font-size:11px;opacity:.6;display:block}
+.cf{font-size:11px;color:var(--soft);padding:6px 12px;border-top:1px solid var(--rule)}
+.toast{position:fixed;left:18px;bottom:18px;z-index:10;background:#1f2416;color:#efeadf;border-radius:14px;padding:12px 16px;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:min(340px,calc(100vw - 110px));font-size:14px}
+.toast b{color:#f2b38f;display:block}
+@media(max-width:900px){.three{grid-template-columns:1fr}.sell{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}footer .wrap{grid-template-columns:1fr}}
+@media(max-width:620px){nav a:not(.tel){display:none}.steps{grid-template-columns:1fr}}
+</style></head><body>
+<div class="demo"><b>Demo de Galerna Method</b> · inmobiliaria ficticia con datos de ejemplo</div>
+<header class="top"><div class="tw"><a class="logo" href="#inicio"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#b8532d"/><path d="M6 14 15 7l9 7v9H6z" fill="#fbf8f2"/><rect x="12.5" y="16" width="5" height="7" fill="#2f6d8c"/></svg>Cal y Teja</a>
+<nav><a href="#casas">Comprar</a><a href="#vender">Vender</a><a href="#pueblos">Pueblos</a><a href="#dudas">Dudas</a><span class="tel">950 000 000</span></nav>
+<a class="cta" href="#vender">Valora tu casa</a></div></header>
+
+<section class="hero" id="inicio">
+<svg viewBox="0 0 1600 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e59a62"/><stop offset=".6" stop-color="#f3d2a3"/><stop offset="1" stop-color="#f7e5c6"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a2010" stop-opacity=".8"/></linearGradient>
+<g id="h"><rect y="9" width="28" height="20" fill="#fbf8f2"/><rect y="9" width="9" height="20" fill="#ece3d2"/><path d="M-3 10 14 1 31 10z" fill="#b8532d"/><rect x="16" y="17" width="6" height="12" fill="#2f6d8c"/><rect x="5" y="14" width="5" height="5" fill="#5b4a3a"/></g></defs>
+<rect width="1600" height="760" fill="url(#sky)"/><circle cx="1330" cy="170" r="60" fill="#fde8c4"/>
+<rect y="300" width="1600" height="80" fill="#3f7f9f"/>
+<path d="M0 360 C240 300 460 350 700 310 S1180 290 1600 330 V760 H0Z" fill="#8a9c5c"/>
+<path d="M0 470 C300 390 560 450 820 400 S1300 390 1600 430 V760 H0Z" fill="#6f8143"/>
+<g transform="translate(1000 318) scale(1.35)"><use href="#h"/><use href="#h" x="32" y="-10"/><use href="#h" x="66" y="-2"/><use href="#h" x="100" y="-14"/><use href="#h" x="18" y="20"/><use href="#h" x="52" y="16"/><use href="#h" x="86" y="22"/><use href="#h" x="120" y="10"/><use href="#h" x="-16" y="10"/><use href="#h" x="150" y="-4"/><rect x="72" y="-44" width="14" height="34" fill="#fbf8f2"/><path d="M70 -44 79 -56 88 -44z" fill="#b8532d"/></g>
+<g transform="translate(1390 430) scale(.8)"><use href="#h"/><use href="#h" x="34" y="8"/><use href="#h" x="-30" y="12"/></g>
+<g stroke="#55662e" stroke-width="3" fill="none" opacity=".6"><path d="M0 560 C320 500 640 540 960 500 S1400 500 1600 520"/><path d="M0 615 C320 555 640 595 960 555 S1400 555 1600 575"/></g>
+<path d="M0 600 C320 530 660 590 980 540 S1420 550 1600 580 V760 H0Z" fill="#5c6b35"/>
+<g fill="#3f4d22"><circle cx="1420" cy="560" r="26"/><circle cx="1460" cy="578" r="16"/><circle cx="120" cy="560" r="20"/></g>
+<rect width="1600" height="760" fill="url(#sh)"/></svg>
+<div class="hw"><h1>Casas con historia <em>y con vistas</em></h1>
+<p class="sub">Casas de pueblo, cortijos y fincas entre la sierra y el mar. Bienvenido a casa.</p>
+<div class="btns"><a class="cta" href="#casas">Ver casas en venta</a><a class="cta ghost" href="#vender">Quiero vender mi casa</a></div>
+<div class="stats"><div><b>20 años</b><span>en la comarca</span></div><div><b>4,8</b><span>en Google</span></div><div><b>48 h</b><span>para valorar</span></div></div>
+<p class="note">Cifras de ejemplo: aquí van los datos reales de la inmobiliaria.</p></div>
+</section>
+
+<section class="wrap sec"><p class="k">Empieza por aquí</p><h2>¿Qué necesitas?</h2>
+<div class="three" style="margin-top:20px">
+<a class="qa" href="#casas"><div class="ic">⌂</div><h3>Comprar</h3><p>Casas de pueblo, cortijos y pisos cerca del mar.</p></a>
+<a class="qa" href="#vender"><div class="ic">↗</div><h3>Vender</h3><p>Te ayudamos a venderla bien y sin prisas.</p></a>
+<a class="qa" href="#vender"><div class="ic">◇</div><h3>Valorar</h3><p>Una estimación ahora y la visita en 48 h.</p></a>
+</div></section>
+
+<section class="wrap sec" style="padding-top:0"><p class="k">Cómo trabajamos</p><h2>Somos de aquí, <em>como tu casa</em></h2><p class="lead">Conocemos cada pueblo, cada camino y cada escritura antigua.</p>
+<div class="three">
+<div class="vb"><span class="n">48 h</span><h3>Valoración en dos días</h3><p>Vamos a verla y te damos un precio real, sin compromiso.</p></div>
+<div class="vb"><span class="n">24/7</span><h3>Te respondemos al momento</h3><p>Escribas cuando escribas, te contestamos en el momento por WhatsApp.</p></div>
+<div class="vb"><span class="n">✓</span><h3>Papeles en regla</h3><p>Revisamos escrituras, catastro y lindes antes de vender.</p></div>
+</div></section>
+
+<section class="wrap sec" id="casas" style="padding-top:0"><p class="k">Encuentra <em>la tuya</em></p><h2>Casas disponibles</h2>
+<div class="tabs" role="tablist"><button class="on" data-tab="venta">En venta</button><button data-tab="alquiler">En alquiler</button></div>
+<div class="grid" id="props"></div><p class="note">Inmuebles, precios y datos de ejemplo para la demo.</p></section>
+
+<section class="band" id="vender"><div class="wrap sell">
+<div><p class="k" style="color:#f2b38f">Para propietarios</p><h2 style="font-size:clamp(28px,3.4vw,42px)">Vender bien empieza <em style="color:#ffd2b0">antes de publicar</em></h2>
+<p class="lead" style="margin-top:12px">Una casa de pueblo no se vende como un piso de ciudad. Hay que contarla bien y encontrar a quien la busca.</p>
+<ul class="ticks"><li>Precio real de mercado, no uno para captar tu firma.</li><li>Fotos y vídeo que enseñan la casa y el pueblo.</li><li>Visitas solo con compradores filtrados.</li><li>Te contamos cada semana cómo va.</li></ul></div>
+<div class="form"><h3>¿Cuánto vale tu casa?</h3>
+<form id="vf"><label for="ti">Tipo</label><select id="ti"><option>Casa de pueblo</option><option>Cortijo</option><option>Finca rústica</option><option>Piso</option></select>
+<label for="m2">Metros construidos</label><input id="m2" type="number" inputmode="numeric" value="120" min="20">
+<label for="zo">Zona</label><select id="zo"><option>Alpujarra</option><option>Contraviesa</option><option>Valle de Lecrín</option><option>Costa</option><option>Otra zona</option></select>
+<button class="cta" style="width:100%">Calcular mi estimación</button></form>
+<div id="res"></div></div>
+</div></section>
+
+<section class="wrap sec"><p class="k">El proceso</p><h2>De la primera llamada a la notaría</h2>
+<div class="steps" style="margin-top:22px">
+<div class="st"><b>01</b><h3>Valoración honesta</h3><p>Visitamos la casa y te damos un precio real.</p></div>
+<div class="st"><b>02</b><h3>Papeles en orden</h3><p>Escrituras, catastro y lindes revisados.</p></div>
+<div class="st"><b>03</b><h3>Fotos que enamoran</h3><p>La casa, el patio y el pueblo.</p></div>
+<div class="st"><b>04</b><h3>Visitas filtradas</h3><p>Y un informe de cada visita.</p></div>
+<div class="st"><b>05</b><h3>Hasta la notaría</h3><p>Te acompañamos en la firma.</p></div>
+</div></section>
+
+<section class="wrap sec" id="pueblos" style="padding-top:0"><p class="k">Pueblos</p><h2>Conocemos cada calle</h2>
+<div class="arr"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button></div>
+<div class="car" id="car"></div><p class="note">Precios medios orientativos de ejemplo.</p></section>
+
+<section class="wrap sec" id="dudas" style="padding-top:0"><p class="k">Dudas</p><h2>Lo que nos preguntan los propietarios</h2>
+<details><summary>¿Cuánto cuesta la valoración?</summary><p>Nada. Vamos a ver la casa y te damos un precio sin compromiso.</p></details>
+<details><summary>Mi casa es heredada y la escritura es antigua, ¿se puede vender?</summary><p>Sí. Revisamos la documentación y te decimos qué hay que regularizar antes de ponerla a la venta.</p></details>
+<details><summary>¿Tengo que estar en las visitas?</summary><p>No hace falta. Nosotros enseñamos la casa y te contamos cómo ha ido cada visita.</p></details>
+<details><summary>¿Cuánto se tarda en vender una casa de pueblo?</summary><p>Depende del precio y del pueblo. En la valoración te damos un plazo realista.</p></details>
+<details><summary>¿Vivo fuera, puedo vender igualmente?</summary><p>Sí. Lo llevamos todo por teléfono y WhatsApp, y solo hace falta que vengas a la notaría o firmes un poder.</p></details>
+</section>
+
+<section class="wrap sec" style="padding-top:0"><p class="k">Opiniones</p><h2>Lo que dicen de nosotros</h2>
+<div class="rev"><b>★ 4,8</b>Aquí se muestran las reseñas reales de Google de la inmobiliaria.</div></section>
+
+<section class="wrap sec" style="padding-top:0"><p class="k">Contacto</p><h2>¿Qué quieres hacer con tu casa?</h2>
+<div class="intent" style="margin-top:18px" id="intent"><button>Venderla</button><button>Saber cuánto vale</button><button>Comprar una</button><button>Ponerla en alquiler</button><button>Otra cosa</button></div></section>
+
+<footer><div class="wrap"><div><b>Cal y Teja</b><br>Plaza Mayor 1 (oficina de ejemplo)<br>L a V, 9:30 a 14:00 y 17:00 a 20:00</div><div><b>Contacto</b><br>950 000 000<br>hola@calyteja.demo</div><div><b>Demo</b><br>Web de muestra de Galerna Method · galernamethod.com<br>Aviso legal · Privacidad · Cookies</div></div></footer>
+
+<div class="fab"><button id="chatBtn" style="background:#25d366" aria-label="Abrir chat"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.6 11.6 0 0 1-4.6-4.1c-.3-.5-1.1-1.6-1.1-3s.7-2.1 1-2.4.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6a8.6 8.6 0 0 0 4 3.5c.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3s.1.6-.1 1.2Z"/></svg></button>
+<button style="background:var(--teja)" aria-label="Llamar al 950 000 000" title="950 000 000"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></button></div>
+<div class="chatp" id="chat" hidden><div class="ch"><span>Rocío · Cal y Teja<br><small style="font-weight:400;opacity:.85">responde al momento</small></span><button id="cx" aria-label="Cerrar">×</button></div><div class="cbd" id="cbd"></div><div class="cf">Demo · en la versión real conecta con WhatsApp y la agenda</div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P={venta:[['Casa de pueblo con patio','Alpujarra','3 hab · 140 m²','98.000 €','#b8532d'],['Cortijo con vistas al mar','Contraviesa','4 hab · 5.000 m² de parcela','185.000 €','#5c6b35'],['Casa encalada para reformar','Valle de Lecrín','2 hab · 90 m²','42.000 €','#8a7a55'],['Piso cerca de la playa','Costa','2 hab · terraza','119.000 €','#2f6d8c'],['Finca con almendros y olivos','Contraviesa','1,5 ha · agua y luz','64.000 €','#6f8143'],['Casa con terrao y chimenea','Alpujarra','3 hab · 110 m²','76.000 €','#a04a2a']],
+alquiler:[['Casa de pueblo amueblada','Alpujarra','2 hab · larga temporada','450 €/mes','#b8532d'],['Piso en primera línea','Costa','2 hab · terraza','650 €/mes','#2f6d8c'],['Cortijo para teletrabajo','Contraviesa','3 hab · fibra','700 €/mes','#5c6b35']]};
+const scene=c=>`<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="170" fill="#f3d6ab"/><circle cx="330" cy="38" r="17" fill="#fde8c4"/><path d="M0 112 C120 82 250 120 400 92 V170 H0Z" fill="${c}" opacity=".85"/><path d="M0 142 C140 112 260 150 400 122 V170 H0Z" fill="#33401c" opacity=".5"/><g transform="translate(158 70)"><rect y="12" width="84" height="46" fill="#fbf8f2"/><rect y="12" width="24" height="46" fill="#ece3d2"/><path d="M-6 14 42 -6 90 14z" fill="#b8532d"/><rect x="48" y="32" width="14" height="26" fill="#2f6d8c"/><rect x="10" y="26" width="10" height="10" fill="#5b4a3a"/><rect x="68" y="24" width="9" height="9" fill="#5b4a3a"/></g></svg>`;
+let tab='venta';const draw=()=>{$('props').innerHTML=P[tab].map(([t,z,m,p,c])=>`<article class="card">${scene(c)}<div class="cb"><div class="price">${esc(p)}</div><h3>${esc(t)}</h3><div class="meta"><span>${esc(z)}</span><span>${esc(m)}</span></div></div></article>`).join('')};
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));draw()});draw();
+const EUR={Alpujarra:850,Contraviesa:700,'Valle de Lecrín':900,Costa:1600,'Otra zona':800},F={'Casa de pueblo':1,'Cortijo':1.1,'Finca rústica':.6,'Piso':1.05};
+const fmt=x=>Math.round(x/1000)*1000;
+$('vf').addEventListener('submit',e=>{e.preventDefault();const m=Math.max(20,+$('m2').value||0),z=$('zo').value,t=$('ti').value,v=m*EUR[z]*F[t];
+ $('res').innerHTML=`<div class="res">Estimación orientativa<br><b>${fmt(v*.9).toLocaleString('es-ES')} – ${fmt(v*1.1).toLocaleString('es-ES')} €</b><p class="note" style="margin:6px 0 10px">Cálculo de ejemplo. El precio real lo damos tras visitar la casa.</p><button class="cta" id="llam" style="width:100%">Quiero que la veáis</button></div>`;
+ $('llam').addEventListener('click',()=>toast(`${t} · ${m} m² · ${z}`))});
+function toast(txt){const el=$('toast');el.innerHTML=`<b>Nuevo contacto en el CRM</b>${esc(txt)} · pide valoración<br><span style="opacity:.7">Así le llega a la inmobiliaria (demo)</span>`;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,6000);openChat(`Hola, quiero que veáis mi casa (${txt})`)}
+const PU=[['Alpujarra','Casas de piedra, terraos y chimeneas.','~850 €/m²','#7a6a4c'],['Contraviesa','Cortijos y viñas con vistas al mar.','~700 €/m²','#5c6b35'],['Valle de Lecrín','Naranjos y pueblos tranquilos.','~900 €/m²','#a04a2a'],['Costa','Pisos y casas a pocos minutos de la playa.','~1.600 €/m²','#2f6d8c'],['Sierra','Pueblos altos, aire limpio.','~750 €/m²','#33401c']];
+$('car').innerHTML=PU.map(([n,d,p,c])=>`<div class="pueblo" style="background:linear-gradient(165deg,${c},#1f2416)"><h3>${esc(n)}</h3><p>${esc(d)}</p><p><b>${esc(p)}</b> de media</p></div>`).join('');
+const car=$('car'),stepBy=d=>car.scrollBy({left:d*(car.firstElementChild.offsetWidth+16),behavior:'smooth'});
+$('prev').addEventListener('click',()=>stepBy(-1));$('next').addEventListener('click',()=>stepBy(1));
+car.tabIndex=0;car.addEventListener('keydown',e=>{if(e.key==='ArrowRight')stepBy(1);if(e.key==='ArrowLeft')stepBy(-1)});
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function openChat(first){const c=$('chat'),b=$('cbd');c.hidden=false;b.innerHTML='';const h=now();
+ const L=[['me',first||'Hola, estoy pensando en vender la casa de mis padres en el pueblo'],['bot','¡Hola! Soy Rocío, de Cal y Teja. Gracias por escribir. ¿Es casa de pueblo o cortijo? ¿Sabes más o menos los metros?'],['me','Casa de pueblo, unos 120 m², con patio'],['bot','Perfecto. Podemos ir a verla el jueves a las 10:00 o el viernes a las 17:00 y darte el precio de mercado. ¿Qué te viene mejor?']];
+ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;L.forEach(([w,t],k)=>setTimeout(()=>{b.insertAdjacentHTML('beforeend',`<div class="msg ${w}">${esc(t)}<span class="t">${h}</span></div>`);b.scrollTop=b.scrollHeight},rm?0:k*800))}
+$('chatBtn').addEventListener('click',()=>$('chat').hidden?openChat():($('chat').hidden=true));$('cx').addEventListener('click',()=>$('chat').hidden=true);
+$('intent').addEventListener('click',e=>{const b=e.target.closest('button');if(b)toast(b.textContent)});
+}
+</script>
+</body></html>
