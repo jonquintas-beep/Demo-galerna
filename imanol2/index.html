@@ -175,6 +175,8 @@ body.coach .tabs,body.coach #v-hoy,body.coach #v-mapa,body.coach #v-grupo,body.c
 
   <article class="card hero" id="hero"></article>
 
+  <div id="freeW"></div>
+  <div id="duskW"></div>
   <div class="alts"><h2 id="altH">También te encajan hoy</h2><div class="hs" id="alts"></div></div>
 
   <div><p class="lbl">Así funciona</p><div class="how"><div><b>Antes</b><span>Te decimos dónde</span></div><div><b>Durante</b><span>Móvil al bolsillo</span></div><div><b>Después</b><span>3 toques y listo</span></div></div></div>
@@ -208,6 +210,23 @@ body.coach .tabs,body.coach #v-hoy,body.coach #v-mapa,body.coach #v-grupo,body.c
 
 <!-- ================= GRUPO ================= -->
 <style>
+.calH{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.calH b{font:600 1.1rem var(--display)}.calH span{font-size:.8rem;color:var(--faint);font-weight:700}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal .dw{text-align:center;font-size:.72rem;font-weight:800;color:var(--sub);padding-bottom:2px}
+.cal button{aspect-ratio:1;min-height:42px;border-radius:12px;border:1px solid var(--line);background:#FAFCF6;font:600 .95rem var(--display);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;line-height:1}
+.cal button small{font:800 .58rem var(--body);color:inherit;opacity:.75}
+.cal .past{opacity:.32;border-color:transparent;background:transparent}.cal .today{border:2px solid var(--pri)}.cal .hab{background:var(--lime-soft)}.cal .free{background:var(--deep);color:#EEF6EC;border-color:var(--deep)}
+.cal .mk,.mk2{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:7px solid var(--lime)}.cal .mk{position:absolute;top:4px;right:4px}
+.cal .gr,.gr2{width:7px;height:7px;border-radius:50%;border:2px solid #3E7A52}.cal .gr{position:absolute;top:4px;left:4px}.cal .free .gr{border-color:#C8F25A}
+.cal .wxb{position:absolute;bottom:4px;left:28%;right:28%;height:3px;border-radius:3px}
+.lg2{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:.78rem;font-weight:700;color:var(--sub)}.lg2 span{display:flex;align-items:center;gap:6px}.lg2 .sq{width:11px;height:11px;border-radius:4px;background:var(--deep)}.lg2 .wx2{width:14px;height:3px;border-radius:3px;background:var(--ok)}.mk2,.gr2{display:inline-block;flex:none}
+.habs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.habs button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:#FAFCF6;font-weight:800}.habs button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--on-lime)}
+.ag,.nf{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:rgba(250,252,246,.94);border-radius:18px;padding:12px 14px}
+.ag.fr{border-color:var(--pri2);box-shadow:inset 4px 0 0 var(--lime)}
+.ag .dt,.nf .dt{font-family:var(--display);text-align:center;background:var(--card2);border-radius:14px;padding:6px 0;line-height:1.1}.ag .dt b,.nf .dt b{display:block;font-size:1.25rem;font-weight:600}.ag .dt span,.nf .dt span{font-size:.68rem;color:var(--sub);font-weight:800}
+.ag .bd{display:flex;flex-direction:column;gap:3px}.ag .ln{font-size:.92rem;display:block}.ag .ln .mk2,.ag .ln .gr2{margin-right:7px}.ag .ln.s{font-size:.82rem;color:var(--sub);font-weight:700}
+.nf .bd{display:flex;flex-direction:column}.nf small{font-size:.75rem;font-weight:800;color:var(--sub)}.nf .bd b{font:600 1.05rem var(--display)}.nf .bd span{font-size:.85rem;color:var(--sub);font-weight:700}.nf{box-shadow:inset 4px 0 0 var(--lime)}
+.ask2{display:flex;flex-direction:column;gap:12px}.ask2 b{display:block;font:600 1.05rem var(--display)}.ask2 span{font-size:.9rem;color:var(--sub)}
+.lk{border:0;background:none;padding:0;font-weight:800;color:var(--pri);text-decoration:underline;text-underline-offset:3px}
 .letter{background:var(--deep);color:#EEF6EC;border-radius:22px;padding:18px}
 .letter h2{font-size:1.2rem;font-weight:600}
 .letter p{margin:8px 0 0;color:#CFE3D2}
@@ -224,11 +243,16 @@ body.coach .tabs,body.coach #v-hoy,body.coach #v-mapa,body.coach #v-grupo,body.c
 .join[aria-pressed=true]{background:var(--lime);color:var(--on-lime)}
 </style>
 <section class="view" id="v-grupo" hidden>
-  <h1 class="h2">Gente de la newsletter</h1>
-  <div class="letter"><h2>La carta del jueves</h2><p id="letterTx">Esta semana entra viento sur y el monte va a estar seco hasta el domingo. Buen momento para La Galea por la tarde y para Urkiola el sábado temprano, antes de que suba la gente.</p><small>Imanol · texto de ejemplo</small></div>
+  <div><h1 class="h2">Tu agenda</h1><p class="note" style="margin-top:4px;font-size:.92rem;color:var(--sub)">Marca cuándo tienes libre y la víspera te avisamos con tu sitio y la mejor hora.</p></div>
+  <div class="hs" id="agQ"></div>
+  <div class="card"><div class="calH"><b id="calM"></b><span>Toca un día</span></div><div class="cal" id="cal"></div>
+    <div class="lg2"><span><i class="sq"></i>Libre</span><span><i class="mk2"></i>Día especial</span><span><i class="gr2"></i>Salida del grupo</span><span><i class="wx2"></i>Tiempo previsto</span></div>
+    <p class="lbl" style="margin:14px 0 8px">Suelo correr los</p><div class="habs" id="habs"></div></div>
+  <div><h2 class="h2" style="font-size:1.1rem;margin-bottom:10px">Lo próximo</h2><div class="list" id="agL"></div></div>
+  <div><h2 class="h2" style="font-size:1.1rem">Salidas del grupo</h2><p class="note" style="margin-top:4px">Sin muro, sin likes, sin ritmos. Se espera al último. Salidas de ejemplo.</p></div>
   <button class="big-btn" id="propose" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Proponer una salida</button>
-  <p class="note">Sin muro, sin likes, sin ritmos. Se espera al último. Salidas de ejemplo.</p>
   <div class="list" id="sl"></div>
+  <div class="letter"><h2>La carta del jueves</h2><p id="letterTx">Esta semana entra viento sur y el monte va a estar seco hasta el domingo. Buen momento para La Galea por la tarde y para Urkiola el sábado temprano, antes de que suba la gente.</p><small>Imanol · texto de ejemplo</small></div>
 </section>
 
 <!-- ================= CUADERNO ================= -->
@@ -277,7 +301,7 @@ body.coach .tabs,body.coach #v-hoy,body.coach #v-mapa,body.coach #v-grupo,body.c
   <div class="card"><h2 class="h2" style="font-size:1.1rem">Tus salidas</h2><p class="note">Privado, solo lo ves tú. Las de partida son de ejemplo.</p><div id="ent" style="display:flex;flex-direction:column;gap:12px;margin-top:12px"></div></div>
   <div class="card set"><h2 class="h2" style="font-size:1.1rem">Ajustes</h2>
     <div class="r"><div><b>Tamaño de letra</b><span>Para leer sin gafas</span></div><div class="seg" id="fs"><button type="button" data-v="n">Normal</button><button type="button" data-v="g">Grande</button></div></div>
-    <div class="r"><div><b>Tu sitio para mañana</b><span>Aviso la tarde de antes</span></div><button class="sw2" type="button" role="switch" data-av="man" aria-checked="true" aria-label="Aviso con tu sitio para mañana"><i class="tog"></i></button></div>
+    <div class="r"><div><b>Tus días libres</b><span>La víspera, con tu sitio y la hora</span></div><button class="sw2" type="button" role="switch" data-av="man" aria-checked="true" aria-label="Aviso con tu sitio para mañana"><i class="tog"></i></button></div>
     <div class="r"><div><b>Tramos cerrados</b><span>Si cierran uno de tus favoritos</span></div><button class="sw2" type="button" role="switch" data-av="cer" aria-checked="true" aria-label="Aviso de tramos cerrados"><i class="tog"></i></button></div>
     <div class="r"><div><b>La carta del jueves</b><span>Cuando Imanol la publica</span></div><button class="sw2" type="button" role="switch" data-av="car" aria-checked="false" aria-label="Aviso de la carta del jueves"><i class="tog"></i></button></div>
     <div class="r"><div><b>Así llega el aviso</b><span>Ejemplo con la previsión real</span></div><button class="ghost" id="notiBtn" type="button">Ver</button></div>
@@ -312,6 +336,8 @@ body.coach .tabs,body.coach #v-hoy,body.coach #v-mapa,body.coach #v-grupo,body.c
   <div><h1 class="h2">Hola, Imanol</h1><p class="note">Lo que pasa esta semana con la gente de tu newsletter. Cifras de ejemplo.</p></div>
   <div class="kpi" id="kpi"></div>
   <div class="card"><h2 class="h2" style="font-size:1.1rem">La semana en Bizkaia</h2><p class="note">Previsión real de Open-Meteo y cuántos de los 20 tramos están bien cada día.</p><div class="hb2" id="week"></div><div class="insight" id="wkIns"></div></div>
+  <div class="card"><h2 class="h2" style="font-size:1.1rem">Cuándo tiene libre tu gente</h2><p class="note">Personas que han marcado cada día como libre en su agenda.</p><div class="hb2" id="cFree"></div><div class="insight" id="cFreeI"></div></div>
+  <div class="card"><h2 class="h2" style="font-size:1.1rem">Días especiales</h2><p class="note">Salen en la agenda de todos: fiestas, lunas llenas, tus quedadas.</p><div class="cl" id="espL"></div><button class="big-btn" type="button" id="addE" style="margin-top:12px"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Añadir un día especial</button></div>
   <div class="card"><h2 class="h2" style="font-size:1.1rem">Cómo vuelve tu gente</h2><div class="hb2" id="mood"></div><div class="insight" id="ins"></div></div>
   <div class="card"><h2 class="h2" style="font-size:1.1rem">Lo que dice tu gente del camino</h2><p class="note">Avisos de los últimos días. Si uno es grave, cierra el tramo abajo.</p><div class="rep" id="cRep" style="margin-top:10px"></div></div>
   <div class="card"><h2 class="h2" style="font-size:1.1rem">Tramos más corridos</h2><div class="hb2" id="topT"></div></div>
@@ -335,7 +361,7 @@ body.coach .tabs,body.coach #v-hoy,body.coach #v-mapa,body.coach #v-grupo,body.c
   <button type="button" data-go="hoy" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Hoy</button>
   <button type="button" data-go="mapa"><svg class="i" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Tramos</button>
   <button type="button" class="run" id="runTab"><span class="c"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>Correr</button>
-  <button type="button" data-go="grupo"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M15.5 20c0-2.5 1.5-4.5 4-4.5"/></svg>Grupo</button>
+  <button type="button" data-go="grupo"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Agenda</button>
   <button type="button" data-go="cuaderno"><svg class="i" viewBox="0 0 24 24"><path d="M6 4h10a3 3 0 0 1 3 3v13H9a3 3 0 0 1-3-3zM6 17a3 3 0 0 1 3-3h10"/></svg>Cuaderno</button>
 </nav></div>
 </div>
@@ -356,6 +382,13 @@ body.coach .tabs,body.coach #v-hoy,body.coach #v-mapa,body.coach #v-grupo,body.c
 .rep{display:flex;flex-direction:column;gap:8px}.rp{background:var(--card2);border-radius:14px;padding:10px 12px;font-size:.92rem}.rp b{font-weight:800}.rp small{display:block;color:var(--sub);font-weight:700;font-size:.78rem;margin-bottom:2px}.rp.w{background:var(--mid-soft)}.rp.n{background:var(--no-soft)}
 .prof svg{width:100%;height:86px;display:block}.prof .px{display:flex;justify-content:space-between;font-size:.75rem;font-weight:800;color:var(--sub);margin-top:2px}
 .como{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.como div{background:var(--card2);border-radius:12px;padding:8px 10px}.como span{display:block;font-size:.72rem;font-weight:800;color:var(--sub)}.como b{font-size:.88rem}
+.see{margin:0;font-size:.9rem;color:var(--sub);line-height:1.4}.see b{color:var(--pri);font-weight:800;margin-right:4px}
+.disc{display:flex;flex-direction:column;gap:10px;background:#FAFCF6;border:1px solid var(--line);border-radius:18px;padding:14px}
+.sees{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.sees li{display:flex;gap:10px;align-items:baseline;font-weight:700;font-size:.95rem}.sees li::before{content:"";flex:none;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid var(--lime);transform:translateY(-1px)}
+.eus{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:var(--deep);color:#EEF6EC;border-radius:14px;padding:10px 14px}.eus b{font:600 1.3rem var(--display);color:#C8F25A}.eus span{font-size:.85rem;color:#CFE3D2}
+.plan{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.plan li{display:grid;grid-template-columns:52px 1fr;gap:10px;position:relative;padding-bottom:12px}.plan li:not(:last-child)::after{content:"";position:absolute;left:25px;top:22px;bottom:2px;width:2px;background:var(--line)}
+.plan time{font:600 .9rem var(--display);color:var(--pri);background:var(--lime-soft);border-radius:8px;text-align:center;padding:2px 0;height:max-content;position:relative;z-index:1}.plan b{display:block;font-size:.95rem}.plan span{font-size:.88rem;color:var(--sub)}
+.dusk{position:relative;border-radius:22px;overflow:hidden;min-height:170px;border:0;padding:0;width:100%;text-align:left;color:#fff;box-shadow:0 12px 30px rgba(15,59,36,.2)}.dusk .pano{position:absolute;inset:0}.dusk .pano svg{width:100%;height:100%;display:block}.dusk .ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(40,20,6,.78))}.dusk .tx{position:absolute;left:16px;right:16px;bottom:14px}.dusk .tx small{display:block;font-weight:800;font-size:.78rem;color:#FFE3A8}.dusk .tx b{display:block;font:600 1.25rem var(--display)}.dusk .tx span{font-size:.9rem;color:#F4E9D8}
 .story{border-left:3px solid var(--lime);padding:2px 0 2px 12px;margin:0}
 .tip{background:var(--lime-soft);border-radius:16px;padding:12px 14px}
 .tip b{font-family:var(--display);font-weight:600}
@@ -471,6 +504,28 @@ const T=[
 {const sv=store.get('tramos',null);if(Array.isArray(sv)&&sv.length){T.length=0;T.push(...sv)}}
 {const LUZ=[1,5,6,7,17,20],SUP={asfalto:[90,10,0],pista:[15,75,10],sendero:[5,30,65]},SX={2:[20,70,10],4:[10,30,60],8:[20,30,50],10:[40,40,20],11:[10,70,20],14:[5,35,60],16:[0,20,80]};
  T.forEach(r=>{if(r.luz==null)r.luz=LUZ.includes(r.id);if(r.perro==null)r.perro=true;if(!r.sup)r.sup=SX[r.id]||SUP[r.suelo]||SUP.pista})}
+const DESC={
+1:{ver:['Museo Guggenheim','Puente de La Salve','Palacio Euskalduna'],foto:'El Guggenheim desde el puente de La Salve',luego:'Pintxos en el Casco Viejo, a 15 minutos andando',eus:['ibaia','el río']},
+2:{ver:['Mirador de Artxanda','Bilbao entero a tus pies'],foto:'El mirador junto al funicular',luego:'Baja en funicular y pasea por Campo Volantín',eus:['mendia','el monte']},
+3:{ver:['Vistas a Bilbao y al Pagasarri','Campas del BBK Live'],foto:'La campa de arriba con la ciudad de fondo',luego:'Bajada tranquila hacia Basurto',eus:['haizea','el viento'],atard:1},
+4:{ver:['Fuente y refugio del Pagasarri','Bilbao desde arriba'],foto:'La cima con la ciudad a tus pies',luego:'Repón agua en la fuente antes de bajar',eus:['iturria','la fuente']},
+5:{ver:['Ribera del Nervión','Puentes de Basauri'],foto:'El río desde la pasarela',luego:'Metro a Bilbao en 10 minutos',eus:['ibaia','el río']},
+6:{ver:['Marismas de Lamiako','Aves en marea baja'],foto:'Las garzas con la ría de fondo',luego:'Paseo por Las Arenas hasta el Puente Bizkaia',eus:['txoria','el pájaro']},
+7:{ver:['Grandes Villas de Getxo','Puerto Viejo de Algorta','Puente Bizkaia a lo lejos'],foto:'Las casas blancas del Puerto Viejo',luego:'Pintxo en el Puerto Viejo',eus:['portua','el puerto'],atard:1},
+8:{ver:['Molino de Aixerrota','Fuerte de La Galea','Acantilados sobre el mar'],foto:'El molino de Aixerrota con el Abra detrás',luego:'Bajar a la playa de Arrigunaga',eus:['itsasoa','el mar'],atard:1},
+9:{ver:['Flysch de la costa','Playa de Barinatxe (La Salvaje)'],foto:'Los acantilados sobre La Salvaje',luego:'Ver a los surfistas desde arriba',eus:['hondartza','la playa'],atard:1},
+10:{ver:['Faro de Gorliz','Búnkeres del monte','Playa de Gorliz'],foto:'El faro con el mar abierto',luego:'Paseo por la playa de Plentzia',eus:['itsasargia','el faro'],atard:1},
+11:{ver:['Poblado minero de La Arboleda','Lagos de las antiguas minas'],foto:'El lago con el poblado detrás',luego:'Bajar en el funicular de Larreineta',eus:['meategia','la mina']},
+12:{ver:['Túneles del tren minero','Valle de las Encartaciones'],foto:'La boca de un túnel con el valle',luego:'Café en Sopuerta',eus:['trenbidea','la vía del tren']},
+13:{ver:['El Anboto, casa de la diosa Mari en la leyenda','Antigua vía del tren minero'],foto:'El Anboto al fondo de la vía',luego:'Paseo por Axpe de Atxondo',eus:['mendia','el monte']},
+14:{ver:['Santuario de Urkiola','La piedra a la que dar vueltas según la tradición','Vistas al Anboto'],foto:'El Anboto desde las campas',luego:'Vuelta a la piedra del santuario',eus:['basoa','el bosque']},
+15:{ver:['Hayedos del Gorbeia','La cruz del Gorbeia a lo lejos'],foto:'La pista entre hayas',luego:'Comida en Zeanuri',eus:['gurutzea','la cruz']},
+16:{ver:['Hayas trasmochas','Río entre el bosque'],foto:'Las hayas retorcidas junto al agua',luego:'Carretera de Barazar con vistas',eus:['pagoa','el haya']},
+17:{ver:['Casa de Juntas y Árbol de Gernika','Ría de Urdaibai'],foto:'El junco de la ría con la marea alta',luego:'Si es lunes, el mercado de Gernika',eus:['zuhaitza','el árbol']},
+18:{ver:['Isla de San Nicolás','Basílica de Lekeitio','Puerto pesquero'],foto:'La isla desde la playa de Isuntza',luego:'Pasear el puerto de Lekeitio',eus:['uhartea','la isla']},
+19:{ver:['Restos del fuerte de Serantes','Barcos entrando en el puerto'],foto:'El Abra entera desde la cima',luego:'Sardinas en Santurtzi',eus:['gotorlekua','la fortaleza'],atard:1},
+20:{ver:['Puente Bizkaia, Patrimonio de la Humanidad','Paseo junto al Abra'],foto:'El Puente Bizkaia desde el paseo',luego:'Cruzar en la barquilla del Puente Bizkaia',eus:['zubia','el puente'],atard:1}};
+T.forEach(r=>{const d=DESC[r.id];if(d)for(const k in d)if(r[k]==null)r[k]=d[k];if(!r.ver)r.ver=[];r.sinCoche=!/coche/i.test(r.bus||'')});
 const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.toLocaleDateString('en-CA')};
 let REP=store.get('rep',null)||[{tid:4,f:ago(1),e:'Mucho barro',t:'La bajada desde la fuente, muy resbaladiza.',who:'Iker',demo:1},{tid:12,f:ago(2),e:'Obstáculo',t:'Árbol caído pasado el segundo túnel. Se pasa por un lado.',who:'Mikel',demo:1},{tid:8,f:ago(1),e:'Charcos',t:'Charcos junto al molino, el resto bien.',who:'Leire',demo:1},{tid:14,f:ago(3),e:'Seco',t:'',who:'Ane',demo:1},{tid:13,f:ago(0),e:'Seco',t:'Perfecta, ni un charco.',who:'Unai',demo:1}];
 const REPK={'Seco':-.5,'Charcos':.5,'Algo de barro':.6,'Mucho barro':1.6,'Obstáculo':1.1};
@@ -485,7 +540,7 @@ const byId=id=>T.find(x=>x.id===id);
 
 const S={zona:store.get('zona','bilbao'),t:45,i:'cabeza',uns:true,wx:null,ranked:[],cur:null,run:null,flt:'todos'};
 S.day=0;S.sim=false;
-const SNAP={"t":"2026-12-07T12:00","z":[{"c":[11.6,10.3,0,0,4.1,11.9],"d":{"t":["2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13"],"wc":[3,61,3,3,3,51,53,51,51],"tx":[14.8,13.2,13.8,12.3,11.1,12.7,14.4,12.9,15.8],"tn":[7.7,8.5,7.3,7.3,5.8,6.3,9.1,7.9,8.1],"p":[0,0.5,0,0,0,0.2,6.7,2.1,0.6],"pp":[18,63,0,0,0,3,40,45,15],"w":[8.5,7.8,8.7,7,9,10.7,22,4.6,4.9],"g":[14,19.1,17.3,14.8,21.6,20.5,46.8,13,18.4],"sr":["08:28","08:29","08:30","08:30","08:31","08:32","08:33","08:34","08:35"],"ss":["17:36","17:36","17:36","17:36","17:35","17:36","17:36","17:36","17:36"]},"h":{"t0":"2026-12-07T12:00","n":30,"pp":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"p":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"T":[11.6,13.3,13.5,13.6,13.4,12.5,11.3,10.4,9.5,9.1,8.4,8.8,8.9,8.3,7.7,7.8,7.9,7.8,7.7,7.3,8,8.2,8.6,9.6,10.4,11.3,11.6,12.2,12.1,11.8],"w":[4.1,3.7,4.2,4.9,7,7.9,8,6.8,4.7,2.5,3.3,3,2.1,4.3,5.5,5,5.7,6,5.2,4.9,5.5,4.2,3.7,3.1,1.8,3,5.1,4.3,6,7],"wc":[0,0,0,0,0,0,0,0,0,0,3,3,3,3,3,3,3,3,2,3,3,3,3,3,3,3,3,3,3,3]}},{"c":[10.3,9.1,0,0,5,13],"d":{"t":["2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13"],"wc":[3,53,3,3,3,51,53,51,51],"tx":[13.7,12,12.3,11.3,10.8,12.4,13.9,12.7,14.6],"tn":[4.2,6.4,3.3,6.3,6.1,6.6,9.6,7.9,7.9],"p":[0,0.2,0,0,0,0.2,4.9,2.4,0.8],"pp":[20,85,0,0,3,7,42,48,20],"w":[10.7,12,11.1,8.4,12.6,13,23.6,7.6,5.4],"g":[13.7,20.9,18,15.1,23.7,24.8,50,22,17.3],"sr":["08:28","08:29","08:30","08:31","08:32","08:33","08:34","08:35","08:35"],"ss":["17:36","17:36","17:36","17:36","17:36","17:36","17:36","17:36","17:36"]},"h":{"t0":"2026-12-07T12:00","n":30,"pp":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"p":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"T":[10.3,11.7,12,12.1,12,11,9.1,7.7,6.3,5.7,5.8,6.2,6.8,7.2,7.3,7.5,7.5,7.5,6.8,6.4,6.4,6.8,7.5,8.5,9.5,10.2,10.7,11.3,11.2,10.7],"w":[5,8,2.9,7,6.1,7.4,7.6,6.2,4.1,3.4,4.1,4.1,6.6,6.4,6.1,6.4,6.3,6.4,7.6,8.4,8.1,7.9,7.9,4.3,3.3,2.6,3,6.7,6.2,4.6],"wc":[0,0,0,0,0,0,0,0,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2,3,3,3,3,3,3]}},{"c":[10.5,10.2,0,0,0.7,3.6],"d":{"t":["2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13"],"wc":[3,55,3,3,3,51,53,51,51],"tx":[13.9,12.3,12,11.5,11.1,12.7,14.5,13.3,15.2],"tn":[5.4,6.8,4.4,7.2,6.4,6.8,10.2,8.5,8.5],"p":[0,0.7,0,0,0,0.2,4.9,2.4,0.8],"pp":[18,63,0,0,0,3,35,40,15],"w":[6.3,6.4,10,5.6,8.3,13,23.6,7.6,5.4],"g":[10.1,13.3,19.4,14.8,17.6,24.8,50,22,17.3],"sr":["08:28","08:29","08:30","08:31","08:32","08:33","08:34","08:34","08:35"],"ss":["17:36","17:36","17:36","17:36","17:36","17:36","17:36","17:36","17:36"]},"h":{"t0":"2026-12-07T12:00","n":30,"pp":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"p":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"T":[10.5,11.7,11.7,11.9,11.4,10.4,9.4,8.9,8.2,7.7,7.5,7.8,7.9,8.1,8,8,7.9,7.9,7.9,7.7,7.2,7.4,8.1,9.7,10.4,10.9,11.1,11.5,11.1,10.5],"w":[0.7,5.5,7.2,6.6,9.2,10,7.9,6.8,7.3,5.5,1.8,2.6,2.2,1.6,3.9,2.3,2.4,2,4.7,3.6,5.6,1.9,2.1,0.8,4.4,4.6,1.8,4.5,4.6,3.8],"wc":[0,0,0,0,0,0,1,1,0,1,3,3,3,3,3,3,3,3,3,1,3,3,3,3,3,3,3,3,3,3]}},{"c":[9.9,8.8,0,0,2.6,7.6],"d":{"t":["2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13"],"wc":[51,63,3,3,3,51,61,51,3],"tx":[12.7,12.1,12.9,10.6,9.8,11.8,13.3,12.2,14.7],"tn":[2.1,5.4,3.5,6,4.5,6.9,9.2,9.2,9.5],"p":[0,1.1,0,0,0,0.3,8,0.9,0],"pp":[5,38,0,0,3,2,31,35,18],"w":[9.1,7.1,8.5,9.4,9.4,8.4,14.7,5.5,8.8],"g":[17.3,13.7,17.6,19.4,19.8,21.2,40.7,20.9,26.3],"sr":["08:26","08:27","08:28","08:29","08:30","08:31","08:32","08:32","08:33"],"ss":["17:35","17:35","17:35","17:35","17:35","17:35","17:35","17:35","17:35"]},"h":{"t0":"2026-12-07T12:00","n":30,"pp":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"p":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"T":[9.9,11.9,12.7,12.8,12.7,11.7,9.5,8.2,6.7,5.7,5.8,5.9,6.2,6.3,6.4,6.5,6.3,6.2,6,6.1,6.2,6.2,6.8,7.7,8.7,9.7,10.4,10.5,10.6,10.2],"w":[2.6,4,8.3,6.6,6.9,8.5,5.5,1.1,0.5,0.5,1.1,2.3,1.8,1.6,2.2,2.3,0.4,1.8,2.7,2.9,2.3,0.8,1.5,1.5,1.6,2.7,8.8,9.4,8,7.3],"wc":[0,0,0,0,0,0,0,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}},{"c":[11.3,9.6,0,0,6.3,15.8],"d":{"t":["2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13"],"wc":[3,51,3,3,51,51,63,51,51],"tx":[12.5,11.5,13.6,10.3,9.1,12,12.4,12,14.6],"tn":[2.9,5.6,5.1,5.6,6,7.2,9,9,9],"p":[0,1.7,0,0,0.1,0.5,13.4,0.9,0.6],"pp":[10,40,0,0,0,3,30,35,18],"w":[5.7,6.3,7.7,6.4,6.1,12.7,16.7,5,7.6],"g":[14,14.8,18,17.3,17.3,33.8,50,19.1,25.6],"sr":["08:26","08:27","08:28","08:29","08:30","08:31","08:32","08:33","08:33"],"ss":["17:36","17:36","17:35","17:35","17:35","17:35","17:35","17:36","17:36"]},"h":{"t0":"2026-12-07T12:00","n":30,"pp":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"p":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"T":[11.3,13,13.6,12.8,12.6,11.4,9.6,7.8,6.3,6.1,5.8,5.9,6.2,6.4,6.5,6.5,6.5,6.4,6.3,6.3,6,5.6,6,7.5,8.8,9.7,10.2,10.3,10.1,9.3],"w":[6.3,3.5,4.1,5.2,3.4,3.3,3.6,1.1,0.8,2.1,1.5,0.5,1.4,1.6,2.2,1.3,0.5,0.8,1.4,1.8,2.4,2.9,2.8,1.3,2,4.3,6.4,5.9,5.6,5.5],"wc":[0,0,0,0,0,0,0,1,3,3,3,3,3,3,3,3,3,3,3,3,3,2,1,0,3,3,3,3,3,3]}},{"c":[8.5,8.6,0,0,4.6,10.4],"d":{"t":["2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13"],"wc":[3,51,3,3,3,51,55,51,51],"tx":[13.5,11.8,12.1,11.5,10.8,12.6,13.7,12.9,15],"tn":[3.8,4.9,2.9,6.1,4.8,6.7,9.7,8.4,8],"p":[0.5,0.2,0,0,0,0.3,6.5,1.5,0.2],"pp":[25,65,0,0,10,10,39,43,19],"w":[5,10.5,9.4,6,9.3,9.3,17.2,5.9,7.4],"g":[13.7,19.4,18.7,13,24.8,20.2,41.4,21.2,25.2],"sr":["08:27","08:28","08:29","08:30","08:31","08:31","08:32","08:33","08:34"],"ss":["17:35","17:35","17:34","17:34","17:34","17:34","17:34","17:35","17:35"]},"h":{"t0":"2026-12-07T12:00","n":30,"pp":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"p":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"T":[8.5,11.4,11.7,12,11.4,10.2,8.1,6.8,5.7,4.9,5.3,5.9,6.3,6.5,6.9,7.1,7.1,6.6,6.1,6.4,6.5,6.3,7.4,8.9,10.3,10.9,11.2,11.5,11.3,10.6],"w":[4.6,9.4,7.2,7,9.4,8.2,5.8,3.9,1.3,2.4,1,1.8,0.8,3.9,3.2,2.9,1.8,3.8,4.1,3.6,2.9,3.6,3.3,2.8,4.3,2.5,1.1,1.5,6,4],"wc":[0,0,0,0,0,0,1,1,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]};
+const SNAP={"t":"2026-12-11T18:00","z":[{"c":[14.2,12.8,0.1,55,13.1,27.4],"d":{"t":["2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17"],"wc":[3,3,61,63,3,3,3,45,80],"tx":[12.3,14.4,14.3,15.3,15.5,13.9,13.9,14.8,10.6],"tn":[8.8,8.9,10.6,12.1,6.9,5.2,4.1,3.8,7.1],"p":[0,0.1,10.7,13.4,0,0,0,0,17],"pp":[3,0,75,80,15,0,0,7,39],"w":[8.4,7.2,13.8,6.7,7.2,6.3,9.7,27.3,17.1],"g":[20.2,17.6,29.9,18.7,13,7.6,20.9,62.6,51.5],"sr":["08:31","08:32","08:33","08:34","08:35","08:35","08:36","08:37","08:38"],"ss":["17:35","17:36","17:36","17:36","17:36","17:36","17:36","17:37","17:37"]},"h":{"t0":"2026-12-11T18:00","n":30,"pp":[40,73,70,75,65,70,80,70,65,60,58,60,50,40,33,23,13,18,10,5,5,18,23,30,23,20,10,10,10,5],"p":[1.1,0.1,1.3,0.4,0.4,0.3,0.2,0.4,5.2,1.6,3.2,0.7,1.7,0.1,0,0,0,0,0,0,0.3,0,0,0,0,0,0,0,0,0],"T":[14.2,14.2,13.5,14,13.7,13.6,13.5,13.2,12.9,12.8,12.6,12.7,12.8,13,13.5,13.8,13.6,14.2,14.5,14.5,14.6,15.3,15.1,14.7,14.4,14.2,13.4,13.1,12.9,12.7],"w":[13.1,10,13.2,13.8,13.7,8.1,6.7,1.9,1.8,2.6,1.5,0.4,4.2,4.3,4.1,3.6,4.3,3.3,4.2,4.9,2.3,5.6,6.3,5.4,4.3,2.3,1.9,2.9,2.3,3.1],"wc":[55,51,55,51,51,51,51,51,63,53,63,51,53,51,3,3,2,3,3,51,51,1,1,2,3,3,3,3,3,1]}},{"c":[13.7,11,0,51,20.4,36.4],"d":{"t":["2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17"],"wc":[3,3,63,61,3,3,3,45,53],"tx":[10.9,13.5,14,14.4,14.9,13.8,13.1,14.4,10.7],"tn":[6.7,8.4,11.1,10.5,7.5,6.6,4,4,7],"p":[0,0,9.3,6.2,0,0,0,0,12.9],"pp":[0,0,78,80,20,3,0,7,43],"w":[8.6,12.1,23.2,13.8,8.4,11.3,11.6,33.4,24],"g":[21.6,24.8,41.8,28.4,13,23.4,21.2,67.3,60.1],"sr":["08:32","08:33","08:34","08:35","08:35","08:36","08:37","08:38","08:38"],"ss":["17:36","17:36","17:36","17:36","17:36","17:36","17:36","17:37","17:37"]},"h":{"t0":"2026-12-11T18:00","n":30,"pp":[60,60,68,70,68,78,80,80,73,73,73,75,68,55,50,33,33,20,8,5,10,18,25,20,35,23,23,20,20,13],"p":[0,0.2,1.2,0.1,0.4,0,0.3,0.4,0.4,2.3,0.2,2.5,0.1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"T":[13.7,13.7,13.5,13.5,13.1,13.4,13.1,13,12.6,12.8,12.8,12.5,12.8,12.5,12.4,12.3,12.6,13.4,13.8,14,14.4,14.4,14.3,13.8,13,12.5,11.9,12,11.9,11.2],"w":[20.4,23.2,19.1,17.9,19.1,16.7,12.1,13.8,7.4,10.3,8.6,7.9,12.4,7.9,5.9,6.4,5.1,7.8,8.1,6.1,8.2,6.9,5.5,5.4,2.7,0.8,4,3.7,5.9,6.1],"wc":[51,51,55,51,51,3,51,53,51,61,53,61,51,3,3,3,3,3,3,3,2,3,3,3,3,3,3,3,3,3]}},{"c":[13.3,11.8,0.2,55,14.5,30.6],"d":{"t":["2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17"],"wc":[3,3,61,61,3,3,3,45,53],"tx":[11.5,13.9,13.6,14.8,15.2,14,13.4,15,11.3],"tn":[8.2,9,11.1,9.5,7.7,6.9,4.6,4.6,7.6],"p":[0,0,9.7,8.8,0,0,0,0,12.9],"pp":[0,0,68,73,15,0,0,7,39],"w":[7.9,11.4,15.3,13.2,8.1,11.3,11.6,33.4,24],"g":[19.1,26.6,35.5,28.8,8.6,23.4,21.2,67.3,60.1],"sr":["08:32","08:33","08:34","08:34","08:35","08:36","08:37","08:37","08:38"],"ss":["17:36","17:36","17:36","17:36","17:36","17:36","17:37","17:37","17:37"]},"h":{"t0":"2026-12-11T18:00","n":30,"pp":[33,50,60,68,55,68,73,68,60,53,58,53,53,38,38,30,23,15,5,3,8,15,23,30,25,20,8,10,5,3],"p":[1.1,0.6,1.1,0.4,0.4,0.1,2.2,0.5,0.2,1.9,1,1.1,0.5,1.4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"T":[13.3,13.3,13.2,13.6,13.1,13.2,12.8,12.8,12.7,12.4,12.4,12.4,12.4,12.4,12.6,12.3,12.8,13.6,14,14.3,14.7,14.7,14.3,13.5,12.6,12,11.5,10.7,10.4,9.7],"w":[14.5,14.7,14,15.1,15.3,11.1,8.9,10.1,9.4,10,7.4,10.7,13.2,4.5,4.1,7.3,5.1,4.8,5.8,4.2,4.1,4.3,4.1,3.4,1.8,5.1,3.8,3.8,3.1,3.9],"wc":[55,51,55,53,51,51,61,53,51,61,55,55,53,61,3,3,2,3,3,3,1,3,0,3,3,3,2,3,3,0]}},{"c":[12.2,11.1,0,3,8.9,19.4],"d":{"t":["2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17"],"wc":[3,3,61,53,3,3,3,3,53],"tx":[10.8,12.9,12.9,14.3,14.4,14,13.8,13.2,9.7],"tn":[4.9,4.3,9.9,8.2,5.2,4.1,4,3.6,6.6],"p":[0,0,10.6,1.7,0,0,0,0,11.2],"pp":[0,0,55,60,10,3,0,7,34],"w":[6.2,8.4,13.2,10.5,3.7,5.1,8.2,21,14.7],"g":[15.1,18,31.3,29.5,11,10.1,18.7,53.3,48.2],"sr":["08:30","08:31","08:32","08:32","08:33","08:34","08:35","08:35","08:36"],"ss":["17:35","17:35","17:35","17:35","17:35","17:35","17:35","17:36","17:36"]},"h":{"t0":"2026-12-11T18:00","n":30,"pp":[28,28,53,50,48,55,55,60,48,55,35,33,28,33,18,20,8,0,8,3,3,5,13,15,20,15,18,18,8,13],"p":[0,0.8,0.2,2.1,0.4,2.3,0,0,0,0.1,0.4,0.3,0.1,0.7,0.1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"T":[12.2,12.2,12,12.1,12,11.9,11.6,11.5,10.9,10.6,10.8,10.8,10.7,11,11.4,11.1,11.2,12.1,12.8,13.2,14.1,14.2,14.3,13.5,12.5,12.3,11.6,11,9.7,8.8],"w":[8.9,9.1,10.9,11.6,10.3,13.2,10.5,8.7,5.5,5.4,8.1,6.6,6.2,7.6,9,6.4,3.1,3.1,6.5,6.4,7.3,7.2,6.9,5.9,5.5,1.1,2.6,1.5,2.6,2.2],"wc":[3,53,51,61,51,61,3,3,1,51,51,51,51,53,51,2,2,3,2,1,3,1,2,3,3,3,3,1,1,3]}},{"c":[11.5,11,0.8,63,5.6,23],"d":{"t":["2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17"],"wc":[3,3,63,55,3,2,3,45,55],"tx":[10.9,12.8,12.2,13.1,14.4,14.3,14,12.5,9.2],"tn":[6.4,4.9,8.8,10.5,6,6.2,5.1,4.3,6.9],"p":[0,0,17.7,2.1,0,0,0,0,10.5],"pp":[0,0,78,73,10,0,0,7,34],"w":[6.1,5.1,11.2,6.6,7.2,10.1,10.3,23.5,16.7],"g":[14.8,14.4,28.8,26.6,11.5,14.4,19.8,59.4,54],"sr":["08:30","08:31","08:32","08:33","08:33","08:34","08:35","08:36","08:36"],"ss":["17:35","17:35","17:35","17:36","17:36","17:36","17:36","17:36","17:37"]},"h":{"t0":"2026-12-11T18:00","n":30,"pp":[43,53,63,73,63,78,65,63,73,60,43,45,38,38,15,15,5,3,8,3,3,5,10,23,20,10,15,8,5,10],"p":[3.7,0.4,1.9,0.8,0.4,0.3,0,0.1,0.3,1,0.2,0.2,0,0.1,0.1,0,0,0,0,0,0,0,0,0.1,0,0,0,0,0,0],"T":[11.5,11.7,11.7,11.6,11.7,11.6,11.2,11.2,11,10.8,10.8,10.8,10.8,10.9,10.9,10.9,11,11.4,12.2,12.6,12.7,13.1,13,12.3,11.9,11.3,10.8,10.7,10.5,10.6],"w":[5.6,7.9,11.2,10.9,7.7,9.3,6,5.2,4.1,1.6,3.9,4.9,4.2,6,5.5,3.1,1,0.8,3.4,6.4,6.3,6.6,6,3.2,2.6,1.6,2.2,1.3,2.5,2.2],"wc":[63,53,61,53,51,51,3,51,51,55,51,51,3,51,51,3,3,3,3,3,3,0,3,51,3,3,3,3,3,3]}},{"c":[12.7,12.1,0,3,6.6,16.2],"d":{"t":["2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17"],"wc":[3,3,61,61,3,3,3,45,55],"tx":[10.6,13.7,14.6,14.8,15,14.5,13.6,14.2,10.8],"tn":[6,7,9.5,8.9,6.6,5.1,3.1,2.2,6.9],"p":[0,0,6.3,2.3,0,0,0,0,14.3],"pp":[8,0,80,80,13,0,0,7,40],"w":[12.9,6.4,12.4,9.1,5.6,8.4,7.6,24.1,20.4],"g":[29.2,17.3,27.7,25.2,14.8,16.2,16.6,56.9,51.5],"sr":["08:31","08:31","08:32","08:33","08:34","08:35","08:35","08:36","08:37"],"ss":["17:34","17:34","17:34","17:35","17:35","17:35","17:35","17:35","17:36"]},"h":{"t0":"2026-12-11T18:00","n":30,"pp":[60,50,68,75,65,80,80,80,70,68,63,58,50,45,38,20,13,15,8,3,5,13,18,23,15,18,18,15,8,13],"p":[0,0.2,1.2,0.2,1.8,1.2,0,0,0,0.1,0,0.1,1.8,0.1,0.2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"T":[12.7,12.6,12.3,12.9,12.4,12.8,11.5,11.3,10.2,10.7,10.4,10.6,10.7,10.9,10.2,9.9,11,12.4,13.4,13.9,14.7,14.6,14.2,13.6,13,12.6,11.2,9.8,9.2,9.1],"w":[6.6,8.4,9.1,11.5,8.3,11.5,5.8,1.3,2.2,0.7,3.7,4.1,3.2,0.8,2.6,2.6,0.8,1.1,1,3.1,6,9.1,7.8,5.5,3.7,1.8,1.3,1.4,1.6,1.6],"wc":[3,51,61,51,61,53,1,3,3,51,3,51,61,51,51,3,3,2,3,2,0,0,0,3,3,3,2,0,3,3]}}]};
 const OM='https://api.open-meteo.com/v1/forecast?latitude=43.263,43.35,43.30,43.17,43.10,43.317&longitude=-2.935,-3.01,-3.03,-2.63,-2.75,-2.678&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset&hourly=precipitation_probability,precipitation,temperature_2m,wind_speed_10m,weather_code&forecast_hours=30&past_days=2&forecast_days=7&timezone=Europe%2FMadrid';
 let WXD=SNAP,WXLIVE=false,WXC={};const ZK=Object.keys(ZONAS);
 const skyOf=(c,p,pp)=>(c>=61&&c<=67||c>=80&&c<=82||p>=2)?2:(c>=51&&c<=57||p>=.3||pp>=45)?1:0;
@@ -516,11 +571,16 @@ let BOOK=store.get('book',[
  {f:'2026-11-29',tid:13,min:42,c:'Más limpia',p:'Ligeras',u:'Cumplido',txt:'El Anboto con nubes. No miré el reloj ni una vez.'},
  {f:'2026-11-25',tid:1,min:31,c:'Igual',p:'Normales',u:'A medias',txt:''},
  {f:'2026-11-20',tid:8,min:55,c:'Más limpia',p:'Pesadas',u:'Cumplido',txt:'Viento de cara en los acantilados, pero mereció la pena.'}]);
+const iso=d=>d.toLocaleDateString('en-CA');
+const dAt=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d};
+const dOff=f=>Math.round((new Date(f+'T12:00')-dAt(0))/864e5);
+const nxt=k=>{const c=(new Date().getDay()+6)%7;return iso(dAt((k-c+6)%7+1))};
+const fDate=(f,long)=>{const n=dOff(f);if(n===0)return 'Hoy';if(n===1)return 'Mañana';return cap(new Date(f+'T12:00').toLocaleDateString('es-ES',long?{weekday:'long',day:'numeric',month:'long'}:{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,''))};
 const OUT=[
- {tid:14,d:'Sáb 6 dic',h:'8:30',n:6,r:'Salimos del santuario. Subida andando lo que haga falta.',ini:['IR','JO','AN']},
- {tid:12,d:'Dom 7 dic',h:'9:30',n:4,r:'Ida y vuelta a la vuelta que diga el grupo. Café en Sopuerta.',ini:['MI','UN']},
- {tid:17,d:'Mié 10 dic',h:'19:00',n:3,r:'Rodaje tranquilo con frontal por el bidegorri.',ini:['LE']},
- {tid:7,d:'Jue 11 dic',h:'7:15',n:5,r:'Antes del trabajo. Amanecer en el Puerto Viejo.',ini:['AI','KO','NE']}];
+ {tid:14,f:nxt(5),h:'8:30',n:6,r:'Salimos del santuario. Subida andando lo que haga falta.',ini:['IR','JO','AN']},
+ {tid:12,f:nxt(6),h:'9:30',n:4,r:'Ida y vuelta a la vuelta que diga el grupo. Café en Sopuerta.',ini:['MI','UN']},
+ {tid:17,f:nxt(2),h:'19:00',n:3,r:'Rodaje tranquilo con frontal por el bidegorri.',ini:['LE']},
+ {tid:7,f:nxt(3),h:'7:15',n:5,r:'Antes del trabajo. Amanecer en el Puerto Viejo.',ini:['AI','KO','NE']}];
 let CLOSED=store.get('closed',{});let FAV=store.get('fav',[]);
 if(store.get('big',false))document.documentElement.classList.add('big');
 const say=t=>{$('#live').textContent=t};
@@ -543,7 +603,7 @@ function advice(){const w=S.wx,e=wEff(w);
  if(w.temp<=5)return 'Frío: busca un sitio sin viento.';
  if(w.mud<.5)return 'Lleva días sin llover: suelo firme, buen momento para el monte.';
  return 'Buen día para correr casi en cualquier sitio.'}
-function sun(){const d=new Date(),N=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),lat=43.26*Math.PI/180,lng=-2.93;
+function sun(d0){const d=d0||new Date(),N=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),lat=43.26*Math.PI/180,lng=-2.93;
  const g=2*Math.PI/365*(N-1),eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),dec=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g);
  const ha=Math.acos(Math.cos(90.833*Math.PI/180)/(Math.cos(lat)*Math.cos(dec))-Math.tan(lat)*Math.tan(dec))*180/Math.PI,off=-d.getTimezoneOffset();
  const t=m=>{m=Math.round(m+off);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};const set=720-4*(lng-ha)-eq,rise=720-4*(lng+ha)-eq;
@@ -644,10 +704,16 @@ function drawHoy(){
  rank();const o=S.cur,r=o.r;
  $('#hero').innerHTML=`<div class="art">${art(r)}<span class="tag">Tu sitio para ${S.day?'el '+dayName(S.day,1):'hoy'}</span></div>
  <div class="hb"><div><h2>${r.n}</h2><p class="z">${ZONAS[r.z].n}${r.z!==S.zona?' · un poco más lejos':''} · <span class="st-${cond(r)}">${COND[cond(r)]}</span></p></div>
- ${factsHTML(r)}${whyHTML(o)}
+ ${factsHTML(r)}${r.ver.length?`<p class="see"><b>Verás</b> ${r.ver.map(esc).join(' · ')}</p>`:''}${whyHTML(o)}
  <button class="big-btn" type="button" data-run="${r.id}"><svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M8 5v14l11-7z"/></svg>Empezar aquí</button>
  <div class="row2"><a class="ghost" href="${gm(r)}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Cómo llegar</a><button class="ghost" type="button" data-open="${r.id}">Ver más</button></div></div>`;
  $('#alts').innerHTML=S.ranked.slice(1,4).map(x=>`<button class="mini" type="button" data-open="${x.r.id}"><span class="mt">${art(x.r,260,110,true)}</span><span class="badge b-${cond(x.r)}">${COND[cond(x.r)]}</span><b>${x.r.n}</b><span>${x.r.km} · ${TIPO[x.r.tipo]}</span></button>`).join('');
+ {const w=S.wx,ss=wxFor(S.zona,S.day).ss,sv=sun();const L=T.filter(x=>x.atard&&cond(x)!=='no'&&cond(x)!=='cerrado').map(x=>({x,s:(x.z===S.zona?10:0)-(cond(x)==='mid'?5:0)+x.vistas*2})).sort((a,b)=>b.s-a.s);
+  const show=L.length&&w.sky<2&&(S.day>0||sv.left>25);
+  if(!show)$('#duskW').innerHTML='';else{const d=L[0].x,run=S.t===60?65:S.t,[h,m]=ss.split(':').map(Number),lv=h*60+m-run-20,lvT=String(Math.floor(lv/60)).padStart(2,'0')+':'+String(lv%60).padStart(2,'0');
+   const keep=S.day;$('#duskW').innerHTML=`<button class="dusk" type="button" data-open="${d.id}"><span class="pano">${art({...d,noRoute:true},420,200)}</span><span class="ov"></span><span class="tx"><small>${S.day?cap(dayName(S.day,1))+' al atardecer':'Hoy al atardecer'} · se pone a las ${ss}</small><b>${esc(d.n)}</b><span>Empieza a correr a las ${lvT} para volver con la última luz.</span></span></button>`;
+   const sv2=$('#duskW svg');if(sv2){const g=sv2.querySelector('linearGradient');if(g){g.children[0].setAttribute('stop-color','#F6C98A');g.children[1].setAttribute('stop-color','#F3E2B5')}}}}
+ drawFree();if(!$('#v-grupo').hidden)drawAgenda();
  wear();say('Propuesta de hoy: '+r.n);
 }
 const gm=r=>`https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lng}`;
@@ -682,13 +748,13 @@ function drawMap(){const W=400,H=360,R=rnd(77);
  const pins=T.map(r=>{const[x,y]=prj(r.lat,r.lng);const k=cond(r),c=col[k];return `<g class="pin" data-open="${r.id}" tabindex="0" role="button" aria-label="${esc(r.n)}, ${COND[k]}"><ellipse cx="${x}" cy="${y}" rx="5" ry="2" fill="rgba(0,0,0,.3)"/><path d="M${x} ${y}l-6 -9a9 9 0 1 1 12 0z" fill="${c}" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><text x="${x}" y="${y-12}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff" font-family="Manrope,sans-serif" pointer-events="none">${r.id}</text><circle cx="${x}" cy="${y-10}" r="16" fill="transparent"/></g>`}).join('');
  $('#bizMap').innerHTML=`${o}<path d="${cpath}" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/><path d="${ria}" fill="none" stroke="#7FBCD6" stroke-width="4" stroke-linecap="round"/>${lab('Mar Cantábrico',43.47,-3.2,1)}${lab('Bilbao',43.225,-3.03)}${lab('Gorbeia',43.0,-2.95)}${lab('Urdaibai',43.27,-2.75)}${pins}`;
 }
-const FLT=[['todos','Todos'],['bien','Bien hoy'],['llano','Llano'],['monte','Monte'],['nuevo','Sin estrenar'],['cerca','En mi zona'],['fav','Favoritos'],['luz','Con luz de noche'],['perro','Con perro']];
+const FLT=[['todos','Todos'],['bien','Bien hoy'],['llano','Llano'],['monte','Monte'],['nuevo','Sin estrenar'],['cerca','En mi zona'],['fav','Favoritos'],['luz','Con luz de noche'],['perro','Con perro'],['sincoche','Sin coche'],['atard','Atardeceres']];
 $('#flt').innerHTML=FLT.map(f=>`<button class="chip" type="button" data-f="${f[0]}">${f[1]}</button>`).join('');
 function drawList(){
  $$('#flt .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.flt)));
  const q=$('#q').value.trim().toLowerCase();const seen=new Set(BOOK.map(b=>b.tid));
  const L=T.filter(r=>{if(q&&!(r.n+' '+ZONAS[r.z].n).toLowerCase().includes(q))return false;
-  return S.flt==='todos'||S.flt==='bien'&&cond(r)==='ok'||S.flt==='llano'&&r.d<100||S.flt==='monte'&&(r.tipo==='monte'||r.tipo==='bosque')||S.flt==='nuevo'&&!seen.has(r.id)||S.flt==='cerca'&&r.z===S.zona||S.flt==='fav'&&FAV.includes(r.id)||S.flt==='luz'&&r.luz||S.flt==='perro'&&r.perro});
+  return S.flt==='todos'||S.flt==='bien'&&cond(r)==='ok'||S.flt==='llano'&&r.d<100||S.flt==='monte'&&(r.tipo==='monte'||r.tipo==='bosque')||S.flt==='nuevo'&&!seen.has(r.id)||S.flt==='cerca'&&r.z===S.zona||S.flt==='fav'&&FAV.includes(r.id)||S.flt==='luz'&&r.luz||S.flt==='perro'&&r.perro||S.flt==='sincoche'&&r.sinCoche||S.flt==='atard'&&r.atard});
  $('#list').innerHTML=L.length?L.map(r=>`<button class="it" type="button" data-open="${r.id}"><span class="th">${art(r,150,150,true)}<i>${r.id}</i></span><span><b>${r.n}</b><span>${ZONAS[r.z].n} · ${r.km} · ${TIPO[r.tipo]}</span></span><span class="badge b-${cond(r)}">${COND[cond(r)]}</span></button>`).join(''):'<p class="empty">Nada con ese filtro. Prueba con “Todos”.</p>';
 }
 $('#flt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){S.flt=b.dataset.f;drawList()}});
@@ -697,14 +763,11 @@ $('#bizMap').addEventListener('keydown',e=>{const g=e.target.closest('.pin');if(
 
 /* ---------- GRUPO ---------- */
 function drawOut(){
- $('#sl').innerHTML=OUT.map((o,i)=>{const t=byId(o.tid);return `<article class="so"><div class="sob">${art(t,420,130,true)}</div><div class="tp"><div><h3>${esc(t.n)}</h3><p class="m">${esc(o.d)} · ${esc(o.h)}</p></div><button class="join" type="button" data-j="${i}" aria-pressed="${!!o.me}">${o.me?'Voy':'Me apunto'}</button></div><p class="r">${esc(o.r)}</p><div class="faces">${o.ini.map(x=>`<i>${esc(x)}</i>`).join('')}<span>${o.n} van</span></div><button class="ghost" type="button" data-open="${t.id}">Ver el tramo</button></article>`}).join('');
+ OUT.sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0);
+ $('#sl').innerHTML=OUT.map((o,i)=>{const t=byId(o.tid);return `<article class="so"><div class="sob">${art(t,420,130,true)}</div><div class="tp"><div><h3>${esc(t.n)}</h3><p class="m">${fDate(o.f)} · ${esc(o.h)}</p></div><button class="join" type="button" data-j="${i}" aria-pressed="${!!o.me}">${o.me?'Voy':'Me apunto'}</button></div><p class="r">${esc(o.r)}</p><div class="faces">${o.ini.map(x=>`<i>${esc(x)}</i>`).join('')}<span>${o.n} van</span></div><button class="ghost" type="button" data-open="${t.id}">Ver el tramo</button></article>`}).join('');
 }
-$('#sl').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;const o=OUT[+b.dataset.j];o.me=!o.me;o.n+=o.me?1:-1;if(o.me&&!o.ini.includes('MA'))o.ini.unshift('MA');if(!o.me)o.ini=o.ini.filter(x=>x!=='MA');drawOut();say(o.me?'Te has apuntado':'Te has desapuntado')});
-$('#propose').addEventListener('click',()=>sheet(`<h2 id="shT">Proponer una salida</h2><p class="sub" style="margin-top:-8px">La verá la gente de la newsletter. Sin ritmos.</p>
- <label><span class="lbl">Dónde</span><select id="pT">${T.map(r=>`<option value="${r.id}"${S.cur&&S.cur.r.id===r.id?' selected':''}>${esc(r.n)}</option>`).join('')}</select></label>
- <div class="row2"><label><span class="lbl">Día</span><select id="pD"><option>Sáb 6 dic</option><option>Dom 7 dic</option><option>Mié 10 dic</option><option>Jue 11 dic</option></select></label><label><span class="lbl">Hora</span><select id="pH"><option>7:30</option><option>8:30</option><option selected>9:30</option><option>18:30</option><option>19:30</option></select></label></div>
- <label><span class="lbl">Una frase (opcional)</span><textarea id="pX" maxlength="120" placeholder="Por ejemplo: ritmo de charla, café al final"></textarea></label>
- <button class="big-btn" type="button" id="pOk">Publicar salida</button>`));
+$('#sl').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;const o=OUT[+b.dataset.j];o.me=!o.me;o.n+=o.me?1:-1;if(o.me&&!isFree(o.f)){FREE.push(o.f);FREE.sort();store.set('free',FREE)}if(o.me&&!o.ini.includes('MA'))o.ini.unshift('MA');if(!o.me)o.ini=o.ini.filter(x=>x!=='MA');drawOut();drawAgenda();drawFree();say(o.me?'Te has apuntado':'Te has desapuntado')});
+
 
 /* ---------- CUADERNO ---------- */
 function drawBook(){
@@ -733,6 +796,16 @@ function profile(r){const R=rnd(r.id*31+5),W=360,H=86,N=40,pk=r.d<100?0:1,pts=[]
  const a='M0 '+(H-12)+' L'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+` L${W} ${H-12}Z`,l='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L'),mid=pts[N/2];
  const km=parseFloat(String(r.km).split(/[–-]/).pop())||8;
  return `<div class="prof"><p class="lbl">Perfil · ida y vuelta</p><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Perfil del tramo: ${r.d} metros de desnivel"><path d="${a}" fill="var(--lime-soft)"/><path d="${l}" fill="none" stroke="var(--pri2)" stroke-width="2.2" vector-effect="non-scaling-stroke"/><line x1="${mid[0]}" x2="${mid[0]}" y1="${mid[1]}" y2="${H-12}" stroke="var(--pri2)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></svg><div class="px"><span>Salida</span><span>Giro · ${(km/2).toFixed(1).replace('.',',')} km</span><span>Llegada</span></div><div class="surf" aria-label="Terreno: ${r.sup[0]}% asfalto, ${r.sup[1]}% pista, ${r.sup[2]}% sendero">${r.sup.map((v,i)=>v?`<i style="width:${v}%;background:${['#7D8C80','#A3D139','#2F6A45'][i]}"></i>`:'').join('')}</div><div class="sl2">${['Asfalto','Pista','Sendero'].map((n,i)=>r.sup[i]?`<span><i style="background:${['#7D8C80','#A3D139','#2F6A45'][i]}"></i>${n} ${r.sup[i]}%</span>`:'').join('')}${r.luz?'<span>· Iluminado</span>':''}</div></div>`}
+function discover(r){if(!r.ver||!r.ver.length)return '';const w=wxR(r),bh=bestHour(S.day);
+ let st=bh?bh.h:'10:00';if(S.day===0&&!bh){const sv=sun();if(sv.left>S.t+20){const n=new Date();n.setMinutes(n.getMinutes()+30);st=n.toTimeString().slice(0,5)}}
+ const add=(t,m)=>{const[h,mi]=t.split(':').map(Number);const x=h*60+mi+m;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+ const run=S.t===60?65:S.t,go=add(st,-30);
+ const steps=[[go,'Sal hacia allí',r.bus],[st,`Corre unos ${run} minutos`,`Vuelta hacia el minuto ${Math.round(run/2)}. Sin mirar ritmos.`],[add(st,run),'Foto',r.foto],[add(st,run+15),'Después',r.luego]].filter(x=>x[2]);
+ return `<div class="disc"><p class="lbl" style="margin:0">Corre y descubre</p>
+ <ul class="sees">${r.ver.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>
+ ${r.eus?`<div class="eus"><b>${esc(r.eus[0])}</b><span>${esc(r.eus[1])} · palabra del sitio en euskera</span></div>`:''}
+ <p class="lbl" style="margin:6px 0 0">Plan de medio día${S.day?' · '+cap(dayName(S.day,1)):''}</p>
+ <ol class="plan">${steps.map(x=>`<li><time>${x[0]}</time><div><b>${x[1]}</b><span>${esc(x[2])}</span></div></li>`).join('')}</ol></div>`}
 function openTramo(id){const r=byId(id);const o=score(r);const g=OUT.find(x=>x.tid===id);const k=cond(r);
  sheet(`<div class="art" style="border-radius:20px;overflow:hidden">${art(r)}</div>
  <div style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between"><div><h2 id="shT">${esc(r.n)}</h2><p class="sub">${ZONAS[r.z].n} · <span class="st-${k}">${COND[k]}</span></p></div><button class="x" type="button" data-fav="${r.id}" aria-pressed="${FAV.includes(r.id)}" aria-label="Guardar en favoritos" style="flex:none;color:${FAV.includes(r.id)?'var(--no)':'var(--sub)'}"><svg class="i" viewBox="0 0 24 24" style="fill:${FAV.includes(r.id)?'currentColor':'none'}"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button></div>
@@ -740,13 +813,13 @@ function openTramo(id){const r=byId(id);const o=score(r);const g=OUT.find(x=>x.t
  ${factsHTML(r)}${profile(r)}
  <div class="como">${[['Suelo',{asfalto:'Asfalto',pista:'Pista de tierra',sendero:'Sendero'}[r.suelo]],['Viento',['Resguardado','Algo','Expuesto','Muy expuesto'][r.viento]],['Con lluvia',['Sin barro','Poco barro','Barro','Mucho barro'][r.barro]],['Gente',['Casi nadie','Poca','Normal','Mucha'][r.gente]],['Sombra',['Ninguna','Algo','Bosque'][r.sombra]],['Vistas',['Normales','Bonitas','Muy bonitas'][r.vistas]]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>
  <div><p class="lbl">${S.day?'El '+dayName(S.day,1):'Hoy'}, con lo que has marcado</p>${whyHTML(o)}</div>
- <div class="tip" style="background:var(--card2)"><b>Con tus ${S.t===60?'60 min o más':S.t+' min'}:</b> ida y vuelta, date la vuelta hacia el minuto ${Math.round((S.t===60?65:S.t)/2)}. Sin mirar ritmos: te avisamos en la pantalla.</div>
+ ${discover(r)}
  <p class="story">${esc(r.rel)}</p><div class="tip"><b>Consejo de Imanol.</b> ${esc(r.tip)}</div>
  <div><p class="lbl">Llegar al inicio</p><p style="margin:0">${esc(r.bus)}</p></div>
  <div class="row2"><a class="ghost" href="${gm(r)}" target="_blank" rel="noopener">Google Maps</a><a class="ghost" href="${am(r)}" target="_blank" rel="noopener">Apple Maps</a></div>
  <div class="row2"><button class="ghost" type="button" data-off="${r.id}" aria-pressed="${OFF.includes(r.id)}">${OFF.includes(r.id)?'Guardado sin conexión':'Guardar sin conexión'}</button><button class="ghost" type="button" data-gpx="${r.id}">Pasar al reloj</button></div>
  <div class="rep"><p class="lbl" style="margin:0">Estado del camino</p>${(()=>{const L=REP.filter(x=>x.tid===r.id).sort((a,b)=>a.f<b.f?1:-1).slice(0,3);return L.length?L.map(x=>`<div class="rp ${x.e==='Mucho barro'?'n':x.e==='Seco'?'':'w'}"><small>${agoTxt(x.f)} · ${esc(x.who)}${x.demo?' · ejemplo':''}</small><b>${esc(x.e)}</b>${x.t?' · '+esc(x.t):''}</div>`).join(''):'<p class="note">Nadie ha avisado todavía. Si pasas por aquí, cuéntalo.</p>'})()}<button class="ghost" type="button" data-rep="${r.id}">Avisar de cómo está</button></div>
- ${g?`<div class="tip" style="background:var(--card2)"><b>${g.n} de la newsletter</b> salen por aquí el ${esc(g.d.toLowerCase())} a las ${esc(g.h)}.</div>`:''}
+ ${g?`<div class="tip" style="background:var(--card2)"><b>${g.n} de la newsletter</b> salen por aquí ${dOff(g.f)>1?'el ':''}${fDate(g.f,1).toLowerCase()} a las ${esc(g.h)}.</div>`:''}
  <button class="big-btn" type="button" data-run="${r.id}"><svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M8 5v14l11-7z"/></svg>Empezar aquí</button>`)}
 
 function zoneSheet(){sheet(`<h2 id="shT">¿Dónde estás hoy?</h2><p class="sub" style="margin-top:-8px">En la app instalada se elige sola con el GPS.</p>
@@ -766,7 +839,7 @@ $('#shBody').addEventListener('click',e=>{
  if(e.target.closest('[data-real]')){S.sim=false;setWx();refresh()}
  const z=e.target.closest('[data-z]');if(z){S.zona=z.dataset.z;store.set('zona',S.zona);S.sim=false;setWx();refresh();zoneSheet();return}
  const s=e.target.closest('#tSky [data-s]');if(s){simOn();S.wx.sky=+s.dataset.s;$$('#tSky button').forEach(b=>b.setAttribute('aria-pressed',String(b===s)));refresh();return}
- if(e.target.id==='pOk'){OUT.unshift({tid:+$('#pT').value,d:$('#pD').value,h:$('#pH').value,n:1,me:true,r:$('#pX').value.trim()||'Ritmo de charla. Se espera al último.',ini:['MA']});drawOut();closeSheet();say('Salida publicada');return}
+ if(e.target.id==='pOk'){OUT.unshift({tid:+$('#pT').value,f:$('#pD').value,h:$('#pH').value,n:1,me:true,r:$('#pX').value.trim()||'Ritmo de charla. Se espera al último.',ini:['MA']});drawOut();drawAgenda();closeSheet();say('Salida publicada');return}
  const fv=e.target.closest('[data-fav]');if(fv){const id=+fv.dataset.fav;FAV=FAV.includes(id)?FAV.filter(x=>x!==id):[...FAV,id];store.set('fav',FAV);say(FAV.includes(id)?'Guardado en favoritos':'Quitado de favoritos');openTramo(id);if(!$('#v-mapa').hidden)drawList();return}
  const of=e.target.closest('[data-off]');if(of){const id=+of.dataset.off;OFF=OFF.includes(id)?OFF.filter(x=>x!==id):[...OFF,id];store.set('off',OFF);of.setAttribute('aria-pressed',String(OFF.includes(id)));of.textContent=OFF.includes(id)?'Guardado sin conexión':'Guardar sin conexión';say(OFF.includes(id)?'Ficha, mapa y ruta guardados para usar sin cobertura':'Quitado del móvil');return}
  const rb=e.target.closest('[data-rep]');if(rb){const id=+rb.dataset.rep;sheet(`<h2 id="shT">¿Cómo está ${esc(byId(id).n)}?</h2><p class="sub" style="margin-top:-8px">Lo verá la gente que mire este tramo estos días.</p><div class="face" data-k="e" role="group" aria-label="Estado">${Object.keys(REPK).map(v=>`<button type="button" data-v="${v}" aria-pressed="false">${v}</button>`).join('')}</div><label><span class="lbl">Detalle (opcional)</span><textarea id="repT" maxlength="120" placeholder="Por ejemplo: barro en la bajada final"></textarea></label><p class="note" id="repE" aria-live="polite"></p><button class="big-btn" type="button" id="repOk" data-id="${id}">Enviar aviso</button>`);C.e=null;return}
@@ -776,7 +849,7 @@ $('#shBody').addEventListener('click',e=>{
 $('#shBody').addEventListener('input',e=>{if(e.target.id==='tW'){simOn();S.wx.wind=+e.target.value;$('#oW').textContent=S.wx.wind+' km/h';refresh()}if(e.target.id==='tT'){simOn();S.wx.temp=+e.target.value;$('#oT').textContent=S.wx.temp+'°';refresh()}});
 
 /* ---------- navegación ---------- */
-function go(n){$$('.tabs [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===n?'page':'false'));['hoy','mapa','grupo','cuaderno'].forEach(v=>$('#v-'+v).hidden=v!==n);if(n==='mapa'){drawMap();drawList()}if(n==='cuaderno')drawBook();scrollTo({top:0})}
+function go(n){$$('.tabs [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===n?'page':'false'));['hoy','mapa','grupo','cuaderno'].forEach(v=>$('#v-'+v).hidden=v!==n);if(n==='mapa'){drawMap();drawList()}if(n==='cuaderno')drawBook();if(n==='grupo')drawAgenda();scrollTo({top:0})}
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
  const o=e.target.closest('[data-open]');if(o){openTramo(+o.dataset.open);return}
@@ -870,6 +943,12 @@ function drawCoach(){
  const b=[...L].sort((a,c)=>c.n-a.n)[0],w=[...L].sort((a,c)=>a.n-c.n)[0];
  $('#wkIns').innerHTML=`<b>Para la carta.</b> El mejor día es ${b.d?'el '+dayName(b.d,1):'hoy'}, con ${b.n} tramos en buen estado. ${w.n<b.n?`El peor, ${w.d?'el '+dayName(w.d,1):'hoy'} (${w.pp}% de lluvia de media): buen día para rodaje por la ría o vía verde.`:''}`}
  $('#cRep').innerHTML=REP.slice().sort((a,b)=>a.f<b.f?1:-1).slice(0,6).map(x=>`<div class="rp ${x.e==='Mucho barro'?'n':x.e==='Seco'?'':'w'}"><small>${agoTxt(x.f)} · ${esc(x.who)} · ${esc(byId(x.tid).n)}</small><b>${esc(x.e)}</b>${x.t?' · '+esc(x.t):''}</div>`).join('');
+ {const L=[...Array(7).keys()].map(n=>{const d=dAt(n);return {n,f:iso(d),c:[14,11,16,12,19,46,38][(d.getDay()+6)%7]+(d.getDate()*7)%6}}),m2=Math.max(...L.map(x=>x.c));
+ $('#cFree').innerHTML=L.map(x=>`<div class="r"><span>${fDate(x.f)}</span><span class="t"><i style="width:${x.c/m2*100}%;background:var(--lime)"></i></span><span class="v">${x.c}</span></div>`).join('');
+ const b=L.slice().sort((a,c)=>c.c-a.c)[0],v=b.n<nDays()&&!S.sim?viable(b.n):null;
+ $('#cFreeI').innerHTML=`<b>Idea.</b> ${b.n>1?'El ':''}${b.n>1?fDate(b.f,1).toLowerCase():fDate(b.f,1)} tienen libre ${b.c} personas${v!=null?` y habrá ${v} tramos en buen estado`:''}. ${v!=null&&v<6?'El tiempo viene flojo: propón un plan de asfalto.':'Buen día para proponer una salida de grupo.'}`;
+ const E=[];for(let n=0;n<45;n++){const f=iso(dAt(n));specials(f).forEach(e=>E.push({f,e}))}
+ $('#espL').innerHTML=E.map(x=>`<div class="r"><div><b>${esc(x.e.t)}</b><span style="color:var(--sub)">${fDate(x.f,1)}</span></div>${x.e.mine?`<button class="x2" type="button" data-espdel="${x.e.mine-1}">Quitar</button>`:''}</div>`).join('')}
  const mx=Math.max(...Object.values(USE));
  $('#topT').innerHTML=Object.entries(USE).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([id,v])=>`<div class="r"><span>${esc(byId(+id).n)}</span><span class="t"><i style="width:${v/mx*100}%;background:var(--lime)"></i></span><span class="v">${v}</span></div>`).join('');
  $('#letterEd').value=$('#letterTx').textContent;
@@ -896,7 +975,7 @@ $('#shBody').addEventListener('click',e=>{if(e.target.id!=='edOk')return;const g
  const n=g('n');if(!n){$('#edErr').textContent='Ponle un nombre al tramo.';return}
  const id=+e.target.dataset.id,r=id?byId(id):{id:Math.max(...T.map(t=>t.id))+1,vistas:1};
  const tipo=g('tipo'),d=Math.max(0,+g('d')||0),m=g('ll').match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,2}\.\d+)/);const zc=ZC[g('z')];
- Object.assign(r,{n,z:g('z'),tipo,km:g('km')||'5–8 km',d,viento:+g('viento'),barro:+g('barro'),gente:+g('gente'),sombra:+g('sombra'),bus:g('bus')||'Consulta el punto de inicio en el mapa.',rel:g('rel')||'Tramo recomendado por Imanol.',tip:g('tip')||'Sal tranquilo y disfruta del sitio.',suelo:tipo==='paseo'?'asfalto':tipo==='monte'||tipo==='bosque'?'sendero':'pista',lat:m?+m[1]:(r.lat||zc[0]+(Math.random()-.5)*.03),lng:m?+m[2]:(r.lng||zc[1]+(Math.random()-.5)*.03)});
+ Object.assign(r,{ver:r.ver||[],sinCoche:!/coche/i.test(g('bus')),n,z:g('z'),tipo,km:g('km')||'5–8 km',d,viento:+g('viento'),barro:+g('barro'),gente:+g('gente'),sombra:+g('sombra'),bus:g('bus')||'Consulta el punto de inicio en el mapa.',rel:g('rel')||'Tramo recomendado por Imanol.',tip:g('tip')||'Sal tranquilo y disfruta del sitio.',suelo:tipo==='paseo'?'asfalto':tipo==='monte'||tipo==='bosque'?'sendero':'pista',lat:m?+m[1]:(r.lat||zc[0]+(Math.random()-.5)*.03),lng:m?+m[2]:(r.lng||zc[1]+(Math.random()-.5)*.03)});
  if(!r.mn){r.mn=20+Math.round(d/20);r.mx=r.mn+35}if(tipo==='monte')r.vistas=2;
  if(!id)T.push(r);store.set('tramos',T);WXC={};closeSheet();drawCoach();refresh();say(id?'Tramo guardado':'Tramo añadido a la app')});
 $('#closeL').addEventListener('click',e=>{const ed=e.target.closest('[data-ed]');if(ed){editT(+ed.dataset.ed);return}const b=e.target.closest('[data-cl]');if(!b)return;const id=+b.dataset.cl;
@@ -904,6 +983,73 @@ $('#closeL').addEventListener('click',e=>{const ed=e.target.closest('[data-ed]')
  store.set('closed',CLOSED);drawCoach();refresh();say(CLOSED[id]?'Tramo cerrado: ya no se propone':'Tramo abierto de nuevo')});
 $('#letterOk').addEventListener('click',()=>{const v=$('#letterEd').value.trim();if(!v)return;$('#letterTx').textContent=v;$('#letterOk').textContent='Publicada. Ya la ve todo el grupo';setTimeout(()=>$('#letterOk').textContent='Publicar la carta',2200)});
 $$('.mode button').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.mode==='coach';document.body.classList.toggle('coach',c);$$('.mode button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#v-coach').hidden=!c;if(c)drawCoach();else go('hoy');scrollTo({top:0})}));
+
+/* ---------- agenda ---------- */
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const moonF=d=>((d-Date.UTC(2000,0,6,18,14))/864e5/29.530588853)%1;
+const isFull=f=>{const a=new Date(f+'T00:00');return moonF(a)<.5&&moonF(new Date(a.getTime()+864e5))>=.5};
+const ESP0=[{md:'12-21',t:'El día más corto del año',x:'Solsticio de invierno. Sal a mediodía y aprovecha la luz.',k:'sol'},
+ {md:'12-21',t:'Santo Tomás en Bilbao',x:'Día de feria en el centro: talo con txistorra después de correr por la ría.',tid:1},
+ {md:'12-31',t:'San Silvestre',x:'Último rodaje del año. Hay carreras populares en muchos pueblos: mira la de tu zona.'},
+ {md:'01-01',t:'Primer amanecer del año',x:'Sube a ver salir el sol sobre Bilbao.',tid:2,k:'rise'},
+ {md:'01-06',t:'Mañana de Reyes',x:'Calles vacías a primera hora: el paseo es tuyo.',tid:7}];
+let ESPU=store.get('esp',[]);
+function specials(f){const L=ESP0.filter(e=>e.md===f.slice(5)).map(e=>({...e}));ESPU.forEach((e,i)=>{if(e.f===f)L.push({...e,mine:i+1})});
+ if(isFull(f)){const lz=T.find(r=>r.luz&&r.z===S.zona)||T.find(r=>r.luz);L.push({t:'Luna llena',x:'Buena noche para un tramo iluminado.',tid:lz&&lz.id})}
+ L.forEach(e=>{const s=sun(new Date(f+'T12:00'));if(e.k==='rise')e.x+=` Amanece a las ${s.rise}.`;if(e.k==='sol')e.x+=` Hay luz de ${s.rise} a ${s.set}.`});return L}
+let FREE=store.get('free',[]).filter(f=>dOff(f)>=0),HAB=store.get('hab',[]);
+const isFree=f=>FREE.includes(f),dowOf=f=>(new Date(f+'T12:00').getDay()+6)%7,isHab=f=>HAB.includes(dowOf(f));
+function sugFor(n,skip=[]){if(n<0||n>=nDays()||S.sim)return null;const k=S.day;S.day=n;setWx();const L=T.map(score).sort((a,b)=>b.s-a.s),o=L.find(x=>!skip.includes(x.r.id))||L[0],w=wxFor(o.r.z,n),bh=bestHour(n),v=viable(n);S.day=k;setWx();return {o,r:o.r,w,bh,v}}
+const wxLine=s=>`${skyTxt(s.w)} · ${Math.round(s.w.tmax)}° · ${s.w.pp}% lluvia${s.bh?' · mejor a las '+s.bh.h:''}`;
+function finde(){const c=dowOf(todayISO());return c===6?[todayISO()]:[iso(dAt(5-c)),iso(dAt(6-c))]}
+function setFree(L,on){L.forEach(f=>{if(on&&!FREE.includes(f))FREE.push(f);if(!on)FREE=FREE.filter(x=>x!==f)});FREE.sort();store.set('free',FREE);
+ if(on){const f=L[0],s=sugFor(dOff(f));toast(L.length>1?`Apuntado: finde libre. ${s?`Para ${fDate(f,1).toLowerCase()}, ahora mismo tu sitio sería ${esc(s.r.n)}. `:''}Te avisamos la víspera.`:s?`Apuntado. ${fDate(f,1)}: ahora mismo tu sitio sería ${esc(s.r.n)}. Te lo confirmamos la víspera.`:`Apuntado. La víspera te avisamos con tu sitio y la mejor hora.`)}
+ drawAgenda();drawFree()}
+function nextFree(){return FREE.find(f=>dOff(f)>=0)}
+function drawFree(){const f=nextFree(),el=$('#freeW');if(!el)return;
+ if(!f){el.innerHTML=`<div class="card ask2"><div><b>¿Cuándo tienes libre?</b><span>Márcalo y la víspera te avisamos con tu sitio.</span></div><div class="row2"><button class="ghost" type="button" data-q="finde">Este finde</button><button class="ghost" type="button" data-go="grupo">Abrir mi agenda</button></div></div>`;return}
+ const n=dOff(f),s=sugDay(f);
+ el.innerHTML=`<button class="card nf" type="button" data-dia="${f}"><span class="dt"><b>${+f.slice(8)}</b><span>${new Date(f+'T12:00').toLocaleDateString('es-ES',{weekday:'short'}).replace('.','').toUpperCase()}</span></span><span class="bd"><small>Tu próximo día libre${n===0?' es hoy':''}</small>${s?`<b>${esc(s.r.n)}</b><span>${wxLine(s)}</span>`:`<b>${fDate(f,1)}</b><span>Aún sin previsión. Te avisamos la víspera.</span>`}</span></button>`}
+function drawAgenda(){if(!$('#cal'))return;
+ const t0=dAt(0),mon=dAt(-dowOf(todayISO())),fd=finde(),man=iso(dAt(1)),hoy=todayISO();
+ $('#agQ').innerHTML=[['finde','Este finde tengo libre',fd.every(isFree)],['man','Mañana tengo libre',isFree(man)],['hoy','Hoy tengo un rato',isFree(hoy)]].map(q=>`<button class="chip" type="button" data-q="${q[0]}" aria-pressed="${q[2]}">${q[1]}</button>`).join('');
+ const last=new Date(mon);last.setDate(mon.getDate()+34);$('#calM').textContent=cap(MES[mon.getMonth()])+(last.getMonth()!==mon.getMonth()?' · '+MES[last.getMonth()]:'');
+ $('#cal').innerHTML=['L','M','X','J','V','S','D'].map(x=>`<span class="dw">${x}</span>`).join('')+[...Array(35).keys()].map(i=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const f=iso(d),n=dOff(f),past=n<0,sp=past?[]:specials(f),go=!past&&OUT.some(o=>o.f===f),fc=n>=0&&n<nDays()&&!S.sim,v=fc?viable(n):0;
+  return `<button type="button" class="${past?'past':n===0?'today':''}${isFree(f)?' free':isHab(f)&&!past?' hab':''}" ${past?'disabled':''} data-dia="${f}" aria-label="${d.getDate()} de ${MES[d.getMonth()]}${isFree(f)?', libre':''}${sp.length?', '+sp.map(e=>e.t).join(', '):''}${go?', salida del grupo':''}">${d.getDate()}${d.getDate()===1?`<small>${MES[d.getMonth()].slice(0,3)}</small>`:''}${sp.length?'<i class="mk"></i>':''}${go?'<i class="gr"></i>':''}${fc?`<i class="wxb" style="background:${v>=12?'var(--ok)':v>=6?'var(--mid)':'var(--no)'}"></i>`:''}</button>`}).join('');
+ $('#habs').innerHTML=['L','M','X','J','V','S','D'].map((x,i)=>`<button type="button" data-hab="${i}" aria-pressed="${HAB.includes(i)}" aria-label="${['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'][i]}">${x}</button>`).join('');
+ const used=[],it=[];
+ for(let n=0;n<32;n++){const f=iso(dAt(n)),fr=isFree(f),hb=!fr&&isHab(f)&&n<nDays(),sp=specials(f),go=OUT.filter(o=>o.f===f);if(!fr&&!hb&&!sp.length&&!go.length)continue;let h='';
+  if(fr||hb){const s=sugFor(n,used);if(s){used.push(s.r.id);h+=`<span class="ln"><b>${fr?'Tienes libre':'Sueles correr'}</b> · tu sitio: ${esc(s.r.n)}</span><span class="ln s">${wxLine(s)}</span>`}else h+=`<span class="ln"><b>Tienes libre</b> · te avisamos la víspera con tu sitio</span>`}
+  sp.forEach(e=>h+=`<span class="ln"><i class="mk2"></i><b>${esc(e.t)}</b></span>`);
+  go.forEach(o=>h+=`<span class="ln"><i class="gr2"></i>Salida del grupo · ${esc(byId(o.tid).n)} · ${esc(o.h)}${o.me?' · vas':''}</span>`);
+  it.push(`<button class="ag${fr?' fr':''}" type="button" data-dia="${f}"><span class="dt"><b>${+f.slice(8)}</b><span>${n===0?'HOY':new Date(f+'T12:00').toLocaleDateString('es-ES',{weekday:'short'}).replace('.','').toUpperCase()}</span></span><span class="bd">${h}</span></button>`)}
+ $('#agL').innerHTML=it.join('')||'<p class="empty">Aún no hay nada apuntado. Toca un día del calendario.</p>'}
+function sugDay(f){const n=dOff(f),used=[];for(let i=0;i<n&&i<nDays();i++){const x=iso(dAt(i));if(isFree(x)||isHab(x)){const q=sugFor(i,used);if(q)used.push(q.r.id)}}return sugFor(n,isFree(f)||isHab(f)?used:[])}
+function openDay(f){const n=dOff(f),s=sugDay(f),sp=specials(f),go=OUT.filter(o=>o.f===f),fr=isFree(f);
+ sheet(`<div><h2 id="shT">${fDate(f,1)}</h2><p class="sub">${s?`${wxLine(s)} · ${s.v} tramos en buen estado`:n<nDays()?'Tiempo simulado':'Aún no hay previsión para este día: llega 7 días antes.'}</p></div>
+ <button class="${fr?'ghost':'big-btn'}" type="button" data-free="${f}">${fr?'Marcado como libre · quitar':'Tengo libre este día'}</button>
+ ${fr?`<p class="note" style="margin-top:-8px">${n>0?'La víspera a las 20:00 te avisamos con tu sitio y la mejor hora.':'Hoy toca. Abajo tienes tu sitio.'}</p>`:''}
+ ${s?`<div class="card" style="padding:0;overflow:hidden"><div class="art" style="aspect-ratio:16/8">${(()=>{const k=S.day;S.day=n;const a=art(s.r,420,210);S.day=k;return a})()}<span class="tag">${n===0?'Tu sitio hoy':'Tu sitio ese día, por ahora'}</span></div><div class="hb" style="gap:10px"><div><h2 style="font-size:1.25rem">${esc(s.r.n)}</h2><p class="z">${ZONAS[s.r.z].n} · ${s.r.km}</p></div>${whyHTML(s.o)}<button class="ghost" type="button" data-vert="${s.r.id}|${n}">Ver el tramo y el plan</button></div></div>${s.v<6?`<div class="tip" style="background:var(--mid-soft)"><b>Día flojo.</b> Pocos tramos aguantan bien este tiempo. Si puedes, mira el día de antes o el de después.</div>`:''}`:''}
+ ${sp.map(e=>`<div class="tip"><b>${esc(e.t)}.</b> ${esc(e.x)}${e.tid&&byId(e.tid)?` <button class="lk" type="button" data-vert="${e.tid}|${n<nDays()?n:S.day}">${esc(byId(e.tid).n)}</button>`:''}</div>`).join('')}
+ ${go.map(o=>`<div class="tip" style="background:var(--card2)"><b>Salida del grupo a las ${esc(o.h)}.</b> ${esc(byId(o.tid).n)} · ${o.n} van. ${esc(o.r)}</div>`).join('')}
+ <button class="ghost" type="button" data-prop="${f}">Proponer una salida este día</button>`)}
+function proposeSheet(f){sheet(`<h2 id="shT">Proponer una salida</h2><p class="sub" style="margin-top:-8px">La verá la gente de la newsletter. Sin ritmos.</p>
+ <label><span class="lbl">Dónde</span><select id="pT">${T.map(r=>`<option value="${r.id}"${S.cur&&S.cur.r.id===r.id?' selected':''}>${esc(r.n)}</option>`).join('')}</select></label>
+ <div class="row2"><label><span class="lbl">Día</span><select id="pD">${[...Array(14).keys()].map(n=>{const x=iso(dAt(n));return `<option value="${x}"${x===f?' selected':''}>${fDate(x)}</option>`}).join('')}</select></label><label><span class="lbl">Hora</span><select id="pH"><option>7:30</option><option>8:30</option><option selected>9:30</option><option>18:30</option><option>19:30</option></select></label></div>
+ <label><span class="lbl">Una frase (opcional)</span><textarea id="pX" maxlength="120" placeholder="Por ejemplo: ritmo de charla, café al final"></textarea></label>
+ <button class="big-btn" type="button" id="pOk">Publicar salida</button>`)}
+$('#propose').addEventListener('click',()=>proposeSheet(iso(dAt(1))));
+document.addEventListener('click',e=>{let b;
+ if(b=e.target.closest('[data-free]')){const f=b.dataset.free;setFree([f],!isFree(f));openDay(f);return}
+ if(b=e.target.closest('[data-vert]')){const[id,n]=b.dataset.vert.split('|').map(Number);const k=S.day,c=COND.ok;if(!S.sim&&n<nDays()){S.day=n;setWx();COND.ok='Bien '+(n?'el '+dayName(n,1):'hoy')}openTramo(id);S.day=k;setWx();COND.ok=c;return}
+ if(b=e.target.closest('[data-prop]')){proposeSheet(b.dataset.prop);return}
+ if(b=e.target.closest('[data-dia]')){openDay(b.dataset.dia);return}
+ if(b=e.target.closest('[data-q]')){const L=b.dataset.q==='finde'?finde():[b.dataset.q==='man'?iso(dAt(1)):todayISO()];setFree(L,!L.every(isFree));return}
+ if(b=e.target.closest('[data-hab]')){const i=+b.dataset.hab;HAB=HAB.includes(i)?HAB.filter(x=>x!==i):[...HAB,i];store.set('hab',HAB);drawAgenda();return}
+ if(b=e.target.closest('[data-espdel]')){ESPU.splice(+b.dataset.espdel,1);store.set('esp',ESPU);drawCoach();return}
+ if(e.target.id==='addE'){sheet(`<h2 id="shT">Nuevo día especial</h2><p class="sub" style="margin-top:-8px">Saldrá en la agenda de todos.</p><label><span class="lbl">Fecha</span><input class="inp" type="date" id="eF" min="${todayISO()}" value="${iso(dAt(7))}"></label><label><span class="lbl">Título</span><input class="inp" id="eT" maxlength="40" placeholder="Por ejemplo: Subida al Pagasarri de Navidad"></label><label><span class="lbl">Qué pasa ese día</span><textarea id="eX" maxlength="160"></textarea></label><label><span class="lbl">Tramo recomendado (opcional)</span><select id="eR"><option value="">Ninguno</option>${T.map(r=>`<option value="${r.id}">${esc(r.n)}</option>`).join('')}</select></label><p class="note" id="eE" aria-live="polite"></p><button class="big-btn" type="button" id="eOk">Añadir a la agenda</button>`);return}
+ if(e.target.id==='eOk'){const t=$('#eT').value.trim(),f=$('#eF').value;if(!t||!f){$('#eE').textContent='Pon una fecha y un título.';return}ESPU.push({f,t,x:$('#eX').value.trim()||'Día especial de Imanol.',tid:+$('#eR').value||undefined});store.set('esp',ESPU);closeSheet();drawCoach();say('Día especial añadido');return}
+});
 
 function refresh(){if($('#mapH'))$('#mapH').textContent=`Los ${T.length} tramos de Bizkaia`;COND.ok='Bien '+(S.day?'el '+dayName(S.day,1):'hoy');if($('#altH'))$('#altH').textContent='También te encajan '+(S.day?'el '+dayName(S.day,1):'hoy');drawWx();drawHoy();$('#hiDate').textContent=$('#hiDate').textContent.replace(/ · .*$/,' · '+ZONAS[S.zona].n);if(!$('#v-mapa').hidden){drawMap();drawList()}}
 function shards(){const W=innerWidth,H=Math.max(innerHeight,600)*1.35,R=rnd(42);const C=['#0F3B24','#1C5434','#3E7A52','#6FA06E','#9DB89A','#A3D139','#C5E07A','#B5D88A'];
