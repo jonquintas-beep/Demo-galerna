@@ -204,6 +204,16 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 .m a.wa-l{display:inline-flex;margin-top:8px;padding:8px 12px;border-radius:8px;background:#25d366;color:#05351a;font-weight:600;text-decoration:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.marq .logos,.hero h1 .hl,.as-btn::before,.face .eye,.bead::after{animation:none}.m,.qr button{animation:none}}
 .note{font-size:13px;color:var(--mute)}
+
+/* guard: nothing may widen the page on phones (iOS date/file inputs, animations) */
+html{overflow-x:clip;max-width:100%}
+.band,header,footer,nav{max-width:100%}
+section,.band{overflow-x:clip}
+input,select,textarea{max-width:100%;min-width:0}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+input[type=file]{overflow:hidden;font-size:14px}
+.scene{overflow:hidden}
 @media(max-width:900px){.hero .wrap,.inox .wrap,.track .wrap,.quote .wrap{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}}
 @media(max-width:600px){.grid,.steps{grid-template-columns:minmax(0,1fr)}form.q{grid-template-columns:minmax(0,1fr)}.facts div{padding-right:8px}.wrow{grid-template-columns:minmax(0,1fr);gap:4px}}
 </style>

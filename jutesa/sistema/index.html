@@ -325,6 +325,14 @@ body.v-admin .admin{display:block}body.v-admin .phonesv,body.v-admin .office{dis
 @media(max-width:900px){.units{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.cp-btn::before,.cm.ty i{animation:none}.cp{transition:none}}
 
+/* guard: nothing may widen the page on phones (iOS date/file inputs, animations) */
+html{overflow-x:clip;max-width:100%}
+.band,header,footer,nav{max-width:100%}
+input,select,textarea{max-width:100%;min-width:0}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+input[type=file]{overflow:hidden;font-size:14px}
+
 @media(max-width:1180px){.ptabs{display:flex}.phones{grid-template-columns:minmax(0,1fr);max-width:420px}.pcol{display:none}.pcol.show{display:block}.pcol>p{min-height:0}}
 @media(max-width:900px){.ogrid,.ocols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.screen{height:640px}.phone{padding:8px;border-radius:28px}.top p{display:none}}
