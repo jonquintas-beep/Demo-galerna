@@ -123,6 +123,25 @@ form.q .full{grid-column:1/-1}
 .contact dt{font-size:14px;color:var(--mute)}.contact dd{margin:0;font-weight:600;font-size:18px}
 .cancha{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px dashed var(--line);border-radius:10px;padding:18px 20px;margin-top:28px}
 .cancha p{margin:0;color:var(--mute)}
+.pitch{background:#0f3d36;color:#eef5f2}
+.pitch .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.pitch p{color:#b9d3cb}
+.pitch .field{aspect-ratio:3/2;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px #0006}
+.pitch .field svg{width:100%;height:100%;display:block}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.pk div{background:#ffffff12;border-radius:10px;padding:12px}
+.pk b{display:block;font:700 19px/1.1 "Barlow Condensed",system-ui,sans-serif;color:#fff;margin-bottom:3px}
+.pk span{font-size:14px;color:#b9d3cb}
+form.rsv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+form.rsv label{display:grid;gap:4px;font-size:14px;font-weight:600}
+form.rsv input,form.rsv select{background:#0a2b26;border-color:#2c6a5e;color:#fff}
+form.rsv .full{grid-column:1/-1}
+.rvok{grid-column:1/-1;display:none;padding:12px;border-radius:8px;background:#ffffff18}
+.ball{animation:roll 6s ease-in-out infinite alternate}
+@keyframes roll{to{transform:translate(150px,-40px)}}
+@media(max-width:900px){.pitch .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pk,form.rsv{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.ball{animation:none}}
 footer{background:#0d1113;color:#93a1a8;font-size:15px}
 footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 /* --- upgrades --- */
@@ -193,7 +212,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 <div style="background:#0d1113;color:#93a1a8;font-size:13px;text-align:center;padding:6px 12px">Propuesta de diseño para Jutesa · preparada por Galerna Method</div>
 <nav><div class="wrap">
   <a class="logo" href="#inicio"><i></i>JUTESA</a>
-  <div class="links"><a href="#servicios">Servicios</a><a href="#inox">Inoxidable</a><a href="#proceso">Cómo trabajamos</a><a href="#seguimiento">Sigue tu trabajo</a><a href="#contacto">Contacto</a></div>
+  <div class="links"><a href="#servicios">Servicios</a><a href="#inox">Inoxidable</a><a href="#proceso">Cómo trabajamos</a><a href="#seguimiento">Sigue tu trabajo</a><a href="#cancha">Cancha</a><a href="#contacto">Contacto</a></div>
   <a class="btn hot" href="#presupuesto">Pedir presupuesto</a>
 </div></nav>
 
@@ -310,6 +329,30 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <div class="marq"><div class="logos" id="logos"></div></div>
 </div></section>
 
+<section class="band pitch" id="cancha"><div class="wrap">
+  <div>
+    <h2>Cancha Jutesa: fútbol, cumpleaños y eventos</h2>
+    <p>Cancha de césped sintético con local propio para celebraciones. Resérvala para tu partido de la semana, un cumpleaños o un evento de empresa.</p>
+    <div class="pk"><div><b>Partidos</b><span>Con tu equipo o tu cuadrilla</span></div><div><b>Cumpleaños</b><span>Cancha y local para la fiesta</span></div><div><b>Eventos</b><span>Empresas y celebraciones privadas</span></div></div>
+    <form class="rsv" id="rvf">
+      <label>Día<input type="date" id="rvd" required></label>
+      <label>Hora<select id="rvh"><option>17:00</option><option>18:30</option><option>20:00</option></select></label>
+      <label>Tipo<select id="rvt"><option>Partido</option><option>Cumpleaños</option><option>Evento de empresa</option></select></label>
+      <label>WhatsApp<input id="rvp" type="tel" required autocomplete="tel"></label>
+      <label class="full">Nombre<input id="rvn" required autocomplete="name"></label>
+      <div class="full"><button class="btn hot" style="width:100%">Pedir reserva</button></div>
+      <div class="rvok" id="rvok"></div>
+    </form>
+  </div>
+  <div class="field" aria-hidden="true"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+    <defs><pattern id="gr" width="80" height="400" patternUnits="userSpaceOnUse"><rect width="40" height="400" fill="#2a8a57"/><rect x="40" width="40" height="400" fill="#2f9961"/></pattern></defs>
+    <rect width="600" height="400" fill="url(#gr)"/>
+    <g fill="none" stroke="#fff" stroke-width="4" opacity=".9"><rect x="24" y="24" width="552" height="352" rx="4"/><path d="M300 24v352"/><circle cx="300" cy="200" r="56"/><rect x="24" y="120" width="80" height="160"/><rect x="496" y="120" width="80" height="160"/><rect x="24" y="165" width="28" height="70"/><rect x="548" y="165" width="28" height="70"/></g>
+    <circle cx="300" cy="200" r="5" fill="#fff"/>
+    <g class="ball"><ellipse cx="232" cy="262" rx="11" ry="4" fill="#0003"/><circle cx="230" cy="250" r="10" fill="#fff" stroke="#1b2327" stroke-width="2"/><path d="M230 244l5 4-2 6h-6l-2-6z" fill="#1b2327"/></g>
+  </svg></div>
+</div></section>
+
 <section class="band quote" id="presupuesto"><div class="wrap">
   <div class="contact" id="contacto">
     <h2>Cuéntanos qué necesitas</h2>
@@ -332,7 +375,6 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <div class="ok" id="ok"></div>
   </form>
 </div>
-<div class="wrap"><div class="cancha"><p><b style="color:var(--ink)">Cancha Jutesa</b> · cancha sintética y local para celebraciones y eventos privados.</p><a class="btn ghost" href="#contacto">Reservar la cancha</a></div></div>
 </section>
 
 <footer class="band"><div class="wrap"><span>© Jutesa Incat S.L. · Vitoria-Gasteiz</span><span>Aviso legal · Privacidad · Cookies</span></div></footer>
@@ -476,7 +518,7 @@ async function handle(t){
   if(/soldad|tig|mig|electrodo/.test(l))return bot('Soldamos en TIG, MIG y electrodo: inox, hierro y acero, en nuestro taller o en tu planta.',['Pedir presupuesto']);
   if(/d[oó]nde|direcci|ubicaci|taller|est[aá]is/.test(l))return bot('Estamos en <b>Calle Arkatza 1, pabellón 59</b>, 01006 Vitoria-Gasteiz. Trabajamos en tu planta o en nuestro taller.',['Pedir presupuesto','Hablar con una persona']);
   if(/horario|hora|abr/.test(l))return bot('Escríbenos o déjame tu solicitud y te responden en el día laborable. Para algo urgente, llama al 671 45 96 52.',['Pedir presupuesto']);
-  if(/cancha|evento|cumple|fiesta|f[uú]tbol/.test(l))return bot('¡También tenemos la Cancha Jutesa! Cancha sintética con local para celebraciones y eventos privados. Escríbenos por WhatsApp para ver fechas.',['Hablar con una persona']);
+  if(/cancha|evento|cumple|fiesta|f[uú]tbol/.test(l))return bot('¡También tenemos la Cancha Jutesa! Cancha de césped sintético con local para partidos, cumpleaños y eventos.<br><a class="wa-l" style="background:#2f9961;color:#fff" href="#cancha">Reservar la cancha</a>',['Hablar con una persona']);
   if(/persona|humano|hablar|llamar|whats|contact|tel[eé]fono|email/.test(l))return bot(`Claro. Puedes llamar al <b>671 45 96 52</b>, escribir a <b>info@jutesa.com</b> o abrir WhatsApp:<br><a class="wa-l" href="${WA}">Abrir WhatsApp</a>`);
   if(/hola|buenas|kaixo|ey/.test(l))return bot('¡Hola! ¿En qué te ayudo?',MENU);
   if(/gracias|perfecto|vale|ok/.test(l))return bot('¡A ti! Aquí me tienes para lo que necesites 🔧',MENU);
@@ -484,6 +526,11 @@ async function handle(t){
 }
 
 }
+</script>
+<script>
+{const f=document.getElementById('rvf'),d=document.getElementById('rvd');const t=new Date();t.setDate(t.getDate()+3);t.setMinutes(t.getMinutes()-t.getTimezoneOffset());d.value=t.toISOString().slice(0,10);
+f.addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('rvok');ok.style.display='block';
+ ok.textContent='Gracias, '+document.getElementById('rvn').value.trim()+'. Hemos recibido tu solicitud de '+document.getElementById('rvt').value.toLowerCase()+' para el '+new Date(d.value+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})+' a las '+document.getElementById('rvh').value+'. Te confirmamos por WhatsApp. (Demostración: no se envía nada.)'});}
 </script>
 </body>
 </html>
