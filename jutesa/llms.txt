@@ -1,0 +1,23 @@
+# Jutesa Incat
+
+> Empresa de instalaciones y mantenimiento industrial de Vitoria-Gasteiz (Álava, España). También gestiona la Cancha Jutesa, una cancha de césped sintético con local para celebraciones.
+
+## Servicios industriales
+- Mantenimiento industrial: Mantenimiento preventivo y correctivo de instalaciones industriales.
+- Soldadura TIG, MIG y electrodo: Soldadura de acero inoxidable, hierro y acero.
+- Tubería hidráulica y neumática: Diseño e instalación de redes de tubería.
+- Instalación de tubería de gas: Instalaciones de gas según la normativa vigente.
+- Frío industrial y aire comprimido: Redes de aire comprimido y sistemas de refrigeración.
+- Calorifugado: Aislamiento de tuberías, depósitos y equipos.
+- Calderería: Diseño, fabricación e instalación de estructuras metálicas a medida.
+- Energía renovable: Soluciones renovables para industria.
+- Sala de calderas: Instalación y puesta en marcha de salas de calderas.
+
+## Cancha Jutesa
+- Cancha de césped sintético con local para partidos, cumpleaños y eventos privados.
+
+## Contacto
+- Dirección: Calle Arkatza 1, pabellón 59, 01006 Vitoria-Gasteiz (Álava)
+- Teléfono: 671 45 96 52
+- Email: info@jutesa.com
+- Web: https://www.jutesa.com/
