@@ -17,7 +17,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
 .top h1{font-size:26px}.top h1 span{color:var(--sage)}
 .top .sp{flex:1}
 button,.btn{font:700 14px Montserrat,system-ui,sans-serif;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:var(--card);color:var(--ink);border:1px solid var(--line);text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:40px}
-button.pri{background:var(--sage);color:#11140A;border-color:var(--sage)}
+button.pri,.btn.pri{background:var(--sage);color:#11140A;border-color:var(--sage)}
 button.small,.btn.small{padding:6px 10px;min-height:32px;font-size:12px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -68,7 +68,7 @@ button.small,.btn.small{padding:6px 10px;min-height:32px;font-size:12px}
   <div class="kpis">
     <div class="kpi g"><b id="kF">0</b><span>fundadores pagados</span></div>
     <div class="kpi"><b id="kE">0 €</b><span>recaudado</span></div>
-    <div class="kpi"><b id="kP">0</b><span>reservas sin pagar</span></div>
+    <div class="kpi"><b id="kP">0</b><span>por llamar / sin pagar</span></div>
     <div class="kpi"><b id="kN">0</b><span>negocios fundadores</span></div>
   </div>
 
@@ -79,7 +79,7 @@ button.small,.btn.small{padding:6px 10px;min-height:32px;font-size:12px}
 
   <div class="tabs" id="tabs">
     <button data-t="pag" class="on">Fundadores</button>
-    <button data-t="pen">Sin pagar</button>
+    <button data-t="pen">Por llamar</button>
     <button data-t="neg">Negocios</button>
     <button data-t="ami">Amigos traídos</button>
   </div>
@@ -110,6 +110,10 @@ async function load(body={}){
 }
 const digits=s=>String(s||'').replace(/\D/g,'');
 const wa=(tel,msg)=>{let d=digits(tel);if(d.length===9)d='34'+d;return 'https://wa.me/'+d+'?text='+encodeURIComponent(msg)};
+const PAYL={f12:'https://buy.stripe.com/14A00jar20Rl2tU94fg3600',f9:'https://buy.stripe.com/14A4gzgPq6bF3xYgwHg3601',f6:'https://buy.stripe.com/aFafZhcza6bFfgG6W7g3602'};
+const payUrl=r=>PAYL[r.plan]?PAYL[r.plan]+'?client_reference_id='+encodeURIComponent(r.plan+'_'+digits(r.telefono).slice(-12))+'&locale=es':null;
+const telHref=t=>{let d=digits(t);if(d.length===9)d='34'+d;return 'tel:+'+d};
+const hora=s=>s?new Date(s).toLocaleString('es-ES',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'';
 const fecha=s=>s?new Date(s).toLocaleDateString('es-ES',{day:'2-digit',month:'short'}):'';
 function render(){
   const pag=rows.filter(r=>r.estado==='pagado'&&r.plan!=='empresa');
@@ -135,10 +139,13 @@ function render(){
       <div class="meta"><span>Talla <b>${esc(r.talla||'¿?')}</b></span><span>${esc(r.telefono)}</span>${r.email?`<span>${esc(r.email)}</span>`:''}<span>Código <b>${esc(r.codigo_propio||'')}</b></span><span>Amigos <b>${n}</b>${n?` → ${n} ${n>1?'meses':'mes'} gratis`:''}</span>${r.codigo_amigo?`<span>Vino con <b>${esc(r.codigo_amigo)}</b></span>`:''}<span>Pagó ${fecha(r.pagado_at)}</span></div></div>
       <div class="acts"><a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,msg)}">WhatsApp bienvenida</a></div></div>`}).join('')||'<div class="empty">Aún no hay fundadores pagados.</div>';
   }else if(tab==='pen'){
-    html=pen.filter(match).map(r=>{const msg=`¡Kaixo ${r.nombre.split(' ')[0]}! Soy de Gorobel Amurrio. Vimos que empezaste a reservar tu plaza de fundador (${PL[r.plan]?.[0]||''}) pero no llegó a completarse el pago. ¿Te ayudo con algo? Aquí puedes terminarla: https://app.galernamethod.com/gorobel/fundadores/`;
-      return `<div class="it"><div class="num p">${fecha(r.created_at)}</div><div><h3>${esc(r.nombre)} <span class="tag ${PL[r.plan]?.[2]||''}">${esc(PL[r.plan]?.[0]||r.plan)}</span></h3>
-      <div class="meta"><span>Talla <b>${esc(r.talla||'¿?')}</b></span><span>${esc(r.telefono)}</span>${r.codigo_amigo?`<span>Código amigo <b>${esc(r.codigo_amigo)}</b></span>`:''}${r.origen?`<span>Origen ${esc(r.origen)}</span>`:''}</div></div>
-      <div class="acts"><a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,msg)}">WhatsApp</a><button class="small" data-m="${r.id}">Marcar pagado</button><button class="small" data-a="${r.id}">Anular</button></div></div>`}).join('')||'<div class="empty">No hay reservas pendientes de pago.</div>';
+    html=pen.filter(match).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).map(r=>{const nm=r.nombre.split(' ')[0];const pu=payUrl(r);
+      const pmsg=`¡Kaixo ${nm}! Como hemos hablado, aquí tienes el enlace para completar tu plaza de ${PL[r.plan]?.[0]||'fundador'} en Gorobel Amurrio. Pago seguro con tarjeta, Apple Pay o Google Pay:\n${pu}\nEn cuanto pagues, te llega tu número de fundador. ¡Bienvenido!`;
+      const nmsg=`¡Kaixo ${nm}! Soy de Gorobel Amurrio. Te he llamado por tu plaza de fundador y no he podido hablar contigo. ¿Cuándo te viene bien que te llame?`;
+      const fr=(r.campana||'').split('llamar: ')[1]||'';
+      return `<div class="it"><div class="num p">${hora(r.created_at)}</div><div><h3>${esc(r.nombre)} <span class="tag ${PL[r.plan]?.[2]||''}">${esc(PL[r.plan]?.[0]||r.plan)}</span></h3>
+      <div class="meta"><span><b>${esc(r.telefono)}</b></span>${fr?`<span>Prefiere: <b>${esc(fr)}</b></span>`:''}${r.talla?`<span>Talla <b>${esc(r.talla)}</b></span>`:''}${r.codigo_amigo?`<span>Código amigo <b>${esc(r.codigo_amigo)}</b></span>`:''}${r.origen?`<span>Origen ${esc(r.origen)}</span>`:''}</div></div>
+      <div class="acts"><a class="btn small pri" href="${telHref(r.telefono)}">📞 Llamar</a>${pu?`<a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,pmsg)}">Enviar enlace de pago</a>`:''}<a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,nmsg)}">WhatsApp «no te pillé»</a><button class="small" data-m="${r.id}">Marcar pagado</button><button class="small" data-a="${r.id}">Anular</button></div></div>`}).join('')||'<div class="empty">No hay nadie pendiente de llamar.</div>';
   }else if(tab==='neg'){
     html=neg.filter(match).map(r=>`<div class="it"><div class="num p">${fecha(r.created_at)}</div><div><h3>${esc(r.nombre)} <span class="tag">${r.estado==='pagado'?'Pagado':'Pendiente'}</span></h3><div class="meta"><span>${esc(r.telefono)}</span>${r.email?`<span>${esc(r.email)}</span>`:''}<span>500 €/año · cartel</span></div></div>
       <div class="acts"><a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,'¡Kaixo! Soy de Gorobel Amurrio. Gracias por querer ser negocio fundador. Te cuento cómo se paga y te pido el logo para el cartel.')}">WhatsApp</a>${r.estado!=='pagado'?`<button class="small" data-m="${r.id}" data-i="500">Marcar pagado</button>`:''}</div></div>`).join('')||'<div class="empty">Todavía no hay negocios interesados.</div>';
@@ -156,7 +163,7 @@ $('out').addEventListener('click',()=>{store.set('');code='';location.reload()})
 $('list').addEventListener('click',e=>{
   const m=e.target.closest('[data-m]'),a=e.target.closest('[data-a]');
   if(m){const r=rows.find(x=>x.id===m.dataset.m);if(r&&confirm(`¿Confirmas que ${r.nombre} ha pagado? Comprueba el pago en Stripe antes. Se le asignará su número de fundador.`))load({action:'marcar',id:r.id,importe:+(m.dataset.i||PL[r.plan]?.[1]||0)}).then(()=>toast('Marcado como pagado'));}
-  if(a){const r=rows.find(x=>x.id===a.dataset.a);if(r&&confirm(`¿Anular la reserva de ${r.nombre}? Desaparece de "Sin pagar".`))load({action:'anular',id:r.id}).then(()=>toast('Reserva anulada'));}
+  if(a){const r=rows.find(x=>x.id===a.dataset.a);if(r&&confirm(`¿Anular la reserva de ${r.nombre}? Desaparece de "Por llamar".`))load({action:'anular',id:r.id}).then(()=>toast('Reserva anulada'));}
 });
 $('csv').addEventListener('click',()=>{
   const cols=['numero_fundador','estado','plan','nombre','telefono','email','talla','codigo_propio','codigo_amigo','importe','created_at','pagado_at','origen','idioma'];
