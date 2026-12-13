@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gorobel Amurrio · Panel de fundadores</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0C0D0A">
+<link rel="icon" type="image/png" href="../icons/favicon.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Panel Gorobel">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0C0D0A;--card:#16190F;--line:#2C3123;--ink:#EDEAE0;--soft:#A5A996;--sage:#BCCB86;--red:#E8483B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Montserrat,system-ui,sans-serif}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.5px;margin:0}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:26px}.top h1 span{color:var(--sage)}
+.top .sp{flex:1}
+button,.btn{font:700 14px Montserrat,system-ui,sans-serif;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:var(--card);color:var(--ink);border:1px solid var(--line);text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:40px}
+button.pri{background:var(--sage);color:#11140A;border-color:var(--sage)}
+button.small,.btn.small{padding:6px 10px;min-height:32px;font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font-family:Anton,Impact,sans-serif;font-size:34px;font-weight:400;line-height:1.1}
+.kpi span{color:var(--soft);font-size:13px}
+.kpi.g b{color:var(--sage)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.box h2{font-size:18px;margin-bottom:10px}
+.bar{display:grid;grid-template-columns:90px minmax(0,1fr) 44px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--sage)}
+.bar em{font-style:normal;text-align:right;font-weight:800}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px Montserrat,system-ui,sans-serif;margin-bottom:10px}
+.list{display:grid;gap:8px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center}
+.num{font-family:Anton,Impact,sans-serif;font-size:24px;color:var(--sage);text-align:center}
+.num.p{color:var(--soft);font-size:13px;font-family:Montserrat,sans-serif;font-weight:800}
+.it h3{margin:0;font-size:16px}
+.meta{color:var(--soft);font-size:13px;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:2px}
+.meta b{color:var(--ink);font-weight:700}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#232819;color:var(--sage)}
+.tag.oro{background:#3a3418;color:#f0d77a}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.empty{color:var(--soft);padding:24px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+.login{max-width:380px;margin:12vh auto 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.login h1{font-size:30px;margin-bottom:6px}.login p{color:var(--soft);margin:0 0 16px}
+.login input{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 18px Montserrat,system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.err{color:var(--red);font-size:14px;min-height:20px}
+.note{color:var(--soft);font-size:12px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;z-index:9}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:minmax(0,1fr)}.it{grid-template-columns:48px minmax(0,1fr)}.acts{grid-column:1/-1;justify-content:flex-start}}
+</style></head><body>
+
+<div id="login" class="login" hidden>
+  <h1>Panel <span style="color:var(--sage)">fundadores</span></h1>
+  <p>Gorobel Amurrio · acceso privado</p>
+  <form id="lf"><input id="code" autocomplete="off" placeholder="GOR-XXXX-XXXX" aria-label="Código de acceso">
+  <div class="err" id="lerr"></div>
+  <button class="pri" style="width:100%">Entrar</button></form>
+</div>
+
+<main id="app" hidden>
+  <div class="top"><h1>Gorobel Amurrio · <span>Fundadores</span></h1><div class="sp"></div>
+    <button id="refresh">↻ Actualizar</button><button id="csv">⬇ Excel (CSV)</button><button id="out">Salir</button></div>
+
+  <div class="kpis">
+    <div class="kpi g"><b id="kF">0</b><span>fundadores pagados</span></div>
+    <div class="kpi"><b id="kE">0 €</b><span>recaudado</span></div>
+    <div class="kpi"><b id="kP">0</b><span>reservas sin pagar</span></div>
+    <div class="kpi"><b id="kN">0</b><span>negocios fundadores</span></div>
+  </div>
+
+  <div class="row2">
+    <div class="box"><h2>Por plan</h2><div id="plans"></div></div>
+    <div class="box"><h2>Camisetas por talla</h2><div id="sizes"></div><p class="note">Solo fundadores pagados.</p></div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button data-t="pag" class="on">Fundadores</button>
+    <button data-t="pen">Sin pagar</button>
+    <button data-t="neg">Negocios</button>
+    <button data-t="ami">Amigos traídos</button>
+  </div>
+  <input class="search" id="q" placeholder="Buscar por nombre, teléfono, código…">
+  <div class="list" id="list"></div>
+  <p class="note">Los pagos se marcan solos cuando Stripe avisa. Si alguien ha pagado y no aparece, compruébalo en Stripe y usa «Marcar pagado».</p>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const FN='https://hhygriqkhlcmeicjqqbp.supabase.co/functions/v1/gor-panel';
+const PL={f12:['Oro',497,'oro'],f9:['9 meses',397,''],f6:['6 meses',297,''],empresa:['Negocio',500,'']};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(){try{return localStorage.getItem('gorPanel')||''}catch(e){return ''}},set(v){try{v?localStorage.setItem('gorPanel',v):localStorage.removeItem('gorPanel')}catch(e){}}};
+let code=store.get(), rows=[], tab='pag';
+const toast=t=>{const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,2600)};
+async function call(body){
+  const r=await fetch(FN,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,...body})});
+  const d=await r.json().catch(()=>({error:'Error de conexión'}));
+  if(!r.ok) throw Object.assign(new Error(d.error||'Error'),{status:r.status});
+  return d;
+}
+async function load(body={}){
+  try{const d=await call(body);rows=d.rows||[];$('login').hidden=true;$('app').hidden=false;render();}
+  catch(e){if(e.status===401||e.status===429){store.set('');code='';$('app').hidden=true;$('login').hidden=false;$('lerr').textContent=e.message;}else toast(e.message);}
+}
+const digits=s=>String(s||'').replace(/\D/g,'');
+const wa=(tel,msg)=>{let d=digits(tel);if(d.length===9)d='34'+d;return 'https://wa.me/'+d+'?text='+encodeURIComponent(msg)};
+const fecha=s=>s?new Date(s).toLocaleDateString('es-ES',{day:'2-digit',month:'short'}):'';
+function render(){
+  const pag=rows.filter(r=>r.estado==='pagado'&&r.plan!=='empresa');
+  const neg=rows.filter(r=>r.plan==='empresa'&&r.estado!=='anulada');
+  const pen=rows.filter(r=>r.estado!=='pagado'&&r.estado!=='anulada'&&r.plan!=='empresa');
+  const total=rows.filter(r=>r.estado==='pagado').reduce((a,r)=>a+(+r.importe||PL[r.plan]?.[1]||0),0);
+  $('kF').textContent=pag.length;$('kE').textContent=total.toLocaleString('es-ES')+' €';$('kP').textContent=pen.length;$('kN').textContent=neg.filter(r=>r.estado==='pagado').length+' / '+neg.length;
+  const byPlan=['f12','f9','f6'].map(p=>[PL[p][0],pag.filter(r=>r.plan===p).length]);
+  const mx=Math.max(1,...byPlan.map(x=>x[1]));
+  $('plans').innerHTML=byPlan.map(([n,c])=>`<div class="bar"><span>${n}</span><i style="width:${c/mx*100}%"></i><em>${c}</em></div>`).join('');
+  const order=['XS','S','M','L','XL','XXL','3XL'];const sz={};pag.forEach(r=>{const t=(r.talla||'¿?').toUpperCase();sz[t]=(sz[t]||0)+1});
+  const keys=Object.keys(sz).sort((a,b)=>(order.indexOf(a)+99)%99-(order.indexOf(b)+99)%99);const ms=Math.max(1,...Object.values(sz));
+  $('sizes').innerHTML=keys.length?keys.map(k=>`<div class="bar"><span>${esc(k)}</span><i style="width:${sz[k]/ms*100}%"></i><em>${sz[k]}</em></div>`).join(''):'<p class="note" style="margin:0">Aún no hay fundadores pagados.</p>';
+  const refs={};rows.filter(r=>r.estado==='pagado'&&r.codigo_amigo).forEach(r=>{const k=r.codigo_amigo.trim().toUpperCase();(refs[k]=refs[k]||[]).push(r)});
+  const q=$('q').value.trim().toLowerCase();
+  const match=r=>!q||[r.nombre,r.telefono,r.email,r.codigo_propio,r.codigo_amigo,r.numero_fundador].join(' ').toLowerCase().includes(q);
+  let html='';
+  if(tab==='pag'){
+    const L=pag.filter(match).sort((a,b)=>(a.numero_fundador||9e9)-(b.numero_fundador||9e9));
+    html=L.map(r=>{const n=(refs[(r.codigo_propio||'').toUpperCase()]||[]).length;
+      const msg=`¡Kaixo ${r.nombre.split(' ')[0]}! Ya eres socio fundador de Gorobel Amurrio 💪\nTu número: #${String(r.numero_fundador).padStart(3,'0')}\nTu código de amigo: ${r.codigo_propio}\nPor cada amigo que se haga fundador con tu código, un mes gratis. ¡Gracias por estar desde el primer día!`;
+      return `<div class="it"><div class="num">#${String(r.numero_fundador||'').padStart(3,'0')}</div><div><h3>${esc(r.nombre)} <span class="tag ${PL[r.plan]?.[2]||''}">${esc(PL[r.plan]?.[0]||r.plan)}</span></h3>
+      <div class="meta"><span>Talla <b>${esc(r.talla||'¿?')}</b></span><span>${esc(r.telefono)}</span>${r.email?`<span>${esc(r.email)}</span>`:''}<span>Código <b>${esc(r.codigo_propio||'')}</b></span><span>Amigos <b>${n}</b>${n?` → ${n} ${n>1?'meses':'mes'} gratis`:''}</span>${r.codigo_amigo?`<span>Vino con <b>${esc(r.codigo_amigo)}</b></span>`:''}<span>Pagó ${fecha(r.pagado_at)}</span></div></div>
+      <div class="acts"><a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,msg)}">WhatsApp bienvenida</a></div></div>`}).join('')||'<div class="empty">Aún no hay fundadores pagados.</div>';
+  }else if(tab==='pen'){
+    html=pen.filter(match).map(r=>{const msg=`¡Kaixo ${r.nombre.split(' ')[0]}! Soy de Gorobel Amurrio. Vimos que empezaste a reservar tu plaza de fundador (${PL[r.plan]?.[0]||''}) pero no llegó a completarse el pago. ¿Te ayudo con algo? Aquí puedes terminarla: https://app.galernamethod.com/gorobel/fundadores/`;
+      return `<div class="it"><div class="num p">${fecha(r.created_at)}</div><div><h3>${esc(r.nombre)} <span class="tag ${PL[r.plan]?.[2]||''}">${esc(PL[r.plan]?.[0]||r.plan)}</span></h3>
+      <div class="meta"><span>Talla <b>${esc(r.talla||'¿?')}</b></span><span>${esc(r.telefono)}</span>${r.codigo_amigo?`<span>Código amigo <b>${esc(r.codigo_amigo)}</b></span>`:''}${r.origen?`<span>Origen ${esc(r.origen)}</span>`:''}</div></div>
+      <div class="acts"><a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,msg)}">WhatsApp</a><button class="small" data-m="${r.id}">Marcar pagado</button><button class="small" data-a="${r.id}">Anular</button></div></div>`}).join('')||'<div class="empty">No hay reservas pendientes de pago.</div>';
+  }else if(tab==='neg'){
+    html=neg.filter(match).map(r=>`<div class="it"><div class="num p">${fecha(r.created_at)}</div><div><h3>${esc(r.nombre)} <span class="tag">${r.estado==='pagado'?'Pagado':'Pendiente'}</span></h3><div class="meta"><span>${esc(r.telefono)}</span>${r.email?`<span>${esc(r.email)}</span>`:''}<span>500 €/año · cartel</span></div></div>
+      <div class="acts"><a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,'¡Kaixo! Soy de Gorobel Amurrio. Gracias por querer ser negocio fundador. Te cuento cómo se paga y te pido el logo para el cartel.')}">WhatsApp</a>${r.estado!=='pagado'?`<button class="small" data-m="${r.id}" data-i="500">Marcar pagado</button>`:''}</div></div>`).join('')||'<div class="empty">Todavía no hay negocios interesados.</div>';
+  }else{
+    const L=pag.map(r=>[r,(refs[(r.codigo_propio||'').toUpperCase()]||[])]).filter(([,l])=>l.length).sort((a,b)=>b[1].length-a[1].length).filter(([r])=>match(r));
+    html=L.map(([r,l])=>`<div class="it"><div class="num">${l.length}</div><div><h3>${esc(r.nombre)} · #${String(r.numero_fundador).padStart(3,'0')}</h3><div class="meta"><span><b>${l.length} ${l.length>1?'meses':'mes'} gratis</b></span><span>Trajo a: ${l.map(x=>esc(x.nombre)).join(', ')}</span></div></div><div class="acts"></div></div>`).join('')||'<div class="empty">Aún nadie ha traído a un amigo con su código.</div>';
+  }
+  $('list').innerHTML=html;
+}
+$('lf').addEventListener('submit',e=>{e.preventDefault();code=$('code').value.trim().toUpperCase();$('lerr').textContent='';store.set(code);load()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));render()});
+$('q').addEventListener('input',render);
+$('refresh').addEventListener('click',()=>load().then(()=>toast('Actualizado')));
+$('out').addEventListener('click',()=>{store.set('');code='';location.reload()});
+$('list').addEventListener('click',e=>{
+  const m=e.target.closest('[data-m]'),a=e.target.closest('[data-a]');
+  if(m){const r=rows.find(x=>x.id===m.dataset.m);if(r&&confirm(`¿Confirmas que ${r.nombre} ha pagado? Comprueba el pago en Stripe antes. Se le asignará su número de fundador.`))load({action:'marcar',id:r.id,importe:+(m.dataset.i||PL[r.plan]?.[1]||0)}).then(()=>toast('Marcado como pagado'));}
+  if(a){const r=rows.find(x=>x.id===a.dataset.a);if(r&&confirm(`¿Anular la reserva de ${r.nombre}? Desaparece de "Sin pagar".`))load({action:'anular',id:r.id}).then(()=>toast('Reserva anulada'));}
+});
+$('csv').addEventListener('click',()=>{
+  const cols=['numero_fundador','estado','plan','nombre','telefono','email','talla','codigo_propio','codigo_amigo','importe','created_at','pagado_at','origen','idioma'];
+  const q=v=>{v=String(v??'');return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const csv='﻿'+cols.join(';')+'\n'+rows.map(r=>cols.map(c=>q(c==='plan'?(PL[r.plan]?.[0]||r.plan):r[c])).join(';')).join('\n');
+  const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const l=document.createElement('a');l.href=u;l.download='gorobel_fundadores.csv';l.click();setTimeout(()=>URL.revokeObjectURL(u),2000);
+});
+if(code)load();else $('login').hidden=false;
+}
+</script>
+</body></html>
