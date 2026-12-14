@@ -121,7 +121,7 @@ details .acts{justify-content:flex-start;margin-top:8px}
   <input class="search" id="q" placeholder="Buscar por nombre, teléfono, código…" aria-label="Buscar">
   <div class="list" id="list"></div>
 
-  <div class="box" style="margin:22px 0 12px"><h2>La landing</h2><div class="emb" id="emb"></div><p class="note">Se cuenta desde el 14 de diciembre por la tarde. «Empiezan» son los que escriben algo en el formulario.</p></div>
+  <div class="box" style="margin:22px 0 12px"><h2>La landing</h2><div class="emb" id="emb"></div><p class="note">Se cuenta desde el 14 de diciembre a las 15:43, cuando se cambió la página. «Empiezan» son los que escriben algo en el formulario.</p></div>
   <div class="row2">
     <div class="box"><h2>Por plan</h2><div id="plans"></div><p class="note">Solo fundadores pagados.</p></div>
     <div class="box"><h2>Camisetas por talla</h2><div id="sizes"></div><p class="note">Solo fundadores pagados.</p></div>
@@ -202,7 +202,7 @@ function ficha(g){
 }
 function embudo(){
   const D=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}), hoy=D.format(new Date()), sem=D.format(new Date(Date.now()-6*864e5));
-  const n=(p,d)=>pasos.filter(x=>x.paso===p&&x.dia>=d).reduce((a,x)=>a+x.n,0), ap=d=>[...rows,...avisos].filter(r=>r.origen!=='stripe_sin_reserva'&&D.format(new Date(r.created_at))>=d).length;
+  const n=(p,d)=>pasos.filter(x=>x.paso===p&&x.dia>=d).reduce((a,x)=>a+x.n,0), ap=d=>[...rows,...avisos].filter(r=>r.origen!=='stripe_sin_reserva'&&r.created_at>='2026-12-14T14:43'&&D.format(new Date(r.created_at))>=d).length;
   $('emb').innerHTML='<span></span><span>Visitas</span><span>Empiezan</span><span>Se apuntan</span>'+[['Hoy',hoy],['Últimos 7 días',sem]].map(([t,d])=>`<span>${t}</span><b>${n('visita',d)}</b><b>${n('empieza',d)}</b><b>${ap(d)}</b>`).join('');
 }
 const otro=()=>yo==='jon'?'joseba':'jon';
