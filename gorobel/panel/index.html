@@ -80,6 +80,7 @@ button.small,.btn.small{padding:6px 10px;min-height:32px;font-size:12px}
   <div class="tabs" id="tabs">
     <button data-t="pag" class="on">Fundadores</button>
     <button data-t="pen">Por llamar</button>
+    <button data-t="avi">Quieren que les avisen</button>
     <button data-t="neg">Negocios</button>
     <button data-t="ami">Amigos traídos</button>
   </div>
@@ -96,7 +97,7 @@ const PL={f12:['Oro',497,'oro'],f9:['9 meses',397,''],f6:['6 meses',297,''],empr
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(){try{return localStorage.getItem('gorPanel')||''}catch(e){return ''}},set(v){try{v?localStorage.setItem('gorPanel',v):localStorage.removeItem('gorPanel')}catch(e){}}};
-let code=store.get(), rows=[], tab='pag';
+let code=store.get(), rows=[], avisos=[], tab='pag';
 const toast=t=>{const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,2600)};
 async function call(body){
   const r=await fetch(FN,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,...body})});
@@ -105,7 +106,7 @@ async function call(body){
   return d;
 }
 async function load(body={}){
-  try{const d=await call(body);rows=d.rows||[];$('login').hidden=true;$('app').hidden=false;render();}
+  try{const d=await call(body);rows=d.rows||[];avisos=d.avisos||[];$('login').hidden=true;$('app').hidden=false;render();}
   catch(e){if(e.status===401||e.status===429){store.set('');code='';$('app').hidden=true;$('login').hidden=false;$('lerr').textContent=e.message;}else toast(e.message);}
 }
 const digits=s=>String(s||'').replace(/\D/g,'');
@@ -146,6 +147,13 @@ function render(){
       return `<div class="it"><div class="num p">${hora(r.created_at)}</div><div><h3>${esc(r.nombre)} <span class="tag ${PL[r.plan]?.[2]||''}">${esc(PL[r.plan]?.[0]||r.plan)}</span></h3>
       <div class="meta"><span><b>${esc(r.telefono)}</b></span>${fr?`<span>Prefiere: <b>${esc(fr)}</b></span>`:''}${r.talla?`<span>Talla <b>${esc(r.talla)}</b></span>`:''}${r.codigo_amigo?`<span>Código amigo <b>${esc(r.codigo_amigo)}</b></span>`:''}${r.origen?`<span>Origen ${esc(r.origen)}</span>`:''}</div></div>
       <div class="acts"><a class="btn small pri" href="${telHref(r.telefono)}">📞 Llamar</a>${pu?`<a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,pmsg)}">Enviar enlace de pago</a>`:''}<a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,nmsg)}">WhatsApp «no te pillé»</a><button class="small" data-m="${r.id}">Marcar pagado</button><button class="small" data-a="${r.id}">Anular</button></div></div>`}).join('')||'<div class="empty">No hay nadie pendiente de llamar.</div>';
+  }else if(tab==='avi'){
+    const ult=t=>digits(t).slice(-9), conPlaza=new Set(rows.filter(r=>r.estado!=='anulada').map(r=>ult(r.telefono)));
+    html=avisos.filter(match).map(r=>{const nm=r.nombre.split(' ')[0], f=r.interes==='fundador', ya=conPlaza.has(ult(r.telefono));
+      const m=`¡Kaixo ${nm}! Soy de Gorobel Amurrio. Nos dejaste tu teléfono para saber más del gimnasio nuevo. ¿Cuándo te viene bien que te llame y te cuento?`;
+      return `<div class="it"><div class="num p">${hora(r.created_at)}</div><div><h3>${esc(r.nombre)} <span class="tag ${f?'oro':''}">${f?'Le interesa ser fundador':'Solo información'}</span></h3>
+      <div class="meta"><span><b>${esc(r.telefono)}</b></span>${ya?'<span><b>Ya pidió plaza</b></span>':''}${r.idioma==='eu'?'<span>Euskera</span>':''}${r.origen?`<span>Origen ${esc(r.origen)}</span>`:''}</div></div>
+      <div class="acts"><a class="btn small pri" href="${telHref(r.telefono)}">📞 Llamar</a><a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,m)}">WhatsApp</a></div></div>`}).join('')||'<div class="empty">Nadie ha pedido que le avisen todavía.</div>';
   }else if(tab==='neg'){
     html=neg.filter(match).map(r=>`<div class="it"><div class="num p">${fecha(r.created_at)}</div><div><h3>${esc(r.nombre)} <span class="tag">${r.estado==='pagado'?'Pagado':'Pendiente'}</span></h3><div class="meta"><span>${esc(r.telefono)}</span>${r.email?`<span>${esc(r.email)}</span>`:''}<span>500 €/año · cartel</span></div></div>
       <div class="acts"><a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,'¡Kaixo! Soy de Gorobel Amurrio. Gracias por querer ser negocio fundador. Te cuento cómo se paga y te pido el logo para el cartel.')}">WhatsApp</a>${r.estado!=='pagado'?`<button class="small" data-m="${r.id}" data-i="500">Marcar pagado</button>`:''}</div></div>`).join('')||'<div class="empty">Todavía no hay negocios interesados.</div>';
