@@ -51,6 +51,37 @@ button.small,.btn.small{padding:6px 10px;min-height:32px;font-size:12px}
 .note{color:var(--soft);font-size:12px;margin-top:10px}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;z-index:9}
 @media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:minmax(0,1fr)}.it{grid-template-columns:48px minmax(0,1fr)}.acts{grid-column:1/-1;justify-content:flex-start}}
+.yo{display:inline-flex;align-items:center;gap:8px}
+.yo i,.av{font-style:normal;display:inline-grid;place-items:center;width:12px;height:12px;border-radius:50%;font-size:11px;font-weight:800;background:var(--line);color:var(--ink);flex:none}
+.jon{--c:#8FC7E8}.joseba{--c:#F0B46A}
+.jon .av,.joseba .av,.av.jon,.av.joseba{background:var(--c);color:#11140A}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filtros button{padding:7px 12px;min-height:36px;font-size:13px}
+.filtros button[aria-pressed=true]{border-color:var(--sage);color:var(--sage)}
+.filtros button b{font-weight:800;opacity:.75}
+select{font:700 13px Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 10px;min-height:36px;max-width:100%}
+.ct{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c,var(--line));border-radius:12px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:start}
+.ct.off{opacity:.55}
+.ct h3{margin:0 0 4px;font-size:17px;overflow-wrap:anywhere}
+.ct .tel{font-size:16px;font-weight:800;color:var(--ink)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.lleva{display:grid;gap:6px;justify-items:start}
+.lleva>span{color:var(--soft);font-size:12px;font-weight:700}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg button{border:0;border-radius:0;background:none;color:var(--soft);font-size:13px;padding:0 12px;min-height:40px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--c,var(--line));color:#11140A}
+.seg button.nadie[aria-pressed=true]{color:var(--ink)}
+.pie{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.pie select{min-height:40px}
+.pie .ult{color:var(--soft);font-size:12px;margin-left:auto}
+details{flex-basis:100%}summary{cursor:pointer;color:var(--soft);font-size:13px;font-weight:700;padding:6px 0}
+details .acts{justify-content:flex-start;margin-top:8px}
+.nota{width:100%;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14px/1.4 Montserrat,system-ui,sans-serif;padding:10px;min-height:64px;resize:vertical}
+.notav{grid-column:1/-1;margin:0;font-size:14px;color:var(--ink);background:var(--bg);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere;white-space:pre-wrap}
+.quien{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quien button{justify-content:center;min-height:56px;font-size:16px;background:var(--c);color:#11140A;border-color:var(--c)}
+:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+@media(max-width:760px){.ct{grid-template-columns:minmax(0,1fr)}.lleva,.seg{width:100%}.seg button{flex:1;justify-content:center;padding:0 6px}.pie .pri{flex:1;justify-content:center}.pie .ult{margin-left:0;flex-basis:100%}}
 </style></head><body>
 
 <div id="login" class="login" hidden>
@@ -61,32 +92,38 @@ button.small,.btn.small{padding:6px 10px;min-height:32px;font-size:12px}
   <button class="pri" style="width:100%">Entrar</button></form>
 </div>
 
+<div id="quien" class="login" hidden>
+  <h1>¿Quién <span style="color:var(--sage)">eres?</span></h1>
+  <p>Este dispositivo lo recordará. Puedes cambiarlo arriba cuando quieras.</p>
+  <div class="quien"><button class="jon" data-yo="jon">Jon</button><button class="joseba" data-yo="joseba">Joseba</button></div>
+</div>
+
 <main id="app" hidden>
   <div class="top"><h1>Gorobel Amurrio · <span>Fundadores</span></h1><div class="sp"></div>
-    <button id="refresh">↻ Actualizar</button><button id="csv">⬇ Excel (CSV)</button><button id="out">Salir</button></div>
+    <button id="soy" class="yo" title="Cambiar de persona"></button><button id="refresh">↻ Actualizar</button><button id="csv">⬇ Excel (CSV)</button><button id="out">Salir</button></div>
 
   <div class="kpis">
-    <div class="kpi g"><b id="kF">0</b><span>fundadores pagados</span></div>
+    <div class="kpi g"><b id="kS">0</b><span>sin contactar</span></div>
+    <div class="kpi"><b id="kC">0</b><span>personas apuntadas</span></div>
+    <div class="kpi"><b id="kF">0</b><span>fundadores pagados</span></div>
     <div class="kpi"><b id="kE">0 €</b><span>recaudado</span></div>
-    <div class="kpi"><b id="kP">0</b><span>por llamar / sin pagar</span></div>
-    <div class="kpi"><b id="kN">0</b><span>negocios fundadores</span></div>
-  </div>
-
-  <div class="row2">
-    <div class="box"><h2>Por plan</h2><div id="plans"></div></div>
-    <div class="box"><h2>Camisetas por talla</h2><div id="sizes"></div><p class="note">Solo fundadores pagados.</p></div>
   </div>
 
   <div class="tabs" id="tabs">
-    <button data-t="pag" class="on">Fundadores</button>
-    <button data-t="pen">Por llamar</button>
-    <button data-t="avi">Quieren que les avisen</button>
+    <button data-t="con" class="on">Contactos</button>
+    <button data-t="pag">Fundadores</button>
     <button data-t="neg">Negocios</button>
     <button data-t="ami">Amigos traídos</button>
   </div>
-  <input class="search" id="q" placeholder="Buscar por nombre, teléfono, código…">
+  <div class="filtros" id="filtros"></div>
+  <input class="search" id="q" placeholder="Buscar por nombre, teléfono, código…" aria-label="Buscar">
   <div class="list" id="list"></div>
-  <p class="note">Los pagos se marcan solos cuando Stripe avisa. Si alguien ha pagado y no aparece, compruébalo en Stripe y usa «Marcar pagado».</p>
+
+  <div class="row2" style="margin-top:22px">
+    <div class="box"><h2>Por plan</h2><div id="plans"></div><p class="note">Solo fundadores pagados.</p></div>
+    <div class="box"><h2>Camisetas por talla</h2><div id="sizes"></div><p class="note">Solo fundadores pagados.</p></div>
+  </div>
+  <p class="note">Si alguien ha pagado y no aparece como pagado, compruébalo en Stripe y usa «Marcar pagado», dentro de «Más» en su ficha.</p>
 </main>
 <div class="toast" id="toast" hidden></div>
 
@@ -97,7 +134,12 @@ const PL={f12:['Oro',497,'oro'],f9:['9 meses',397,''],f6:['6 meses',297,''],empr
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(){try{return localStorage.getItem('gorPanel')||''}catch(e){return ''}},set(v){try{v?localStorage.setItem('gorPanel',v):localStorage.removeItem('gorPanel')}catch(e){}}};
-let code=store.get(), rows=[], avisos=[], tab='pag';
+const guarda={get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const NOM={jon:'Jon',joseba:'Joseba'};
+const EST={nuevo:'Sin contactar',escrito:'Ya escrito',hablado:'Ya hablado',no_contesta:'No contesta',descartado:'Descartado'};
+let code=store.get(), rows=[], avisos=[], seg={}, tab='con', fq='todos', fe='';
+const pedido=new URLSearchParams(location.search).get('yo');
+let yo=NOM[pedido]?pedido:guarda.get('gorPanelYo'); if(!NOM[yo]) yo=''; if(yo) guarda.set('gorPanelYo',yo);
 const toast=t=>{const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,2600)};
 async function call(body){
   const r=await fetch(FN,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,...body})});
@@ -106,8 +148,12 @@ async function call(body){
   return d;
 }
 async function load(body={}){
-  try{const d=await call(body);rows=d.rows||[];avisos=d.avisos||[];$('login').hidden=true;$('app').hidden=false;render();}
+  try{const d=await call(body);rows=d.rows||[];avisos=d.avisos||[];seg=Object.fromEntries((d.seguimiento||[]).map(x=>[x.tel,x]));$('login').hidden=true;entrar();return true;}
   catch(e){if(e.status===401||e.status===429){store.set('');code='';$('app').hidden=true;$('login').hidden=false;$('lerr').textContent=e.message;}else toast(e.message);}
+}
+function entrar(){
+  $('quien').hidden=!!yo;$('app').hidden=!yo;
+  if(yo){$('soy').innerHTML=`<span class="av ${yo}"></span> Eres ${NOM[yo]}`;render();}
 }
 const digits=s=>String(s||'').replace(/\D/g,'');
 const wa=(tel,msg)=>{let d=digits(tel);if(d.length===9)d='34'+d;return 'https://wa.me/'+d+'?text='+encodeURIComponent(msg)};
@@ -116,12 +162,52 @@ const payUrl=r=>PAYL[r.plan]?PAYL[r.plan]+'?client_reference_id='+encodeURICompo
 const telHref=t=>{let d=digits(t);if(d.length===9)d='34'+d;return 'tel:+'+d};
 const hora=s=>s?new Date(s).toLocaleString('es-ES',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'';
 const fecha=s=>s?new Date(s).toLocaleDateString('es-ES',{day:'2-digit',month:'short'}):'';
+// La misma persona puede apuntarse varias veces o en los dos formularios: una ficha por teléfono
+const clave=t=>digits(t).slice(-9);
+const ORI={ig:'Instagram',meta:'Anuncio',directo:'Enlace directo',stripe_sin_reserva:'Pago sin reserva'};
+function personas(){
+  const m=new Map(), pon=(r,tipo)=>{const k=clave(r.telefono)||r.id;let g=m.get(k);if(!g)m.set(k,g={k,res:[],avi:[]});g[tipo].push(r)};
+  rows.filter(r=>r.estado!=='anulada').forEach(r=>pon(r,'res'));avisos.forEach(r=>pon(r,'avi'));
+  const rec=(a,b)=>new Date(b.created_at)-new Date(a.created_at);
+  return [...m.values()].map(g=>{g.res.sort(rec);const todo=[...g.res,...g.avi].sort(rec);
+    g.u=todo[0];g.pagada=g.res.find(r=>r.estado==='pagado');g.plaza=g.pagada||g.res[0];g.pend=g.res.filter(r=>r.estado!=='pagado');
+    g.s=seg[g.k]||{asignado:null,estado:'nuevo'};g.cuando=todo.map(r=>(r.campana||'').split('llamar: ')[1]).find(Boolean)||'';return g;
+  }).sort((a,b)=>(a.s.estado==='descartado')-(b.s.estado==='descartado')||rec(a.u,b.u));
+}
+const saludo=g=>`¡Kaixo ${g.u.nombre.trim().split(/\s+/)[0]}! Soy ${NOM[yo]}, de Gorobel Amurrio.`;
+function ficha(g){
+  const r=g.u,s=g.s,pl=g.plaza,pu=pl&&!g.pagada?payUrl(pl):null,nm=esc(r.nombre);
+  const hola=wa(r.telefono,g.plaza?`${saludo(g)} Vimos que quieres tu plaza de fundador. ¿Cuándo te viene bien que te llame y te cuento?`:`${saludo(g)} Nos dejaste tu teléfono para saber más del gimnasio nuevo. ¿Cuándo te viene bien que te llame y te cuento?`);
+  const tags=[g.pagada?'<span class="tag">Pagado</span>':'',pl?`<span class="tag ${PL[pl.plan]?.[2]||''}">${pl.plan==='empresa'?'Negocio fundador':(g.pagada?'Plaza · ':'Quiere plaza · ')+esc(PL[pl.plan]?.[0]||pl.plan)}</span>`:`<span class="tag">${g.avi.some(a=>a.interes==='fundador')?'Le interesa ser fundador':'Solo información'}</span>`].join('');
+  const b=(v,t)=>`<button type="button" class="${v||'nadie'}" data-asig="${v}" aria-pressed="${(s.asignado||'')===v}">${t}</button>`;
+  return `<article class="ct ${s.asignado||''} ${s.estado==='descartado'?'off':''}" data-k="${esc(g.k)}">
+    <div><h3>${nm}</h3><div class="tags">${tags}</div>
+      <div class="meta"><span class="tel">${esc(r.telefono)}</span>${g.cuando?`<span>Prefiere: <b>${esc(g.cuando)}</b></span>`:''}${r.idioma==='eu'?'<span><b>Euskera</b></span>':''}<span>Apuntado ${hora(r.created_at)}</span><span>${esc(ORI[r.origen]||r.origen||'')}</span>${g.res.length+g.avi.length>1?`<span>Se apuntó ${g.res.length+g.avi.length} veces</span>`:''}</div></div>
+    <div class="lleva"><span>Quién le escribe</span><div class="seg" role="group" aria-label="Quién escribe a ${nm}">${b('','Nadie')}${b('jon','Jon')}${b('joseba','Joseba')}</div></div>
+    ${s.nota?`<p class="notav">${esc(s.nota)}</p>`:''}
+    <div class="pie"><a class="btn pri" target="_blank" rel="noopener" data-ir="wa" href="${hola}">WhatsApp</a><a class="btn" data-ir="tel" href="${telHref(r.telefono)}">Llamar</a>
+      <select data-est aria-label="Cómo va ${nm}">${Object.entries(EST).map(([v,t])=>`<option value="${v}" ${v===s.estado?'selected':''}>${t}</option>`).join('')}</select>
+      ${s.por?`<span class="ult">Último cambio: ${NOM[s.por]}, ${hora(s.actualizado)}</span>`:''}
+      <details><summary>Más: nota${pl&&!g.pagada?', enlace de pago, marcar pagado':''}</summary>
+        <textarea class="nota" data-nota maxlength="500" placeholder="Escribe una nota para los dos…" aria-label="Nota sobre ${nm}">${esc(s.nota||'')}</textarea>
+        <div class="acts"><button type="button" class="small pri" data-gn>Guardar nota</button>
+        <a class="btn small" target="_blank" rel="noopener" data-ir="wa" href="${wa(r.telefono,`${saludo(g)} Te he llamado y no he podido hablar contigo. ¿Cuándo te viene bien que te llame?`)}">WhatsApp «no te pillé»</a>
+        ${pu?`<a class="btn small" target="_blank" rel="noopener" data-ir="wa" href="${wa(r.telefono,`¡Kaixo ${r.nombre.trim().split(/\s+/)[0]}! Como hemos hablado, aquí tienes el enlace para completar tu plaza de ${PL[pl.plan]?.[0]||'fundador'} en Gorobel Amurrio. Pago seguro con tarjeta, Apple Pay o Google Pay:\n${pu}\nEn cuanto pagues, te llega tu número de fundador. ¡Bienvenido!`)}">Enviar enlace de pago</a>`:''}
+        ${pl&&!g.pagada?`<button type="button" class="small" data-m="${pl.id}">Marcar pagado</button><button type="button" class="small" data-a="${g.k}">Anular plaza</button>`:''}</div></details></div></article>`;
+}
+const otro=()=>yo==='jon'?'joseba':'jon';
+function contactos(match){
+  const G=personas(), Q={todos:()=>true,mios:g=>g.s.asignado===yo,nadie:g=>!g.s.asignado,otro:g=>g.s.asignado===otro()};
+  const n=k=>G.filter(Q[k]).length, c=(k,t)=>`<button type="button" data-fq="${k}" aria-pressed="${fq===k}">${t} <b>${n(k)}</b></button>`;
+  $('filtros').innerHTML=c('todos','Todos')+c('mios','Los míos')+c('nadie','Sin asignar')+c('otro','De '+NOM[otro()])+`<select id="fe" aria-label="Filtrar por cómo va"><option value="">Cualquier estado</option>${Object.entries(EST).map(([v,t])=>`<option value="${v}" ${v===fe?'selected':''}>${t}</option>`).join('')}</select>`;
+  const L=G.filter(g=>Q[fq](g)&&(!fe||g.s.estado===fe)&&[...g.res,...g.avi].some(match));
+  return L.map(ficha).join('')||`<div class="empty">${fq==='mios'&&!fe?'Todavía no llevas a nadie. Elige a alguien en «Sin asignar».':'No hay nadie con este filtro.'}</div>`;
+}
 function render(){
   const pag=rows.filter(r=>r.estado==='pagado'&&r.plan!=='empresa');
   const neg=rows.filter(r=>r.plan==='empresa'&&r.estado!=='anulada');
-  const pen=rows.filter(r=>r.estado!=='pagado'&&r.estado!=='anulada'&&r.plan!=='empresa');
   const total=rows.filter(r=>r.estado==='pagado').reduce((a,r)=>a+(+r.importe||PL[r.plan]?.[1]||0),0);
-  $('kF').textContent=pag.length;$('kE').textContent=total.toLocaleString('es-ES')+' €';$('kP').textContent=pen.length;$('kN').textContent=neg.filter(r=>r.estado==='pagado').length+' / '+neg.length;
+  $('kF').textContent=pag.length;$('kE').textContent=total.toLocaleString('es-ES')+' €';const gente=personas();$('kC').textContent=gente.length;$('kS').textContent=gente.filter(g=>g.s.estado==='nuevo'&&!g.pagada).length;
   const byPlan=['f12','f9','f6'].map(p=>[PL[p][0],pag.filter(r=>r.plan===p).length]);
   const mx=Math.max(1,...byPlan.map(x=>x[1]));
   $('plans').innerHTML=byPlan.map(([n,c])=>`<div class="bar"><span>${n}</span><i style="width:${c/mx*100}%"></i><em>${c}</em></div>`).join('');
@@ -132,28 +218,16 @@ function render(){
   const q=$('q').value.trim().toLowerCase();
   const match=r=>!q||[r.nombre,r.telefono,r.email,r.codigo_propio,r.codigo_amigo,r.numero_fundador].join(' ').toLowerCase().includes(q);
   let html='';
-  if(tab==='pag'){
+  $('filtros').hidden=tab!=='con';
+  if(tab==='con'){
+    html=contactos(match);
+  }else if(tab==='pag'){
     const L=pag.filter(match).sort((a,b)=>(a.numero_fundador||9e9)-(b.numero_fundador||9e9));
     html=L.map(r=>{const n=(refs[(r.codigo_propio||'').toUpperCase()]||[]).length;
       const msg=`¡Kaixo ${r.nombre.split(' ')[0]}! Ya eres socio fundador de Gorobel Amurrio 💪\nTu número: #${String(r.numero_fundador).padStart(3,'0')}\nTu código de amigo: ${r.codigo_propio}\nPor cada amigo que se haga fundador con tu código, un mes gratis. ¡Gracias por estar desde el primer día!`;
       return `<div class="it"><div class="num">#${String(r.numero_fundador||'').padStart(3,'0')}</div><div><h3>${esc(r.nombre)} <span class="tag ${PL[r.plan]?.[2]||''}">${esc(PL[r.plan]?.[0]||r.plan)}</span></h3>
       <div class="meta"><span>Talla <b>${esc(r.talla||'¿?')}</b></span><span>${esc(r.telefono)}</span>${r.email?`<span>${esc(r.email)}</span>`:''}<span>Código <b>${esc(r.codigo_propio||'')}</b></span><span>Amigos <b>${n}</b>${n?` → ${n} ${n>1?'meses':'mes'} gratis`:''}</span>${r.codigo_amigo?`<span>Vino con <b>${esc(r.codigo_amigo)}</b></span>`:''}<span>Pagó ${fecha(r.pagado_at)}</span></div></div>
       <div class="acts"><a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,msg)}">WhatsApp bienvenida</a></div></div>`}).join('')||'<div class="empty">Aún no hay fundadores pagados.</div>';
-  }else if(tab==='pen'){
-    html=pen.filter(match).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).map(r=>{const nm=r.nombre.split(' ')[0];const pu=payUrl(r);
-      const pmsg=`¡Kaixo ${nm}! Como hemos hablado, aquí tienes el enlace para completar tu plaza de ${PL[r.plan]?.[0]||'fundador'} en Gorobel Amurrio. Pago seguro con tarjeta, Apple Pay o Google Pay:\n${pu}\nEn cuanto pagues, te llega tu número de fundador. ¡Bienvenido!`;
-      const nmsg=`¡Kaixo ${nm}! Soy de Gorobel Amurrio. Te he llamado por tu plaza de fundador y no he podido hablar contigo. ¿Cuándo te viene bien que te llame?`;
-      const fr=(r.campana||'').split('llamar: ')[1]||'';
-      return `<div class="it"><div class="num p">${hora(r.created_at)}</div><div><h3>${esc(r.nombre)} <span class="tag ${PL[r.plan]?.[2]||''}">${esc(PL[r.plan]?.[0]||r.plan)}</span></h3>
-      <div class="meta"><span><b>${esc(r.telefono)}</b></span>${fr?`<span>Prefiere: <b>${esc(fr)}</b></span>`:''}${r.talla?`<span>Talla <b>${esc(r.talla)}</b></span>`:''}${r.codigo_amigo?`<span>Código amigo <b>${esc(r.codigo_amigo)}</b></span>`:''}${r.origen?`<span>Origen ${esc(r.origen)}</span>`:''}</div></div>
-      <div class="acts"><a class="btn small pri" href="${telHref(r.telefono)}">📞 Llamar</a>${pu?`<a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,pmsg)}">Enviar enlace de pago</a>`:''}<a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,nmsg)}">WhatsApp «no te pillé»</a><button class="small" data-m="${r.id}">Marcar pagado</button><button class="small" data-a="${r.id}">Anular</button></div></div>`}).join('')||'<div class="empty">No hay nadie pendiente de llamar.</div>';
-  }else if(tab==='avi'){
-    const ult=t=>digits(t).slice(-9), conPlaza=new Set(rows.filter(r=>r.estado!=='anulada').map(r=>ult(r.telefono)));
-    html=avisos.filter(match).map(r=>{const nm=r.nombre.split(' ')[0], f=r.interes==='fundador', ya=conPlaza.has(ult(r.telefono));
-      const m=`¡Kaixo ${nm}! Soy de Gorobel Amurrio. Nos dejaste tu teléfono para saber más del gimnasio nuevo. ¿Cuándo te viene bien que te llame y te cuento?`;
-      return `<div class="it"><div class="num p">${hora(r.created_at)}</div><div><h3>${esc(r.nombre)} <span class="tag ${f?'oro':''}">${f?'Le interesa ser fundador':'Solo información'}</span></h3>
-      <div class="meta"><span><b>${esc(r.telefono)}</b></span>${ya?'<span><b>Ya pidió plaza</b></span>':''}${r.idioma==='eu'?'<span>Euskera</span>':''}${r.origen?`<span>Origen ${esc(r.origen)}</span>`:''}</div></div>
-      <div class="acts"><a class="btn small pri" href="${telHref(r.telefono)}">📞 Llamar</a><a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,m)}">WhatsApp</a></div></div>`}).join('')||'<div class="empty">Nadie ha pedido que le avisen todavía.</div>';
   }else if(tab==='neg'){
     html=neg.filter(match).map(r=>`<div class="it"><div class="num p">${fecha(r.created_at)}</div><div><h3>${esc(r.nombre)} <span class="tag">${r.estado==='pagado'?'Pagado':'Pendiente'}</span></h3><div class="meta"><span>${esc(r.telefono)}</span>${r.email?`<span>${esc(r.email)}</span>`:''}<span>500 €/año · cartel</span></div></div>
       <div class="acts"><a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,'¡Kaixo! Soy de Gorobel Amurrio. Gracias por querer ser negocio fundador. Te cuento cómo se paga y te pido el logo para el cartel.')}">WhatsApp</a>${r.estado!=='pagado'?`<button class="small" data-m="${r.id}" data-i="500">Marcar pagado</button>`:''}</div></div>`).join('')||'<div class="empty">Todavía no hay negocios interesados.</div>';
@@ -166,18 +240,33 @@ function render(){
 $('lf').addEventListener('submit',e=>{e.preventDefault();code=$('code').value.trim().toUpperCase();$('lerr').textContent='';store.set(code);load()});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));render()});
 $('q').addEventListener('input',render);
-$('refresh').addEventListener('click',()=>load().then(()=>toast('Actualizado')));
+$('refresh').addEventListener('click',()=>load().then(ok=>ok&&toast('Actualizado')));
+$('quien').addEventListener('click',e=>{const b=e.target.closest('[data-yo]');if(!b)return;yo=b.dataset.yo;guarda.set('gorPanelYo',yo);entrar();});
+$('soy').addEventListener('click',()=>{yo='';entrar();});
+$('filtros').addEventListener('click',e=>{const b=e.target.closest('[data-fq]');if(b){fq=b.dataset.fq;render();}});
+$('filtros').addEventListener('change',e=>{if(e.target.id==='fe'){fe=e.target.value;render();}});
+const seguir=(k,d,msg)=>load({action:'seguir',tel:k,yo,...d}).then(ok=>{ok?toast(msg):render()});
+const persona=k=>personas().find(g=>g.k===k);
+$('list').addEventListener('change',e=>{if(!e.target.matches('[data-est]'))return;const k=e.target.closest('.ct').dataset.k,v=e.target.value;seguir(k,{estado:v,...(v==='nuevo'?{}:{coger:true})},EST[v]);});
+// Se refresca solo para ver lo que cambia el otro, salvo que haya una nota o un menú a medias
+setInterval(()=>{if(document.hidden||!yo||!code||$('app').hidden||document.querySelector('#list details[open]')||document.activeElement?.matches('input,textarea,select'))return;load();},45000);
 $('out').addEventListener('click',()=>{store.set('');code='';location.reload()});
 $('list').addEventListener('click',e=>{
+  const f=e.target.closest('.ct'),as=e.target.closest('[data-asig]'),ir=e.target.closest('[data-ir]');
+  if(f&&as){const v=as.dataset.asig;seguir(f.dataset.k,{asignado:v||null},v?`Le escribe ${NOM[v]}`:'Sin asignar');return;}
+  if(f&&e.target.closest('[data-gn]')){seguir(f.dataset.k,{nota:f.querySelector('[data-nota]').value},'Nota guardada');return;}
+  if(f&&ir){const g=persona(f.dataset.k);
+    if(g.s.asignado===otro()&&!confirm(`A ${g.u.nombre} le escribe ${NOM[otro()]}. ¿Quieres contactarle tú igualmente?`)){e.preventDefault();return;}
+    const w=ir.dataset.ir==='wa';seguir(g.k,{coger:true,...(w&&['nuevo','no_contesta'].includes(g.s.estado)?{estado:'escrito'}:{})},w?'Apuntado como escrito':'Cuando acabes, apunta cómo ha ido');return;}
   const m=e.target.closest('[data-m]'),a=e.target.closest('[data-a]');
-  if(m){const r=rows.find(x=>x.id===m.dataset.m);if(r&&confirm(`¿Confirmas que ${r.nombre} ha pagado? Comprueba el pago en Stripe antes. Se le asignará su número de fundador.`))load({action:'marcar',id:r.id,importe:+(m.dataset.i||PL[r.plan]?.[1]||0)}).then(()=>toast('Marcado como pagado'));}
-  if(a){const r=rows.find(x=>x.id===a.dataset.a);if(r&&confirm(`¿Anular la reserva de ${r.nombre}? Desaparece de "Por llamar".`))load({action:'anular',id:r.id}).then(()=>toast('Reserva anulada'));}
+  if(m){const r=rows.find(x=>x.id===m.dataset.m);if(r&&confirm(`¿Confirmas que ${r.nombre} ha pagado? Comprueba el pago en Stripe antes. Se le asignará su número de fundador.`))load({action:'marcar',id:r.id,importe:+(m.dataset.i||PL[r.plan]?.[1]||0)}).then(ok=>ok&&toast('Marcado como pagado'));}
+  if(a){const g=persona(a.dataset.a);if(g&&confirm(`¿Anular la plaza de ${g.u.nombre}?`))load({action:'anular',ids:g.pend.map(r=>r.id)}).then(ok=>ok&&toast('Plaza anulada'));}
 });
 $('csv').addEventListener('click',()=>{
-  const cols=['numero_fundador','estado','plan','nombre','telefono','email','talla','codigo_propio','codigo_amigo','importe','created_at','pagado_at','origen','idioma'];
-  const q=v=>{v=String(v??'');return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-  const csv='﻿'+cols.join(';')+'\n'+rows.map(r=>cols.map(c=>q(c==='plan'?(PL[r.plan]?.[0]||r.plan):r[c])).join(';')).join('\n');
-  const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const l=document.createElement('a');l.href=u;l.download='gorobel_fundadores.csv';l.click();setTimeout(()=>URL.revokeObjectURL(u),2000);
+  const cab=['Nombre','Teléfono','Qué quiere','Prefiere','Quién le escribe','Cómo va','Nota','Pagado','Nº fundador','Importe','Talla','Código propio','Código amigo','Email','Idioma','Viene de','Se apuntó'];
+  const q=v=>{v=String(v??'');if(/^[=@\t\r]|^[+-](?!\d)/.test(v))v="'"+v;return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const csv='\uFEFF'+[cab,...personas().map(g=>{const p=g.plaza||{};return [g.u.nombre,g.u.telefono,g.plaza?'Plaza '+(PL[p.plan]?.[0]||p.plan):g.avi.some(a=>a.interes==='fundador')?'Le interesa ser fundador':'Solo información',g.cuando,NOM[g.s.asignado]||'',EST[g.s.estado],g.s.nota,g.pagada?'Sí':'No',p.numero_fundador,p.importe,p.talla,p.codigo_propio,p.codigo_amigo,p.email,g.u.idioma==='eu'?'Euskera':'Castellano',ORI[g.u.origen]||g.u.origen,new Date(g.u.created_at).toLocaleString('es-ES')]})].map(f=>f.map(q).join(';')).join('\n');
+  const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const l=document.createElement('a');l.href=u;l.download='gorobel_contactos.csv';l.click();setTimeout(()=>URL.revokeObjectURL(u),2000);
 });
 if(code)load();else $('login').hidden=false;
 }
