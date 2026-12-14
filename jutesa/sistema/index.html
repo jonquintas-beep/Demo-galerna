@@ -355,6 +355,35 @@ input[type=file]{overflow:hidden;font-size:14px}
 .phintro{max-width:1260px;margin:0 auto;padding:16px max(3vw,14px) 0;color:var(--mute);font-size:15px}
 @media(max-width:900px){.pgrid2,.jd{grid-template-columns:minmax(0,1fr)}.userchip small{display:none}}
 
+/* ---------- selección de personal ---------- */
+.offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.offer{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:left;width:100%}
+.offer[aria-pressed=true]{border:2px solid var(--bronze)}
+.offer b{display:block;font:700 20px/1.15 "Barlow Condensed",system-ui,sans-serif}
+.offer small{color:var(--mute);font-size:13.5px}
+.reqs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.reqs span{font-size:12.5px;padding:2px 9px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
+.reqs span.m{border-color:var(--bronze);color:var(--bronze);font-weight:700}
+.cand{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.cand .ctop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.cand .ctop b{font-size:17px}
+.cand .ctop small{display:block;color:var(--mute);font-size:13px}
+.score{display:flex;align-items:center;gap:10px;min-width:180px}
+.score .sbar{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.score .sbar i{display:block;height:100%;border-radius:5px}
+.score b{font:700 22px/1 "Barlow Condensed",system-ui,sans-serif;font-variant-numeric:tabular-nums;min-width:2.4em;text-align:right}
+.ai{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:14.5px}
+.ai .ok{color:light-dark(#1d7a43,#6fe39b)}.ai .ko{color:#c0462c}
+.ai b.h{display:block;font-size:12.5px;color:var(--mute);margin-bottom:4px}
+.cact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.onb{display:grid;gap:4px;margin-top:10px}
+.onb label{display:flex;gap:10px;align-items:center;font-size:14.5px;min-height:36px}
+.onb input{width:22px;height:22px;min-height:0;accent-color:var(--ok)}
+.reading{display:inline-flex;gap:4px;align-items:center;color:var(--mute);font-size:14px}
+.reading i{width:6px;height:6px;border-radius:50%;background:var(--bronze);animation:cpdot 1s infinite}
+.reading i:nth-child(2){animation-delay:.15s}.reading i:nth-child(3){animation-delay:.3s}
+@media(max-width:900px){.offers{grid-template-columns:minmax(0,1fr)}}
+
 @media(max-width:1180px){.ptabs{display:flex}.phones{grid-template-columns:minmax(0,1fr);max-width:420px}.pcol{display:none}.pcol.show{display:block}.pcol>p{min-height:0}}
 @media(max-width:900px){.ogrid,.ocols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.screen{height:640px}.phone{padding:8px;border-radius:28px}.top p{display:none}}
@@ -470,8 +499,8 @@ function seed(){
   seedAdmin();
   S.log=[{t:hm(ago(1,40)),k:'wa',m:'Lácteos Araba avisado: Andrés va de camino (JT-2615)'},{t:hm(ago(2,10)),k:'app',m:'JT-2615 enviado al móvil de Andrés'}];
 }
-function save(){try{localStorage.setItem('jutesa-demo-v10',JSON.stringify(S))}catch(e){}}
-function load(){try{const v=JSON.parse(localStorage.getItem('jutesa-demo-v10'));if(v&&v.orders&&v.fich&&v.quotes&&v.stock&&v.cancha&&v.entr)S=v}catch(e){}if(!S)seed()}
+function save(){try{localStorage.setItem('jutesa-demo-v11',JSON.stringify(S))}catch(e){}}
+function load(){try{const v=JSON.parse(localStorage.getItem('jutesa-demo-v11'));if(v&&v.orders&&v.fich&&v.quotes&&v.stock&&v.cancha&&v.entr&&v.cands)S=v}catch(e){}if(!S)seed()}
 const order=id=>S.orders.find(o=>o.id==id);
 const open=id=>S.orders.filter(o=>o.s<3&&o.w.includes(id)).length;
 function log(k,m){S.log.unshift({t:now(),k,m})}
@@ -765,15 +794,16 @@ function inbox(){
   S.bills.filter(b=>b.st=='pendiente'&&b.venc<days(3)).forEach(b=>r.push(['🧾',`Pagar a ${b.prov}`,`${eur(b.imp)} · vence ${dshort(b.venc)}`,`<button class="sm" data-pay="${S.bills.indexOf(b)}">Pagar</button>`]));
   S.docs.filter(d=>d.exp<days(30)).forEach(d=>r.push(['⚠️',`${d.d} · ${d.w=='empresa'?'Empresa':wk(d.w).n}`,d.exp<Date.now()?'Caducado':'Caduca el '+dshort(d.exp),`<button class="sm" data-tab="docs">Ver</button>`]));
   entrNew().forEach(e=>r.unshift([CAN[e.c][0],`Entrada de ${e.cl} por confirmar`,e.x,`<button class="sm go" data-tab="entradas">Ver</button>`]));
+  if(cNew().length)r.push(['📄',`${cNew().length} currículum${cNew().length>1?'s':''} nuevo${cNew().length>1?'s':''} sin analizar`,cNew().map(c=>c.n).join(', '),`<button class="sm" data-tab="seleccion">Ver</button>`]);
   inboxExtra(r);
   return r;
 }
 const TABS=[['resumen','Bandeja de hoy'],['presupuestos','Presupuestos'],['facturas','Facturas'],['cobros','Cobros y banco'],['proveedores','Proveedores y gastos'],['horas','Horas y gestoría'],['docs','Documentos']];
 function renderA(){
   const badge={resumen:inbox().length,facturas:S.invoices.filter(i=>i.st=='borrador').length,cobros:unpaid().filter(i=>due(i)>0).length};
-  badge.almacen=toOrder().length;badge.entradas=entrNew().length;badge.vacaciones=S.abs.filter(a=>a.st=='pendiente').length;badge.mantenimientos=S.maint.filter(m=>m.next<days(7)).length;badge.equipos=S.assets.filter(a=>a.due<Date.now()).length;
+  badge.almacen=toOrder().length;badge.entradas=entrNew().length;badge.seleccion=cNew().length;badge.vacaciones=S.abs.filter(a=>a.st=='pendiente').length;badge.mantenimientos=S.maint.filter(m=>m.next<days(7)).length;badge.equipos=S.assets.filter(a=>a.due<Date.now()).length;
   $('#aside').innerHTML=`<div class="who">Toda la empresa en un sitio. El sistema prepara el trabajo y la oficina lo revisa y aprueba.</div>`+GROUPS.map(([g,k,l])=>`${g?`<div class="g">${g}</div>`:''}<button data-tab="${k}" aria-pressed="${A.tab==k}">${l}${badge[k]?`<span class="bd">${badge[k]}</span>`:''}</button>`).join('');
-  $('#amain').innerHTML=({resumen:aRes,presupuestos:aPres,facturas:aFac,cobros:aCob,proveedores:aProv,horas:aHoras,docs:aDocs,clientes:aCli,mantenimientos:aMant,planificacion:aPlan,almacen:aAlm,equipos:aEq,rentabilidad:aRent,impuestos:aImp,vacaciones:aVac,grupo:aGrupo,cancha:aCancha,calidad:aCal,usuarios:aUsers,entradas:aEntr,panel:aPanel,trabajos:aTrab,equipo:aEquipo,actividad:aAct})[A.tab]();
+  $('#amain').innerHTML=({resumen:aRes,presupuestos:aPres,facturas:aFac,cobros:aCob,proveedores:aProv,horas:aHoras,docs:aDocs,clientes:aCli,mantenimientos:aMant,planificacion:aPlan,almacen:aAlm,equipos:aEq,rentabilidad:aRent,impuestos:aImp,vacaciones:aVac,grupo:aGrupo,cancha:aCancha,calidad:aCal,usuarios:aUsers,entradas:aEntr,seleccion:aRH,panel:aPanel,trabajos:aTrab,equipo:aEquipo,actividad:aAct})[A.tab]();
 }
 const thisMonth=t=>{const d=new Date(t),n=new Date();return d.getMonth()==n.getMonth()&&d.getFullYear()==n.getFullYear()};
 function aRes(){
@@ -840,7 +870,7 @@ function aDocs(){
 let qsel=new Set(['andres']);
 $('#aside').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){A.tab=b.dataset.tab;renderA()}});
 $('#amain').addEventListener('click',e=>{
-  if(entrClick(e)||sysClick(e)||uniClick(e)||empClick(e))return;
+  if(rhClick(e)||entrClick(e)||sysClick(e)||uniClick(e)||empClick(e))return;
   const t=e.target;let x;
   if(x=t.closest('[data-tab]')){A.tab=x.dataset.tab;renderA();return}
   if(x=t.closest('[data-emit]')){const i=S.invoices[+x.dataset.emit];emit(i);A.openInv=+x.dataset.emit;render();return}
@@ -947,7 +977,7 @@ function inboxExtra(r){
 const GROUPS=[['','panel','Panel de Julián'],['','resumen','Bandeja de hoy'],['Trabajo','entradas','Entradas'],['','trabajos','Trabajos'],['','equipo','Equipo'],['Ventas','clientes','Clientes'],['','presupuestos','Presupuestos'],['','mantenimientos','Mantenimientos'],
  ['Operaciones','planificacion','Planificación'],['','almacen','Almacén y compras'],['','equipos','Vehículos y equipos'],
  ['Finanzas','facturas','Facturas'],['','cobros','Cobros y banco'],['','proveedores','Proveedores y gastos'],['','rentabilidad','Rentabilidad'],['','impuestos','Impuestos'],
- ['Personas','horas','Horas y gestoría'],['','vacaciones','Vacaciones y ausencias'],['','docs','Documentos y PRL'],
+ ['Personas','horas','Horas y gestoría'],['','seleccion','Selección de personal'],['','vacaciones','Vacaciones y ausencias'],['','docs','Documentos y PRL'],
  ['Unidades de negocio','grupo','Resumen del grupo'],['','cancha','Cancha · Reservas'],['Calidad y sistema','calidad','Calidad y valoraciones'],['','usuarios','Usuarios y permisos'],['','actividad','Actividad']];
 function aCli(){
   const names_=[...new Set([...S.orders.map(o=>o.cl),...S.quotes.map(q=>q.cl),...S.invoices.map(i=>i.cl)])];
@@ -1050,6 +1080,7 @@ function seedUni(){
   S.perm={wPrecios:false,wMaterial:true,wVac:true,aFacturas:true,aMargen:false,aPagos:true};
   S.staff=[{n:'Paola',r:'Administración'},{n:'Daniela',r:'Administración'}];
   seedEntr();
+  seedRH();
 }
 const slotsOf=day=>{const d=new Date(day+'T12:00').getDay();return d==0||d==6?['11:00','13:00','17:00','19:00']:['17:00','18:30','20:00']};
 const cMonth=()=>S.cancha.filter(b=>thisMonth(new Date(b.day+'T12:00').getTime()));
@@ -1125,7 +1156,7 @@ function cpBot(html,chips){const ty=document.createElement('div');ty.className='
     if(chips&&chips.length){const q=document.createElement('div');q.className='cq';q.innerHTML=chips.map(c=>`<button type="button">${esc(c)}</button>`).join('');cpB.appendChild(q)}
     d.scrollIntoView({block:'nearest'});cpB.scrollTop=Math.max(0,d.offsetTop-12)},450)}
 const CPQ=['¿Cómo va el mes?','¿Quién me debe dinero?','¿Qué es lo más urgente?','¿Quién está libre mañana?','¿Qué material falta?'];
-const CPH=['¿Cómo hago una factura?','¿Cómo meto un trabajo?','¿Cómo apruebo vacaciones?','¿Cómo concilio el banco?'];
+const CPH=['¿Cómo hago una factura?','¿Cómo meto un trabajo?','¿Cómo filtro currículums?','¿Cómo apruebo vacaciones?','¿Cómo concilio el banco?'];
 const margins=()=>S.invoices.filter(i=>i.o&&i.st!='borrador').map(i=>{const t=tot(i.lines).base,c=jobCost(i.o);return{i,t,m:t-c.mat-c.mo}});
 const overdue=()=>unpaid().filter(i=>due(i)>0).sort((a,b)=>due(b)-due(a));
 const navBtn=(to,l)=>`<div class="act"><button class="sec2" data-nav="${to}">${l}</button></div>`;
@@ -1147,7 +1178,7 @@ function cpAnswer(t){
     const o=createOrder({cl,ph:prev?prev.ph:'600 000 000',t:'Mantenimiento',x:x[0].toUpperCase()+x.slice(1),a:prev?prev.a:'Vitoria-Gasteiz',d:iso(1),u:/urgent/.test(l)?'Urgente':'Normal',w:[w.id]});
     ev(o,'Creado por Julián desde el copiloto');render();
     return [`Hecho. He creado <b>${esc(o.id)}</b> para <b>${esc(cl)}</b>, para mañana.<ul><li>Asignado a <b>${esc(w.n)}</b>, que es quien menos carga tiene.</li><li>${esc(w.n)} ya lo tiene en su móvil.</li><li>El cliente ha recibido la confirmación por WhatsApp.</li></ul>${navBtn('j:trabajos','Ver el trabajo')}`,['¿Qué es lo más urgente?','¿Quién está libre mañana?']]}
-  if(/como (hago|se hace|se hacen|creo|emito|meto|apruebo|concilio|pido|doy|anado|cambio|reservo|ficho)|como funciona|donde (esta|veo|se|estan las)|ayuda|explicame/.test(l)){
+  if(/como (hago|se hace|se hacen|creo|emito|meto|apruebo|concilio|pido|doy|anado|cambio|reservo|ficho|filtro|subo|busco|contrato|selecciono|veo|uso)|como funciona|donde (esta|veo|se|estan las)|ayuda|explicame/.test(l)){
     const h=HOW.find(h=>h[0].test(l));
     if(h)return [`<b>${h[1]}</b><ol>${h[2].map(s=>`<li>${s}</li>`).join('')}</ol>${navBtn(h[3],h[4])}`,CPH.filter(c=>!h[0].test(nrm(c))).slice(0,3)];
     return ['Te enseño cómo se hace cualquier cosa del sistema. ¿Qué necesitas?',CPH]}
@@ -1170,6 +1201,8 @@ function cpAnswer(t){
   if(/donde|equipo|quien esta|fichad/.test(l))return [`Ahora mismo:<ul>${TEAM.map(w=>{const j=jornada(w.id);return `<li><b>${esc(w.n)}</b> · ${j.in?'trabajando en '+esc(j.place):'no está fichado'}</li>`}).join('')}</ul>`,['¿Quién está libre mañana?']];
   if(/presupuest/.test(l)){const q=S.quotes.filter(q=>q.st=='enviado'),b=S.quotes.filter(q=>q.st=='borrador');
     return [`Presupuestos:<ul>${q.map(x=>`<li>⏳ <b>${esc(x.id)}</b> · ${esc(x.cl)} · ${eur(tot(x.lines).total)} · esperando respuesta desde el ${dshort(x.t)}</li>`).join('')}${b.map(x=>`<li>📝 <b>${esc(x.id)}</b> · ${esc(x.cl)} · en borrador</li>`).join('')}</ul>${navBtn('ad:presupuestos','Ver presupuestos')}`,['¿Cómo hago un presupuesto?']]}
+  if(/curricul|\bcv\b|candidat|seleccion|contratar|soldador/.test(l)&&!/como /.test(l)){const t=OFFERS.map(o=>{const b=S.cands.filter(c=>c.of==o.id&&c.st!='nuevo'&&c.st!='descartado').sort((a,b)=>scoreOf(b).s-scoreOf(a).s).slice(0,3);return `<b>${esc(o.t)}</b><ol>${b.map(c=>`<li>${esc(c.n)} · ${scoreOf(c).s}/100${c.st=='entrevista'?' · entrevista '+dshort(c.iv):''}</li>`).join('')}</ol>`}).join('');
+    return [`Los mejores candidatos ahora mismo:${t}${cNew().length?`Hay <b>${cNew().length}</b> CV nuevo(s) sin analizar.`:''}${navBtn('ad:seleccion','Abrir Selección')}`,['¿Cómo filtro currículums?']]}
   if(/vacacion|ausenc/.test(l)){const p=S.abs.filter(a=>a.st=='pendiente');return [p.length?`Hay ${p.length} solicitud(es) por aprobar:<ul>${p.map(a=>`<li><b>${esc(wk(a.w).n)}</b> · ${esc(a.ty.toLowerCase())} · ${dshort(a.from)}${a.to!=a.from?' – '+dshort(a.to):''}</li>`).join('')}</ul>Las apruebas desde tu app, en Inicio.${navBtn('ad:vacaciones','Ver vacaciones')}`:'No hay solicitudes pendientes.',['¿Quién está libre mañana?']]}
   if(/mantenim|contrato|revision/.test(l)){const ms=[...S.maint].sort((a,b)=>a.next-b.next).slice(0,3);return [`Próximos mantenimientos:<ul>${ms.map(x=>`<li><b>${esc(x.cl)}</b> · ${esc(x.x)} · ${x.next<Date.now()?'toca ya':dshort(x.next)}</li>`).join('')}</ul>${navBtn('ad:mantenimientos','Ver contratos')}`,CPQ.slice(0,2)]}
   if(/cancha|reserva|partido|cumple/.test(l)){const up=S.cancha.filter(b=>b.day>=iso(0)).sort((a,b)=>(a.day+a.h).localeCompare(b.day+b.h));return [`Cancha Jutesa: ${up.length} reservas próximas, ocupación ${cOcc()} % esta semana.<ul>${up.slice(0,4).map(b=>`<li>${fmtD(b.day)} ${b.h} · <b>${esc(b.cl)}</b> · ${esc(b.ty.toLowerCase())}${b.senal?'':' · sin señal'}</li>`).join('')}</ul>${navBtn('ad:cancha','Ver reservas')}`,['¿Cómo va el mes?']]}
@@ -1307,6 +1340,77 @@ function entrClick(e){
   if(x=t.closest('[data-edis]')){const n=S.entr.find(i=>i.id==x.dataset.edis);n.st='descartada';render();return true}
   return false;
 }
+
+/* ---------- Selección de personal ---------- */
+const OFFERS=[
+ {id:'of1',t:'Soldador/a TIG · acero inoxidable',d:'Jornada completa · Vitoria y alrededores',must:[['hom','Homologación de soldador vigente']],
+  nice:[['inox','3 años o más en tubería inox',30],['planos','Lee planos isométricos',15],['carne','Carné de conducir B',15],['prl','Curso PRL metal 20 h',15],['disp','Disponible en menos de un mes',10]]},
+ {id:'of2',t:'Ayudante de montaje',d:'Jornada completa · incorporación inmediata',must:[['carne','Carné de conducir B']],
+  nice:[['metal','Experiencia en taller o montaje',35],['prl','Curso PRL',20],['herr','Maneja radial y taladro',15],['disp','Disponible ya',15]]}];
+const offerOf=id=>OFFERS.find(o=>o.id==id);
+function scoreOf(c){const o=offerOf(c.of),ok=o.must.every(m=>c.f[m[0]]);const s=(ok?15:0)+o.nice.reduce((a,n)=>a+(c.f[n[0]]?n[2]:0),0);return{ok,s:ok?s:Math.min(s,30)}}
+const CPOOL=[
+ {n:'Óscar Medina',of:'of1',exp:'9 años',f:{hom:1,inox:1,planos:1,carne:1,prl:0,disp:1}},
+ {n:'Alberto Fuentes',of:'of2',exp:'1 año',f:{carne:1,metal:1,prl:1,herr:1,disp:1}},
+ {n:'Cristian Lozano',of:'of1',exp:'2 años',f:{hom:0,inox:0,planos:0,carne:1,prl:1,disp:1}}];
+function seedRH(){
+  const C=(n,src,of,ago,exp,f,st)=>({id:'CV-'+(200+S.cands.length),n,src,of,t:days(-ago),exp,f,st:st||'analizado'});
+  S.cands=[];[
+   ['Diego Ramírez','Web','of1',2,'8 años',{hom:1,inox:1,planos:1,carne:1,prl:1,disp:0}],
+   ['Laura Gómez','ETT','of1',3,'6 años',{hom:1,inox:1,planos:1,carne:0,prl:1,disp:1}],
+   ['Iñaki Ruiz','ETT','of1',4,'4 años',{hom:1,inox:0,planos:1,carne:1,prl:1,disp:1}],
+   ['Kevin Morales','Web','of1',1,'5 años',{hom:1,inox:1,planos:0,carne:1,prl:0,disp:1}],
+   ['Sergio Álvarez','Email','of1',5,'3 años',{hom:0,inox:1,planos:1,carne:1,prl:0,disp:1}],
+   ['Rubén Castro','Email','of1',.2,'7 años',{hom:1,inox:1,planos:1,carne:1,prl:1,disp:1},'nuevo'],
+   ['Mario Vega','Web','of2',2,'2 años',{carne:1,metal:1,prl:1,herr:1,disp:0}],
+   ['Jonathan Silva','ETT','of2',3,'6 meses',{carne:1,metal:0,prl:1,herr:1,disp:1}],
+   ['Pablo Ortega','Email','of2',6,'3 años',{carne:0,metal:1,prl:1,herr:1,disp:1}],
+   ['Unai Sáez','Web','of2',.4,'1 año',{carne:1,metal:1,prl:0,herr:1,disp:1},'nuevo']].forEach(a=>S.cands.push(C(...a)));
+  S.cands[0].st='entrevista';S.cands[0].iv=(()=>{const d=new Date();d.setDate(d.getDate()+2);d.setHours(10,0,0,0);return d.getTime()})();
+  S.cvUp=0;
+}
+const cNew=()=>S.cands.filter(c=>c.st=='nuevo');
+function analyze(c){c.st='analizado';const s=scoreOf(c);flog(`Asistente: CV de ${c.n} analizado para ${offerOf(c.of).t} · ${s.s}/100${s.ok?'':' · no cumple un requisito obligatorio'}`)}
+const nextSlot=()=>{const d=new Date();d.setDate(d.getDate()+1);while(d.getDay()==0||d.getDay()==6)d.setDate(d.getDate()+1);
+  const taken=S.cands.filter(c=>c.iv).map(c=>c.iv);let h=9;d.setHours(h,0,0,0);while(taken.includes(d.getTime())){h++;if(h>13){d.setDate(d.getDate()+1);h=9}d.setHours(h,0,0,0)}return d.getTime()};
+const ONB=['Contrato y alta en la Seguridad Social (gestoría)','Reconocimiento médico','Formación PRL y entrega de EPIs','Acceso a la app de trabajadores','Homologaciones y carnés subidos a Documentos'];
+const CST={nuevo:['Sin analizar','#8d979c'],analizado:['Analizado','#4f66d9'],preseleccionado:['Preseleccionado','#d6a640'],entrevista:['Entrevista','#a8653a'],contratado:['Contratado','#2f9e5b'],descartado:['Descartado','#8d979c']};
+function aRH(){
+  const of=A.of||'of1',o=offerOf(of),list=S.cands.filter(c=>c.of==of).sort((a,b)=>(a.st=='descartado')-(b.st=='descartado')||(b.st=='nuevo')-(a.st=='nuevo')||scoreOf(b).s-scoreOf(a).s);
+  const m=S.cands.filter(c=>thisMonth(c.t));
+  return `<div class="ahead"><div><h2>Selección de personal</h2><p>Los currículums llegan por la web, por email o desde la ETT. El asistente los lee, los compara con lo que pide el puesto y los ordena. La decisión siempre la toma una persona.</p></div></div>
+  <div class="kp"><div><b>${m.length}</b><span>CV recibidos este mes</span></div><div class="${cNew().length?'warn':''}"><b>${cNew().length}</b><span>sin analizar</span></div><div><b>${S.cands.filter(c=>c.st=='entrevista').length}</b><span>entrevistas programadas</span></div><div><b>${Math.round(S.cands.filter(c=>c.st!='nuevo').length*12/60*10)/10} h</b><span>de lectura ahorradas (12 min por CV)</span></div></div>
+  <div class="offers">${OFFERS.map(x=>`<button type="button" class="offer" data-of="${x.id}" aria-pressed="${x.id==of}"><b>${esc(x.t)}</b><small>${esc(x.d)} · ${S.cands.filter(c=>c.of==x.id&&c.st!='descartado').length} candidatos</small><div class="reqs">${x.must.map(r=>`<span class="m">Obligatorio: ${esc(r[1])}</span>`).join('')}${x.nice.map(r=>`<span>${esc(r[1])}</span>`).join('')}</div></button>`).join('')}</div>
+  <div class="a2" style="margin-bottom:14px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)"><label class="drop" style="min-height:70px">📎 Subir currículum (PDF o foto) para «${esc(o.t)}»<input type="file" id="cvup" accept=".pdf,image/*"></label>
+   ${cNew().filter(c=>c.of==of).length?`<button class="btn hot" data-cvall="1" style="min-height:70px">Analizar ${cNew().filter(c=>c.of==of).length} CV nuevo${cNew().filter(c=>c.of==of).length>1?'s':''} con el asistente</button>`:'<div class="card" style="display:grid;place-items:center;color:var(--mute);font-size:14px">Todos los CV de esta oferta están analizados.</div>'}</div>
+  ${list.map(c=>{const s=scoreOf(c),st=CST[c.st],col=!s.ok?'#c0462c':s.s>=75?'#2f9e5b':s.s>=50?'#d6a640':'#8d979c';
+   const yes=[...o.must,...o.nice].filter(r=>c.f[r[0]]).map(r=>r[1]),no=[...o.must,...o.nice].filter(r=>!c.f[r[0]]);
+   return `<div class="cand" style="${c.st=='descartado'?'opacity:.6':''}"><div class="ctop"><div><b>${esc(c.n)}</b><small>${esc(c.id)} · llegó por ${esc(c.src)} · ${dshort(c.t)} · experiencia ${esc(c.exp)}</small></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${c.st=='nuevo'?(A.reading==c.id?'<span class="reading">Leyendo el CV <i></i><i></i><i></i></span>':''):`<div class="score"><div class="sbar"><i style="width:${s.s}%;background:${col}"></i></div><b style="color:${col}">${s.s}</b></div>`}<span class="pill" style="--c:${st[1]}">${st[0]}</span></div></div>
+    ${c.st=='nuevo'?(A.reading==c.id?'':`<div class="cact"><button class="sm go" data-cvan="${esc(c.id)}">Analizar con el asistente</button></div>`):`<div class="ai"><b class="h">Lo que ha visto el asistente</b>${s.ok?'':`<div class="ko">✗ No cumple lo obligatorio: ${esc(o.must.filter(m=>!c.f[m[0]]).map(m=>m[1]).join(', '))}</div>`}${yes.length?`<div class="ok">✓ ${esc(yes.join(' · '))}</div>`:''}${no.filter(r=>o.nice.includes(r)).length?`<div style="color:var(--mute)">— Le falta: ${esc(no.filter(r=>o.nice.includes(r)).map(r=>r[1]).join(' · '))}</div>`:''}</div>
+    ${c.st=='entrevista'?`<p class="note" style="margin:8px 0 0">📅 Entrevista el ${new Date(c.iv).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})} a las ${hm(c.iv)} en el taller. Invitación enviada por email y WhatsApp.</p>`:''}
+    ${c.st=='contratado'?`<div class="onb"><b style="font-size:14px;margin-top:6px">Incorporación</b>${ONB.map((x,i)=>`<label><input type="checkbox" data-onb="${esc(c.id)}|${i}"${(c.on||[])[i]?' checked':''}>${x}</label>`).join('')}</div>`:''}
+    <div class="cact">${['analizado','preseleccionado'].includes(c.st)?`${c.st=='analizado'&&s.ok?`<button class="sm" data-cvpre="${esc(c.id)}">Preseleccionar</button>`:''}${s.ok?`<button class="sm go" data-cviv="${esc(c.id)}">Invitar a entrevista</button>`:''}<button class="sm" data-cvno="${esc(c.id)}">Descartar con respuesta amable</button>`:''}${c.st=='entrevista'?`<button class="sm ok" data-cvok="${esc(c.id)}">Contratar</button><button class="sm" data-cvno="${esc(c.id)}">No seguir</button>`:''}</div>`}</div>`}).join('')}
+  <p class="note">El asistente solo valora lo que pide el puesto: homologaciones, experiencia, carnés, formación y disponibilidad. No tiene en cuenta edad, sexo, nacionalidad ni foto. Los CV se guardan solo con el permiso del candidato y durante el tiempo que marca la ley de protección de datos. Candidatos de ejemplo.</p>`;
+}
+function rhClick(e){
+  const t=e.target;let x;
+  if(x=t.closest('[data-of]')){A.of=x.dataset.of;renderA();return true}
+  if(x=t.closest('[data-cvan]')){const c=S.cands.find(c=>c.id==x.dataset.cvan);A.reading=c.id;renderA();setTimeout(()=>{A.reading=null;analyze(c);render()},1100);return true}
+  if(t.closest('[data-cvall]')){const l=cNew().filter(c=>c.of==(A.of||'of1'));l.forEach((c,i)=>setTimeout(()=>{A.reading=c.id;renderA();setTimeout(()=>{A.reading=null;analyze(c);render()},900)},i*1000));return true}
+  if(x=t.closest('[data-cvpre]')){const c=S.cands.find(c=>c.id==x.dataset.cvpre);c.st='preseleccionado';flog(`${c.n} preseleccionado para ${offerOf(c.of).t}`);render();return true}
+  if(x=t.closest('[data-cviv]')){const c=S.cands.find(c=>c.id==x.dataset.cviv);c.st='entrevista';c.iv=nextSlot();
+    flog(`Invitación a entrevista enviada a ${c.n} por email y WhatsApp: ${new Date(c.iv).toLocaleDateString('es-ES',{weekday:'long',day:'numeric'})} a las ${hm(c.iv)}`);render();return true}
+  if(x=t.closest('[data-cvno]')){const c=S.cands.find(c=>c.id==x.dataset.cvno);c.st='descartado';flog(`Respuesta enviada a ${c.n}: gracias por su interés; su CV queda guardado para próximas ofertas si lo autoriza`);render();return true}
+  if(x=t.closest('[data-cvok]')){const c=S.cands.find(c=>c.id==x.dataset.cvok);c.st='contratado';c.on=[];flog(`${c.n} contratado como ${offerOf(c.of).t}. Lista de incorporación creada y aviso a la gestoría`);render();return true}
+  return false;
+}
+$('#amain').addEventListener('change',e=>{
+  if(e.target.matches('[data-onb]')){const [id,i]=e.target.dataset.onb.split('|'),c=S.cands.find(c=>c.id==id);(c.on=c.on||[])[+i]=e.target.checked;save();return}
+  if(e.target.id!='cvup'||!e.target.files.length)return;const of=A.of||'of1',p=CPOOL.filter(x=>x.of==of)[S.cvUp++%CPOOL.filter(x=>x.of==of).length]||CPOOL[0];
+  const c={id:'CV-'+(200+S.cands.length),n:p.n,src:'Subido a mano',of,t:Date.now(),exp:p.exp,f:{...p.f},st:'nuevo'};S.cands.unshift(c);A.reading=c.id;renderA();
+  setTimeout(()=>{A.reading=null;analyze(c);render()},1300)});
+HOW.unshift([/curricul|\bcv\b|candidat|seleccion|contratar|oferta de empleo/,'Filtrar currículums',['Los CV que llegan por la web, el email o la ETT aparecen solos en Empresa → Selección de personal.','Pulsa <b>Analizar con el asistente</b>: los compara con lo que pide el puesto y los ordena de mejor a peor.','Invita a entrevista con un botón, o descarta con una respuesta amable. Al contratar, se crea la lista de incorporación.'],'ad:seleccion','Llévame a Selección']);
 
 /* ---------- vistas ---------- */
 function setView(v){document.body.classList.toggle('v-office',v=='of');document.body.classList.toggle('v-admin',v=='ad');$('#vPh').setAttribute('aria-pressed',v=='ph');$('#vOf').setAttribute('aria-pressed',v=='of');$('#vAd').setAttribute('aria-pressed',v=='ad');scrollTo(0,0)}

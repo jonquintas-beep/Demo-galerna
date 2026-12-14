@@ -136,6 +136,19 @@ form.q .full{grid-column:1/-1}
 .faqw summary::after{content:"+";position:absolute;right:6px;top:10px;font-size:28px;color:var(--bronze);font-weight:400}
 .faqw details[open] summary::after{content:"–"}
 .faqw details p{margin:0 0 16px;color:var(--mute)}
+.jobs .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.jobs ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.jobs li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.jobs li b{display:block;font:700 19px/1.15 "Barlow Condensed",system-ui,sans-serif}
+.jobs li span{font-size:14px;color:var(--mute)}
+form.cvf{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,26px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+form.cvf label{display:grid;gap:6px;font-size:15px;font-weight:600}
+form.cvf .full{grid-column:1/-1}
+form.cvf .chk{display:flex!important;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute)}
+form.cvf .chk input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none}
+.cvok{grid-column:1/-1;display:none;padding:14px;border-radius:8px;background:light-dark(#eef7e8,#1d2a1d)}
+@media(max-width:900px){.jobs .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){form.cvf{grid-template-columns:minmax(0,1fr)}}
 .pitch{background:#0f3d36;color:#eef5f2}
 .pitch .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .pitch p{color:#b9d3cb}
@@ -235,7 +248,7 @@ input[type=file]{overflow:hidden;font-size:14px}
 <div style="background:#0d1113;color:#93a1a8;font-size:13px;text-align:center;padding:6px 12px">Propuesta de diseño para Jutesa · preparada por Galerna Method</div>
 <nav><div class="wrap">
   <a class="logo" href="#inicio"><i></i>JUTESA</a>
-  <div class="links"><a href="#servicios">Servicios</a><a href="#inox">Inoxidable</a><a href="#proceso">Cómo trabajamos</a><a href="#seguimiento">Sigue tu trabajo</a><a href="#cancha">Cancha</a><a href="#contacto">Contacto</a></div>
+  <div class="links"><a href="#servicios">Servicios</a><a href="#inox">Inoxidable</a><a href="#proceso">Cómo trabajamos</a><a href="#seguimiento">Sigue tu trabajo</a><a href="#cancha">Cancha</a><a href="#empleo">Empleo</a><a href="#contacto">Contacto</a></div>
   <a class="btn hot" href="#presupuesto">Pedir presupuesto</a>
 </div></nav>
 
@@ -350,6 +363,23 @@ input[type=file]{overflow:hidden;font-size:14px}
 <section class="band" id="clientes"><div class="wrap">
   <div class="head"><h2>Empresas que han confiado en nosotros</h2></div>
   <div class="marq"><div class="logos" id="logos"></div></div>
+</div></section>
+
+<section class="band jobs" id="empleo"><div class="wrap">
+  <div>
+    <h2>Trabaja con nosotros</h2>
+    <p style="color:var(--mute)">Buscamos gente que suelde bien y trabaje con cuidado. Mándanos tu currículum: lo leemos todos y te respondemos.</p>
+    <ul><li><b>Soldador/a TIG · acero inoxidable</b><span>Homologación de soldador vigente. Jornada completa.</span></li><li><b>Ayudante de montaje</b><span>Carné de conducir B. Incorporación inmediata.</span></li></ul>
+  </div>
+  <form class="cvf" id="cvf">
+    <label>Nombre<input required autocomplete="name" id="cvn"></label>
+    <label>Teléfono<input required type="tel" autocomplete="tel"></label>
+    <label class="full">Puesto<select id="cvp"><option>Soldador/a TIG · acero inoxidable</option><option>Ayudante de montaje</option><option>Candidatura abierta</option></select></label>
+    <label class="full">Currículum (PDF o foto)<input type="file" accept=".pdf,image/*"></label>
+    <label class="full chk"><input type="checkbox" required>Acepto que Jutesa guarde mis datos para este proceso de selección y futuras ofertas.</label>
+    <div class="full"><button class="btn hot" style="width:100%">Enviar currículum</button></div>
+    <div class="cvok" id="cvok"></div>
+  </form>
 </div></section>
 
 <section class="band" id="preguntas"><div class="wrap">
@@ -559,6 +589,10 @@ async function handle(t){
 {const f=document.getElementById('rvf'),d=document.getElementById('rvd');const t=new Date();t.setDate(t.getDate()+3);t.setMinutes(t.getMinutes()-t.getTimezoneOffset());d.value=t.toISOString().slice(0,10);
 f.addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('rvok');ok.style.display='block';
  ok.textContent='Gracias, '+document.getElementById('rvn').value.trim()+'. Hemos recibido tu solicitud de '+document.getElementById('rvt').value.toLowerCase()+' para el '+new Date(d.value+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})+' a las '+document.getElementById('rvh').value+'. Te confirmamos por WhatsApp. (Demostración: no se envía nada.)'});}
+</script>
+<script>
+{const f=document.getElementById('cvf');f.addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('cvok');ok.style.display='block';
+ ok.textContent='Gracias, '+document.getElementById('cvn').value.trim()+'. Hemos recibido tu currículum para «'+document.getElementById('cvp').value+'». Te responderemos por teléfono o WhatsApp. (Demostración: no se envía nada.)'});}
 </script>
 </body>
 </html>
