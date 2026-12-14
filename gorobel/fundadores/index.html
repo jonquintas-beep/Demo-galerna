@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>/* La gente conoce Gorobel: desde la dirección técnica se pasa siempre a su dominio */
+if(location.hostname==='app.galernamethod.com')location.replace('https://gorobelgara.com/fundadores'+location.search+location.hash);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gorobel Amurrio · Socios Fundadores</title>
 <meta name="robots" content="noindex, nofollow">
@@ -52,6 +54,7 @@ form,.ok{padding:16px;display:grid;gap:10px}
 .fld input:focus{outline:0;border-color:var(--sage)}
 .fld input[aria-invalid=true]{border-color:var(--red)}
 fieldset{border:0;display:grid;grid-template-columns:repeat(3,auto);gap:6px}
+fieldset.dos{grid-template-columns:1fr 1fr}fieldset[hidden]{display:none}
 legend{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:6px}
 .op{position:relative}
 .op input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
@@ -119,10 +122,14 @@ dialog h2{font-size:28px;margin-bottom:12px}dialog p{font-size:15px;margin-botto
     <form id="f" novalidate>
       <div class="fld"><label for="n" data-i="name"></label><input id="n" autocomplete="name" maxlength="120" enterkeyhint="next" aria-describedby="e"></div>
       <div class="fld"><label for="t" data-i="tel"></label><input id="t" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" enterkeyhint="done" aria-describedby="e"></div>
-      <fieldset><legend data-i="when"></legend>
-        <div class="op"><input type="radio" name="w" id="w1" value="Por la mañana"><span data-i="wM"></span></div>
-        <div class="op"><input type="radio" name="w" id="w2" value="Por la tarde"><span data-i="wT"></span></div>
-        <div class="op"><input type="radio" name="w" id="w3" value="Cuando sea" checked><span data-i="wA"></span></div>
+      <fieldset class="dos"><legend data-i="how"></legend>
+        <div class="op"><input type="radio" name="c" id="c1" value="WhatsApp" aria-label="WhatsApp" checked><span>WhatsApp</span></div>
+        <div class="op"><input type="radio" name="c" id="c2" value="Llamada" aria-labelledby="c2t"><span id="c2t" data-i="cL"></span></div>
+      </fieldset>
+      <fieldset id="cuando" hidden><legend data-i="when"></legend>
+        <div class="op"><input type="radio" name="w" id="w1" aria-labelledby="w1t" value="Por la mañana"><span id="w1t" data-i="wM"></span></div>
+        <div class="op"><input type="radio" name="w" id="w2" aria-labelledby="w2t" value="Por la tarde"><span id="w2t" data-i="wT"></span></div>
+        <div class="op"><input type="radio" name="w" id="w3" aria-labelledby="w3t" value="Cuando sea" checked><span id="w3t" data-i="wA"></span></div>
       </fieldset>
       <div class="hp" aria-hidden="true"><input id="h" tabindex="-1" autocomplete="off"></div>
       <p class="err" id="e" role="alert"></p>
@@ -154,35 +161,36 @@ dialog h2{font-size:28px;margin-bottom:12px}dialog p{font-size:15px;margin-botto
 
 <script>
 (function(){
+  if(location.hostname==='app.galernamethod.com') return; // ya está pasando a gorobelgara.com
   var SB='https://hhygriqkhlcmeicjqqbp.supabase.co/rest/v1/';
   var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhoeWdyaXFraGxjbWVpY2pxcWJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2MzMyMDQsImV4cCI6MjExMDIwOTIwNH0.bDYyCQcXgkm6zsWe9MmXMlKdrZ-_ECVtNQP9ONsbUeE';
   var $=function(i){return document.getElementById(i)}, q=new URLSearchParams(location.search);
-  var ORIGEN=(q.get('utm_source')||'directo').slice(0,80), CAMP=(q.get('utm_campaign')||'').slice(0,50);
+  var ORIGEN=(q.get('utm_source')||'directo').slice(0,80), CAMP=(q.get('utm_campaign')||'').slice(0,44);
   var T={
-    es:{h1:'Ayúdanos a construir el nuevo gimnasio de Amurrio',lead:'Sé uno de los fundadores. Déjanos tu teléfono y te llamamos para contártelo.',
-      name:'Nombre',bname:'Nombre del negocio y el tuyo',tel:'Teléfono',when:'¿Cuándo te llamamos?',wM:'Por la mañana',wT:'Por la tarde',wA:'Cuando sea',
+    es:{h1:'Ayúdanos a construir el nuevo gimnasio de Amurrio',lead:'Sé uno de los fundadores. Déjanos tu teléfono y te lo contamos.',
+      name:'Nombre',bname:'Nombre del negocio y el tuyo',tel:'Teléfono',how:'¿Cómo prefieres que te contactemos?',cL:'Llamada',when:'¿Cuándo te llamamos?',wM:'Por la mañana',wT:'Por la tarde',wA:'Cuando sea',
       cta:'Quiero ser fundador',bcta:'Quiero poner mi negocio',sending:'Enviando…',brick:'Tu nombre aquí',bbrick:'Tu negocio aquí',
       legal:'Hoy no pagas nada. Al enviarlo aceptas que Gorobel guarde estos datos y te llame o te escriba por WhatsApp sobre esto.',priv:'Privacidad',
-      eName:'Escribe tu nombre.',eTel:'Revisa el teléfono: necesitamos un número para llamarte.',eNet:'No se ha podido enviar. Revisa la conexión e inténtalo otra vez.',
-      okH:'Tu ladrillo te espera',okP:'Te llamamos muy pronto para contártelo todo. Si es de noche, te llamamos mañana por la mañana.',okB:'Te llamamos muy pronto para contarte cómo funciona el cartel dentro del gimnasio.',
+      eName:'Escribe tu nombre.',eTel:'Revisa el teléfono: necesitamos un número para contactarte.',eNet:'No se ha podido enviar. Revisa la conexión e inténtalo otra vez.',
+      okH:'Tu ladrillo te espera',okP:'Te llamamos muy pronto para contártelo todo. Si es de noche, te llamamos mañana por la mañana.',okW:'Te escribimos por WhatsApp muy pronto para contártelo todo.',okB:'Muy pronto hablamos contigo para contarte cómo funciona el cartel dentro del gimnasio.',
       ph:'Por ser fundador',p1:'Tu precio, congelado',p1s:'Tu cuota de fundador no sube mientras sigas de alta.',p2:'Matrícula incluida',p2s:'Te la ahorras por ser fundador.',p3:'Camiseta numerada',p3s:'Solo la tienen los fundadores.',p4:'Tu nombre en el muro',p4s:'En la entrada del gimnasio.',
       gh:'Cómo va a ser',g1:'<b>Abierto 24 horas, los 365 días.</b> Entras a las 6 de la mañana o a las 11 de la noche.',g2:'<b>Para entrenar fuerza.</b> Racks, barras, mancuernas, poleas y cardio.',g3:'<b>En Amurrio.</b> La dirección exacta la diremos al anunciar la apertura.',
-      q1:'¿Tengo que pagar algo ahora?',a1:'No. Te llamamos, te contamos las condiciones y decides tú.',q2:'¿Cuánto cuesta?',a2:'Hay planes de 6, 9 y 12 meses. Te contamos el precio de cada uno en la llamada. Tus meses empiezan a contar el día que abramos.',q3:'¿Y si al final no se abre?',a3:'Te devolvemos el dinero íntegro.',
+      q1:'¿Tengo que pagar algo ahora?',a1:'No. Primero te contamos las condiciones y decides tú.',q2:'¿Cuánto cuesta?',a2:'Hay planes de 6, 9 y 12 meses. Te contamos el precio de cada uno cuando hablemos. Tus meses empiezan a contar el día que abramos.',q3:'¿Y si al final no se abre?',a3:'Te devolvemos el dinero íntegro.',
       biz:'¿Tienes un negocio en la zona?',bizb:'Pon tu cartel en el gimnasio',close:'Cerrar',paidH:'Ya eres fundador',paidP:'Hemos recibido tu pago y tu plaza está reservada. Antes de abrir recibirás tu número de fundador y tu camiseta. Gracias por confiar en Gorobel.',
       privP:'<p><b>Responsable:</b> Gorobel, Amurrio.</p><p><b>Para qué:</b> gestionar tu reserva de plaza de socio fundador o avisarte de la apertura, y escribirte por WhatsApp para ello.</p><p><b>Base:</b> tu consentimiento, que puedes retirar cuando quieras.</p><p><b>Cuánto tiempo:</b> hasta la apertura y, si te haces socio, mientras lo seas.</p><p><b>Quién más los ve:</b> nadie. Se guardan en servidores de la Unión Europea. No los vendemos ni los cedemos.</p><p><b>Tus derechos:</b> puedes pedir verlos, corregirlos o borrarlos escribiéndonos por WhatsApp o en el gimnasio.</p>'},
-    eu:{h1:'Lagundu Amurrioko gimnasio berria eraikitzen',lead:'Izan sortzaileetako bat. Utzi telefonoa eta deituko dizugu.',
-      name:'Izena',bname:'Negozioaren izena eta zurea',tel:'Telefonoa',when:'Noiz deituko dizugu?',wM:'Goizean',wT:'Arratsaldean',wA:'Edozein unetan',
+    eu:{h1:'Lagundu Amurrioko gimnasio berria eraikitzen',lead:'Izan sortzaileetako bat. Utzi telefonoa eta dena kontatuko dizugu.',
+      name:'Izena',bname:'Negozioaren izena eta zurea',tel:'Telefonoa',how:'WhatsApp ala deia?',cL:'Deia',when:'Noiz deituko dizugu?',wM:'Goizean',wT:'Arratsaldean',wA:'Edozein unetan',
       cta:'Sortzaile izan nahi dut',bcta:'Nire negozioa jarri nahi dut',sending:'Bidaltzen…',brick:'Zure izena hemen',bbrick:'Zure negozioa hemen',
       legal:'Gaur ez duzu ezer ordaintzen. Bidaltzean, onartzen duzu Gorobelek datu hauek gordetzea eta honi buruz deitzea edo WhatsApp bidez idaztea.',priv:'Pribatutasuna',
-      eName:'Idatzi zure izena.',eTel:'Begiratu telefonoa: zenbaki bat behar dugu zuri deitzeko.',eNet:'Ezin izan da bidali. Begiratu konexioa eta saiatu berriro.',
-      okH:'Zure adreilua zain dago',okP:'Laster deituko dizugu dena kontatzeko. Gaua bada, bihar goizean deituko dizugu.',okB:'Laster deituko dizugu gimnasio barruko kartela nola dabilen kontatzeko.',
+      eName:'Idatzi zure izena.',eTel:'Begiratu telefonoa: zenbaki bat behar dugu zurekin hitz egiteko.',eNet:'Ezin izan da bidali. Begiratu konexioa eta saiatu berriro.',
+      okH:'Zure adreilua zain dago',okP:'Laster deituko dizugu dena kontatzeko. Gaua bada, bihar goizean deituko dizugu.',okW:'Laster idatziko dizugu WhatsApp bidez, dena kontatzeko.',okB:'Laster hitz egingo dugu zurekin, gimnasio barruko kartela nola dabilen kontatzeko.',
       ph:'Sortzaile izateagatik',p1:'Zure prezioa, izoztuta',p1s:'Zure sortzaile kuota ez da igoko alta zauden bitartean.',p2:'Matrikula barne',p2s:'Sortzaile izateagatik aurrezten duzu.',p3:'Kamiseta zenbakitua',p3s:'Sortzaileek bakarrik dute.',p4:'Zure izena horman',p4s:'Gimnasioaren sarreran.',
       gh:'Nolakoa izango da',g1:'<b>24 orduz zabalik, urteko 365 egunetan.</b> Goizeko 6etan edo gaueko 11etan sar zaitezke.',g2:'<b>Indarra entrenatzeko.</b> Rackak, barrak, mankuernak, poleak eta kardioa.',g3:'<b>Amurrion.</b> Helbide zehatza irekiera iragartzean esango dugu.',
-      q1:'Orain zerbait ordaindu behar dut?',a1:'Ez. Deituko dizugu, baldintzak kontatuko dizkizugu eta zuk erabakiko duzu.',q2:'Zenbat balio du?',a2:'6, 9 eta 12 hilabeteko planak daude. Bakoitzaren prezioa telefonoz kontatuko dizugu. Zure hilabeteak irekitzen dugun egunean hasiko dira kontatzen.',q3:'Eta azkenean irekitzen ez bada?',a3:'Dirua osorik itzuliko dizugu.',
+      q1:'Orain zerbait ordaindu behar dut?',a1:'Ez. Lehenengo baldintzak kontatuko dizkizugu eta zuk erabakiko duzu.',q2:'Zenbat balio du?',a2:'6, 9 eta 12 hilabeteko planak daude. Bakoitzaren prezioa hitz egitean kontatuko dizugu. Zure hilabeteak irekitzen dugun egunean hasiko dira kontatzen.',q3:'Eta azkenean irekitzen ez bada?',a3:'Dirua osorik itzuliko dizugu.',
       biz:'Negozioren bat duzu inguruan?',bizb:'Jarri zure kartela gimnasioan',close:'Itxi',paidH:'Sortzaile zara jada',paidP:'Zure ordainketa jaso dugu eta zure plaza erreserbatuta dago. Ireki aurretik zure sortzaile zenbakia eta kamiseta jasoko dituzu. Eskerrik asko Gorobelengan konfiantza izateagatik.',
       privP:'<p><b>Arduraduna:</b> Gorobel, Amurrio.</p><p><b>Zertarako:</b> bazkide sortzaile plazaren erreserba kudeatzeko edo irekieraren berri emateko, eta horretarako WhatsApp bidez idazteko.</p><p><b>Oinarria:</b> zure baimena; nahi duzunean ken dezakezu.</p><p><b>Zenbat denbora:</b> irekiera arte eta, bazkide egiten bazara, bazkide zaren bitartean.</p><p><b>Nork gehiagok ikusten ditu:</b> inork ez. Europar Batasuneko zerbitzarietan gordetzen dira. Ez ditugu saltzen ezta lagatzen ere.</p><p><b>Zure eskubideak:</b> ikusteko, zuzentzeko edo ezabatzeko eska dezakezu, WhatsApp bidez edo gimnasioan.</p>'}
   };
-  var L='es', negocio=false, hecho=false;
+  var L='es', negocio=false, hecho=false, canal='WhatsApp';
 
   // Muro: hiladas a matajunta; arriba, los huecos que faltan por poner
   (function(){var s='',w=96,g=4,h=30;
@@ -209,18 +217,20 @@ dialog h2{font-size:28px;margin-bottom:12px}dialog p{font-size:15px;margin-botto
   paso('visita');
   $('f').addEventListener('input',function(){paso('empieza');});
   $('n').addEventListener('input',ladrillo);
+  function elige(){ canal=$('c2').checked?'Llamada':'WhatsApp'; $('cuando').hidden=canal!=='Llamada'; }
+  $('c1').addEventListener('change',elige); $('c2').addEventListener('change',elige); elige();
 
   function falla(i,msg){ $('e').textContent=msg; if(i){$(i).setAttribute('aria-invalid','true');$(i).focus();} }
   ['n','t'].forEach(function(i){$(i).addEventListener('input',function(){$(i).removeAttribute('aria-invalid');$('e').textContent='';});});
   function gracias(){ var t=T[L], o=$('ok'); if(!o){o=document.createElement('div');o.id='ok';o.className='ok';o.setAttribute('role','status');o.tabIndex=-1;$('f').replaceWith(o);}
-    o.innerHTML='<h2>'+t.okH+'</h2><p>'+(negocio?t.okB:t.okP)+'</p>'; }
+    o.innerHTML='<h2>'+t.okH+'</h2><p>'+(negocio?t.okB:canal==='WhatsApp'?t.okW:t.okP)+'</p>'; }
   $('f').addEventListener('submit',function(ev){
     ev.preventDefault(); var t=T[L], n=$('n').value.trim(), tel=$('t').value.trim(), d=tel.replace(/\D/g,''), b=$('go');
     if($('h').value||b.disabled) return;
     if(n.length<2) return falla('n',t.eName);
     if(d.length<9||d.length>15) return falla('t',t.eTel);
     b.disabled=true; b.textContent=t.sending; $('e').textContent='';
-    post('gor_reservas',{plan:negocio?'empresa':'fundador',nombre:n,telefono:tel,idioma:L,origen:ORIGEN,campana:(CAMP?CAMP+' · ':'')+'llamar: '+document.querySelector('[name=w]:checked').value,acepta_privacidad:true,acepta_condiciones:false})
+    post('gor_reservas',{plan:negocio?'empresa':'fundador',nombre:n,telefono:tel,idioma:L,origen:ORIGEN,campana:(CAMP?CAMP+' · ':'')+'llamar: '+(canal==='WhatsApp'?'WhatsApp':'Llamada, '+document.querySelector('[name=w]:checked').value.toLowerCase()),acepta_privacidad:true,acepta_condiciones:false})
       .then(function(r){ if(!r.ok) throw new Error(r.status); hecho=true; gracias(); $('wall').classList.add('puesto'); $('bar').classList.remove('on'); $('form').scrollIntoView({block:'center'}); $('ok').focus({preventScroll:true}); })
       .catch(function(){ b.disabled=false; b.textContent=T[L][negocio?'bcta':'cta']; falla('',T[L].eNet); paso('error'); });
   });
