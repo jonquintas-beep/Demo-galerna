@@ -42,6 +42,7 @@ button.small,.btn.small{padding:6px 10px;min-height:32px;font-size:12px}
 .meta b{color:var(--ink);font-weight:700}
 .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#232819;color:var(--sage)}
 .tag.oro{background:#3a3418;color:#f0d77a}
+.tag.sen{background:#3b2a12;color:#ffbf6b}.tag.ok{background:#1d3320;color:#9fe0a6}
 .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .empty{color:var(--soft);padding:24px;text-align:center;border:1px dashed var(--line);border-radius:12px}
 .login{max-width:380px;margin:12vh auto 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
@@ -56,6 +57,7 @@ button.small,.btn.small{padding:6px 10px;min-height:32px;font-size:12px}
 .jon{--c:#8FC7E8}.joseba{--c:#F0B46A}
 .jon .av,.joseba .av,.av.jon,.av.joseba{background:var(--c);color:#11140A}
 .filtros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filtros[hidden]{display:none}
 .filtros button{padding:7px 12px;min-height:36px;font-size:13px}
 .filtros button[aria-pressed=true]{border-color:var(--sage);color:var(--sage)}
 .filtros button b{font-weight:800;opacity:.75}
@@ -106,14 +108,14 @@ details .acts{justify-content:flex-start;margin-top:8px}
 
   <div class="kpis">
     <div class="kpi g"><b id="kS">0</b><span>sin contactar</span></div>
-    <div class="kpi"><b id="kC">0</b><span>personas apuntadas</span></div>
-    <div class="kpi"><b id="kF">0</b><span>fundadores pagados</span></div>
+    <div class="kpi"><b id="kC">0</b><span>interesados</span></div>
+    <div class="kpi"><b id="kF">0</b><span>han reservado (50 €)</span></div>
     <div class="kpi"><b id="kE">0 €</b><span>recaudado</span></div>
   </div>
 
   <div class="tabs" id="tabs">
-    <button data-t="con" class="on">Contactos</button>
-    <button data-t="pag">Fundadores</button>
+    <button data-t="con" class="on">Interesados</button>
+    <button data-t="pag">Reservados</button>
     <button data-t="neg">Negocios</button>
     <button data-t="ami">Amigos traídos</button>
   </div>
@@ -123,10 +125,10 @@ details .acts{justify-content:flex-start;margin-top:8px}
 
   <div class="box" style="margin:22px 0 12px"><h2>La landing</h2><div class="emb" id="emb"></div><p class="note">Se cuenta desde el 14 de diciembre a las 15:43, cuando se cambió la página. «Empiezan» son los que escriben algo en el formulario.</p></div>
   <div class="row2">
-    <div class="box"><h2>Por plan</h2><div id="plans"></div><p class="note">Solo fundadores pagados.</p></div>
-    <div class="box"><h2>Camisetas por talla</h2><div id="sizes"></div><p class="note">Solo fundadores pagados.</p></div>
+    <div class="box"><h2>Por plan</h2><div id="plans"></div><p class="note">Solo los que han reservado o pagado.</p></div>
+    <div class="box"><h2>Camisetas por talla</h2><div id="sizes"></div><p class="note">Solo los que han reservado o pagado.</p></div>
   </div>
-  <p class="note">Si alguien ha pagado y no aparece como pagado, compruébalo en Stripe y usa «Marcar pagado», dentro de «Más» en su ficha.</p>
+  <p class="note">Si alguien ha pagado los 50 € y sigue en «Interesados», compruébalo en Stripe y pulsa «Ha pagado los 50 €» dentro de «Más» en su ficha. Pasa solo a «Reservados».</p>
 </main>
 <div class="toast" id="toast" hidden></div>
 
@@ -161,6 +163,10 @@ function entrar(){
 }
 const digits=s=>String(s||'').replace(/\D/g,'');
 const wa=(tel,msg)=>{let d=digits(tel);if(d.length===9)d='34'+d;return 'https://wa.me/'+d+'?text='+encodeURIComponent(msg)};
+// Enlace de Stripe de la reserva de 50 € (vacío: no se muestra el botón de enviarlo)
+const SENAL_URL='';
+const SENAL=50;
+const senalUrl=r=>SENAL_URL?SENAL_URL+'?client_reference_id='+encodeURIComponent('senal_'+digits(r.telefono).slice(-12))+'&locale=es':null;
 const PAYL={f12:'https://buy.stripe.com/14A00jar20Rl2tU94fg3600',f9:'https://buy.stripe.com/14A4gzgPq6bF3xYgwHg3601',f6:'https://buy.stripe.com/aFafZhcza6bFfgG6W7g3602'};
 const payUrl=r=>PAYL[r.plan]?PAYL[r.plan]+'?client_reference_id='+encodeURIComponent(r.plan+'_'+digits(r.telefono).slice(-12))+'&locale=es':null;
 const telHref=t=>{let d=digits(t);if(d.length===9)d='34'+d;return 'tel:+'+d};
@@ -174,13 +180,13 @@ function personas(){
   rows.filter(r=>r.estado!=='anulada').forEach(r=>pon(r,'res'));avisos.forEach(r=>pon(r,'avi'));
   const rec=(a,b)=>new Date(b.created_at)-new Date(a.created_at);
   return [...m.values()].map(g=>{g.res.sort(rec);const todo=[...g.res,...g.avi].sort(rec);
-    g.u=todo[0];g.pagada=g.res.find(r=>r.estado==='pagado');g.plaza=g.pagada||g.res[0];g.pend=g.res.filter(r=>r.estado!=='pagado');
+    g.u=todo[0];g.pagada=g.res.find(r=>r.estado==='pagado');g.dentro=g.pagada||g.res.find(r=>r.estado==='reservado');g.plaza=g.dentro||g.res[0];g.pend=g.res.filter(r=>r.estado!=='pagado'&&r.estado!=='reservado');
     g.s=seg[g.k]||{asignado:null,estado:'nuevo'};g.cuando=todo.map(r=>(r.campana||'').split('llamar: ')[1]).find(Boolean)||'';return g;
   }).sort((a,b)=>(a.s.estado==='descartado')-(b.s.estado==='descartado')||rec(a.u,b.u));
 }
 const saludo=g=>`¡Kaixo ${g.u.nombre.trim().split(/\s+/)[0]}! Soy ${NOM[yo]}, de Gorobel Amurrio.`;
 function ficha(g){
-  const r=g.u,s=g.s,pl=g.plaza,pu=pl&&!g.pagada?payUrl(pl):null,nm=esc(r.nombre);
+  const r=g.u,s=g.s,pl=g.plaza,pu=pl&&!g.pagada?payUrl(pl):null,su=pl&&!g.dentro&&pl.plan!=='empresa'?senalUrl(r):null,nm=esc(r.nombre);
   const hola=wa(r.telefono,g.plaza?`${saludo(g)} Vimos que quieres tu plaza de fundador. ¿Cuándo te viene bien que te llame y te cuento?`:`${saludo(g)} Nos dejaste tu teléfono para saber más del gimnasio nuevo. ¿Cuándo te viene bien que te llame y te cuento?`);
   const tags=[g.pagada?'<span class="tag">Pagado</span>':'',pl?`<span class="tag ${PL[pl.plan]?.[2]||''}">${pl.plan==='empresa'?'Negocio fundador':sinPlan(pl)?(g.pagada?'Plaza':'Quiere ser fundador'):(g.pagada?'Plaza · ':'Quiere plaza · ')+esc(PL[pl.plan]?.[0]||pl.plan)}</span>`:`<span class="tag">${g.avi.some(a=>a.interes==='fundador')?'Le interesa ser fundador':'Solo información'}</span>`].join('');
   const b=(v,t)=>`<button type="button" class="${v||'nadie'}" data-asig="${v}" aria-pressed="${(s.asignado||'')===v}">${t}</button>`;
@@ -198,7 +204,7 @@ function ficha(g){
         <div class="acts"><button type="button" class="small pri" data-gn>Guardar nota</button>
         <a class="btn small" target="_blank" rel="noopener" data-ir="wa" href="${wa(r.telefono,`${saludo(g)} Te he llamado y no he podido hablar contigo. ¿Cuándo te viene bien que te llame?`)}">WhatsApp «no te pillé»</a>
         ${pu?`<a class="btn small" target="_blank" rel="noopener" data-ir="wa" href="${wa(r.telefono,`¡Kaixo ${r.nombre.trim().split(/\s+/)[0]}! Como hemos hablado, aquí tienes el enlace para completar tu plaza de ${PL[pl.plan]?.[0]||'fundador'} en Gorobel Amurrio. Pago seguro con tarjeta, Apple Pay o Google Pay:\n${pu}\nEn cuanto pagues, te llega tu número de fundador. ¡Bienvenido!`)}">Enviar enlace de pago</a>`:''}
-        ${pl&&!g.pagada&&!sinPlan(pl)?`<button type="button" class="small" data-m="${pl.id}">Marcar pagado</button>`:''}${pl&&!g.pagada?`<button type="button" class="small" data-a="${g.k}">Anular plaza</button>`:''}</div></details></div></article>`;
+        ${su?`<a class="btn small" target="_blank" rel="noopener" data-ir="wa" href="${wa(r.telefono,`¡Kaixo ${r.nombre.trim().split(/\s+/)[0]}! Como hemos hablado, aquí tienes el enlace para guardar tu plaza de fundador en Gorobel Amurrio con ${SENAL} €. El resto se paga la primera semana de enero:\n${su}`)}">Enviar enlace de 50 €</a>`:''}${pl&&!g.dentro&&pl.plan!=='empresa'?`<button type="button" class="small pri" data-sn="${pl.id}">Ha pagado los 50 €</button>`:''}${pl&&!g.pagada&&!sinPlan(pl)?`<button type="button" class="small" data-m="${pl.id}">Ha pagado todo</button>`:''}${pl&&!g.pagada?`<button type="button" class="small" data-a="${g.k}">Anular plaza</button>`:''}</div></details></div></article>`;
 }
 function embudo(){
   const D=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}), hoy=D.format(new Date()), sem=D.format(new Date(Date.now()-6*864e5));
@@ -207,24 +213,24 @@ function embudo(){
 }
 const otro=()=>yo==='jon'?'joseba':'jon';
 function contactos(match){
-  const G=personas(), Q={todos:()=>true,mios:g=>g.s.asignado===yo,nadie:g=>!g.s.asignado,otro:g=>g.s.asignado===otro()};
+  const G=personas().filter(g=>!g.dentro), Q={todos:()=>true,mios:g=>g.s.asignado===yo,nadie:g=>!g.s.asignado,otro:g=>g.s.asignado===otro()};
   const n=k=>G.filter(Q[k]).length, c=(k,t)=>`<button type="button" data-fq="${k}" aria-pressed="${fq===k}">${t} <b>${n(k)}</b></button>`;
   $('filtros').innerHTML=c('todos','Todos')+c('mios','Los míos')+c('nadie','Sin asignar')+c('otro','De '+NOM[otro()])+`<select id="fe" aria-label="Filtrar por cómo va"><option value="">Cualquier estado</option>${Object.entries(EST).map(([v,t])=>`<option value="${v}" ${v===fe?'selected':''}>${t}</option>`).join('')}</select>`;
   const L=G.filter(g=>Q[fq](g)&&(!fe||g.s.estado===fe)&&[...g.res,...g.avi].some(match));
   return L.map(ficha).join('')||`<div class="empty">${fq==='mios'&&!fe?'Todavía no llevas a nadie. Elige a alguien en «Sin asignar».':'No hay nadie con este filtro.'}</div>`;
 }
 function render(){
-  const pag=rows.filter(r=>r.estado==='pagado'&&r.plan!=='empresa');
+  const pag=rows.filter(r=>(r.estado==='pagado'||r.estado==='reservado')&&r.plan!=='empresa');
   const neg=rows.filter(r=>r.plan==='empresa'&&r.estado!=='anulada');
-  const total=rows.filter(r=>r.estado==='pagado').reduce((a,r)=>a+(+r.importe||PL[r.plan]?.[1]||0),0);
-  $('kF').textContent=pag.length;$('kE').textContent=total.toLocaleString('es-ES')+' €';embudo();const gente=personas();$('kC').textContent=gente.length;$('kS').textContent=gente.filter(g=>g.s.estado==='nuevo'&&!g.pagada).length;
+  const total=rows.reduce((a,r)=>a+(r.estado==='pagado'?(+r.importe||PL[r.plan]?.[1]||0):r.estado==='reservado'?(+r.senal||SENAL):0),0);
+  $('kF').textContent=pag.length;$('kE').textContent=total.toLocaleString('es-ES')+' €';embudo();const gente=personas();const fuera=gente.filter(g=>!g.dentro);$('kC').textContent=fuera.length;$('kS').textContent=fuera.filter(g=>g.s.estado==='nuevo').length;document.querySelector('[data-t=pag]').textContent='Reservados ('+pag.length+')';
   const byPlan=['f12','f9','f6'].map(p=>[PL[p][0],pag.filter(r=>r.plan===p).length]);
   const mx=Math.max(1,...byPlan.map(x=>x[1]));
   $('plans').innerHTML=byPlan.map(([n,c])=>`<div class="bar"><span>${n}</span><i style="width:${c/mx*100}%"></i><em>${c}</em></div>`).join('');
   const order=['XS','S','M','L','XL','XXL','3XL'];const sz={};pag.forEach(r=>{const t=(r.talla||'¿?').toUpperCase();sz[t]=(sz[t]||0)+1});
   const keys=Object.keys(sz).sort((a,b)=>(order.indexOf(a)+99)%99-(order.indexOf(b)+99)%99);const ms=Math.max(1,...Object.values(sz));
-  $('sizes').innerHTML=keys.length?keys.map(k=>`<div class="bar"><span>${esc(k)}</span><i style="width:${sz[k]/ms*100}%"></i><em>${sz[k]}</em></div>`).join(''):'<p class="note" style="margin:0">Aún no hay fundadores pagados.</p>';
-  const refs={};rows.filter(r=>r.estado==='pagado'&&r.codigo_amigo).forEach(r=>{const k=r.codigo_amigo.trim().toUpperCase();(refs[k]=refs[k]||[]).push(r)});
+  $('sizes').innerHTML=keys.length?keys.map(k=>`<div class="bar"><span>${esc(k)}</span><i style="width:${sz[k]/ms*100}%"></i><em>${sz[k]}</em></div>`).join(''):'<p class="note" style="margin:0">Aún no ha reservado nadie.</p>';
+  const refs={};rows.filter(r=>(r.estado==='pagado'||r.estado==='reservado')&&r.codigo_amigo).forEach(r=>{const k=r.codigo_amigo.trim().toUpperCase();(refs[k]=refs[k]||[]).push(r)});
   const q=$('q').value.trim().toLowerCase();
   const match=r=>!q||[r.nombre,r.telefono,r.email,r.codigo_propio,r.codigo_amigo,r.numero_fundador].join(' ').toLowerCase().includes(q);
   let html='';
@@ -233,11 +239,13 @@ function render(){
     html=contactos(match);
   }else if(tab==='pag'){
     const L=pag.filter(match).sort((a,b)=>(a.numero_fundador||9e9)-(b.numero_fundador||9e9));
-    html=L.map(r=>{const n=(refs[(r.codigo_propio||'').toUpperCase()]||[]).length;
-      const msg=`¡Kaixo ${r.nombre.split(' ')[0]}! Ya eres socio fundador de Gorobel Amurrio 💪\nTu número: #${String(r.numero_fundador).padStart(3,'0')}\nTu código de amigo: ${r.codigo_propio}\nPor cada amigo que se haga fundador con tu código, un mes gratis. ¡Gracias por estar desde el primer día!`;
-      return `<div class="it"><div class="num">#${String(r.numero_fundador||'').padStart(3,'0')}</div><div><h3>${esc(r.nombre)} <span class="tag ${PL[r.plan]?.[2]||''}">${esc(PL[r.plan]?.[0]||r.plan)}</span></h3>
-      <div class="meta"><span>Talla <b>${esc(r.talla||'¿?')}</b></span><span>${esc(r.telefono)}</span>${r.email?`<span>${esc(r.email)}</span>`:''}<span>Código <b>${esc(r.codigo_propio||'')}</b></span><span>Amigos <b>${n}</b>${n?` → ${n} ${n>1?'meses':'mes'} gratis`:''}</span>${r.codigo_amigo?`<span>Vino con <b>${esc(r.codigo_amigo)}</b></span>`:''}<span>Pagó ${fecha(r.pagado_at)}</span></div></div>
-      <div class="acts"><a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,msg)}">WhatsApp bienvenida</a></div></div>`}).join('')||'<div class="empty">Aún no hay fundadores pagados.</div>';
+    html=L.map(r=>{const n=(refs[(r.codigo_propio||'').toUpperCase()]||[]).length, res=r.estado==='reservado', nom=r.nombre.trim().split(/\s+/)[0], num='#'+String(r.numero_fundador||'').padStart(3,'0'), g=seg[clave(r.telefono)]||{};
+      const resto=res&&!sinPlan(r)?Math.max(0,(PL[r.plan]?.[1]||0)-(+r.senal||SENAL)):null;
+      const msg=res?`¡Kaixo ${nom}! Ya tienes tu plaza de fundador guardada en Gorobel Amurrio 💪\nTu número: ${num}\nLa primera semana de enero te escribimos para pagar el resto. ¡Gracias por estar desde el primer día!`
+        :`¡Kaixo ${nom}! Ya eres socio fundador de Gorobel Amurrio 💪\nTu número: ${num}\nTu código de amigo: ${r.codigo_propio}\nPor cada amigo que se haga fundador con tu código, un mes gratis. ¡Gracias por estar desde el primer día!`;
+      return `<div class="it"><div class="num">${num}</div><div><h3>${esc(r.nombre)} <span class="tag ${res?'sen':'ok'}">${res?`Reserva ${+r.senal||SENAL} € · falta el resto`:'Pagado todo'}</span> <span class="tag ${PL[r.plan]?.[2]||''}">${esc(PL[r.plan]?.[0]||r.plan)}</span></h3>
+      <div class="meta"><span>${esc(r.telefono)}</span>${r.email?`<span>${esc(r.email)}</span>`:''}<span>${res?'Reservó':'Pagó'} ${fecha(res?r.senal_at:r.pagado_at)}</span>${res&&resto!=null?`<span>Resto: <b>${resto} €</b></span>`:''}<span>Talla <b>${esc(r.talla||'¿?')}</b></span><span>Código <b>${esc(r.codigo_propio||'')}</b></span>${n?`<span>Amigos <b>${n}</b> → ${n} ${n>1?'meses':'mes'} gratis</span>`:''}${r.codigo_amigo?`<span>Vino con <b>${esc(r.codigo_amigo)}</b></span>`:''}${r.origen==='stripe_sin_reserva'?'<span>Pagó sin apuntarse antes</span>':''}</div>${g.nota?`<p class="notav">${esc(g.nota)}</p>`:''}</div>
+      <div class="acts">${res?`<select data-plan="${r.id}" aria-label="Plan de ${esc(r.nombre)}">${sinPlan(r)?'<option value="">Plan: aún no lo sabe</option>':''}${['f12','f9','f6'].map(p=>`<option value="${p}" ${p===r.plan?'selected':''}>${PL[p][0]} · ${PL[p][1]} €</option>`).join('')}</select>`:''}<a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,msg)}">WhatsApp bienvenida</a>${res&&resto!=null?`<button type="button" class="small" data-m="${r.id}" data-i="${resto}">Ha pagado el resto</button>`:''}</div></div>`}).join('')||'<div class="empty">Aún no ha reservado nadie. Cuando alguien pague los 50 €, pulsa «Ha pagado los 50 €» en su ficha de «Interesados» o se pasará solo cuando Stripe esté conectado.</div>';
   }else if(tab==='neg'){
     html=neg.filter(match).map(r=>`<div class="it"><div class="num p">${fecha(r.created_at)}</div><div><h3>${esc(r.nombre)} <span class="tag">${r.estado==='pagado'?'Pagado':'Pendiente'}</span></h3><div class="meta"><span>${esc(r.telefono)}</span>${r.email?`<span>${esc(r.email)}</span>`:''}<span>500 €/año · cartel</span></div></div>
       <div class="acts"><a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,'¡Kaixo! Soy de Gorobel Amurrio. Gracias por querer ser negocio fundador. Te cuento cómo se paga y te pido el logo para el cartel.')}">WhatsApp</a>${r.estado!=='pagado'?`<button class="small" data-m="${r.id}" data-i="500">Marcar pagado</button>`:''}</div></div>`).join('')||'<div class="empty">Todavía no hay negocios interesados.</div>';
@@ -269,13 +277,15 @@ $('list').addEventListener('click',e=>{
     if(g.s.asignado===otro()&&!confirm(`A ${g.u.nombre} le escribe ${NOM[otro()]}. ¿Quieres contactarle tú igualmente?`)){e.preventDefault();return;}
     const w=ir.dataset.ir==='wa';seguir(g.k,{coger:true,...(w&&['nuevo','no_contesta'].includes(g.s.estado)?{estado:'escrito'}:{})},w?'Apuntado como escrito':'Cuando acabes, apunta cómo ha ido');return;}
   const m=e.target.closest('[data-m]'),a=e.target.closest('[data-a]');
-  if(m){const r=rows.find(x=>x.id===m.dataset.m);if(r&&confirm(`¿Confirmas que ${r.nombre} ha pagado? Comprueba el pago en Stripe antes. Se le asignará su número de fundador.`))load({action:'marcar',id:r.id,importe:+(m.dataset.i||PL[r.plan]?.[1]||0)}).then(ok=>ok&&toast('Marcado como pagado'));}
+  if(m){const r=rows.find(x=>x.id===m.dataset.m),im=+(m.dataset.i||PL[r?.plan]?.[1]||0);if(r&&confirm(r.estado==='reservado'?`¿Confirmas que ${r.nombre} ha pagado el resto (${im} €)? Compruébalo en Stripe antes.`:`¿Confirmas que ${r.nombre} ha pagado todo? Comprueba el pago en Stripe antes. Se le asignará su número de fundador.`))load({action:'marcar',id:r.id,importe:im}).then(ok=>ok&&toast('Marcado como pagado'));}
+  const sn=e.target.closest('[data-sn]');
+  if(sn){const r=rows.find(x=>x.id===sn.dataset.sn);if(r&&confirm(`¿Confirmas que ${r.nombre} ha pagado los ${SENAL} € de reserva? Compruébalo en Stripe antes. Pasará a «Reservados» con su número de fundador.`))load({action:'senal',id:r.id}).then(ok=>ok&&toast('Plaza reservada'));}
   if(a){const g=persona(a.dataset.a);if(g&&confirm(`¿Anular la plaza de ${g.u.nombre}?`))load({action:'anular',ids:g.pend.map(r=>r.id)}).then(ok=>ok&&toast('Plaza anulada'));}
 });
 $('csv').addEventListener('click',()=>{
-  const cab=['Nombre','Teléfono','Qué quiere','Prefiere','Quién le escribe','Cómo va','Nota','Pagado','Nº fundador','Importe','Talla','Código propio','Código amigo','Email','Idioma','Viene de','Se apuntó'];
+  const cab=['Nombre','Teléfono','Qué quiere','Prefiere','Quién le escribe','Cómo va','Nota','Pago','Nº fundador','Importe','Talla','Código propio','Código amigo','Email','Idioma','Viene de','Se apuntó'];
   const q=v=>{v=String(v??'');if(/^[=@\t\r]|^[+-](?!\d)/.test(v))v="'"+v;return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-  const csv='\uFEFF'+[cab,...personas().map(g=>{const p=g.plaza||{};return [g.u.nombre,g.u.telefono,g.plaza?sinPlan(p)?'Quiere ser fundador':'Plaza '+(PL[p.plan]?.[0]||p.plan):g.avi.some(a=>a.interes==='fundador')?'Le interesa ser fundador':'Solo información',g.cuando,NOM[g.s.asignado]||'',EST[g.s.estado],g.s.nota,g.pagada?'Sí':'No',p.numero_fundador,p.importe,p.talla,p.codigo_propio,p.codigo_amigo,p.email,g.u.idioma==='eu'?'Euskera':'Castellano',ORI[g.u.origen]||g.u.origen,new Date(g.u.created_at).toLocaleString('es-ES')]})].map(f=>f.map(q).join(';')).join('\n');
+  const csv='\uFEFF'+[cab,...personas().map(g=>{const p=g.plaza||{};return [g.u.nombre,g.u.telefono,g.plaza?sinPlan(p)?'Quiere ser fundador':'Plaza '+(PL[p.plan]?.[0]||p.plan):g.avi.some(a=>a.interes==='fundador')?'Le interesa ser fundador':'Solo información',g.cuando,NOM[g.s.asignado]||'',EST[g.s.estado],g.s.nota,g.pagada?'Pagado todo':g.dentro?'Reserva '+(+p.senal||SENAL)+' €':'No',p.numero_fundador,p.importe,p.talla,p.codigo_propio,p.codigo_amigo,p.email,g.u.idioma==='eu'?'Euskera':'Castellano',ORI[g.u.origen]||g.u.origen,new Date(g.u.created_at).toLocaleString('es-ES')]})].map(f=>f.map(q).join(';')).join('\n');
   const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const l=document.createElement('a');l.href=u;l.download='gorobel_contactos.csv';l.click();setTimeout(()=>URL.revokeObjectURL(u),2000);
 });
 if(code)load();else $('login').hidden=false;
