@@ -37,6 +37,10 @@ button{cursor:pointer}
 .hero{display:grid;gap:16px;padding-top:6px;padding-bottom:44px}
 h1{font-size:clamp(35px,10.6vw,50px);line-height:1.06}
 .lead{font-size:17px;line-height:1.45;color:var(--bone);margin-top:10px;max-width:34ch}
+.ven{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;max-width:460px}
+.ven li{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;line-height:1.2;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.ven li::before{content:"";flex:none;width:16px;height:9px;border-left:3px solid var(--sage);border-bottom:3px solid var(--sage);transform:translateY(-3px) rotate(-45deg)}
+.nada{text-wrap:pretty;max-width:46ch;margin-top:12px;font-size:14.5px;color:var(--sub)}.nada b{color:var(--sage)}
 .form{background:var(--card);border-radius:18px;overflow:hidden}
 
 /* El muro: ladrillos a medio poner y el tuyo en el centro */
@@ -92,6 +96,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 dialog h2{font-size:28px;margin-bottom:12px}dialog p{font-size:15px;margin-bottom:10px;color:var(--sub)}dialog b{color:var(--bone)}dialog .btn{margin-top:14px}
 
 @media(min-width:860px){
+  .ven li{font-size:16px;padding:12px 14px}.nada{font-size:16px}
   .top{padding-top:24px}.top img{height:30px}
   .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,440px);gap:56px;align-items:center;padding-top:34px;padding-bottom:80px}
   h1{font-size:clamp(56px,6.6vw,78px);line-height:1.04}.lead{font-size:21px;margin-top:20px}
@@ -113,6 +118,8 @@ dialog h2{font-size:28px;margin-bottom:12px}dialog p{font-size:15px;margin-botto
   <div>
     <h1 data-i="h1"></h1>
     <p class="lead" data-i="lead"></p>
+    <ul class="ven"><li data-i="p1"></li><li data-i="p2"></li><li data-i="p3"></li><li data-i="p4"></li></ul>
+    <p class="nada" data-i="nada"></p>
   </div>
   <div class="form" id="form">
     <svg class="wall" id="wall" viewBox="0 0 390 104" aria-hidden="true">
@@ -167,7 +174,7 @@ dialog h2{font-size:28px;margin-bottom:12px}dialog p{font-size:15px;margin-botto
   var $=function(i){return document.getElementById(i)}, q=new URLSearchParams(location.search);
   var ORIGEN=(q.get('utm_source')||'directo').slice(0,80), CAMP=(q.get('utm_campaign')||'').slice(0,44);
   var T={
-    es:{h1:'Ayúdanos a construir el nuevo gimnasio de Amurrio',lead:'Sé uno de los fundadores. Déjanos tu teléfono y te lo contamos.',
+    es:{h1:'Ayúdanos a construir el nuevo gimnasio de Amurrio',lead:'Hazte fundador antes de abrir y llévate:',nada:'<b>Hoy no pagas nada.</b> Déjanos tu teléfono, te lo contamos y decides tú.',
       name:'Nombre',bname:'Nombre del negocio y el tuyo',tel:'Teléfono',how:'¿Cómo prefieres que te contactemos?',cL:'Llamada',when:'¿Cuándo te llamamos?',wM:'Por la mañana',wT:'Por la tarde',wA:'Cuando sea',
       cta:'Quiero ser fundador',bcta:'Quiero poner mi negocio',sending:'Enviando…',brick:'Tu nombre aquí',bbrick:'Tu negocio aquí',
       legal:'Hoy no pagas nada. Al enviarlo aceptas que Gorobel guarde estos datos y te llame o te escriba por WhatsApp sobre esto.',priv:'Privacidad',
@@ -178,7 +185,7 @@ dialog h2{font-size:28px;margin-bottom:12px}dialog p{font-size:15px;margin-botto
       q1:'¿Tengo que pagar algo ahora?',a1:'No. Primero te contamos las condiciones y decides tú.',q2:'¿Cuánto cuesta?',a2:'Hay planes de 6, 9 y 12 meses. Te contamos el precio de cada uno cuando hablemos. Tus meses empiezan a contar el día que abramos.',q3:'¿Y si al final no se abre?',a3:'Te devolvemos el dinero íntegro.',
       biz:'¿Tienes un negocio en la zona?',bizb:'Pon tu cartel en el gimnasio',close:'Cerrar',paidH:'Ya eres fundador',paidP:'Hemos recibido tu pago y tu plaza está reservada. Antes de abrir recibirás tu número de fundador y tu camiseta. Gracias por confiar en Gorobel.',
       privP:'<p><b>Responsable:</b> Gorobel, Amurrio.</p><p><b>Para qué:</b> gestionar tu reserva de plaza de socio fundador o avisarte de la apertura, y escribirte por WhatsApp para ello.</p><p><b>Base:</b> tu consentimiento, que puedes retirar cuando quieras.</p><p><b>Cuánto tiempo:</b> hasta la apertura y, si te haces socio, mientras lo seas.</p><p><b>Quién más los ve:</b> nadie. Se guardan en servidores de la Unión Europea. No los vendemos ni los cedemos.</p><p><b>Tus derechos:</b> puedes pedir verlos, corregirlos o borrarlos escribiéndonos por WhatsApp o en el gimnasio.</p>'},
-    eu:{h1:'Lagundu Amurrioko gimnasio berria eraikitzen',lead:'Izan sortzaileetako bat. Utzi telefonoa eta dena kontatuko dizugu.',
+    eu:{h1:'Lagundu Amurrioko gimnasio berria eraikitzen',lead:'Egin zaitez sortzaile ireki aurretik eta jaso:',nada:'<b>Gaur ez duzu ezer ordaintzen.</b> Utzi telefonoa, kontatuko dizugu eta zuk erabakiko duzu.',
       name:'Izena',bname:'Negozioaren izena eta zurea',tel:'Telefonoa',how:'WhatsApp ala deia?',cL:'Deia',when:'Noiz deituko dizugu?',wM:'Goizean',wT:'Arratsaldean',wA:'Edozein unetan',
       cta:'Sortzaile izan nahi dut',bcta:'Nire negozioa jarri nahi dut',sending:'Bidaltzen…',brick:'Zure izena hemen',bbrick:'Zure negozioa hemen',
       legal:'Gaur ez duzu ezer ordaintzen. Bidaltzean, onartzen duzu Gorobelek datu hauek gordetzea eta honi buruz deitzea edo WhatsApp bidez idaztea.',priv:'Pribatutasuna',
