@@ -13,6 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Brisa">
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap">
 <style>
 /* Layout: quiet canvas + hairline sidebar, dense but airy panels (Linear/Attio-like). Accent = agency colour. */
@@ -611,6 +612,125 @@ body{font-size:14px}
   .flow .fl>b{width:100%}
   .paper{padding:18px 14px}
 }
+
+/* ===== CIELO: identidad propia de Brisa (cielo por horas, parte del día, una cosa cada vez) ===== */
+:root{--disp:'Bricolage Grotesque','Geist',ui-sans-serif,system-ui,sans-serif;--win:rgba(255,255,255,.22)}
+html[data-sky=dia]{--skyg:linear-gradient(180deg,#A6CEFF 0%,#D2E6FF 42%,var(--bg) 100%)}
+html[data-sky=tarde]{--skyg:linear-gradient(180deg,#F4A07A 0%,#FACDAE 38%,#FCE9DB 70%,var(--bg) 100%);--win:#FFD98A}
+html[data-sky=noche]{--win:#FFD98A;--skyg:radial-gradient(1.6px 1.6px at 8% 12%,#fff,transparent 60%),radial-gradient(1.4px 1.4px at 19% 34%,#fff,transparent 60%),radial-gradient(1.8px 1.8px at 31% 9%,#fff,transparent 60%),radial-gradient(1.2px 1.2px at 44% 27%,#fff,transparent 60%),radial-gradient(1.6px 1.6px at 57% 14%,#fff,transparent 60%),radial-gradient(1.3px 1.3px at 68% 38%,#fff,transparent 60%),radial-gradient(1.7px 1.7px at 76% 8%,#fff,transparent 60%),radial-gradient(1.3px 1.3px at 93% 30%,#fff,transparent 60%),radial-gradient(1.2px 1.2px at 25% 52%,#cfd8ff,transparent 60%),radial-gradient(1.2px 1.2px at 62% 55%,#cfd8ff,transparent 60%),linear-gradient(180deg,#060B22 0%,#152150 55%,var(--bg) 100%)}
+body{background:var(--bg)}
+#skybg{position:absolute;top:0;left:0;right:0;height:620px;overflow:hidden;pointer-events:none;z-index:0;background:var(--skyg)}
+html[data-land] #skybg{position:fixed;height:100vh}
+#skybg .cl{position:absolute;fill:#fff;animation:drift 80s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(70px)}}
+html[data-sky=tarde] #skybg .cl{fill:#FFE9DC}
+html[data-sky=noche] #skybg .cl{fill:#8FA3D9;opacity:.13!important}
+#skybg .orb{position:absolute;right:5%;top:112px;width:70px;height:70px;border-radius:50%;background:#FFE58A;box-shadow:0 0 0 14px rgba(255,229,138,.28),0 0 90px 34px rgba(255,229,138,.55)}
+html[data-sky=tarde] #skybg .orb{background:#FF8A4C;top:170px;box-shadow:0 0 0 14px rgba(255,138,76,.22),0 0 90px 34px rgba(255,160,90,.5)}
+html[data-sky=noche] #skybg .orb{width:52px;height:52px;background:#F3EFD9;box-shadow:0 0 50px 10px rgba(243,239,217,.3)}
+#app{position:relative;z-index:1}
+h1,.disp{font-family:var(--disp);letter-spacing:-.03em;font-weight:700}
+.app{display:block}
+.side{display:none}
+.card{border-radius:20px}
+.ph h1{font-size:32px}
+.main{max-width:1320px}
+/* barra superior con dock */
+.top{background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(14px);border-bottom:0;padding:10px 24px;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;border:0;background:transparent;padding:4px 8px 4px 2px;border-radius:14px;text-align:left}
+.brand:hover{background:color-mix(in srgb,var(--panel) 60%,transparent)}
+.brand .gale{animation:none}
+.brand b{display:block;font:700 19px var(--disp);letter-spacing:-.03em;line-height:1}
+.brand small{display:block;color:var(--fg2);font-size:11.5px;max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock{display:flex;gap:2px;background:color-mix(in srgb,var(--panel) 78%,transparent);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:999px;padding:4px;box-shadow:var(--sh);margin-left:8px}
+.dock button{display:flex;align-items:center;gap:7px;border:0;background:transparent;border-radius:999px;padding:8px 13px;font-weight:500;color:var(--fg2);white-space:nowrap}
+.dock button:hover{background:var(--hover);color:var(--fg)}
+.dock button[aria-current="page"]{background:var(--fg);color:var(--bg)}
+.dock svg{width:17px;height:17px}
+.dock em{font:600 11px var(--mono);font-style:normal;background:var(--accent);color:var(--on);border-radius:999px;padding:0 6px}
+.crumb.mob{display:none}
+.icb{background:color-mix(in srgb,var(--panel) 78%,transparent)}
+/* el parte de hoy */
+.parte{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;padding:14px 6px 4px}
+.kick{font:600 12px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--fg2)}
+.parte h1{font-size:clamp(32px,4.4vw,56px);line-height:1.02;margin-top:8px;max-width:18ch}
+.parte p{font-size:17px;color:var(--fg2);margin:12px 0 0;max-width:56ch}
+.wx{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.wx button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);background:color-mix(in srgb,var(--panel) 74%,transparent);backdrop-filter:blur(8px);border-radius:16px;padding:9px 16px 9px 10px;box-shadow:var(--sh);transition:transform .15s}
+.wx button:hover{transform:translateY(-2px)}
+.wx .wi{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}
+.wx .wi svg{width:19px;height:19px}
+.wx .sun{background:#FFF1BF;color:#B45309}
+.wx .cloud{background:var(--sub);color:var(--fg2)}
+.wx .wind{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.wx b{display:block;font-weight:600;line-height:1.2}
+.wx small{color:var(--muted);font-size:12px}
+.racha{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:13px;color:var(--fg2)}
+.racha svg{width:15px;height:15px;color:var(--accent)}
+.racha b{color:var(--fg)}
+.fhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}
+.fhead h2{font:700 22px var(--disp);letter-spacing:-.02em}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:28px;height:6px;border-radius:6px;background:var(--line);transition:all .3s}
+.dots i.ok{background:var(--good)}
+.dots i.on{background:var(--accent);width:46px}
+.focus{max-width:780px;margin:0 auto;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:36px 36px 26px;box-shadow:var(--sh2);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;animation:fin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes fin{from{opacity:0;transform:translateX(28px) scale(.98)}}
+.focus .tic{width:66px;height:66px;border-radius:22px;display:grid;place-items:center}
+.focus h3{font:700 clamp(23px,3vw,33px)/1.12 var(--disp);letter-spacing:-.025em;max-width:22ch}
+.focus p{font-size:16.5px;color:var(--fg2);margin:0;max-width:48ch}
+.focus .fa{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.focus .fl{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.btn.xl{font-size:16px;padding:13px 24px;border-radius:14px}
+.lnk{border:0;background:transparent;color:var(--fg2);font-weight:500;padding:6px 10px;border-radius:8px}
+.lnk:hover{background:var(--hover);color:var(--fg)}
+/* inicio */
+.land{min-height:100vh;display:flex;flex-direction:column;position:relative;color:var(--fg);overflow:hidden}
+.lhead{display:flex;align-items:center;gap:12px;padding:20px 28px;position:relative;z-index:3}
+.lhead .brand b{font-size:24px}
+.lmain{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:16px;padding:0 20px 230px;position:relative;z-index:2}
+.lmain h1{font-size:clamp(36px,6.2vw,74px);line-height:.98;max-width:13ch}
+.lmain p{font-size:clamp(15.5px,1.5vw,19px);max-width:50ch;color:var(--fg2);margin:0}
+.btn.xxl{font-size:18px;font-weight:600;padding:16px 34px;border-radius:999px;box-shadow:0 16px 40px -12px var(--accent);margin-top:6px}
+.btn.xxl:hover{transform:translateY(-2px);background:var(--accent)}
+.lalt{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.lalt button{display:inline-flex;align-items:center;gap:7px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);background:color-mix(in srgb,var(--panel) 70%,transparent);backdrop-filter:blur(8px);border-radius:999px;padding:9px 16px;font-weight:500}
+.lalt button:hover{background:var(--panel)}
+.lalt svg{width:14px;height:14px}
+.float{position:absolute;z-index:2;display:flex;gap:10px;align-items:center;text-align:left;background:color-mix(in srgb,var(--panel) 80%,transparent);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:18px;padding:11px 16px 11px 11px;box-shadow:var(--sh2);animation:gbob 5s ease-in-out infinite}
+.float b{display:block;font-weight:600}
+.float small{color:var(--muted)}
+.float .wi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.float .wi svg{width:20px;height:20px}
+.float.f1{left:max(24px,calc(50% - 560px));top:27%}
+.float.f2{right:max(24px,calc(50% - 570px));top:20%;animation-delay:-1.6s}
+.float.f3{right:max(24px,calc(50% - 610px));top:60%;animation-delay:-3s}
+.skyline{position:absolute;left:0;right:0;bottom:0;height:210px;width:100%;z-index:1}
+.lfoot{position:absolute;bottom:12px;left:0;right:0;z-index:3;display:flex;gap:6px 14px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:12.5px;color:#C5CEE0;padding:0 16px}
+.lfoot button{border:0;background:transparent;color:#fff;text-decoration:underline;text-underline-offset:3px;font-size:12.5px}
+@media (min-width:881px){.sheet{left:50%;right:auto;bottom:auto;top:76px;transform:translateX(-50%);width:580px;border-radius:22px;animation:fade .15s}}
+@media (max-width:1200px){.dock button:not([aria-current]) span{display:none}.dock button{padding:8px 11px}}
+@media (max-width:1100px){.float{display:none}}
+@media (max-width:880px){
+  .dock,.top .skyb,.top .pres{display:none}
+  .crumb.mob{display:block}
+  .brand span{display:none}
+  .brand{padding:2px}
+  .top{padding:8px 14px}
+  .parte{grid-template-columns:1fr;gap:6px;padding:4px 2px}
+  .parte>.gale{width:120px!important;height:86px!important}
+  .parte p{font-size:15.5px}
+  .wx button{flex:1 1 100%}
+  .focus{padding:26px 18px 18px;border-radius:24px}
+  .focus .fa{width:100%}
+  .focus .fa .btn{flex:1 1 100%;justify-content:center}
+  .dots i{width:18px}.dots i.on{width:30px}
+  #skybg .orb{top:74px;right:7%;width:50px;height:50px}
+  .lmain{padding-bottom:190px;gap:13px}
+  .lmain>.gale{width:150px!important;height:108px!important}
+  .skyline{height:150px}
+  .lhead{padding:14px 16px}
+}
 </style>
 
 <div id="app"></div>
@@ -1056,7 +1176,7 @@ function login(){return `<div class="login"><div class="lbrand"><div style="disp
  <button class="lopt" data-act="enter" data-v="propietario"><span class="ic2">${ic('house')}</span><span class="grow"><b>Propietario</b><span class="t2">Su vivienda, visitas, ofertas y asistente</span></span>→</button>
  <button class="lopt" data-act="enter" data-v="tour"><span class="ic2">${ic('play')}</span><span class="grow"><b>Recorrido guiado</b><span class="t2">Te enseño todo en 9 pasos</span></span>→</button>
  <button class="btn ghost sm" data-act="custom" style="align-self:flex-start">Personalizar nombre, zona y color</button></div></div>`}
-const TOUR=[['equipo','hoy','.hoy','Hola, soy Gale','Cada mañana te digo qué tienes pendiente y por dónde empezar. No hay que buscar nada.'],['equipo','hoy','.todo','Una cosa, un botón','Cada tarea se resuelve con un toque: llamar, dar cita, recordar una firma…'],['equipo','propietarios','.board','Quién quiere vender','Cada propietario en su paso. Arrastra la tarjeta cuando avance.'],['equipo','conversaciones','.chat','Yo contesto primero','Respondo en segundos, hago las preguntas y propongo cita. Tú entras cuando quieras.'],['equipo','compradores','.igband','Tu Instagram también vende','Atiendo a quien pregunta por una vivienda y te digo con cuál encaja.'],['equipo','agenda','.ag','Citas que entran solas','Con confirmación y recordatorio por WhatsApp.'],['equipo','viviendas','.main .grid','Tus viviendas','Visitas, ofertas y portales desde un mismo sitio.'],['equipo','papeles','.doclist','Papeles sin papeleo','Relleno el documento y se firma desde el móvil.'],['equipo','dinero','.main .grid','El dinero, claro','Facturas de honorarios y comisiones de cada agente.'],['propietario',null,'.phone','La app del propietario','Su venta paso a paso, con sus visitas y sus ofertas.'],['equipo','hoy','.fab','Y si dudas, pregúntame','Estoy abajo a la derecha en todas las pantallas.']];
+const TOUR=[['equipo','hoy','.parte','Hola, soy Gale','Cada mañana te doy el parte: cómo viene el día y qué tienes pendiente. No hay que buscar nada.'],['equipo','hoy','.focus','Una cosa cada vez','Te enseño solo lo siguiente, con un botón grande: llamar, dar cita, recordar una firma…'],['equipo','propietarios','.board','Quién quiere vender','Cada propietario en su paso. Arrastra la tarjeta cuando avance.'],['equipo','conversaciones','.chat','Yo contesto primero','Respondo en segundos, hago las preguntas y propongo cita. Tú entras cuando quieras.'],['equipo','compradores','.igband','Tu Instagram también vende','Atiendo a quien pregunta por una vivienda y te digo con cuál encaja.'],['equipo','agenda','.ag','Citas que entran solas','Con confirmación y recordatorio por WhatsApp.'],['equipo','viviendas','.main .grid','Tus viviendas','Visitas, ofertas y portales desde un mismo sitio.'],['equipo','papeles','.doclist','Papeles sin papeleo','Relleno el documento y se firma desde el móvil.'],['equipo','dinero','.main .grid','El dinero, claro','Facturas de honorarios y comisiones de cada agente.'],['propietario',null,'.phone','La app del propietario','Su venta paso a paso, con sus visitas y sus ofertas.'],['equipo','hoy','.fab','Y si dudas, pregúntame','Estoy abajo a la derecha en todas las pantallas.']];
 function tourShow(){const st=TOUR[S.tour];if(!st){S.tour=null;$('#tourbox').innerHTML='';return}
  S.view=st[0];if(st[1])S.tab=st[1];S.anim=false;render();setTimeout(()=>{const el=document.querySelector(st[2]);const tb=$('#tourbox');if(!el){tb.innerHTML='';return}el.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>{const r=el.getBoundingClientRect(),pad=8;const tw=Math.min(340,innerWidth-32);let left=Math.min(Math.max(16,r.left),innerWidth-tw-16),topp=r.bottom+14;if(topp+190>innerHeight)topp=Math.max(16,r.top-200);
   tb.innerHTML=`<div class="tourmask" style="left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px"></div><div class="tourtip" role="dialog" aria-label="Recorrido" style="left:${left}px;top:${topp}px">${gale(46)}<div class="n">PASO ${S.tour+1} DE ${TOUR.length}</div><h3>${st[3]}</h3><p>${st[4]}</p><div class="ta"><button class="btn sm ghost" data-act="tourend">Salir</button><span class="sp"></span>${S.tour?'<button class="btn sm" data-act="tourprev">Atrás</button>':''}<button class="btn sm pri" data-act="tournext">${S.tour===TOUR.length-1?'Terminar':'Siguiente'}</button></div></div>`},350)},60)}
@@ -1304,6 +1424,78 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 });
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-form="newdoc"]');if(!f)return;e.preventDefault();const p=byId($('#nd_p').value),id='d'+Date.now();
  DOCS.unshift({id,k:$('#nd_k').value,who:p.n,v:`${p.t} · ${p.z}`,s:'borrador',w:'ahora',pr:/\d/.test(p.pr)?p.pr:''});S.ai.open=false;S.tab='papeles';S.view='equipo';render();docDrawer(id);toast('Documento rellenado con los datos de '+p.n.split(' ')[0])});
+
+/* ===== CIELO: identidad propia de Brisa ===== */
+Object.assign(ICON,{sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',cloud:'<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9.5a4.3 4.3 0 0 1-.5 8.5z"/>',wind:'<path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h6"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'});
+const skyAuto=()=>{const h=new Date().getHours();return h>=7&&h<18?'dia':h<21?'tarde':'noche'};
+try{S.skyp=localStorage.getItem('brisa-sky')||'auto'}catch(e){S.skyp='auto'}
+const sky=()=>S.skyp==='auto'?skyAuto():S.skyp;
+const greet=()=>{const h=new Date().getHours();return S.skyp==='auto'?(h<6?'Buenas noches':h<13?'Buenos días':h<21?'Buenas tardes':'Buenas noches'):{dia:'Buenos días',tarde:'Buenas tardes',noche:'Buenas noches'}[S.skyp]};
+function applySky(){const m=sky(),d=document.documentElement;d.dataset.sky=m;d.dataset.theme=m==='noche'?'dark':'light';d.toggleAttribute('data-land',!!S.login)}
+(function(){const d=document.createElement('div');d.id='skybg';d.setAttribute('aria-hidden','true');const cl=(x,y,w,o,dur)=>`<svg class="cl" style="left:${x}%;top:${y}px;width:${w}px;opacity:${o};animation-duration:${dur}s" viewBox="0 0 120 60"><path d="M22 56a16 16 0 0 1-2-31.8A22 22 0 0 1 62 18a19 19 0 0 1 36 6 16 16 0 0 1 0 32z"/></svg>`;d.innerHTML='<i class="orb"></i>'+cl(4,70,170,.85,70)+cl(36,170,110,.55,95)+cl(60,52,220,.75,120)+cl(82,230,130,.5,80);document.body.prepend(d)})();
+S.hoymode='una';S.fi=0;S.racha=4;
+const wi=(k)=>`<span class="wi ${k}">${ic(k)}</span>`;
+function hoy(){const T=todo(),pend=T.map((x,i)=>x.ok?-1:i).filter(i=>i>=0),n=pend.length,all=n===0,dn=T.length-n;
+ if(all&&!S.party){S.party=true;setTimeout(()=>{confetti();toast('¡Todo hecho por hoy!')},250)}
+ const sal=greet();
+ const w=all?['Cielo despejado','Lo tienes todo hecho. Yo sigo atendiendo mensajes y llamadas; si entra algo importante, te aviso.']:n<=2?['Casi despejado',`Te ${n===1?'queda una cosa':'quedan dos cosas'} y el día se queda limpio.`]:n<=4?['Sopla a favor',`Tienes ${n} cosas pendientes y ninguna es grave. Ve una a una.`]:['Hoy hay movimiento',`Tienes ${n} cosas pendientes. Empieza por la primera: yo te voy llevando de una a otra.`];
+ const of=Object.values(V).flatMap(v=>v.offers).filter(o=>o.s==='pend').length,fi=DOCS.filter(d=>d.s==='enviado').length,co=INV.filter(f=>f.s==='enviada').length;
+ const fecha=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+ const una=S.hoymode==='una'||S.tour!=null;let c=pend.find(i=>i>=S.fi);if(c===undefined)c=pend[0];const x=T[c];
+ const one=all?`<article class="focus">${gale(150,'party')}<h3>Cielo despejado.</h3><p>No te queda nada para hoy. Mañana a primera hora tendrás aquí el parte nuevo.</p><div class="fa"><button class="btn xl" data-act="tab" data-t="propietarios">Ver mis propietarios</button><button class="btn xl" data-act="aiopen">Preguntar algo a Gale</button></div></article>`
+ :`<div class="dots" aria-hidden="true">${T.map((t,i)=>`<i class="${t.ok?'ok':i===c?'on':''}"></i>`).join('')}</div>
+ <article class="focus" aria-live="polite"><span class="tic" style="background:color-mix(in srgb,${x.c} 13%,transparent);color:${x.c}">${ic(x.ic,'width="30" height="30"')}</span><div class="kick">${dn+1} de ${T.length}</div><h3>${esc(x.t)}</h3><p>${esc(x.s)}</p>
+ <div class="fa"><button class="btn acc xl" data-act="hoy" data-t="${x.id}" data-k="${x.b[1]}" data-v="${esc(x.b[2])}">${x.b[0]}</button><button class="btn xl" data-act="hoy" data-k="${x.b2[1]}" data-v="${x.b2[2]}">${x.b2[0]}</button></div>
+ <div class="fl"><button class="lnk" data-act="done" data-t="${x.id}">${ic('check','width="14" height="14" style="vertical-align:-2px"')} Ya está hecho</button>${n>1?`<button class="lnk" data-act="skip" data-i="${c}">Dejarlo para luego →</button>`:''}</div></article>`;
+ const list=`<div class="stack" style="max-width:860px;margin:0 auto;width:100%">${T.map(t=>`<article class="todo ${t.ok?'ok':''}"><span class="tic" style="background:color-mix(in srgb,${t.c} 13%,transparent);color:${t.c}">${ic(t.ic,'width="21" height="21"')}</span><div><div class="tt">${esc(t.t)}</div>${t.ok?`<div class="st" style="margin-top:6px"><i style="background:var(--good)"></i>Hecho</div>`:`<div class="ts">${esc(t.s)}</div><div class="ta"><button class="btn acc big" data-act="hoy" data-t="${t.id}" data-k="${t.b[1]}" data-v="${esc(t.b[2])}">${t.b[0]}</button><button class="btn big" data-act="hoy" data-k="${t.b2[1]}" data-v="${t.b2[2]}">${t.b2[0]}</button><button class="btn ghost big" data-act="done" data-t="${t.id}">${ic('check')}Ya está</button></div>`}</div></article>`).join('')}</div>`;
+ const k={n:Math.round(14*M()),c:P.filter(p=>p.e==='cita').length+S.month,x:P.filter(p=>p.e==='exclusiva').length+1+S.month*2};
+ return `<section class="parte">${gale(200,all?'party':'happy')}<div><div class="kick">El parte de hoy · ${fecha}</div><h1>${sal}. ${w[0]}.</h1><p>${w[1]}</p>
+ <div class="wx"><button data-act="tab" data-t="propietarios">${wi('sun')}<span><b>Captación: viento a favor</b><small>${k.n} propietarios nuevos esta semana</small></span></button>
+ <button data-act="tab" data-t="viviendas">${wi(of?'wind':'sun')}<span><b>Ventas: ${of?(of===1?'una oferta en el aire':of+' ofertas en el aire'):'despejado'}</b><small>${of?'se enfría si no contestas hoy':'sin ofertas pendientes'}</small></span></button>
+ <button data-act="tab" data-t="papeles">${wi(fi+co?'cloud':'sun')}<span><b>Papeles y cobros: ${fi+co?'alguna nube':'despejado'}</b><small>${fi} ${fi===1?'firma pendiente':'firmas pendientes'} · ${co} ${co===1?'factura sin cobrar':'facturas sin cobrar'}</small></span></button></div>
+ <div class="racha">${ic('wind')}<span>Racha: <b>${S.racha+(all?1:0)} días</b> seguidos dejándolo todo hecho</span></div></div></section>
+ <div class="fhead"><h2>${una?'Una cosa cada vez':'Todo lo de hoy'}</h2><div class="seg" role="group" aria-label="Cómo verlo"><button data-act="hoymode" data-v="una" aria-pressed="${una}">Una a una</button><button data-act="hoymode" data-v="todas" aria-pressed="${!una}">Ver todas</button></div></div>
+ ${una?one:list}
+ <div class="grid g3" style="margin-top:14px"><div class="card"><div class="ch"><h3>De esto ya me he encargado yo</h3><small>24 h</small></div>${GDONE.map(g=>`<div class="gdone"><i>✓</i><span>${g}</span></div>`).join('')}</div>
+ <div class="card"><div class="ch"><h3>En directo</h3><small>lo que va pasando</small></div><div class="feed" id="feed">${feedH()}</div></div>
+ <div class="stack"><div class="card"><div class="ch"><h3>Tu semana</h3><button class="btn ghost sm" data-act="tab" data-t="numeros">Ver números →</button></div><div class="stats"><div><b>${k.n}</b><span>Propietarios</span></div><div><b>${k.c}</b><span>Citas</span></div><div><b>${k.x}</b><span>Exclusivas</span></div></div></div>
+ <div class="demobox"><b>Prueba la demo</b><span class="t2" style="white-space:normal">Mira cómo entra un propietario nuevo y cómo lo atiendo sin que toques nada.</span><div class="acts">${live()}<button class="btn" data-act="month">${ic('chart')}Simular un mes</button></div></div></div></div>`}
+function top(){const eq=S.view==='equipo',main=[['hoy','home','Hoy'],['propietarios','users','Propietarios'],['compradores','key','Compradores'],['conversaciones','chat','Mensajes'],['agenda','cal','Agenda'],['viviendas','house','Viviendas']],n=todo().filter(x=>!x.ok).length,inMain=main.some(x=>x[0]===S.tab),ti=eq?TITLE[S.tab]:'App del propietario';
+ return `<div class="top"><button class="brand" data-act="custom" title="Poner el nombre y el color de la inmobiliaria">${gale(42)}<span><b>Brisa</b><small>${esc(S.agency)}</small></span></button><span class="crumb mob"><b>${ti}</b></span>
+ <nav class="dock" aria-label="Secciones">${main.map(x=>`<button data-act="tab" data-t="${x[0]}" ${eq&&S.tab===x[0]?'aria-current="page"':''} aria-label="${x[2]}">${ic(x[1])}<span>${x[2]}</span>${x[0]==='hoy'&&n?`<em>${n}</em>`:''}</button>`).join('')}<button data-act="mas" ${eq&&!inMain?'aria-current="page"':''} aria-label="Más secciones">${ic('grid')}<span>${eq&&!inMain?TITLE[S.tab]:'Más'}</span></button></nav>
+ <span class="sp"></span><div class="seg" role="group" aria-label="Vista"><button data-act="view" data-v="equipo" aria-pressed="${eq}">Equipo</button><button data-act="view" data-v="propietario" aria-pressed="${!eq}">Propietario</button></div>
+ <button class="icb skyb" data-act="sky" aria-label="Cambiar el cielo" title="Cambiar el cielo">${ic(sky()==='noche'?'moon':'sun')}</button><button class="icb pres" data-act="tour" aria-label="Recorrido con Gale" title="Recorrido con Gale">${ic('play')}</button>
+ <button class="icb" data-act="notif" aria-label="Notificaciones">${ic('bell')}${S.seen?'':'<span class="dot"></span>'}</button></div>`}
+function side(){return''}
+function mas(){L(`<div class="scrim" data-act="close"></div><div class="sheet" role="dialog" aria-label="Todas las secciones"><div class="ch" style="margin:0"><h3 style="font:700 19px var(--disp)">Todo lo que puedes hacer</h3><button class="x" data-act="close" aria-label="Cerrar">×</button></div>
+ ${NAV.slice(1).map(([l,it])=>`<div class="lbl" style="padding-left:2px">${l}</div><div class="tiles">${it.map(x=>`<button data-act="tab" data-t="${x[0]}">${ic(x[1])}<span>${x[2]}</span></button>`).join('')}</div>`).join('')}
+ <div class="acts" style="margin-top:14px"><button class="btn" data-act="cmdk">${ic('search')}Buscar</button><button class="btn" data-act="tour">${ic('play')}Recorrido con Gale</button><button class="btn" data-act="sky">${ic('sun')}Cambiar el cielo</button><button class="btn" data-act="custom">Personalizar</button><button class="btn ghost" data-act="logout">Salir</button></div></div>`)}
+function skyline(){let r=11;const rnd=()=>(r=(r*9301+49297)%233280)/233280;let back='',front='',win='';
+ for(let x=-30;x<1480;){const w=70+rnd()*70,h=70+rnd()*60,p=18+rnd()*18;back+=`<path d="M${x.toFixed(0)} 210V${(210-h).toFixed(0)}l${(w/2).toFixed(0)} -${p.toFixed(0)} ${(w/2).toFixed(0)} ${p.toFixed(0)}V210z"/>`;x+=w+rnd()*14}
+ for(let x=-40;x<1480;){const w=96+rnd()*70,h=46+rnd()*56,p=22+rnd()*20,top=210-h,flat=rnd()>.7;front+=flat?`<path d="M${x.toFixed(0)} 210V${(top-30).toFixed(0)}h${w.toFixed(0)}V210z"/>`:`<path d="M${(x-6).toFixed(0)} 210V${top.toFixed(0)}l${(w/2+6).toFixed(0)} -${p.toFixed(0)} ${(w/2+6).toFixed(0)} ${p.toFixed(0)}V210z"/>`;
+  const cols=Math.floor(w/30),rows=Math.max(1,Math.floor((h+(flat?30:0))/30));for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)if(rnd()>.35)win+=`<rect x="${(x+12+i*30).toFixed(0)}" y="${((flat?top-30:top)+12+j*28).toFixed(0)}" width="11" height="14" rx="2"/>`;
+  x+=w+10+rnd()*40;if(rnd()>.5){front+=`<circle cx="${(x-14).toFixed(0)}" cy="192" r="${(13+rnd()*8).toFixed(0)}"/><rect x="${(x-16).toFixed(0)}" y="192" width="4" height="18"/>`}}
+ return `<svg class="skyline" viewBox="0 0 1440 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="color-mix(in srgb,var(--accent) 45%,#1B2A4E)" opacity=".55">${back}</g><g fill="#0B1220">${front}</g><g fill="var(--win)">${win}</g></svg>`}
+function login(){const sal=greet();
+ return `<div class="land"><header class="lhead"><span class="brand">${gale(50)}<span><b>Brisa</b><small>por Galerna Method</small></span></span><span class="sp"></span><button class="icb" data-act="sky" aria-label="Cambiar el cielo" title="Cambiar el cielo">${ic(sky()==='noche'?'moon':'sun')}</button></header>
+ <div class="float f1">${wi('wind')}<span><b>${sal}. Hoy hay movimiento.</b><small>6 cosas para hoy, una a una</small></span></div>
+ <div class="float f2"><span class="wi" style="background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)">${ic('offer')}</span><span><b>Oferta de 252.000 €</b><small>Llama hoy a Begoña</small></span></div>
+ <div class="float f3"><span class="wi" style="background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)">${ic('check')}</span><span><b>Josu ha firmado</b><small>Nota de encargo, desde el móvil</small></span></div>
+ <main class="lmain">${gale(230,'wink')}<h1>El CRM inmobiliario que te dice qué hacer.</h1><p>Sin tablas ni menús interminables. Abres Brisa y Gale te da el parte del día: a quién llamar, qué firmar y qué cobrar.</p>
+ <button class="btn acc xxl" data-act="enter" data-v="equipo">Empezar el día →</button>
+ <div class="lalt"><button data-act="enter" data-v="tour">${ic('play')}Que me lo enseñe Gale (2 min)</button><button data-act="enter" data-v="propietario">${ic('house')}Ver lo que ve un propietario</button></div></main>
+ ${skyline()}<div class="lfoot"><span>Demo para ${esc(S.agency)} · datos simulados</span><button data-act="custom">Poner el nombre y el color de una inmobiliaria</button></div></div>`}
+function render0(){document.documentElement.style.setProperty('--accent',S.accent);
+ const pages={hoy,propietarios,compradores,conversaciones,llamadas,agenda,campanas,web,numeros,viviendas,papeles,dinero,equipo};
+ if(S.tab==='inicio'||S.tab==='metricas')S.tab='numeros';if(!pages[S.tab])S.tab='hoy';
+ $('#app').innerHTML=`<div class="app"><div>${top()}${S.view==='equipo'?`<main class="main ${S.anim?'anim':''}">${S.tab==='hoy'?'':tip()}${pages[S.tab]()}</main>`:owner()}</div></div>${S.view==='equipo'?aiPanel():''}${mbar()}`;S.fnew=false;S.anim=false;
+ const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight;const al=$('#ail');if(al)al.scrollTop=al.scrollHeight;bindDnD()}
+function render(){applySky();if(S.login){document.documentElement.style.setProperty('--accent',S.accent);$('#app').innerHTML=login();return}_render();if(S.tour==null){const tb=$('#tourbox');if(tb)tb.innerHTML=''}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='skip'){S.fi=+b.dataset.i+1;render()}
+ else if(a==='hoymode'){S.hoymode=b.dataset.v;render()}
+ else if(a==='sky'){const o=['auto','dia','tarde','noche'];S.skyp=o[(o.indexOf(S.skyp)+1)%4];try{localStorage.setItem('brisa-sky',S.skyp)}catch(e){}close();render();toast({auto:'Cielo según la hora real',dia:'Cielo de día',tarde:'Cielo de atardecer',noche:'Cielo de noche'}[S.skyp])}
+});
 
 render();
 })();
