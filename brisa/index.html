@@ -801,6 +801,30 @@ h1,.disp{font-family:var(--disp);letter-spacing:-.03em;font-weight:700}
   .slot .hr{font-size:12.5px}
   .cita .acts .btn{flex:1 1 auto;justify-content:center}
 }
+
+/* ===== RONDA 4: números contados, anuncios con previsión, equipo ===== */
+.nsay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.nsay .big{font:700 46px var(--disp);letter-spacing:-.03em;line-height:1;display:block}
+.nsay .big small{font-size:22px;font-weight:700}
+.nsay p{margin:8px 0 0;color:var(--fg2);font-size:14.5px}
+.dots10{display:flex;gap:4px;margin-top:12px}
+.dots10 i{width:13px;height:13px;border-radius:50%;background:var(--line)}
+.dots10 i.on{background:var(--accent)}
+.advice{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line2)}
+.advice:first-of-type{border-top:0}
+.advice .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font:700 13px var(--disp)}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.chain div{background:var(--sub);border-radius:16px;padding:14px 8px;text-align:center;position:relative}
+.chain b{font:700 28px var(--disp);letter-spacing:-.02em;display:block;line-height:1.1}
+.chain span{font-size:12.5px;color:var(--fg2)}
+.chain div.end{background:color-mix(in srgb,var(--good) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--good) 30%,var(--line))}
+.wilabel{font:700 30px var(--disp);letter-spacing:-.02em}
+.agc{display:flex;flex-direction:column;gap:12px}
+.load{height:8px;border-radius:8px;background:var(--sub);overflow:hidden}
+.load i{display:block;height:100%;border-radius:8px}
+@media (max-width:1100px){.nsay{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:880px){.nsay .big{font-size:38px}.chain{grid-template-columns:repeat(2,minmax(0,1fr))}.advice{grid-template-columns:28px 1fr}.advice .btn{grid-column:2;justify-self:start}}
+.card>.map{max-width:780px;margin:0 auto}
 </style>
 
 <div id="app"></div>
@@ -1624,6 +1648,60 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='qr'){const p=byId(b.dataset.id);if(!p)return;(S.extra[p.id]=S.extra[p.id]||[]).push(['team',b.dataset.m,now(),AG[p.a].n]);render();
   if(S.bot[p.id]!==false)setTimeout(()=>{S.extra[p.id].push(['in','¡Perfecto, gracias!',now()]);if(S.tab==='conversaciones'&&S.conv===p.id)render()},1500)}
 });
+
+/* ===== RONDA 4: números contados, anuncios con previsión, equipo ===== */
+TIPS.numeros=['Tus números, contados.','Nada de paneles: te digo en frases qué está pasando y, al lado, qué cambiaría yo.'];
+TIPS.campanas=['Tus anuncios, conectados con todo lo demás.','Te digo cuál funciona mejor y qué pasaría si pones más o menos dinero.'];
+TIPS.equipo=['Tu equipo y sus tareas.','Mira quién lleva qué. Si alguien va muy cargado, te propongo cómo repartir.'];
+function numeros(){const m=M(),val=Math.round(62*m),cu=Math.round(27*m),ci=Math.round(17*m),ex=P.filter(p=>p.e==='exclusiva').length+1+S.month*2+4;
+ const mon=['Jun','Jul','Ago','Sep','Oct','Nov'],hon=[0,4500,9000,13500,22500,31500].map(v=>Math.round(v*m)),dif=hon[5]-hon[4];
+ const d10=n=>`<div class="dots10" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`;
+ const a=Math.round(cu/val*10),b=Math.min(10,Math.round(ex/ci*10)),on=CAMPS.filter(c=>c.on),best=[...on].sort((x,y)=>x.cpl-y.cpl)[0],nq=P.filter(p=>p.e==='cualificado').length,ns=P.filter(p=>p.e==='seguimiento').length;
+ const fn=[['Vieron el anuncio',Math.round(5400*m)],['Pidieron valoración',val],['Van en serio',cu],['Cita hecha',ci],['Exclusiva',ex]];
+ const adv=[best&&[`«${esc(best.n)}» te trae propietarios a <b>${best.cpl} €</b> cada uno. Es tu anuncio más barato: yo pondría ahí más presupuesto.`,'Ver anuncios','tab','campanas'],nq&&[`<b>${nq} ${nq===1?'propietario va':'propietarios van'} en serio</b> y aún no ${nq===1?'tiene':'tienen'} cita. Cada día que pasa se enfrían.`,'Darles cita','gofst','cualificado'],ns&&[`<b>${ns} se lo están pensando.</b> Les escribo cada mes; si quieres acelerar, una llamada tuya ayuda.`,'Ver quiénes son','gofst','seguimiento']].filter(Boolean);
+ return `<section class="parte">${gale(170)}<div><div class="kick">Tus números · este mes${S.month?' · simulación mes '+(S.month+1):''}</div><h1>${fmt(hon[5])} € en honorarios firmados.</h1><p>Son <b>${fmt(dif)} € más</b> que el mes pasado. Abajo te cuento de dónde salen.</p><div class="acts" style="margin-top:14px"><button class="btn" data-act="month">${ic('chart')}Simular un mes más</button></div></div></section>
+ <div class="nsay"><div class="card"><span class="big">${a} <small>de 10</small></span><p>De cada 10 personas que piden valoración, ${a} van en serio.</p>${d10(a)}</div>
+ <div class="card"><span class="big">${b} <small>de 10</small></span><p>De cada 10 citas que haces, ${b} acaban en exclusiva.</p>${d10(b)}</div>
+ <div class="card"><span class="big">12 <small>s</small></span><p>Es lo que tardo en contestar a quien escribe, de día o de noche.</p></div>
+ <div class="card"><span class="big">9 <small>€</small></span><p>Es lo que te cuesta en anuncios cada propietario nuevo.</p></div></div>
+ <div class="grid g2"><div class="card"><div class="ch"><h3>Del anuncio a la exclusiva</h3><small>este mes</small></div><div class="funnel">${fn.map((r,i)=>`<div class="fr"><span>${r[0]}</span><div class="ftr"><div class="ffl" style="width:${[100,64,44,31,18][i]}%;opacity:${1-i*.13}"></div>${i?`<span class="fpc">${Math.round(r[1]/fn[i-1][1]*100)} %</span>`:''}</div><span class="n">${fmt(r[1])}</span></div>`).join('')}</div></div>
+ <div class="card"><div class="ch"><h3>Lo que yo cambiaría</h3>${gale(34)}</div>${adv.map((x,i)=>`<div class="advice"><span class="n">${i+1}</span><span>${x[0]}</span><button class="btn sm" data-act="${x[2]}" ${x[2]==='tab'?`data-t="${x[3]}"`:`data-v="${x[3]}"`}>${x[1]} →</button></div>`).join('')||'<p class="t2">Ahora mismo no cambiaría nada.</p>'}</div></div>
+ <div class="grid g2"><div class="card"><div class="ch"><h3>Honorarios firmados, mes a mes</h3><small>acumulado</small></div>${line(hon,mon)}</div>
+ <div class="card"><div class="ch"><h3>De dónde vienen</h3><small>este mes</small></div><div style="display:flex;height:12px;gap:2px;margin:6px 0 12px;border-radius:6px;overflow:hidden"><div style="flex:41;background:var(--accent)"></div><div style="flex:12;background:var(--a2)"></div><div style="flex:9;background:var(--a3)"></div></div><div class="bar"><span class="st"><i style="background:var(--accent)"></i>Meta 41</span><span class="st"><i style="background:var(--a2)"></i>Google 12</span><span class="st"><i style="background:var(--a3)"></i>Web 9</span></div>
+  <div class="ch" style="margin-top:18px"><h3>Por agente</h3></div><table class="t"><thead><tr><th>Agente</th><th>Propietarios</th><th>Citas</th><th>Exclusivas</th></tr></thead><tbody>${Object.entries(AG).map(([k,x],i)=>`<tr><td><span class="st"><i style="background:${x.c}"></i>${x.n}</span></td><td class="mono">${P.filter(p=>p.a===k).length}</td><td class="mono">${[7,6,6][i]}</td><td class="mono">${[3,2,2][i]}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card"><div class="ch"><h3>Tu zona</h3><small>${P.length} propietarios · pulsa un punto para abrirlo</small></div>${zoneMap()}</div>
+ <p class="sim">Datos simulados. Los tuyos dependen de la zona y de lo que inviertas.</p>`}
+
+function wiCalc(v){const on=CAMPS.filter(c=>c.on),rate=on.length?on.reduce((s,c)=>s+c.b/c.cpl,0)/on.reduce((s,c)=>s+c.b,0):.09,pr=v*rate*M(),ci=pr*17/62,ex=ci*7/17;return [Math.round(pr),Math.round(ci),Math.max(0,Math.round(ex)),fmt(Math.round(Math.round(ex)*.6*7500/500)*500)+' €']}
+function campanas(){const st=(a,g)=>a.map((x,i)=>`<span class="stp ${i===g?'g':''}">${x}</span>`).join('<span class="ar">→</span>');
+ const on=CAMPS.filter(c=>c.on),s=[...on].sort((a,b)=>a.cpl-b.cpl),best=s[0],worst=s.length>1?s[s.length-1]:null,off=CAMPS.filter(c=>!c.on),tot=on.reduce((t,c)=>t+c.b,0);
+ if(!S.wi)S.wi=tot||500;const w=wiCalc(S.wi);
+ return `<div class="card flow"><div class="ch" style="margin:0"><h3>Cómo se conecta todo</h3><small>Brisa está en el medio</small></div>
+ <div class="fl"><b>Para captar</b>${st(['Anuncio en Meta o Google','Pide valoración','Gale le llama y pregunta','Cita en tu agenda','Exclusiva'],2)}</div>
+ <div class="fl"><b>Para vender</b>${st(['Reel o post en Instagram','Te escriben','Gale responde y pregunta','Encaja con una vivienda','Visita'],2)}</div></div>
+ <div class="gtip">${gale(48)}<p><b>Mi lectura.</b> ${best?`«${esc(best.n)}» es la que mejor va: ${best.cpl} € por propietario.${worst?` «${esc(worst.n)}» sale a ${worst.cpl} €.`:''}`:'Ahora no tienes ningún anuncio activo, así que no entra nadie nuevo por ahí.'}${off.length?` ${off.map(c=>'«'+esc(c.n)+'»').join(' y ')} ${off.length===1?'está':'están'} en pausa.`:''}</p></div>`
+ +campanas0().replace('<h1>Campañas</h1>','<h1>Anuncios</h1>')
+ +`<div class="card"><div class="ch"><h3>¿Y si pongo más (o menos)?</h3><small>mueve la barra</small></div>
+ <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="wilabel" id="wil">${S.wi} €</span><span class="t2">al mes en anuncios</span></div>
+ <input class="range" type="range" id="whatif" min="200" max="2000" step="50" value="${S.wi}" aria-label="Presupuesto mensual en anuncios" style="margin-top:8px">
+ <div class="chain"><div><b id="wi0">${w[0]}</b><span>propietarios nuevos</span></div><div><b id="wi1">${w[1]}</b><span>citas de valoración</span></div><div><b id="wi2">${w[2]}</b><span>exclusivas</span></div><div class="end"><b id="wi3">${w[3]}</b><span>en honorarios si se venden 6 de cada 10</span></div></div>
+ <p class="sim" style="margin:12px 0 0">Estimación hecha con los datos de ejemplo de esta demo, suponiendo que se venden 6 de cada 10 exclusivas y unos honorarios medios de 7.500 € por venta. No es una promesa: depende de la zona y de la época.</p></div>
+ <section class="igband"><span class="gl">${ic('insta')}</span><div><b>Instagram para atender compradores</b><p>Cada reel de una vivienda trae preguntas. Las contesto yo y las tienes en Compradores.</p></div><div class="igst"><div><b>${Math.round(23*M())}</b><span>conversaciones</span></div><div><b>${BUY.filter(b=>b.o==='ig').length}</b><span>compradores hoy</span></div><div><button class="btn" data-act="tab" data-t="compradores" style="color:var(--fg)">Ver compradores →</button></div></div></section>`}
+
+function equipo(){const ks=Object.keys(AG),act=k=>P.filter(p=>p.a===k&&p.e!=='exclusiva'&&p.e!=='seguimiento'),ld=ks.map(k=>act(k).length),mx=Math.max(...ld),mn=Math.min(...ld),kmax=ks[ld.indexOf(mx)],kmin=ks[ld.indexOf(mn)];
+ const mv=mx-mn>=2?act(kmax).filter(p=>p.e==='nuevo'||p.e==='cualificado').sort((a,b)=>a.sc-b.sc)[0]:null;
+ return `<div class="ph"><div><h1>Equipo</h1><p>Quién lleva qué, y lo que queda por hacer en la oficina.</p></div></div>
+ <div class="gtip">${gale(48)}<p>${mv?`<b>${AG[kmax].n} va más cargada.</b> Lleva ${mx} propietarios en marcha y ${AG[kmin].n} solo ${mn}. Yo le pasaría a ${esc(mv.n)} a ${AG[kmin].n}.`:`<b>El trabajo está bien repartido.</b> ${ks.map((k,i)=>AG[k].n+' lleva '+ld[i]).join(', ')} en marcha. Si alguien se carga de más, te aviso aquí.`}</p>${mv?`<button class="btn sm acc" data-act="rebal" data-id="${mv.id}" data-a="${kmin}">Pasárselo a ${AG[kmin].n}</button>`:''}</div>
+ <div class="grid g3">${ks.map((k,i)=>{const a=AG[k],n=P.filter(p=>p.a===k),tk=TASKS.filter(t=>t.a===k&&!t.d).length;return `<div class="card agc"><div style="display:flex;align-items:center;gap:10px"><span class="av" style="background:${a.c};width:38px;height:38px;font-size:14px">${a.n[0]}</span><div class="grow"><div class="t1" style="font:700 18px var(--disp)">${a.n}</div><div class="t2">${ld[i]} en marcha · ${tk} ${tk===1?'tarea pendiente':'tareas pendientes'}</div></div></div><div class="load"><i style="width:${mx?ld[i]/mx*100:0}%;background:${a.c}"></i></div><div class="stats"><div><b>${n.length}</b><span>Propietarios</span></div><div><b>${n.filter(p=>p.e==='cita').length}</b><span>Citas</span></div><div><b>${n.filter(p=>p.e==='exclusiva').length}</b><span>Exclusivas</span></div></div></div>`}).join('')}</div>
+ <div class="grid g2"><div class="card"><div class="ch"><h3>Tareas de la oficina</h3><small>${TASKS.filter(t=>t.d).length} de ${TASKS.length} hechas</small></div><form class="bar" data-form="task" style="margin-bottom:8px"><input class="inp" id="tk" placeholder="Nueva tarea…" style="flex:1" aria-label="Nueva tarea"><select class="inp" id="tka" style="min-width:0" aria-label="Para quién">${Object.entries(AG).map(([k,a])=>`<option value="${k}">${a.n}</option>`).join('')}</select><button class="btn pri" type="submit">${ic('plus')}Añadir</button></form>
+  <div class="list">${TASKS.map((t,i)=>`<button class="task ${t.d?'done':''}" data-act="task" data-i="${i}" aria-pressed="${t.d}"><span class="box">${t.d?'✓':''}</span><span class="t1 grow" style="white-space:normal">${esc(t.t)}</span><span class="st"><i style="background:${AG[t.a].c}"></i>${AG[t.a].n}</span></button>`).join('')}</div></div>
+ <div class="card"><div class="ch"><h3>A medida para tu oficina</h3><small>ejemplos</small></div><div class="list">${['Documentación de cada operación','Comisiones por agente','Fichaje, horarios y vacaciones','Plantillas de nota de encargo','Avisos internos del equipo'].map(x=>`<div class="li">${ic('check','width="15" height="15"')}<span>${x}</span></div>`).join('')}</div></div></div>`}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='gofst'){S.tab='propietarios';S.pview='camino';S.fSt=b.dataset.v;S.anim=true;render();window.scrollTo(0,0)}
+ else if(a==='rebal'){const p=byId(b.dataset.id);if(!p)return;p.a=b.dataset.a;S.flash=p.id;push(['team','Equipo',`${p.n} pasa a ${AG[p.a].n}`,now()]);render();toast(`${p.n.split(' ')[0]} ahora lo lleva ${AG[p.a].n}`)}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.id!=='whatif')return;S.wi=+t.value;const w=wiCalc(S.wi);$('#wil').textContent=S.wi+' €';w.forEach((x,i)=>{const el=$('#wi'+i);if(el)el.textContent=x})});
 
 render();
 })();
