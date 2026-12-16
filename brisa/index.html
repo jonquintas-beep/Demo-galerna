@@ -731,6 +731,76 @@ h1,.disp{font-family:var(--disp);letter-spacing:-.03em;font-weight:700}
   .skyline{height:150px}
   .lhead{padding:14px 16px}
 }
+
+/* ===== RONDA 3: camino de propietarios, agenda por día, mensajes con resumen ===== */
+.gline{display:flex;gap:9px;align-items:center;font-size:13px;color:var(--fg2);background:var(--sub);border-radius:11px;padding:7px 11px}
+.gline .gale{animation:none}
+.camino{display:flex;align-items:flex-start;background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:22px;padding:16px 10px 12px;box-shadow:var(--sh)}
+.cst{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;position:relative;padding:4px 2px;border-radius:14px;min-width:0}
+.cst:not(:first-child):not(.calma)::before{content:"";position:absolute;top:27px;right:50%;width:100%;border-top:3px dashed color-mix(in srgb,var(--accent) 38%,var(--line));z-index:0}
+.cst .nd{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:2px solid color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent);position:relative;z-index:1;transition:all .15s}
+.cst .nd svg{width:21px;height:21px}
+.cst:hover .nd{transform:translateY(-2px)}
+.cst[aria-pressed="true"] .nd{background:var(--accent);color:var(--on);border-color:var(--accent);box-shadow:0 8px 20px -6px var(--accent)}
+.cst b{font:700 22px var(--disp);line-height:1.1;margin-top:4px}
+.cst span{font-size:12.5px;color:var(--fg2);font-weight:500;text-align:center}
+.cst.calma{flex:.8;border-left:1px solid var(--line);border-radius:0;margin-left:6px}
+.cst.calma .nd{border-style:dashed;color:var(--muted);border-color:var(--muted)}
+.cst.calma[aria-pressed="true"] .nd{background:var(--muted);color:var(--bg)}
+.grp{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 2px -4px}
+.grp h2{font:700 21px var(--disp);letter-spacing:-.02em}
+.grp span{color:var(--fg2)}
+.prow{display:grid;grid-template-columns:minmax(200px,1.1fr) 130px minmax(0,2fr) 170px;gap:18px;align-items:center;padding:13px 16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh)}
+.prow .who{display:flex;gap:10px;align-items:center;min-width:0;border:0;background:transparent;text-align:left;padding:0}
+.prow .who:hover .t1{text-decoration:underline}
+.prow .say{color:var(--fg2);min-width:0}
+.prow .btn{justify-content:center}
+.mini{display:flex;align-items:center}
+.mini i{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none}
+.mini u{flex:1;height:3px;background:var(--line)}
+.mini i.on,.mini u.on{background:var(--accent)}
+.mini i.me{width:17px;height:17px;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+.mini.pause i.on,.mini.pause u.on{background:var(--muted)}
+.mini.pause i.me{box-shadow:none}
+/* agenda por día */
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px;max-width:820px;margin:0 auto;width:100%}
+.days button{flex:1;min-width:60px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 80%,transparent);backdrop-filter:blur(8px);border-radius:16px;padding:9px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:var(--sh)}
+.days button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.days small{font-size:11.5px;opacity:.75;font-weight:500}
+.days b{font:700 20px var(--disp);line-height:1.1}
+.days em{display:flex;gap:3px;height:6px;margin-top:3px}
+.days em i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.days button[aria-pressed="true"] em i{background:var(--bg)}
+.dayline{display:flex;flex-direction:column;gap:8px;max-width:820px;margin:0 auto;width:100%}
+.slot{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:start}
+.slot .hr{font:600 14px var(--mono);color:var(--fg2);padding-top:13px;text-align:right}
+.slot .free{border:1.5px dashed var(--line);border-radius:14px;padding:11px 14px;color:var(--muted);background:transparent;text-align:left;font-weight:500;width:100%}
+.slot .free:hover{border-color:var(--accent);color:var(--accent)}
+.cita{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:16px;padding:14px 16px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:10px;min-width:0}
+.cita.done{opacity:.6}
+/* mensajes */
+.grp2{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:11px 12px 5px;color:var(--muted)}
+.gsum{display:flex;gap:10px;align-items:center;padding:8px 14px;background:color-mix(in srgb,var(--accent) 8%,var(--panel));border-bottom:1px solid var(--line);font-size:13px;color:var(--fg2)}
+.gsum .gale{animation:none}
+.gsum b{color:var(--fg);font-weight:600}
+.qr{display:flex;gap:6px;padding:9px 10px 0;background:var(--panel);overflow-x:auto;border-top:1px solid var(--line)}
+.qr button{border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:color-mix(in srgb,var(--accent) 7%,var(--panel));color:var(--fg);border-radius:999px;padding:5px 12px;font-size:12.5px;white-space:nowrap;flex:none}
+.qr button:hover{background:color-mix(in srgb,var(--accent) 16%,var(--panel))}
+.qr+.compose{border-top:0}
+@media (max-width:1100px){.prow{grid-template-columns:minmax(0,1fr) 150px}.prow .mini{display:none}.prow .say{grid-column:1/-1;grid-row:2}}
+@media (max-width:880px){
+  .camino{padding:12px 4px 10px}
+  .bar>.hint{display:none}
+  .cst .nd{width:40px;height:40px}.cst .nd svg{width:18px;height:18px}
+  .cst:not(:first-child):not(.calma)::before{top:23px}
+  .cst span{font-size:11px}
+  .cst.calma{margin-left:2px}
+  .prow{grid-template-columns:1fr;gap:9px;padding:13px}
+  .prow .say{grid-row:auto}
+  .slot{grid-template-columns:44px 1fr;gap:8px}
+  .slot .hr{font-size:12.5px}
+  .cita .acts .btn{flex:1 1 auto;justify-content:center}
+}
 </style>
 
 <div id="app"></div>
@@ -847,7 +917,7 @@ function feedH(){return S.feed.slice(0,6).map((f,i)=>`<div class="fi ${i===0&&S.
 function filt(){return P.filter(p=>(S.fSrc==='all'||p.o===S.fSrc)&&(S.fPl==='all'||p.pl===S.fPl)&&(!S.q||(p.n+p.z+p.t).toLowerCase().includes(S.q.toLowerCase())))}
 function fbar(){const f=(k,v,l)=>`<button class="fb" data-act="filt" data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${l}</button>`;
  return `<div class="bar"><input class="inp" id="q" placeholder="Buscar propietario, zona…" value="${esc(S.q)}" aria-label="Buscar">${f('fPl','all','Todos')}${f('fPl','ahora','Vende ya')}${f('fPl','m3','3 meses')}${f('fPl','m6','6 meses')}<span class="vsep"></span>${f('fSrc','all','Todo origen')}${f('fSrc','meta','Meta')}${f('fSrc','google','Google')}${f('fSrc','web','Web')}${f('fSrc','wa','WhatsApp')}</div>`}
-function propietarios(){const L=filt();
+function propietarios0(){const L=filt();
  return `<div class="ph"><div><h1>Propietarios</h1><p>Arrastra las tarjetas entre columnas para cambiar de fase. Haz clic para abrir la ficha.</p></div><div class="acts"><button class="btn" data-act="newp">${ic('plus')}Añadir</button>${live()}</div></div>${fbar()}
  <div class="bwrap"><div class="board">${STAGES.map(s=>{const l=L.filter(p=>p.e===s[0]);return `<div class="col" data-drop="${s[0]}"><div class="colh"><span class="st"><i style="background:${s[2]}"></i></span>${s[1]} <span class="num">${l.length}</span><button class="addc" data-act="newp" data-stage="${s[0]}" aria-label="Añadir en ${s[1]}">${ic('plus','width="14" height="14"')}</button></div>
   ${l.map(p=>`<div class="pc ${S.flash===p.id?'flash':''}" draggable="true" data-drag="${p.id}" data-act="ficha" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.n)}"><div class="r1">${av(p)}<div class="grow"><div class="t1">${esc(p.n)}</div><div class="t2">${p.h}</div></div><span class="sc ${scC(p.sc)}" title="Interés de venta">${p.sc}</span></div><div class="t2" style="color:var(--fg2)">${esc(p.t)} · ${esc(p.z)}</div><div class="r3">${srcT(p)}<span class="tag">${PLAZO[p.pl]}</span>${p.cita&&p.e==='cita'?`<span class="tag">${ic('cal')}${DAYS[p.cita[0]].slice(0,3)} ${p.cita[1]}</span>`:''}${p.notes.length?`<span class="tag">${p.notes.length} nota${p.notes.length>1?'s':''}</span>`:''}</div></div>`).join('')||'<div class="hint" style="padding:6px">Suelta aquí</div>'}</div>`}).join('')}</div></div>
@@ -873,7 +943,7 @@ function llamadas(){const L=P.filter(p=>p.ch==='call');const p=byId(S.call)||L[0
   <div class="player"><button class="play" data-act="play" aria-label="${S.playing?'Pausar':'Reproducir'}">${ic(S.playing?'pause':'play')}</button><div class="wave" id="wave">${bars.map((h,i)=>`<i style="height:${h}px" class="${i/64<S.prog?'on':''}"></i>`).join('')}</div><span class="mono t2" id="ptime">0:${String(Math.floor(S.prog*72)).padStart(2,'0')} / 1:12</span></div>
   <div class="tx" id="tx">${callTx(p).map(l=>`<p class="${l[0]}"><b>${l[0]==='vo'?'Agente de voz':p.n.split(' ')[0]}</b>${esc(l[1])}</p>`).join('')}</div>
   <div style="display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap"><span class="sc ${scC(p.sc)}">Interés ${p.sc}</span>${st(p.e)}<span class="sp"></span><button class="btn sm" data-act="ficha" data-id="${p.id}">Abrir ficha</button></div></div></div>`}
-function agenda(){const ev={};P.filter(p=>(p.e==='cita'||p.done)&&p.cita).forEach(p=>{ev[p.cita[0]+'|'+p.cita[1]]=p});
+function agenda0(){const ev={};P.filter(p=>(p.e==='cita'||p.done)&&p.cita).forEach(p=>{ev[p.cita[0]+'|'+p.cita[1]]=p});
  let h=`<div></div>${DAYS.map((d,i)=>`<div class="dh ${i===0?'today':''}">${d}<small>${DATES[i]}</small></div>`).join('')}`;
  HOURS.forEach(hr=>{h+=`<div class="hh">${hr}</div>`;DAYS.forEach((d,i)=>{const p=ev[i+'|'+hr];h+=p?`<div class="cell"><button class="ev ${p.done?'done':''} ${S.flash===p.id?'flash':''}" style="--c:${AG[p.a].c}" data-act="evt" data-id="${p.id}">${hr} · ${AG[p.a].n}<span>${esc(p.n)}</span><span>${esc(p.z)}</span></button></div>`:`<div class="cell empty" data-act="slot" data-d="${i}" data-h="${hr}" role="button" tabindex="0" aria-label="Crear cita ${d} ${hr}"></div>`})});
  return `<div class="ph"><div><h1>Agenda</h1><p>Las citas entran solas. Haz clic en un hueco para crear una, o en una cita para marcar cómo fue.</p></div><div class="bar">${Object.values(AG).map(a=>`<span class="st"><i style="background:${a.c}"></i>${a.n}</span>`).join('')}</div></div><div class="awrap"><div class="ag">${h}</div></div>`}
@@ -1176,7 +1246,7 @@ function login(){return `<div class="login"><div class="lbrand"><div style="disp
  <button class="lopt" data-act="enter" data-v="propietario"><span class="ic2">${ic('house')}</span><span class="grow"><b>Propietario</b><span class="t2">Su vivienda, visitas, ofertas y asistente</span></span>→</button>
  <button class="lopt" data-act="enter" data-v="tour"><span class="ic2">${ic('play')}</span><span class="grow"><b>Recorrido guiado</b><span class="t2">Te enseño todo en 9 pasos</span></span>→</button>
  <button class="btn ghost sm" data-act="custom" style="align-self:flex-start">Personalizar nombre, zona y color</button></div></div>`}
-const TOUR=[['equipo','hoy','.parte','Hola, soy Gale','Cada mañana te doy el parte: cómo viene el día y qué tienes pendiente. No hay que buscar nada.'],['equipo','hoy','.focus','Una cosa cada vez','Te enseño solo lo siguiente, con un botón grande: llamar, dar cita, recordar una firma…'],['equipo','propietarios','.board','Quién quiere vender','Cada propietario en su paso. Arrastra la tarjeta cuando avance.'],['equipo','conversaciones','.chat','Yo contesto primero','Respondo en segundos, hago las preguntas y propongo cita. Tú entras cuando quieras.'],['equipo','compradores','.igband','Tu Instagram también vende','Atiendo a quien pregunta por una vivienda y te digo con cuál encaja.'],['equipo','agenda','.ag','Citas que entran solas','Con confirmación y recordatorio por WhatsApp.'],['equipo','viviendas','.main .grid','Tus viviendas','Visitas, ofertas y portales desde un mismo sitio.'],['equipo','papeles','.doclist','Papeles sin papeleo','Relleno el documento y se firma desde el móvil.'],['equipo','dinero','.main .grid','El dinero, claro','Facturas de honorarios y comisiones de cada agente.'],['propietario',null,'.phone','La app del propietario','Su venta paso a paso, con sus visitas y sus ofertas.'],['equipo','hoy','.fab','Y si dudas, pregúntame','Estoy abajo a la derecha en todas las pantallas.']];
+const TOUR=[['equipo','hoy','.parte','Hola, soy Gale','Cada mañana te doy el parte: cómo viene el día y qué tienes pendiente. No hay que buscar nada.'],['equipo','hoy','.focus','Una cosa cada vez','Te enseño solo lo siguiente, con un botón grande: llamar, dar cita, recordar una firma…'],['equipo','propietarios','.camino','El camino hasta la exclusiva','Ves cuántos hay en cada paso y, debajo, primero los que te necesitan a ti.'],['equipo','conversaciones','.chat','Yo contesto primero','Respondo en segundos, hago las preguntas y propongo cita. Tú entras cuando quieras.'],['equipo','compradores','.igband','Tu Instagram también vende','Atiendo a quien pregunta por una vivienda y te digo con cuál encaja.'],['equipo','agenda','.dayline','Tu día, hora a hora','Las citas entran solas y en cada una te apunto lo que conviene saber antes de ir.'],['equipo','viviendas','.main .grid','Tus viviendas','Visitas, ofertas y portales desde un mismo sitio.'],['equipo','papeles','.doclist','Papeles sin papeleo','Relleno el documento y se firma desde el móvil.'],['equipo','dinero','.main .grid','El dinero, claro','Facturas de honorarios y comisiones de cada agente.'],['propietario',null,'.phone','La app del propietario','Su venta paso a paso, con sus visitas y sus ofertas.'],['equipo','hoy','.fab','Y si dudas, pregúntame','Estoy abajo a la derecha en todas las pantallas.']];
 function tourShow(){const st=TOUR[S.tour];if(!st){S.tour=null;$('#tourbox').innerHTML='';return}
  S.view=st[0];if(st[1])S.tab=st[1];S.anim=false;render();setTimeout(()=>{const el=document.querySelector(st[2]);const tb=$('#tourbox');if(!el){tb.innerHTML='';return}el.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>{const r=el.getBoundingClientRect(),pad=8;const tw=Math.min(340,innerWidth-32);let left=Math.min(Math.max(16,r.left),innerWidth-tw-16),topp=r.bottom+14;if(topp+190>innerHeight)topp=Math.max(16,r.top-200);
   tb.innerHTML=`<div class="tourmask" style="left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px"></div><div class="tourtip" role="dialog" aria-label="Recorrido" style="left:${left}px;top:${topp}px">${gale(46)}<div class="n">PASO ${S.tour+1} DE ${TOUR.length}</div><h3>${st[3]}</h3><p>${st[4]}</p><div class="ta"><button class="btn sm ghost" data-act="tourend">Salir</button><span class="sp"></span>${S.tour?'<button class="btn sm" data-act="tourprev">Atrás</button>':''}<button class="btn sm pri" data-act="tournext">${S.tour===TOUR.length-1?'Terminar':'Siguiente'}</button></div></div>`},350)},60)}
@@ -1331,6 +1401,7 @@ function viviendas(){return `<div class="ph"><div><h1>Viviendas</h1><p>Lo que ti
  <div class="grid g3">${Object.entries(V).map(([k,v],i)=>`<article class="pcard"><div class="pimg">${iso(i+3,KIND(v.t))}<span class="badge">Exclusiva · ${VSTEPS[v.step]}</span><span class="price">${v.pr}</span></div><div class="pbody"><div><div style="font-weight:600;font-size:15px">${v.t}</div><div class="t2">Propietario/a: ${v.owner} · Agente: ${AG[v.a].n}</div></div>
   <div class="steps">${VSTEPS.map((s,j)=>`<i class="${j<=v.step?'on':''}"></i>`).join('')}</div>
   <div class="stats"><div><b>${v.visits.length}</b><span>Visitas</span></div><div><b>${v.int}</b><span>Interesados</span></div><div><b>${v.offers.length}</b><span>Ofertas</span></div></div>
+  <div class="gline">${gale(28)}<span>${v.offers.some(o=>o.s==='acc')?'Oferta aceptada. Toca preparar las arras en Papeles.':v.offers.some(o=>o.s==='pend')?'Tiene una oferta esperando respuesta. Habla hoy con '+v.owner+'.':v.visits.length>=3?'Buen ritmo de visitas. Va bien.':'Pocas visitas todavía. Mira si le faltan portales o mejores fotos.'}</span></div>
   <div><div class="t2" style="margin-bottom:5px">Publicada en</div><div class="ports">${PORTS.filter(x=>PUB[k][x[0]]).map(x=>`<span class="tag tint">✓ ${x[1]}</span>`).join('')||'<span class="t2">Todavía en ningún sitio</span>'}<button class="tag" data-act="port" data-v="${k}" style="cursor:pointer">${ic('plus')}Cambiar</button></div></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><button class="btn sm" data-act="addvisit" data-v="${k}">${ic('eye')}Apuntar visita</button><button class="btn sm" data-act="addoffer" data-v="${k}">${ic('offer')}Apuntar oferta</button></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><button class="btn sm" data-act="prop" data-v="${k}">Ver ficha</button><button class="btn sm pri" data-act="asowner" data-v="${k}">App de ${v.owner} →</button></div></div></article>`).join('')}</div>`}
@@ -1495,6 +1566,63 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  if(a==='skip'){S.fi=+b.dataset.i+1;render()}
  else if(a==='hoymode'){S.hoymode=b.dataset.v;render()}
  else if(a==='sky'){const o=['auto','dia','tarde','noche'];S.skyp=o[(o.indexOf(S.skyp)+1)%4];try{localStorage.setItem('brisa-sky',S.skyp)}catch(e){}close();render();toast({auto:'Cielo según la hora real',dia:'Cielo de día',tarde:'Cielo de atardecer',noche:'Cielo de noche'}[S.skyp])}
+});
+
+/* ===== RONDA 3: camino de propietarios, agenda por día, mensajes con resumen ===== */
+S.pview='camino';S.fSt='all';S.aview='dia';S.aday=0;
+TIPS.propietarios=['Aquí está todo el que quiere vender.','Arriba ves el camino hasta la exclusiva. Abajo, primero los que te necesitan a ti: de los demás me ocupo yo.'];
+TIPS.agenda=['Tu día, hora a hora.','En cada cita te dejo apuntado lo que conviene saber antes de ir. Los huecos libres se llenan solos, o pulsa uno para crear una cita.'];
+TIPS.conversaciones=['Todas las conversaciones en un sitio.','Arriba, las que te esperan a ti. En cada una te dejo un resumen y respuestas listas para contestar con un toque.'];
+const pneed=p=>p.e==='exclusiva'?'casa':(p.e==='seguimiento'||(p.e==='nuevo'&&p.sc<70))?'gale':'tu';
+function psay(p){const c=p.cita;return p.e==='exclusiva'?'Exclusiva firmada. Ya está en venta.':p.e==='seguimiento'?'Se lo está pensando. Le escribo yo cada mes y te aviso si cambia algo.':p.e==='cita'?(c?`Cita el ${DAYS[c[0]].toLowerCase()} a las ${c[1]} con ${AG[p.a].n}. Después, cuéntame cómo fue.`:'Falta ponerle día y hora a la cita.'):p.e==='cualificado'?'Ya hemos hablado y va en serio. Solo falta ponerle día para la valoración.':p.sc>=70?`Acaba de entrar y quiere vender ${({ahora:'ya',m3:'en 3 meses',m6:'en 6 meses'})[p.pl]}. Dale cita antes de que llame a otra agencia.`:'Le estoy llamando para saber si va en serio. Te aviso si es que sí.'}
+function pbtn(p){const n=pneed(p);return p.e==='cita'&&p.cita?`<button class="btn acc" data-act="evt" data-id="${p.id}">¿Cómo fue la cita?</button>`:n==='tu'?`<button class="btn acc" data-act="sched" data-id="${p.id}">${ic('cal')}Darle cita</button>`:n==='casa'?`<button class="btn" data-act="tab" data-t="viviendas">Ver su vivienda</button>`:`<button class="btn" data-act="ficha" data-id="${p.id}">Ver ficha</button>`}
+function pmini(p){const idx={nuevo:0,cualificado:1,cita:2,exclusiva:3,seguimiento:1}[p.e];let h='';for(let i=0;i<4;i++){h+=`<i class="${i<idx?'on':i===idx?'on me':''}"></i>`;if(i<3)h+=`<u class="${i<idx?'on':''}"></u>`}return `<div class="mini ${p.e==='seguimiento'?'pause':''}" title="${stg(p.e)[1]}">${h}</div>`}
+function propietarios(){const cam=S.pview==='camino'||S.tour!=null;
+ const seg=`<div class="seg" role="group" aria-label="Cómo verlo"><button data-act="pview" data-v="camino" aria-pressed="${cam}">Camino</button><button data-act="pview" data-v="columnas" aria-pressed="${!cam}">Columnas</button></div>`;
+ if(!cam)return `<div class="fhead"><h2>En columnas</h2>${seg}</div>`+propietarios0();
+ const Lq=P.filter(p=>!S.q||(p.n+p.z+p.t).toLowerCase().includes(S.q.toLowerCase())),L2=Lq.filter(p=>S.fSt==='all'||p.e===S.fSt);
+ const st=[['nuevo','users','Nuevos'],['cualificado','check','Van en serio'],['cita','cal','Con cita'],['exclusiva','house','Exclusiva']];
+ const row=p=>`<article class="prow ${S.flash===p.id?'flash':''}"><button class="who" data-act="ficha" data-id="${p.id}" aria-label="Abrir la ficha de ${esc(p.n)}">${av(p)}<span class="grow"><span class="t1" style="display:block;font-weight:600">${esc(p.n)}</span><span class="t2" style="display:block">${esc(p.t)} · ${esc(p.z)}</span></span><span class="sc ${scC(p.sc)}" title="Interés de venta">${p.sc}</span></button>${pmini(p)}<div class="say">${psay(p)}</div>${pbtn(p)}</article>`;
+ const G=[['tu','Te toca a ti','un toque y avanzan'],['gale','Los llevo yo','no tienes que hacer nada'],['casa','Ya en venta','exclusiva firmada']];
+ return `<div class="ph"><div><h1>Propietarios</h1><p>El camino de cada propietario hasta darte la exclusiva.</p></div><div class="acts">${seg}<button class="btn" data-act="newp">${ic('plus')}Añadir</button>${live()}</div></div>
+ <div class="camino" role="group" aria-label="El camino hasta la exclusiva">${st.map(s=>`<button class="cst" data-act="fst" data-v="${s[0]}" aria-pressed="${S.fSt===s[0]}"><span class="nd">${ic(s[1])}</span><b>${Lq.filter(p=>p.e===s[0]).length}</b><span>${s[2]}</span></button>`).join('')}<button class="cst calma" data-act="fst" data-v="seguimiento" aria-pressed="${S.fSt==='seguimiento'}"><span class="nd">${ic('cloud')}</span><b>${Lq.filter(p=>p.e==='seguimiento').length}</b><span>Se lo piensan</span></button></div>
+ <div class="bar"><input class="inp" id="q" placeholder="Buscar por nombre o zona…" value="${esc(S.q)}" aria-label="Buscar">${S.fSt!=='all'?`<button class="fb" data-act="fst" data-v="${S.fSt}" aria-pressed="true">${stg(S.fSt)[1]} ×</button>`:'<span class="hint">Pulsa una parada del camino para ver solo esos.</span>'}</div>
+ ${G.map(g=>{const l=L2.filter(p=>pneed(p)===g[0]).sort((a,b)=>b.sc-a.sc);return l.length?`<div class="grp"><h2>${g[1]}</h2><span>${l.length} · ${g[2]}</span></div><div class="stack">${l.map(row).join('')}</div>`:''}).join('')||'<p class="t2">No hay nadie con ese filtro.</p>'}
+ <p class="hint">El número de cada uno es su interés de venta (de 0 a 100), calculado con lo que contesta.</p>`}
+
+function agenda(){const dia=S.aview==='dia'||S.tour!=null;
+ const seg=`<div class="seg" role="group" aria-label="Cómo verlo"><button data-act="aview" data-v="dia" aria-pressed="${dia}">Día</button><button data-act="aview" data-v="semana" aria-pressed="${!dia}">Semana</button></div>`;
+ if(!dia)return `<div class="fhead"><h2>La semana entera</h2>${seg}</div>`+agenda0();
+ const ev={};P.filter(p=>(p.e==='cita'||p.done)&&p.cita).forEach(p=>{ev[p.cita[0]+'|'+p.cita[1]]=p});
+ const d=S.aday,list=HOURS.map(h=>[h,ev[d+'|'+h]]),n=list.filter(x=>x[1]).length,first=list.find(x=>x[1]&&!x[1].done);
+ const card=(h,p)=>`<article class="cita ${p.done?'done':''} ${S.flash===p.id?'flash':''}" style="--c:${AG[p.a].c}"><div style="display:flex;gap:10px;align-items:center">${av(p)}<div class="grow"><div class="t1" style="font-size:15.5px;font-weight:600">${esc(p.n)}</div><div class="t2">Valoración · ${esc(p.t)} · ${esc(p.z)} · con ${AG[p.a].n}</div></div><span class="sc ${scC(p.sc)}" title="Interés de venta">${p.sc}</span></div>
+ <div class="gline">${gale(28)}<span><b style="color:var(--fg)">Antes de ir.</b> ${esc(p.mot)}. Precio que espera: ${esc(p.pr.charAt(0).toLowerCase()+p.pr.slice(1))}. ${p.ot==='Con ninguna'?'No está con ninguna agencia.':'Ojo: '+esc(p.ot.charAt(0).toLowerCase()+p.ot.slice(1))+'.'}</span></div>
+ <div class="acts">${p.done?'<span class="st"><i style="background:var(--good)"></i>Ya me contaste cómo fue</span>':`<button class="btn acc" data-act="evt" data-id="${p.id}">¿Cómo fue?</button><button class="btn" data-act="toast" data-msg="Abriendo el mapa hasta ${esc(p.z)}…">Cómo llegar</button><button class="btn" data-act="toast" data-msg="Llamando a ${esc(p.n.split(' ')[0])}…">${ic('phone')}Llamar</button>`}<button class="btn ghost" data-act="ficha" data-id="${p.id}">Ver ficha</button></div></article>`;
+ return `<div class="ph"><div><h1>Agenda</h1><p>${n?`${d===0?'Hoy':'El '+DAYS[d].toLowerCase()} tienes <b>${n} ${n===1?'cita':'citas'}</b>${first?`. La ${n===1?'tienes':'primera es'} a las ${first[0]} con ${esc(first[1].n.split(' ')[0])}`:''}.`:`${d===0?'Hoy':'El '+DAYS[d].toLowerCase()} no tienes citas. Si entra alguien, le ofrezco estos huecos.`}</p></div><div class="acts">${seg}</div></div>
+ <div class="days" role="group" aria-label="Día">${DAYS.map((x,i)=>{const c=HOURS.filter(h=>ev[i+'|'+h]).length;return `<button data-act="aday" data-v="${i}" aria-pressed="${i===d}" aria-label="${x} ${DATES[i]}, ${c} citas"><small>${i===0?'Hoy':x.slice(0,3)}</small><b>${DATES[i].split(' ')[0]}</b><em>${'<i></i>'.repeat(c)}</em></button>`}).join('')}</div>
+ <div class="dayline">${list.map(([h,p])=>`<div class="slot"><div class="hr">${h}</div>${p?card(h,p):`<button class="free" data-act="slot" data-d="${d}" data-h="${h}">+ Libre · crear una cita</button>`}</div>`).join('')}</div>`}
+
+const csum=p=>p.e==='cita'&&p.cita?`Cita el ${DAYS[p.cita[0]].toLowerCase()} a las ${p.cita[1]}`:({nuevo:'Acaba de escribir',cualificado:'Va en serio · falta darle cita',cita:'Con cita',seguimiento:'Se lo está pensando',exclusiva:'Exclusiva firmada'})[p.e];
+const cwait=p=>S.bot[p.id]===false||p.e==='cualificado';
+function conversaciones(){const p=byId(S.conv)||P[0];const ms=S.sim&&S.sim.id===p.id?S.sim.shown:convo(p);const botOn=S.bot[p.id]!==false,A=P.filter(cwait),B=P.filter(x=>!cwait(x)),ag=AG[p.a].n;
+ const item=x=>`<button class="citem" data-act="conv" data-id="${x.id}" aria-current="${x.id===p.id}">${av(x)}<div class="grow"><div class="t1">${esc(x.n)}</div><div class="t2">${csum(x)}</div></div><span class="tag">${x.ch==='call'?'Llamada':x.ch==='wa'?'WhatsApp':'Web'}</span></button>`;
+ const qr=p.e==='cualificado'?['¿Te viene bien el jueves a las 17:00 para verla?','¿Prefieres por la mañana o por la tarde?','Te llamo en 5 minutos y lo vemos']:p.e==='cita'?['Te confirmo la cita, nos vemos allí','¿Me pasas la dirección exacta?','Si te surge algo, avísame por aquí']:p.e==='exclusiva'?['Te cuento cómo van las visitas','Ha entrado una oferta, ¿te llamo?','Lo tienes todo al día en tu app']:[`Hola, soy ${ag}. ¿Hablamos un momento?`,'¿Cuándo te viene bien que veamos la vivienda?','Gracias, seguimos en contacto'];
+ return `<div class="ph"><div><h1>Mensajes</h1><p>WhatsApp, web y llamadas juntos. Contesto yo primero; tú entras cuando quieras.</p></div><div class="acts">${live()}</div></div>
+ <div class="chat"><div class="clist">${A.length?`<div class="grp2">Te esperan a ti · ${A.length}</div>${A.map(item).join('')}`:''}<div class="grp2">Las llevo yo · ${B.length}</div>${B.map(item).join('')}</div>
+ <div class="cmain"><div class="chead">${av(p)}<div class="grow"><div class="t1">${esc(p.n)}</div><div class="t2">${p.ch==='call'?'Llamada + WhatsApp':p.ch==='wa'?'WhatsApp':'Asistente de la web'} · ${SRC[p.o][0]}</div></div><button class="tog" data-act="bot" data-id="${p.id}" aria-pressed="${botOn}"><span class="sw"></span>${botOn?'Contesta Gale':'Contestas tú'}</button></div>
+  <div class="gsum">${gale(30)}<span><b>En resumen.</b> ${esc(p.t)} en ${esc(p.z)}. ${esc(p.mot)}. ${PLAZO[p.pl]}. ${csum(p)}.</span></div>
+  <div class="msgs" id="msgs">${ms.map(msgH).join('')}${S.sim&&S.sim.id===p.id&&S.sim.typing?`<div class="typing ${S.sim.typing==='bot'?'r':''}"><i></i><i></i><i></i></div>`:''}</div>
+  <div class="qr" aria-label="Respuestas rápidas">${qr.map(m=>`<button data-act="qr" data-id="${p.id}" data-m="${esc(m)}">${esc(m)}</button>`).join('')}</div>
+  <form class="compose" data-form="send" data-id="${p.id}"><input id="msgin" placeholder="Escribe como ${ag}…" autocomplete="off" aria-label="Mensaje"><button class="btn pri" type="submit">${ic('send')}Enviar</button></form></div>
+ <aside class="fic">${ficH(p)}<button class="btn" data-act="ficha" data-id="${p.id}">Abrir ficha completa</button></aside></div>`}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
+ if(a==='pview'){S.pview=v;render()}
+ else if(a==='fst'){S.fSt=S.fSt===v?'all':v;render()}
+ else if(a==='aview'){S.aview=v;render()}
+ else if(a==='aday'){S.aday=+v;S.anim=false;render()}
+ else if(a==='qr'){const p=byId(b.dataset.id);if(!p)return;(S.extra[p.id]=S.extra[p.id]||[]).push(['team',b.dataset.m,now(),AG[p.a].n]);render();
+  if(S.bot[p.id]!==false)setTimeout(()=>{S.extra[p.id].push(['in','¡Perfecto, gracias!',now()]);if(S.tab==='conversaciones'&&S.conv===p.id)render()},1500)}
 });
 
 render();
