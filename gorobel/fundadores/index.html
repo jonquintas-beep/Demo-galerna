@@ -66,6 +66,7 @@ legend{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:6px}
 .op input:checked+span{border-color:var(--sage);color:var(--bone);background:#232819}
 .op input:focus-visible+span{outline:3px solid var(--sage);outline-offset:2px}
 .btn{border:0;border-radius:12px;background:var(--sage);color:var(--ink);font-weight:800;font-size:18px;min-height:58px;padding:12px 20px;width:100%;text-decoration:none;display:grid;place-items:center;transition:background .15s,transform .1s}
+.btn.wa{background:#25D366;color:#06210F;grid-auto-flow:column;justify-content:center;gap:10px;margin-top:18px;max-width:460px}.btn.wa:hover{background:#3BE07A}.bar .btn.wa{margin-top:0}.was{font-size:14px;color:var(--sub);margin-top:8px}.ftit{padding:14px 18px 0;font-weight:800;font-size:15px;color:var(--sub)}
 .btn:hover{background:#CBDA97}.btn:active{transform:scale(.985)}.btn[disabled]{opacity:.65;cursor:default}
 .err{color:var(--red);font-size:14.5px;font-weight:700}.err:empty{display:none}
 .legal{font-size:12.5px;line-height:1.45;color:var(--sub)}
@@ -118,10 +119,13 @@ dialog h2{font-size:28px;margin-bottom:12px}dialog p{font-size:15px;margin-botto
   <div>
     <h1 data-i="h1"></h1>
     <p class="lead" data-i="lead"></p>
+    <a class="btn wa" id="wa" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.500 8.500 0 0 1-12.600 7.400L3 21l1.600-5.200A8.500 8.500 0 1 1 21 12z"/></svg><span data-i="wa"></span></a>
+    <p class="was" data-i="was"></p>
     <ul class="ven"><li data-i="p1"></li><li data-i="p2"></li><li data-i="p3"></li><li data-i="p4"></li></ul>
     <p class="nada" data-i="nada"></p>
   </div>
   <div class="form" id="form">
+    <p class="ftit" data-i="ftit"></p>
     <svg class="wall" id="wall" viewBox="0 0 390 104" aria-hidden="true">
       <g id="bricks"></g>
       <g class="mine"><rect x="97" y="38" width="196" height="30" rx="2"/><text id="brick" x="195" y="61" text-anchor="middle" font-size="21"></text></g>
@@ -163,7 +167,7 @@ dialog h2{font-size:28px;margin-bottom:12px}dialog p{font-size:15px;margin-botto
 </main>
 
 <footer class="wrap"><p><span data-i="biz"></span> <button type="button" class="lk" id="neg" data-i="bizb"></button></p><p>Gorobel · Amurrio · <button type="button" class="lk" data-priv data-i="priv"></button></p></footer>
-<div class="bar" id="bar"><button type="button" class="btn" id="up" data-i="cta"></button></div>
+<div class="bar" id="bar"><a class="btn wa" id="up" target="_blank" rel="noopener" href="#" data-i="wa2"></a></div>
 <dialog id="dlg"></dialog>
 
 <script>
@@ -174,7 +178,7 @@ dialog h2{font-size:28px;margin-bottom:12px}dialog p{font-size:15px;margin-botto
   var $=function(i){return document.getElementById(i)}, q=new URLSearchParams(location.search);
   var ORIGEN=(q.get('utm_source')||'directo').slice(0,80), CAMP=(q.get('utm_campaign')||'').slice(0,44);
   var T={
-    es:{h1:'Ayúdanos a construir el nuevo gimnasio de Amurrio',lead:'Hazte fundador antes de abrir y llévate:',nada:'<b>Hoy no pagas nada.</b> Déjanos tu teléfono, te lo contamos y decides tú.',
+    es:{h1:'Gimnasio de fuerza 24 h en Amurrio',lead:'Abrimos pronto y buscamos a los primeros socios. Pregúntanos el precio de fundador: te lo contamos por WhatsApp.',nada:'<b>Hoy no pagas nada.</b> Preguntas, te lo contamos y decides tú.',wa:'Pregúntanos por WhatsApp',wa2:'Preguntar por WhatsApp',was:'El mensaje ya va escrito: solo tienes que darle a enviar.',ftit:'¿Prefieres que te escribamos nosotros?',waMsg:'Hola, quiero información para ser socio fundador del gimnasio de Amurrio 💪',
       name:'Nombre',bname:'Nombre del negocio y el tuyo',tel:'Teléfono',how:'¿Cómo prefieres que te contactemos?',cL:'Llamada',when:'¿Cuándo te llamamos?',wM:'Por la mañana',wT:'Por la tarde',wA:'Cuando sea',
       cta:'Quiero ser fundador',bcta:'Quiero poner mi negocio',sending:'Enviando…',brick:'Tu nombre aquí',bbrick:'Tu negocio aquí',
       legal:'Hoy no pagas nada. Al enviarlo aceptas que Gorobel guarde estos datos y te llame o te escriba por WhatsApp sobre esto.',priv:'Privacidad',
@@ -185,7 +189,7 @@ dialog h2{font-size:28px;margin-bottom:12px}dialog p{font-size:15px;margin-botto
       q1:'¿Tengo que pagar algo ahora?',a1:'No. Primero te contamos las condiciones y decides tú.',q2:'¿Cuánto cuesta?',a2:'Hay planes de 6, 9 y 12 meses. Te contamos el precio de cada uno cuando hablemos. Tus meses empiezan a contar el día que abramos.',q3:'¿Y si al final no se abre?',a3:'Te devolvemos el dinero íntegro.',
       biz:'¿Tienes un negocio en la zona?',bizb:'Pon tu cartel en el gimnasio',close:'Cerrar',paidH:'Ya eres fundador',paidP:'Hemos recibido tu pago y tu plaza está reservada. Antes de abrir recibirás tu número de fundador y tu camiseta. Gracias por confiar en Gorobel.',
       privP:'<p><b>Responsable:</b> Gorobel, Amurrio.</p><p><b>Para qué:</b> gestionar tu reserva de plaza de socio fundador o avisarte de la apertura, y escribirte por WhatsApp para ello.</p><p><b>Base:</b> tu consentimiento, que puedes retirar cuando quieras.</p><p><b>Cuánto tiempo:</b> hasta la apertura y, si te haces socio, mientras lo seas.</p><p><b>Quién más los ve:</b> nadie. Se guardan en servidores de la Unión Europea. No los vendemos ni los cedemos.</p><p><b>Tus derechos:</b> puedes pedir verlos, corregirlos o borrarlos escribiéndonos por WhatsApp o en el gimnasio.</p>'},
-    eu:{h1:'Lagundu Amurrioko gimnasio berria eraikitzen',lead:'Egin zaitez sortzaile ireki aurretik eta jaso:',nada:'<b>Gaur ez duzu ezer ordaintzen.</b> Utzi telefonoa, kontatuko dizugu eta zuk erabakiko duzu.',
+    eu:{h1:'Indar-gimnasioa 24 orduz Amurrion',lead:'Laster irekiko dugu eta lehen bazkideen bila gabiltza. Galdetu sortzaile prezioa: WhatsApp bidez kontatuko dizugu.',nada:'<b>Gaur ez duzu ezer ordaintzen.</b> Galdetu, kontatuko dizugu eta zuk erabakiko duzu.',wa:'Galdetu WhatsApp bidez',wa2:'WhatsApp bidez galdetu',was:'Mezua idatzita doa: bidali besterik ez duzu egin behar.',ftit:'Nahiago duzu guk idaztea?',waMsg:'Kaixo, Amurrioko gimnasioko bazkide sortzaile izateko informazioa nahi dut 💪',
       name:'Izena',bname:'Negozioaren izena eta zurea',tel:'Telefonoa',how:'WhatsApp ala deia?',cL:'Deia',when:'Noiz deituko dizugu?',wM:'Goizean',wT:'Arratsaldean',wA:'Edozein unetan',
       cta:'Sortzaile izan nahi dut',bcta:'Nire negozioa jarri nahi dut',sending:'Bidaltzen…',brick:'Zure izena hemen',bbrick:'Zure negozioa hemen',
       legal:'Gaur ez duzu ezer ordaintzen. Bidaltzean, onartzen duzu Gorobelek datu hauek gordetzea eta honi buruz deitzea edo WhatsApp bidez idaztea.',priv:'Pribatutasuna',
@@ -211,6 +215,7 @@ dialog h2{font-size:28px;margin-bottom:12px}dialog p{font-size:15px;margin-botto
   function pinta(l){ L=l; var t=T[l]; document.documentElement.lang=l;
     document.querySelectorAll('[data-i]').forEach(function(e){var k=e.dataset.i; if(negocio&&k==='name')k='bname'; if(negocio&&e.id==='go')k='bcta'; e.innerHTML=t[k];});
     document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l);});
+    var wu='https://wa.me/34638429161?text='+encodeURIComponent(t.waMsg); $('wa').href=wu; $('up').href=wu;
     if(hecho) gracias(); else{$('e').textContent='';ladrillo();} try{localStorage.setItem('gor-lang',l);}catch(e){} }
   document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){pinta(b.dataset.lang);});});
   var ini=''; try{ini=localStorage.getItem('gor-lang')||'';}catch(e){}
@@ -243,9 +248,10 @@ dialog h2{font-size:28px;margin-bottom:12px}dialog p{font-size:15px;margin-botto
   });
 
   function alForm(){ $('form').scrollIntoView({block:'center'}); if(!hecho) $('n').focus({preventScroll:true}); }
-  $('up').addEventListener('click',function(){ if(negocio&&!hecho){negocio=false;pinta(L);} alForm(); });
+  function waClick(){ paso('whatsapp'); try{ if(window.fbq) fbq('track','Contact'); }catch(e){} }
+  $('wa').addEventListener('click',waClick); $('up').addEventListener('click',waClick);
   $('neg').addEventListener('click',function(){ if(!hecho){negocio=true;pinta(L);} alForm(); });
-  if('IntersectionObserver' in window) new IntersectionObserver(function(x){$('bar').classList.toggle('on',!x[0].isIntersecting&&!hecho);},{rootMargin:'0px 0px -40px'}).observe($('form'));
+  if('IntersectionObserver' in window) new IntersectionObserver(function(x){$('bar').classList.toggle('on',!x[0].isIntersecting&&!hecho);},{rootMargin:'0px'}).observe($('wa'));
 
   function aviso(h,p){ var d=$('dlg'); d.innerHTML='<h2>'+h+'</h2>'+p+'<button type="button" class="btn">'+T[L].close+'</button>'; d.querySelector('.btn').onclick=function(){d.close();}; d.showModal?d.showModal():d.setAttribute('open',''); }
   document.addEventListener('click',function(e){ if(e.target.closest('[data-priv]')) aviso(T[L].priv,T[L].privP); if(e.target===$('dlg')) $('dlg').close(); });
