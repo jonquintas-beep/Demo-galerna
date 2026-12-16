@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alisio · Presentación</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" type="image/png" href="../icons/favicon.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#FAFAF9;--panel:#fff;--fg:#18181B;--fg2:#52525B;--mut:#8B8B93;--line:#E7E6E2;--acc:#C2410C;--navy:#0B1220;--disp:'Bricolage Grotesque','Geist',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.03em;line-height:1.04;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.hero{background:linear-gradient(180deg,#A6CEFF 0%,#D2E6FF 46%,var(--bg) 100%);padding:26px 0 70px;position:relative;overflow:hidden}
+.brand{display:flex;align-items:center;gap:10px;font:800 22px var(--disp)}
+.brand small{display:block;font:500 12px 'Geist',sans-serif;color:var(--fg2);letter-spacing:0}
+.gale{flex:none;animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;align-items:center;margin-top:44px}
+.kick{font:600 12.5px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--fg2)}
+h1{font-size:clamp(36px,6vw,68px);margin-top:12px}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{font-size:clamp(17px,1.8vw,20px);color:var(--fg2);margin-top:18px;max-width:52ch}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:15px 28px;border-radius:999px;box-shadow:0 16px 36px -14px var(--acc);margin-top:26px}
+.btn:hover{transform:translateY(-2px)}
+.btn.sec{background:var(--panel);color:var(--fg);box-shadow:0 1px 2px #0001;border:1px solid var(--line)}
+.note{font-size:13.5px;color:var(--mut);margin-top:12px}
+section{padding:64px 0}
+section h2{font-size:clamp(28px,4vw,44px);max-width:20ch}
+section>.wrap>p.sub{color:var(--fg2);margin-top:12px;max-width:60ch}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.c{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 1px 2px #0000000a,0 8px 24px -10px #00000014}
+.c b{display:block;font:700 19px var(--disp);letter-spacing:-.02em;margin-bottom:6px}
+.c p{color:var(--fg2);font-size:16px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.steps .c::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);font:700 16px var(--disp);margin-bottom:12px}
+.dark{background:var(--navy);color:#fff}
+.dark p.sub,.dark .c p{color:#AEB8CC}
+.dark .c{background:#111A2E;border-color:#1F2B47;box-shadow:none}
+.dark .steps .c::before{background:rgba(253,186,116,.16);color:#FDBA74}
+.dark ul.plain i{background:rgba(74,222,128,.16);color:#4ADE80}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.who{font:600 12px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#FDBA74;margin-bottom:8px;display:block}
+ul.plain{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px;max-width:760px}
+ul.plain li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
+ul.plain i{width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,#15803D 15%,transparent);color:#15803D;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;margin-top:2px}
+.end{text-align:center}
+.end h2{margin:0 auto}
+.end p.sub{margin:12px auto 0}
+.contact{margin-top:22px;color:var(--fg2);font-size:16px}
+.contact b{color:var(--fg)}
+footer{padding:26px 0 40px;color:var(--mut);font-size:13.5px;text-align:center}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.rv.on{opacity:1;transform:none}
+@media (max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr);margin-top:26px}.hero .big{order:-1;width:150px}.cards,.steps,.three{grid-template-columns:minmax(0,1fr)}section{padding:48px 0}.btn{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="brand"><span id="g1"></span><span>Alisio<small>por Galerna Method · Vitoria-Gasteiz</small></span></div>
+  <div class="hgrid">
+    <div>
+      <div class="kick" id="kick">Para vuestra empresa</div>
+      <h1><span id="emp">Vuestra empresa</span>, con la oficina <em>al día.</em></h1>
+      <p class="lead" id="lead"></p>
+      <a class="btn" id="cta1" href="../">Ver la demo con vuestro nombre →</a>
+      <p class="note">Es una demo con datos de ejemplo. No hay que instalar nada ni registrarse.</p>
+    </div>
+    <div class="big" id="g2"></div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <h2 class="rv">Seguro que algo de esto os suena.</h2>
+  <div class="cards" id="pains"></div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <h2 class="rv" id="howt">De que entra el trabajo a que se cobra, sin perseguir a nadie.</h2>
+  <p class="sub rv">Alisio se monta con vuestras palabras y vuestra forma de trabajar. No al revés.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="rv">Cada uno ve lo suyo.</h2>
+  <div class="cards three" id="roles"></div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <h2 class="rv">Cómo se empieza, sin parar la empresa.</h2>
+  <ul class="plain rv">
+    <li><i>✓</i><span><b>Primero, una charla de 20 minutos.</b> Vemos qué os quita más horas. Si no os encaja, lo decimos y ya está.</span></li>
+    <li><i>✓</i><span><b>Se arranca por una o dos cosas.</b> En dos o tres semanas están funcionando. El resto se añade cuando queráis.</span></li>
+    <li><i>✓</i><span><b>No hay que cambiar vuestro programa de facturación.</b> Alisio se conecta a lo que ya usáis y lleva todo lo de alrededor.</span></li>
+    <li><i>✓</i><span><b>Es una herramienta para quien lleva la oficina.</b> Le quita lo repetitivo; no sustituye a nadie.</span></li>
+    <li><i>✓</i><span><b>Lo llevamos nosotros.</b> Montaje, ajustes y una revisión al mes para ver qué mejorar.</span></li>
+  </ul>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <span id="g3"></span>
+  <h2 class="rv">Miradlo con vuestro nombre puesto.</h2>
+  <p class="sub rv">Dos minutos. Entráis, tocáis lo que queráis y veis si tiene sentido para vosotros.</p>
+  <a class="btn" id="cta2" href="../">Abrir la demo →</a>
+  <p class="contact">¿Lo vemos en persona? <b>Jon Quintas</b> · WhatsApp <b>638 429 161</b> · <b>jon@galernamethod.com</b></p>
+</div></section>
+<footer>Galerna Method · Vitoria-Gasteiz. Los datos que aparecen en la demo son de ejemplo.</footer>
+
+<script>
+(function(){
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const gale=(w,mood)=>`<span class="gale" style="display:inline-block;width:${w}px" aria-hidden="true"><svg viewBox="-16 0 142 102" style="display:block;width:100%;overflow:visible"><path d="M-12 58h13M-7 70h10" fill="none" stroke="#FDBA74" stroke-width="3.4" stroke-linecap="round"/><path d="M58 14q3-13 15-9 9 4 3 12" fill="none" stroke="#FB923C" stroke-width="3.6" stroke-linecap="round"/><path d="M30 86a21 21 0 0 1-3-41.8A27 27 0 0 1 78 34a26 26 0 0 1 16 52z" fill="#FFF3E8" stroke="#FB923C" stroke-width="3.2" stroke-linejoin="round"/><circle cx="40" cy="66" r="5" fill="#FF9EB1" opacity=".55"/><circle cx="83" cy="66" r="5" fill="#FF9EB1" opacity=".55"/><ellipse cx="50" cy="56" rx="4" ry="5.6" fill="#0B1220"/><circle cx="51.5" cy="53.8" r="1.4" fill="#fff"/>${mood==='wink'?'<path d="M68 58q5-6 10 0" fill="none" stroke="#0B1220" stroke-width="2.6" stroke-linecap="round"/>':'<ellipse cx="73" cy="56" rx="4" ry="5.6" fill="#0B1220"/><circle cx="74.5" cy="53.8" r="1.4" fill="#fff"/>'}<path d="M55 66q6.5 7 13 0" fill="none" stroke="#0B1220" stroke-width="2.6" stroke-linecap="round"/></svg></span>`;
+const q=new URLSearchParams(location.search),e=(q.get('e')||'').slice(0,60),s=q.get('s')||'metal';
+const T={
+ metal:{job:'trabajo',lead:'Pedidos que se reparten solos al equipo, facturas que salen al terminar y cobros que se reclaman sin que nadie se acuerde. Todo en un sitio, hecho a vuestra manera.',
+  pains:[['Los trabajos van por WhatsApp','El pedido entra por teléfono, se pasa por mensaje y a veces se pierde un detalle por el camino.'],['Se factura tarde','El trabajo acabó hace dos semanas y la factura sigue sin salir porque falta el parte o las horas.'],['Nadie sabe cuánto se debe','Hasta que alguien mira el banco no se ve qué clientes llevan un mes sin pagar.'],['Los papeles caducan sin avisar','Homologaciones de soldador, reconocimientos médicos, la ITV de la furgoneta.']],
+  steps:[['Entra el pedido','Por teléfono, correo o WhatsApp. Queda apuntado con cliente, dirección y fecha.'],['Se reparte solo','A cada persona le llega al móvil lo suyo. El cliente recibe un aviso de cada paso.'],['Se factura al terminar','Con las horas fichadas y el material usado, la factura queda preparada para revisar.'],['Se cobra','Los recordatorios salen solos y lo que entra en el banco se cruza con las facturas.']]},
+ insta:{job:'aviso',lead:'Avisos que se reparten solos a los técnicos, mantenimientos que no se olvidan, facturas que salen al terminar y cobros que se reclaman sin perseguir a nadie.',
+  pains:[['Los avisos llegan por todas partes','Teléfono, WhatsApp, correo, el formulario de la web. Y hay que acordarse de todos.'],['Los mantenimientos dependen de la memoria','Revisiones anuales y contratos que alguien tiene que recordar cuándo tocan.'],['Se factura tarde','El técnico terminó el martes y el parte llega a la oficina el viernes, si llega.'],['Los carnés caducan sin avisar','Gas, gases fluorados, reconocimientos médicos, la ITV de la furgoneta.']],
+  steps:[['Entra el aviso','Por teléfono, WhatsApp o la web. Queda apuntado con cliente, dirección y urgencia.'],['Se reparte solo','Al técnico le llega al móvil con todo. El cliente recibe un aviso cuando va de camino.'],['Se factura al terminar','Con el parte firmado, las horas y el material, la factura queda preparada.'],['Se cobra','Los recordatorios salen solos y lo que entra en el banco se cruza con las facturas.']]}};
+const t=T[s]||T.metal;
+document.getElementById('g1').innerHTML=gale(52);document.getElementById('g2').innerHTML=gale(300,'wink');document.getElementById('g3').innerHTML=gale(120);
+if(e){document.getElementById('emp').textContent=e;document.getElementById('kick').textContent='Preparado para '+e;document.title='Alisio · '+e}
+document.getElementById('lead').textContent=t.lead;
+document.getElementById('pains').innerHTML=t.pains.map(p=>`<div class="c rv"><b>${esc(p[0])}</b><p>${esc(p[1])}</p></div>`).join('');
+document.getElementById('steps').innerHTML=t.steps.map(p=>`<div class="c rv"><b>${esc(p[0])}</b><p>${esc(p[1])}</p></div>`).join('');
+document.getElementById('roles').innerHTML=[['Gerencia','Si hay caja, si se gana dinero y si cabe más','Previsión de caja a seis semanas, margen de cada '+t.job+' y carga del equipo. Sin hojas de cálculo.'],['Oficina','El parte del día, una cosa cada vez','Lo que necesita un visto bueno: una factura por emitir, un cobro por reclamar, unas vacaciones por aprobar.'],['Equipo','Su móvil, solo con lo suyo','Fichan con un toque, ven sus '+t.job+'s y piden sus días. Sin entrar al sistema de la oficina.']].map(r=>`<div class="c rv"><span class="who" style="color:var(--acc)">${r[0]}</span><b>${esc(r[1])}</b><p>${esc(r[2])}</p></div>`).join('');
+const demo='../'+(e?'?e='+encodeURIComponent(e)+'&s='+encodeURIComponent(T[s]?s:'metal'):'');
+document.getElementById('cta1').href=demo;document.getElementById('cta2').href=demo;
+const io='IntersectionObserver' in window?new IntersectionObserver(x=>x.forEach(i=>{if(i.isIntersecting){i.target.classList.add('on');io.unobserve(i.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('on'));
+})();
+</script>
+</body>
+</html>
