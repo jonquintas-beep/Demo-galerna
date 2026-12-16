@@ -27,7 +27,7 @@ button.small,.btn.small{padding:6px 10px;min-height:32px;font-size:12px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:16px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
 .box h2{font-size:18px;margin-bottom:10px}
-.bar{display:grid;grid-template-columns:90px minmax(0,1fr) 44px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bar{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0;font-size:14px}
 .bar i{display:block;height:12px;border-radius:6px;background:var(--sage)}
 .bar em{font-style:normal;text-align:right;font-weight:800}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
@@ -85,6 +85,24 @@ details .acts{justify-content:flex-start;margin-top:8px}
 .notav{grid-column:1/-1;margin:0;font-size:14px;color:var(--ink);background:var(--bg);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere;white-space:pre-wrap}
 .quien{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quien button{justify-content:center;min-height:56px;font-size:16px;background:var(--c);color:#11140A;border-color:var(--c)}
 :focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.cup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0 6px}
+.cu{--pc:var(--sage);background:var(--card);border:1px solid var(--line);border-top:3px solid var(--pc);border-radius:14px;padding:12px 14px 10px;display:flex;flex-direction:column;gap:6px}
+.cu.oro{--pc:#f0d77a}
+.cu small{color:var(--pc);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.cu small em{font-style:normal;color:var(--soft);font-weight:700;letter-spacing:0;text-transform:none}
+.cu>b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;line-height:1}
+.cu>b span{font-family:Montserrat,system-ui,sans-serif;font-size:13px;font-weight:700;color:var(--soft);margin-left:6px}
+.cu .pb{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.cu .pb i{display:block;height:100%;background:var(--pc);border-radius:4px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.cu .q{font-size:13.5px;font-weight:700}.cu .q.lleno{color:var(--red)}
+.cu .det{color:var(--soft);font-size:12px}
+.cu button{align-self:flex-start;background:none;border:0;padding:2px 0;min-height:28px;color:var(--soft);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.cu button:hover{color:var(--ink)}
+.gh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:18px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.gh h2{font-size:21px}.gh.oro h2{color:#f0d77a}
+.gh span{color:var(--soft);font-size:13px;font-weight:700}
+.num small{display:block;font:800 10px Montserrat,system-ui,sans-serif;letter-spacing:1px;color:var(--soft);text-transform:uppercase}
+@media(max-width:760px){.cup{gap:8px}.cu{padding:10px 10px 8px}.cu>b{font-size:32px}.cu>b span{display:block;margin:2px 0 0}.cu small em{display:block}}
 @media(max-width:760px){.ct{grid-template-columns:minmax(0,1fr)}.lleva,.seg{width:100%}.seg button{flex:1;justify-content:center;padding:0 6px}.pie .pri{flex:1;justify-content:center}.pie .ult{margin-left:0;flex-basis:100%}}
 </style></head><body>
 
@@ -109,7 +127,7 @@ details .acts{justify-content:flex-start;margin-top:8px}
   <div class="kpis">
     <div class="kpi g"><b id="kS">0</b><span>sin contactar</span></div>
     <div class="kpi"><b id="kC">0</b><span>interesados</span></div>
-    <div class="kpi"><b id="kF">0</b><span>han reservado (50 €)</span></div>
+    <div class="kpi"><b id="kF">0</b><span>fundadores (50 € o todo)</span></div>
     <div class="kpi"><b id="kE">0 €</b><span>recaudado</span></div>
   </div>
 
@@ -143,7 +161,7 @@ const store={get(){try{return localStorage.getItem('gorPanel')||''}catch(e){retu
 const guarda={get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const NOM={jon:'Jon',joseba:'Joseba'};
 const EST={nuevo:'Sin contactar',escrito:'Ya escrito',hablado:'Ya hablado',no_contesta:'No contesta',descartado:'Descartado'};
-let code=store.get(), rows=[], avisos=[], pasos=[], seg={}, tab='con', fq='todos', fe='';
+let code=store.get(), rows=[], avisos=[], pasos=[], cupos={}, seg={}, tab='con', fq='todos', fe='';
 const pedido=new URLSearchParams(location.search).get('yo');
 let yo=NOM[pedido]?pedido:guarda.get('gorPanelYo'); if(!NOM[yo]) yo=''; if(yo) guarda.set('gorPanelYo',yo);
 const toast=t=>{const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,2600)};
@@ -154,7 +172,7 @@ async function call(body){
   return d;
 }
 async function load(body={}){
-  try{const d=await call(body);rows=d.rows||[];avisos=d.avisos||[];pasos=d.pasos||[];seg=Object.fromEntries((d.seguimiento||[]).map(x=>[x.tel,x]));$('login').hidden=true;entrar();return true;}
+  try{const d=await call(body);rows=d.rows||[];avisos=d.avisos||[];pasos=d.pasos||[];cupos=d.cupos||{};seg=Object.fromEntries((d.seguimiento||[]).map(x=>[x.tel,x]));$('login').hidden=true;entrar();return true;}
   catch(e){if(e.status===401||e.status===429){store.set('');code='';$('app').hidden=true;$('login').hidden=false;$('lerr').textContent=e.message;}else toast(e.message);}
 }
 function entrar(){
@@ -224,9 +242,9 @@ function render(){
   const neg=rows.filter(r=>r.plan==='empresa'&&r.estado!=='anulada');
   const total=rows.reduce((a,r)=>a+(r.estado==='pagado'?(+r.importe||PL[r.plan]?.[1]||0):r.estado==='reservado'?(+r.senal||SENAL):0),0);
   $('kF').textContent=pag.length;$('kE').textContent=total.toLocaleString('es-ES')+' €';embudo();const gente=personas();const fuera=gente.filter(g=>!g.dentro);$('kC').textContent=fuera.length;$('kS').textContent=fuera.filter(g=>g.s.estado==='nuevo').length;document.querySelector('[data-t=pag]').textContent='Reservados ('+pag.length+')';
-  const byPlan=['f12','f9','f6'].map(p=>[PL[p][0],pag.filter(r=>r.plan===p).length]);
+  const byPlan=['f12','f9','f6'].map(p=>[PL[p][0],pag.filter(r=>r.plan===p).length,cupos[p]]);
   const mx=Math.max(1,...byPlan.map(x=>x[1]));
-  $('plans').innerHTML=byPlan.map(([n,c])=>`<div class="bar"><span>${n}</span><i style="width:${c/mx*100}%"></i><em>${c}</em></div>`).join('');
+  $('plans').innerHTML=byPlan.map(([n,c,t])=>`<div class="bar"><span>${n}</span><i style="width:${c/(t||mx)*100}%"></i><em>${c}${t?' / '+t:''}</em></div>`).join('');
   const order=['XS','S','M','L','XL','XXL','3XL'];const sz={};pag.forEach(r=>{const t=(r.talla||'¿?').toUpperCase();sz[t]=(sz[t]||0)+1});
   const keys=Object.keys(sz).sort((a,b)=>(order.indexOf(a)+99)%99-(order.indexOf(b)+99)%99);const ms=Math.max(1,...Object.values(sz));
   $('sizes').innerHTML=keys.length?keys.map(k=>`<div class="bar"><span>${esc(k)}</span><i style="width:${sz[k]/ms*100}%"></i><em>${sz[k]}</em></div>`).join(''):'<p class="note" style="margin:0">Aún no ha reservado nadie.</p>';
@@ -238,14 +256,26 @@ function render(){
   if(tab==='con'){
     html=contactos(match);
   }else if(tab==='pag'){
-    const L=pag.filter(match).sort((a,b)=>(a.numero_fundador||9e9)-(b.numero_fundador||9e9));
-    html=L.map(r=>{const n=(refs[(r.codigo_propio||'').toUpperCase()]||[]).length, res=r.estado==='reservado', nom=r.nombre.trim().split(/\s+/)[0], num='#'+String(r.numero_fundador||'').padStart(3,'0'), g=seg[clave(r.telefono)]||{};
+    const GR=[['f12','Oro'],['f9','9 meses'],['f6','6 meses'],['sin','Sin plan aún']], deG=r=>sinPlan(r)?'sin':r.plan;
+    const fila=(r,i,gn)=>{const n=(refs[(r.codigo_propio||'').toUpperCase()]||[]).length, res=r.estado==='reservado', nom=r.nombre.trim().split(/\s+/)[0], num='#'+String(r.numero_fundador||'').padStart(3,'0'), g=seg[clave(r.telefono)]||{};
       const resto=res&&!sinPlan(r)?Math.max(0,(PL[r.plan]?.[1]||0)-(+r.senal||SENAL)):null;
       const msg=res?`¡Kaixo ${nom}! Ya tienes tu plaza de fundador guardada en Gorobel Amurrio 💪\nTu número: ${num}\nLa primera semana de enero te escribimos para pagar el resto. ¡Gracias por estar desde el primer día!`
         :`¡Kaixo ${nom}! Ya eres socio fundador de Gorobel Amurrio 💪\nTu número: ${num}\nTu código de amigo: ${r.codigo_propio}\nPor cada amigo que se haga fundador con tu código, un mes gratis. ¡Gracias por estar desde el primer día!`;
-      return `<div class="it"><div class="num">${num}</div><div><h3>${esc(r.nombre)} <span class="tag ${res?'sen':'ok'}">${res?`Reserva ${+r.senal||SENAL} € · falta el resto`:'Pagado todo'}</span> <span class="tag ${PL[r.plan]?.[2]||''}">${esc(PL[r.plan]?.[0]||r.plan)}</span></h3>
-      <div class="meta"><span>${esc(r.telefono)}</span>${r.email?`<span>${esc(r.email)}</span>`:''}<span>${res?'Reservó':'Pagó'} ${fecha(res?r.senal_at:r.pagado_at)}</span>${res&&resto!=null?`<span>Resto: <b>${resto} €</b></span>`:''}<span>Talla <b>${esc(r.talla||'¿?')}</b></span><span>Código <b>${esc(r.codigo_propio||'')}</b></span>${n?`<span>Amigos <b>${n}</b> → ${n} ${n>1?'meses':'mes'} gratis</span>`:''}${r.codigo_amigo?`<span>Vino con <b>${esc(r.codigo_amigo)}</b></span>`:''}${r.origen==='stripe_sin_reserva'?'<span>Pagó sin apuntarse antes</span>':''}</div>${g.nota?`<p class="notav">${esc(g.nota)}</p>`:''}</div>
-      <div class="acts">${res?`<select data-plan="${r.id}" aria-label="Plan de ${esc(r.nombre)}">${sinPlan(r)?'<option value="">Plan: aún no lo sabe</option>':''}${['f12','f9','f6'].map(p=>`<option value="${p}" ${p===r.plan?'selected':''}>${PL[p][0]} · ${PL[p][1]} €</option>`).join('')}</select>`:''}<a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,msg)}">WhatsApp bienvenida</a>${res&&resto!=null?`<button type="button" class="small" data-m="${r.id}" data-i="${resto}">Ha pagado el resto</button>`:''}</div></div>`}).join('')||'<div class="empty">Aún no ha reservado nadie. Cuando alguien pague los 50 €, pulsa «Ha pagado los 50 €» en su ficha de «Interesados» o se pasará solo cuando Stripe esté conectado.</div>';
+      return `<div class="it"><div class="num">${i+1}<small>${esc(gn)}</small></div><div><h3>${esc(r.nombre)} <span class="tag ${res?'sen':'ok'}">${res?`Reserva ${+r.senal||SENAL} € · falta el resto`:'Pagado todo'}</span></h3>
+      <div class="meta"><span>Fundador <b>${num}</b></span><span>${esc(r.telefono)}</span>${r.email?`<span>${esc(r.email)}</span>`:''}<span>${res?'Reservó':'Pagó'} ${fecha(res?r.senal_at:r.pagado_at)}</span>${res&&resto!=null?`<span>Resto: <b>${resto} €</b></span>`:''}<span>Talla <b>${esc(r.talla||'¿?')}</b></span><span>Código <b>${esc(r.codigo_propio||'')}</b></span>${n?`<span>Amigos <b>${n}</b> → ${n} ${n>1?'meses':'mes'} gratis</span>`:''}${r.codigo_amigo?`<span>Vino con <b>${esc(r.codigo_amigo)}</b></span>`:''}${r.origen==='stripe_sin_reserva'?'<span>Pagó sin apuntarse antes</span>':''}</div>${g.nota?`<p class="notav">${esc(g.nota)}</p>`:''}</div>
+      <div class="acts">${res?`<select data-plan="${r.id}" aria-label="Plan de ${esc(r.nombre)}">${sinPlan(r)?'<option value="">Plan: aún no lo sabe</option>':''}${['f12','f9','f6'].map(p=>`<option value="${p}" ${p===r.plan?'selected':''}>${PL[p][0]} · ${PL[p][1]} €</option>`).join('')}</select>`:''}<a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,msg)}">WhatsApp bienvenida</a>${res&&resto!=null?`<button type="button" class="small" data-m="${r.id}" data-i="${resto}">Ha pagado el resto</button>`:''}</div></div>`};
+    const card=([p,t])=>{const L=pag.filter(r=>r.plan===p),n=L.length,c=cupos[p],res=L.filter(r=>r.estado==='reservado').length,q=c?Math.max(0,c-n):null;
+      return `<div class="cu ${PL[p][2]}"><small>${t} <em>· ${PL[p][1]} €</em></small><b>${n}<span>${n===1?'fundador':'fundadores'}</span></b>
+        <div class="pb"><i style="width:${c?Math.min(100,n/c*100):0}%"></i></div>
+        <div class="q ${c&&!q?'lleno':''}">${c?(q?`Quedan ${q} de ${c}`:`Completo (${c})`):'Sin límite de plazas'}</div>
+        <div class="det">${n-res} pagado todo · ${res} con 50 €</div>
+        <button type="button" data-cupo="${p}">${c?'Cambiar plazas':'Fijar plazas'}</button></div>`};
+    const sinP=pag.filter(sinPlan).length;
+    html=`<div class="cup">${GR.slice(0,3).map(card).join('')}</div>${sinP?`<p class="note" style="margin:0 0 4px">${sinP} ${sinP>1?'han reservado sin elegir plan':'ha reservado sin elegir plan'}: no cuentan en ninguna plaza hasta que lo elijan.</p>`:''}`;
+    const grupos=GR.map(([p,t])=>{const L=pag.filter(r=>deG(r)===p).sort((a,b)=>(a.numero_fundador||9e9)-(b.numero_fundador||9e9)),V=L.map((r,i)=>[r,i]).filter(([r])=>match(r));
+      if(!V.length)return '';const c=cupos[p];
+      return `<div class="gh ${p==='f12'?'oro':''}"><h2>${t}</h2><span>${L.length} ${L.length===1?'fundador':'fundadores'}${c?` · quedan ${Math.max(0,c-L.length)} de ${c}`:''}</span></div><div class="list">${V.map(([r,i])=>fila(r,i,c?'de '+c:'')).join('')}</div>`}).join('');
+    html+=grupos||(pag.length?'<div class="empty">No hay nadie con esta búsqueda.</div>':'<div class="empty">Aún no ha reservado nadie. Cuando alguien pague los 50 €, pulsa «Ha pagado los 50 €» en su ficha de «Interesados» o se pasará solo cuando Stripe esté conectado.</div>');
   }else if(tab==='neg'){
     html=neg.filter(match).map(r=>`<div class="it"><div class="num p">${fecha(r.created_at)}</div><div><h3>${esc(r.nombre)} <span class="tag">${r.estado==='pagado'?'Pagado':'Pendiente'}</span></h3><div class="meta"><span>${esc(r.telefono)}</span>${r.email?`<span>${esc(r.email)}</span>`:''}<span>500 €/año · cartel</span></div></div>
       <div class="acts"><a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,'¡Kaixo! Soy de Gorobel Amurrio. Gracias por querer ser negocio fundador. Te cuento cómo se paga y te pido el logo para el cartel.')}">WhatsApp</a>${r.estado!=='pagado'?`<button class="small" data-m="${r.id}" data-i="500">Marcar pagado</button>`:''}</div></div>`).join('')||'<div class="empty">Todavía no hay negocios interesados.</div>';
@@ -278,6 +308,10 @@ $('list').addEventListener('click',e=>{
     const w=ir.dataset.ir==='wa';seguir(g.k,{coger:true,...(w&&['nuevo','no_contesta'].includes(g.s.estado)?{estado:'escrito'}:{})},w?'Apuntado como escrito':'Cuando acabes, apunta cómo ha ido');return;}
   const m=e.target.closest('[data-m]'),a=e.target.closest('[data-a]');
   if(m){const r=rows.find(x=>x.id===m.dataset.m),im=+(m.dataset.i||PL[r?.plan]?.[1]||0);if(r&&confirm(r.estado==='reservado'?`¿Confirmas que ${r.nombre} ha pagado el resto (${im} €)? Compruébalo en Stripe antes.`:`¿Confirmas que ${r.nombre} ha pagado todo? Comprueba el pago en Stripe antes. Se le asignará su número de fundador.`))load({action:'marcar',id:r.id,importe:im}).then(ok=>ok&&toast('Marcado como pagado'));}
+  const cu=e.target.closest('[data-cupo]');
+  if(cu){const p=cu.dataset.cupo,v=prompt(`¿Cuántas plazas hay del plan ${PL[p][0]}?\nDéjalo vacío para no poner límite.`,cupos[p]||'');if(v===null)return;const n=parseInt(v,10),c={...cupos};
+    if(v.trim()===''){delete c[p];}else if(!(n>0&&n<=2000)){toast('Pon un número de plazas');return;}else c[p]=n;
+    load({action:'cupos',cupos:c}).then(ok=>ok&&toast('Plazas guardadas'));return;}
   const sn=e.target.closest('[data-sn]');
   if(sn){const r=rows.find(x=>x.id===sn.dataset.sn);if(r&&confirm(`¿Confirmas que ${r.nombre} ha pagado los ${SENAL} € de reserva? Compruébalo en Stripe antes. Pasará a «Reservados» con su número de fundador.`))load({action:'senal',id:r.id}).then(ok=>ok&&toast('Plaza reservada'));}
   if(a){const g=persona(a.dataset.a);if(g&&confirm(`¿Anular la plaza de ${g.u.nombre}?`))load({action:'anular',ids:g.pend.map(r=>r.id)}).then(ok=>ok&&toast('Plaza anulada'));}
