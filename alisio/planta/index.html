@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alisio · Planta</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1E3A5F">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Alisio Planta">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6F8;--panel:#fff;--sub:#F0F2F5;--line:#E2E5EA;--fg:#141821;--fg2:#4B5563;--muted:#848B97;--acc:#2563EB;--acc2:#DBEAFE;--navy:#0B1220;--navy2:#111C30;--bad:#B91C1C;--badbg:#FEF2F2;--warn:#B45309;--warnbg:#FFFBEB;--good:#15803D;--goodbg:#F0FDF4;--ai:#6D28D9;--aibg:#F5F3FF;--disp:'Bricolage Grotesque','Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:15px/1.45 'Geist',system-ui,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;color:inherit}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.01em;margin:0}
+.demo-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--navy);color:#C9D3E6;font-size:13px;padding:8px 16px}
+.demo-bar b{color:#fff}.demo-bar button{border:1px solid #2A3A5C;background:none;color:#C9D3E6;border-radius:99px;padding:4px 12px;font-size:12.5px}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100vh - 40px)}
+.side{background:var(--navy2);color:#AEB8CC;padding:18px 12px;position:sticky;top:0;height:calc(100vh - 40px);overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;color:#fff;min-width:0}
+.brand i{width:34px;height:34px;border-radius:10px;background:var(--acc);display:grid;place-items:center;font:800 18px var(--disp);font-style:normal;flex:none}
+.brand b{display:block;font:700 15.5px var(--disp);overflow-wrap:anywhere}.brand small{font-size:12px;color:#8C98B0}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:#AEB8CC;padding:9px 10px;border-radius:9px;text-align:left;font-weight:500}
+.nav button:hover{background:#1C2843;color:#fff}.nav button.on{background:#22304F;color:#fff}
+.nav .n{margin-left:auto;font:600 11px var(--mono);background:var(--bad);color:#fff;border-radius:99px;padding:1px 7px}
+.nav .sep{height:1px;background:#22304F;margin:10px 6px}
+main{padding:22px 26px 60px;min-width:0}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:27px}.top p{margin:3px 0 0;color:var(--fg2);max-width:720px}
+.kick{font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}
+.btn{border:1px solid var(--line);background:var(--panel);padding:8px 13px;border-radius:10px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+.btn:hover{border-color:#C9CED6}.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}.btn.ai{background:var(--ai);border-color:var(--ai);color:#fff}
+.btn.sm{padding:5px 10px;font-size:13px;border-radius:8px}.btn[disabled]{opacity:.5;cursor:default}
+.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.kpi b{display:block;font:700 27px var(--disp)}.kpi span{color:var(--fg2);font-size:13px}.kpi.bad b{color:var(--bad)}.kpi.warn b{color:var(--warn)}.kpi.good b{color:var(--good)}
+.sec{margin:22px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.sec h2{font-size:18px}.sec small{color:var(--muted)}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);min-width:0;flex-wrap:wrap}.row:first-child{border-top:0}
+.row .t{flex:1 1 220px;min-width:0}.row .t b{display:block;overflow-wrap:anywhere}.row .t span{color:var(--fg2);font-size:13px;overflow-wrap:anywhere}
+.chip{display:inline-flex;align-items:center;gap:5px;font:600 11.5px var(--mono);padding:2px 8px;border-radius:99px;background:var(--sub);color:var(--fg2);white-space:nowrap}
+.chip.bad{background:var(--badbg);color:var(--bad)}.chip.good{background:var(--goodbg);color:var(--good)}.chip.warn{background:var(--warnbg);color:var(--warn)}.chip.acc{background:var(--acc2);color:var(--acc)}.chip.ai{background:var(--aibg);color:var(--ai)}
+.aibox{background:var(--aibg);border:1px solid #DDD6FE;border-radius:12px;padding:12px 14px;margin-top:10px;font-size:14px}.aibox b.h{color:var(--ai);display:block;margin-bottom:4px}
+.aicard{background:linear-gradient(135deg,#0B1220,#24205A);color:#E4E7F5;border-radius:16px;padding:16px 18px}.aicard h2{font-size:17px;color:#fff}.aicard .row{border-color:rgba(255,255,255,.12)}.aicard .row span{color:#B9BEDB}.aicard .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
+.lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ln{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}.ln b{display:block}.ln.r{border-color:#FCA5A5;background:var(--badbg)}.ln.w{border-color:#FCD34D;background:var(--warnbg)}
+table{width:100%;border-collapse:collapse;font-size:14px}th{font:600 11px var(--mono);text-transform:uppercase;color:var(--muted);text-align:left;padding:8px;border-bottom:1px solid var(--line)}td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.tw{overflow-x:auto}
+.inp,select.inp,textarea{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;background:#fff;color:var(--fg)}
+textarea{width:100%;min-height:70px}
+.bars .b{display:grid;grid-template-columns:110px minmax(0,1fr) 80px;gap:10px;align-items:center;margin:8px 0;font-size:14px}.bars .tr{height:10px;background:var(--sub);border-radius:9px;overflow:hidden}.bars .tr i{display:block;height:100%;background:var(--acc)}
+.note{font-size:13px;color:var(--fg2);background:var(--sub);border-radius:10px;padding:10px 12px}
+.sheet{position:fixed;inset:0;background:rgba(11,18,32,.45);display:flex;justify-content:center;align-items:flex-end;z-index:50}
+.sheet .in{background:var(--bg);width:100%;max-width:580px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px 26px}
+@media(min-width:760px){.sheet{align-items:center}.sheet .in{border-radius:20px;max-height:88vh}}
+.x{float:right;border:0;background:var(--sub);width:32px;height:32px;border-radius:50%;font-size:18px;line-height:1}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-top:10px}.box h4{margin:0 0 6px;font:600 11.5px var(--mono);text-transform:uppercase;color:var(--muted);letter-spacing:.05em}
+pre.mail{white-space:pre-wrap;font:14px/1.5 'Geist',sans-serif;margin:0}
+.chat{background:#F3F4F8;border-radius:14px;padding:10px;max-height:52vh;overflow:auto}
+.bub{max-width:88%;padding:9px 12px;border-radius:14px;margin:6px 0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.bub.me{margin-left:auto;background:var(--acc);color:#fff;border-bottom-right-radius:4px}.bub.ai{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}.filters button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;font-size:13px;font-weight:600;text-align:left}
+.dock{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.dock:first-child{border-top:0}
+.slots{display:flex;gap:6px;flex-wrap:wrap}.slot{font-size:12.5px;border-radius:8px;padding:5px 8px;border:1px solid var(--line);background:#fff}.slot.d{background:var(--acc2);border-color:#93C5FD}.slot.w{background:var(--warnbg);border-color:#FCD34D}.slot.ok{background:var(--goodbg);border-color:#BBF7D0;color:var(--good)}
+/* formulario */
+.ob{max-width:860px;margin:0 auto;padding:28px 16px 70px}
+.ob h1{font-size:32px}.ob .lead{color:var(--fg2);font-size:16px;margin:6px 0 20px}
+.ob .card{margin-bottom:14px}.ob h2{font-size:18px;margin-bottom:4px}.ob .hint{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label.f{display:block;font-weight:600;font-size:13.5px}label.f .inp{width:100%;margin-top:6px;font-weight:400}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;cursor:pointer;text-align:left;width:100%}
+.opt i{width:20px;height:20px;border-radius:6px;border:2px solid #C9CED6;flex:none;margin-top:1px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px}
+.opt.on{border-color:var(--acc);background:#F5F9FF}.opt.on i{background:var(--acc);border-color:var(--acc)}
+.opt b{display:block;font-size:14.5px}.opt span{font-size:13px;color:var(--fg2)}
+.sum{position:sticky;bottom:12px;background:var(--navy);color:#fff;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 14px 40px -12px rgba(11,18,32,.5)}
+.sum span{color:#C9D3E6;font-size:14px}
+.build{min-height:70vh;display:grid;place-items:center;text-align:center;padding:20px}.build h2{font-size:24px}.build p{color:var(--fg2)}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--acc2);border-top-color:var(--ai);animation:sp 1s linear infinite;margin:0 auto 16px}@keyframes sp{to{transform:rotate(360deg)}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;pointer-events:none}#toast div{background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:88vw}
+@media(max-width:820px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ .side{position:sticky;top:0;height:auto;z-index:20;padding:8px 10px;display:flex;align-items:center;gap:8px}
+ .brand{padding:0 6px 0 0}.brand small,.brand b{display:none}
+ .nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0}.nav button{width:auto;white-space:nowrap;padding:7px 10px;font-size:13.5px}.nav .sep{display:none}
+ main{padding:16px 14px 50px}.top h1{font-size:22px}.ob h1{font-size:25px}
+ .bars .b{grid-template-columns:86px minmax(0,1fr) 64px}.hide-m{display:none}td,th{padding:9px 5px}th{font-size:10px}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar"><span><b>Alisio para plantas</b> · demo con datos de ejemplo</span><button data-a="reset">Volver a empezar</button></div>
+<div id="app"></div><div id="layer"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eur=v=>Math.round(v).toLocaleString('es-ES')+' €';
+const hm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+let tT;function toast(m){clearTimeout(tT);$('#toast').innerHTML='<div role="status">'+esc(m)+'</div>';tT=setTimeout(()=>$('#toast').innerHTML='',3400)}
+// ---------- catálogo ----------
+const MODS={
+ exc:{n:'Excepciones de recepción',dolor:'Los avisos de envío y los albaranes no cuadran con lo que llega',d:'La IA investiga cada diferencia y deja la reclamación redactada.',ic:'📦'},
+ urg:{n:'Urgencias y riesgo de parada',dolor:'Pagamos portes urgentes o casi paramos línea por falta de material',d:'Avisa antes de que falte material y explica por qué pasa cada urgencia.',ic:'⚠️'},
+ turno:{n:'Turnos y avisos por voz',dolor:'La información se pierde entre turnos o va por WhatsApp',d:'Avisos dictados desde planta y parte de cambio de turno escrito solo.',ic:'🎙️'},
+ saber:{n:'Conocimiento de planta',dolor:'Lo importante está en la cabeza de los veteranos',d:'Recoge lo que saben y cualquiera lo puede preguntar.',ic:'🧠'},
+ datos:{n:'Pregunta a tus datos',dolor:'Sacar un informe cuesta días o depende de informática',d:'Preguntas en lenguaje normal y responde con cifras.',ic:'💬'},
+ inv:{n:'Inventario rotativo',dolor:'Tenemos diferencias de inventario y paramos para contar',d:'Cada día se cuentan unas pocas ubicaciones y la IA señala las raras.',ic:'🔢'},
+ mue:{n:'Muelles y camiones',dolor:'Hay colas de camiones o muelles saturados',d:'Citas por hora, llegada con QR y muelles a la vista.',ic:'🚚'}};
+const ORDER=['exc','urg','turno','saber','datos','inv','mue'];
+const AREAS=['Recepción de mercancía','Almacén','Abastecimiento a líneas','Secuenciación (JIS)','Expediciones'];
+const SIST=['SAP','Oracle','Programa de almacén propio','Excel y papel','Otro'];
+const AVISOS=['Móvil del responsable','Correo','Pantalla en planta','Teams'];
+function freshCfg(){return{empresa:'',sector:'Automoción',emp:'Más de 1.000',turnos:3,lineas:4,muelles:6,sist:'SAP',areas:['Recepción de mercancía','Almacén','Abastecimiento a líneas'],mods:{exc:1,urg:1,turno:1},av:['Móvil del responsable'],rol:'Responsable de logística'}}
+const KEY='alisio-planta-v1';let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S)S={cfg:freshCfg(),ready:false,view:'ini',exDone:{},av:null,cards:null,chat:{},invC:{}};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const on=m=>!!S.cfg.mods[m];
+const LN=i=>'Línea '+((i%S.cfg.lineas)+1);
+const TURN=()=>['Mañana','Tarde','Noche'].slice(0,S.cfg.turnos);
+const SYS=()=>S.cfg.sist==='Excel y papel'?'vuestros Excel':S.cfg.sist==='Otro'?'vuestro sistema':S.cfg.sist;
+const EMP=()=>S.cfg.empresa||'Tu planta';
+// ---------- datos de ejemplo ----------
+const EX=[
+ {id:'e1',prov:'Prov. A · Estampación',ref:'4471-A',desc:'Soporte paragolpes',tipo:'Cantidad',esp:'480 uds',rec:'456 uds',l:0,t:'08:12'},
+ {id:'e2',prov:'Prov. C · Cableado',ref:'7720-K',desc:'Mazo de cables puerta',tipo:'Lote distinto',esp:'Lote L-2291',rec:'Lote L-2219',l:1,t:'09:05'},
+ {id:'e3',prov:'Prov. B · Plásticos',ref:'3105-P',desc:'Tapa guantera',tipo:'Sin etiqueta',esp:'10 bultos etiquetados',rec:'12 bultos, 2 sin etiqueta',l:2,t:'09:40'},
+ {id:'e4',prov:'Prov. D · Tornillería',ref:'0918-T',desc:'Kit tornillos M8',tipo:'Sin aviso de envío',esp:'—',rec:'2 palés',l:0,t:'10:22'},
+ {id:'e5',prov:'Prov. A · Estampación',ref:'4480-A',desc:'Refuerzo pilar B',tipo:'Cantidad',esp:'300 uds',rec:'330 uds',l:3,t:'11:02'},
+ {id:'e6',prov:'Prov. E · Vidrio',ref:'6610-V',desc:'Luna trasera',tipo:'Daño',esp:'40 uds',rec:'3 rotas',l:1,t:'11:48'}];
+const IAEX={
+ e1:{inv:'Cruzado con el pedido y con '+'{SYS}'+': el proveedor declaró 480 y llegaron 456 (faltan 24). Es la tercera diferencia de este proveedor en 30 días, siempre a la baja.',acc:'Aceptar 456, reclamar las 24 que faltan y avisar a planificación: la línea tiene material para 1 turno.',mail:'Asunto: Diferencia en la entrega de hoy · ref. 4471-A\n\nHola,\n\nEn la entrega de hoy de la referencia 4471-A (soporte paragolpes) habéis declarado 480 unidades y hemos recibido 456. Faltan 24 unidades.\n\nEs la tercera diferencia en el último mes. Por favor, confirmadnos hoy cuándo enviáis las 24 que faltan y revisad vuestro proceso de carga.\n\nAdjuntamos las fotos de la recepción.\n\nUn saludo,\nRecepción'},
+ e2:{inv:'El lote recibido (L-2219) es anterior al declarado (L-2291). Parece un error al teclear el número, no un lote distinto: las fechas de fabricación coinciden.',acc:'Aceptar con observación y pedir al proveedor que corrija el aviso de envío. No bloquear el material.',mail:'Asunto: Lote declarado incorrecto · ref. 7720-K\n\nHola,\n\nEn la entrega de hoy, el aviso de envío indica el lote L-2291, pero las etiquetas dicen L-2219. Por las fechas parece un error al teclearlo.\n\n¿Podéis confirmarlo y corregir el aviso? Mientras tanto aceptamos el material.\n\nUn saludo,\nRecepción'},
+ e3:{inv:'Dos bultos sin etiqueta. La cantidad total cuadra con lo pedido (120 uds) si los 2 bultos llevan 10 cada uno, como los demás.',acc:'Etiquetar en recepción, contar los 2 bultos para confirmarlo y registrar la incidencia al proveedor.',mail:'Asunto: Bultos sin etiqueta · ref. 3105-P\n\nHola,\n\nHoy han llegado 2 bultos de la referencia 3105-P sin etiqueta. Los hemos identificado y etiquetado nosotros.\n\nOs pedimos que reviséis el etiquetado: sin etiqueta no podemos registrarlos y retrasa la recepción.\n\nUn saludo,\nRecepción'},
+ e4:{inv:'Han llegado 2 palés sin aviso de envío previo. Hay un pedido abierto que coincide en referencia y cantidad aproximada.',acc:'Recibir contra ese pedido, pedir el aviso de envío y marcar al proveedor para seguimiento.',mail:'Asunto: Entrega sin aviso de envío · ref. 0918-T\n\nHola,\n\nHoy han llegado 2 palés de la referencia 0918-T sin aviso de envío. Los recibimos contra el pedido abierto.\n\nPor favor, enviad el aviso de envío y recordad mandarlo siempre antes de cada entrega.\n\nUn saludo,\nRecepción'},
+ e5:{inv:'Han llegado 30 unidades de más. El pedido siguiente es de la misma referencia en 3 días.',acc:'Aceptar las 330 y descontar 30 del próximo pedido. Así no se devuelve nada.',mail:'Asunto: Exceso en la entrega · ref. 4480-A\n\nHola,\n\nHoy hemos recibido 330 unidades de la referencia 4480-A en lugar de 300. Nos las quedamos y descontad 30 del próximo pedido.\n\nUn saludo,\nRecepción'},
+ e6:{inv:'3 lunas rotas de 40. Las fotos muestran golpe en la esquina del palé: daño de transporte. Hay stock para 2 turnos.',acc:'Reclamar al transportista con las fotos y pedir 3 unidades de reposición al proveedor.',mail:'Asunto: Material dañado en transporte · ref. 6610-V\n\nHola,\n\nEn la entrega de hoy han llegado 3 lunas traseras rotas de 40. Adjuntamos fotos: el palé tiene un golpe en la esquina.\n\nPor favor, enviad 3 unidades de reposición y abrid la reclamación con el transportista.\n\nUn saludo,\nRecepción'}};
+const URG=[{d:'2 dic',ref:'4471-A',l:0,c:2400,ca:'Proveedor',det:'Prov. A no cargó a tiempo'},{d:'4 dic',ref:'7720-K',l:1,c:950,ca:'Transporte',det:'Camión retenido en carretera'},{d:'5 dic',ref:'4471-A',l:0,c:2100,ca:'Proveedor',det:'Faltaban unidades en la entrega'},{d:'9 dic',ref:'3105-P',l:2,c:780,ca:'Almacén',det:'Material en ubicación equivocada'},{d:'11 dic',ref:'6610-V',l:1,c:1350,ca:'Proveedor',det:'Lunas rotas sin reposición'},{d:'12 dic',ref:'0918-T',l:0,c:420,ca:'Planificación',det:'Pedido lanzado tarde'},{d:'15 dic',ref:'4480-A',l:3,c:1600,ca:'Planificación',det:'Cambio de mezcla de modelos no comunicado'},{d:'17 dic',ref:'4471-A',l:0,c:2250,ca:'Proveedor',det:'Prov. A no cargó a tiempo'}];
+const COB=[{ref:'4471-A',desc:'Soporte paragolpes',l:0,h:3.5,eta:5},{ref:'7720-K',desc:'Mazo cables puerta',l:1,h:9,eta:4},{ref:'3105-P',desc:'Tapa guantera',l:2,h:6,eta:2},{ref:'6610-V',desc:'Luna trasera',l:1,h:14,eta:6},{ref:'4480-A',desc:'Refuerzo pilar B',l:3,h:2.5,eta:3},{ref:'0918-T',desc:'Kit tornillos M8',l:0,h:20,eta:8}];
+function seedAv(){return[{t:'06:40',who:'Mikel (muelle 2)',tag:'Avería',tx:'La rampa del muelle 2 va lenta, avisado mantenimiento.'},{t:'07:55',who:'Ane (supermercado)',tag:'Material',tx:'Quedan dos cajas de la tapa guantera en el supermercado de la línea 3.'},{t:'09:10',who:'Iñaki (carretillas)',tag:'Seguridad',tx:'Charco de aceite en el pasillo 4, señalizado.'},{t:'10:30',who:'Laura (recepción)',tag:'Proveedor',tx:'El camión de Prov. A ha llegado 50 minutos tarde otra vez.'},{t:'11:20',who:'Jose (inventario)',tag:'Inventario',tx:'En la ubicación B-12 hay material que no corresponde.'}]}
+function seedCards(){return[{who:'Txomin, 24 años en recepción',k:['prov. a','proveedor a','estampación','retraso','verano','agosto'],tx:'Prov. A se retrasa casi siempre en verano y antes de puentes: conviene pedirle un día antes.'},{who:'Begoña, jefa de turno',k:['supermercado','línea 3','tapa','guantera','3105'],tx:'La tapa guantera (3105-P) se gasta más rápido los lunes porque arrancan con el modelo alto de gama.'},{who:'Iñaki, carretillas',k:['b-12','ubicación','pasillo','b12'],tx:'La zona B se confunde mucho: B-12 y B-21 están enfrente. Mirar dos veces al ubicar.'},{who:'Txomin, recepción',k:['lunas','vidrio','6610','rotas','frágil'],tx:'Las lunas hay que descargarlas con la pinza, nunca con horquillas normales. Si vienen golpeadas, fotos antes de firmar el albarán.'},{who:'Calidad',k:['bloquear','bloqueo','calidad','lote'],tx:'Un material se bloquea si falta etiqueta y no se puede identificar el lote. Si se identifica por el albarán, se acepta con observación.'},{who:'Planificación',k:['mezcla','modelos','cambio','planificación'],tx:'Cuando cambia la mezcla de modelos hay que avisar a logística con 48 horas, si no faltan refuerzos y soportes.'}]}
+if(!S.av)S.av=seedAv();if(!S.cards)S.cards=seedCards();
+const INV=[{u:'A-03',ref:'4471-A',sis:960},{u:'A-07',ref:'4480-A',sis:420},{u:'B-12',ref:'3105-P',sis:180},{u:'B-21',ref:'3110-P',sis:240},{u:'C-02',ref:'0918-T',sis:3200},{u:'C-09',ref:'7720-K',sis:150},{u:'D-01',ref:'6610-V',sis:72},{u:'D-05',ref:'6620-V',sis:64}];
+// ---------- formulario ----------
+function form(edit){const c=S.cfg,opt=(grp,val,label,sub)=>{const sel=grp==='mods'?!!c.mods[val]:c[grp].includes(val);return `<button type="button" class="opt ${sel?'on':''}" data-opt="${grp}|${val}"><i>${sel?'✓':''}</i><span style="min-width:0"><b>${esc(label)}</b>${sub?`<span>${esc(sub)}</span>`:''}</span></button>`};
+ const n=ORDER.filter(on).length;
+ return `${edit?'':`<div class="kick">Alisio · configuración inicial</div><h1>Vamos a montar tu panel</h1><p class="lead">Cuéntanos cómo es tu planta y qué os quita tiempo. Alisio se configura con eso y lo puedes cambiar cuando quieras.</p>`}
+ <div class="card"><h2>1. Tu planta</h2><p class="hint">Sirve para que los datos, las líneas y los turnos se parezcan a los vuestros.</p><div class="f2">
+ <label class="f">Nombre de la planta o empresa<input class="inp" data-cf="empresa" value="${esc(c.empresa)}" placeholder="Ej.: Planta Norte"></label>
+ <label class="f">Tu puesto<input class="inp" data-cf="rol" value="${esc(c.rol)}"></label>
+ <label class="f">Sector<select class="inp" data-cf="sector">${['Automoción','Aeronáutica','Alimentación','Química','Metal','Otro'].map(x=>`<option ${c.sector===x?'selected':''}>${x}</option>`).join('')}</select></label>
+ <label class="f">Personas en la planta<select class="inp" data-cf="emp">${['Menos de 200','200 a 1.000','Más de 1.000'].map(x=>`<option ${c.emp===x?'selected':''}>${x}</option>`).join('')}</select></label>
+ <label class="f">Líneas de montaje que abastecéis<input class="inp" type="number" min="1" max="12" data-cf="lineas" value="${c.lineas}"></label>
+ <label class="f">Muelles de descarga<input class="inp" type="number" min="1" max="20" data-cf="muelles" value="${c.muelles}"></label>
+ <label class="f">Turnos<select class="inp" data-cf="turnos">${[1,2,3].map(x=>`<option value="${x}" ${c.turnos==x?'selected':''}>${x}</option>`).join('')}</select></label>
+ <label class="f">Sistema principal<select class="inp" data-cf="sist">${SIST.map(x=>`<option ${c.sist===x?'selected':''}>${x}</option>`).join('')}</select></label></div></div>
+ <div class="card"><h2>2. Qué hacéis en logística</h2><p class="hint">Marca todo lo que aplique.</p><div class="opts">${AREAS.map(a=>opt('areas',a,a)).join('')}</div></div>
+ <div class="card"><h2>3. Qué os quita más tiempo o dinero</h2><p class="hint">Cada cosa que marques activa una parte de Alisio. Empieza por dos o tres.</p><div class="opts">${ORDER.map(m=>opt('mods',m,MODS[m].dolor,'→ '+MODS[m].n)).join('')}</div></div>
+ <div class="card"><h2>4. Cómo queréis recibir los avisos</h2><div class="opts">${AVISOS.map(a=>opt('av',a,a)).join('')}</div></div>
+ ${edit?`<p class="note">Los cambios se aplican al momento. Si dejáis de necesitar algo, se quita; si aparece un problema nuevo, se activa su parte.</p>`:`<div class="sum"><span>Tu Alisio tendrá <b style="color:#fff">${n} módulo${n!==1?'s':''}</b>${n?': '+ORDER.filter(on).map(m=>MODS[m].n).join(' · '):''}</span><button class="btn p" data-a="crear" ${n?'':'disabled'}>Crear mi panel</button></div>`}`}
+// ---------- vistas ----------
+function shell(){const navs=[['ini','Inicio'],...ORDER.filter(on).map(m=>[m,MODS[m].n])];const openEx=on('exc')?EX.filter(e=>!S.exDone[e.id]).length:0;
+ return `<div class="shell"><aside class="side"><div class="brand"><i>A</i><div style="min-width:0"><b>${esc(EMP())}</b><small>Alisio · ${esc(S.cfg.rol)}</small></div></div><nav class="nav">${navs.map(([k,l])=>`<button data-v="${k}" class="${S.view===k?'on':''}">${k==='ini'?'🏠':MODS[k].ic} ${esc(l)}${k==='exc'&&openEx?`<span class="n">${openEx}</span>`:''}</button>`).join('')}<div class="sep"></div><button data-v="cfg" class="${S.view==='cfg'?'on':''}">⚙️ Personalizar</button></nav></aside><main>${V[S.view]?V[S.view]():V.ini()}</main></div>`}
+const risk=()=>COB.filter(x=>x.l<S.cfg.lineas||S.cfg.lineas>0).map(x=>({...x,ln:LN(x.l),r:x.h<x.eta}));
+const V={};
+V.ini=()=>{const R=on('urg')?risk().filter(x=>x.r):[],oe=EX.filter(e=>!S.exDone[e.id]);const K=[];
+ if(on('exc'))K.push(`<div class="card kpi ${oe.length?'warn':'good'}"><b>${oe.length}</b><span>excepciones de recepción abiertas</span></div>`);
+ if(on('urg'))K.push(`<div class="card kpi ${R.length?'bad':'good'}"><b>${R.length}</b><span>referencias con riesgo de parar línea</span></div><div class="card kpi"><b>${eur(URG.reduce((a,u)=>a+u.c,0))}</b><span>en portes urgentes este mes</span></div>`);
+ if(on('turno'))K.push(`<div class="card kpi"><b>${S.av.length}</b><span>avisos de planta hoy</span></div>`);
+ if(on('inv'))K.push(`<div class="card kpi good"><b>98,6 %</b><span>precisión de inventario</span></div>`);
+ if(on('mue'))K.push(`<div class="card kpi"><b>${Math.min(3,S.cfg.muelles)}</b><span>camiones esperando muelle</span></div>`);
+ const L=[];if(on('urg')&&R.length)L.push(`<div class="row"><div class="t"><b>${R[0].desc} (${R[0].ref}) puede faltar en ${R[0].ln}</b><span>Queda material para ${String(R[0].h).replace('.',',')} h y el próximo camión llega en ${R[0].eta} h. Propuesta lista.</span></div><button class="btn sm" data-v="urg">Ver</button></div>`);
+ if(on('exc')&&oe.length)L.push(`<div class="row"><div class="t"><b>${oe.length} diferencias en recepción investigadas</b><span>Prov. A lleva 3 entregas cortas este mes. Reclamaciones redactadas.</span></div><button class="btn sm" data-v="exc">Revisar</button></div>`);
+ if(on('urg'))L.push(`<div class="row"><div class="t"><b>El 57 % del coste de urgencias viene de un solo proveedor</b><span>Prov. A · Estampación. Hay una propuesta para reducirlo.</span></div><button class="btn sm" data-v="urg">Ver</button></div>`);
+ if(on('turno'))L.push(`<div class="row"><div class="t"><b>Parte de cambio de turno preparado</b><span>Resumen de ${S.av.length} avisos para el turno siguiente.</span></div><button class="btn sm" data-v="turno">Leer</button></div>`);
+ if(on('saber'))L.push(`<div class="row"><div class="t"><b>${S.cards.length} conocimientos de veteranos guardados</b><span>Cualquiera puede preguntarlos desde el móvil.</span></div><button class="btn sm" data-v="saber">Ver</button></div>`);
+ return `<div class="top"><div><div class="kick">${new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}</div><h1>${esc(EMP())} · resumen de hoy</h1><p>Panel montado según lo que marcaste. Lo que no necesitas no aparece.</p></div><button class="btn" data-v="cfg">⚙️ Personalizar</button></div>
+ <div class="grid kpis">${K.join('')}</div>
+ ${L.length?`<div class="aicard" style="margin-top:16px"><h2>✦ La IA ha revisado la mañana</h2>${L.join('')}</div>`:''}
+ ${on('urg')?`<div class="sec"><h2>Estado de las líneas</h2><small>Material frente al próximo camión</small></div><div class="lines">${Array.from({length:S.cfg.lineas},(_,i)=>{const rs=risk().filter(x=>x.l%S.cfg.lineas===i);const bad=rs.some(x=>x.r),warn=rs.some(x=>x.h<x.eta+2);return `<div class="ln ${bad?'r':warn?'w':''}"><b>Línea ${i+1}</b><span style="font-size:13px;color:var(--fg2)">${bad?'Riesgo de falta':warn?'Vigilar':'Cubierta'}</span></div>`}).join('')}</div>`:''}
+ <div class="sec"><h2>Siguientes módulos que podrías activar</h2></div><div class="card">${ORDER.filter(m=>!on(m)).map(m=>`<div class="row"><span style="font-size:20px">${MODS[m].ic}</span><div class="t"><b>${MODS[m].n}</b><span>${MODS[m].d}</span></div><button class="btn sm" data-act="${m}">Activar</button></div>`).join('')||'<span style="color:var(--muted)">Tienes todos los módulos activos.</span>'}</div>`};
+V.exc=()=>{const L=EX;return `<div class="top"><div><div class="kick">📦 Excepciones de recepción</div><h1>Lo que no cuadra al recibir</h1><p>Cuando lo que llega no coincide con lo declarado, la IA lo cruza con el pedido, ${esc(SYS())} y el histórico del proveedor, y propone qué hacer.</p></div></div>
+ <div class="card">${L.map(e=>`<div class="row"><div class="t"><b>${esc(e.desc)} · ${e.ref}</b><span>${esc(e.prov)} · ${e.t} · para ${LN(e.l)}</span></div><span class="chip ${e.tipo==='Daño'?'bad':'warn'}">${e.tipo}</span>${S.exDone[e.id]?`<span class="chip good">${esc(S.exDone[e.id])}</span>`:`<button class="btn sm ai" data-ex="${e.id}">✦ Ver propuesta</button>`}</div>`).join('')}</div>
+ <p class="note" style="margin-top:12px">En la versión real la IA lee los avisos de envío, los albaranes (también fotos) y los correos del proveedor. La decisión la toma siempre una persona.</p>`};
+function exSheet(id){const e=EX.find(x=>x.id===id),ia=IAEX[id];$('#layer').innerHTML=`<div class="sheet" data-bg><div class="in"><button class="x" data-a="cl" aria-label="Cerrar">×</button><div class="kick">${esc(e.prov)} · ${e.t}</div><h2>${esc(e.desc)} · ${e.ref}</h2>
+ <div class="box"><h4>Qué ha pasado</h4><p style="margin:0">Esperado: <b>${esc(e.esp)}</b> · Recibido: <b>${esc(e.rec)}</b></p></div>
+ <div class="aibox"><b class="h">✦ Lo que ha encontrado la IA</b>${esc(ia.inv.replace('{SYS}',SYS()))}</div>
+ <div class="aibox"><b class="h">✦ Propuesta</b>${esc(ia.acc)}</div>
+ <div class="box"><h4>Correo preparado</h4><pre class="mail">${esc(ia.mail)}</pre></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><button class="btn" data-exok="${id}|Resuelto a mano">Lo resuelvo yo</button><button class="btn p" data-exok="${id}|Propuesta aplicada">Aplicar y enviar</button></div></div></div>`}
+V.urg=()=>{const by={};URG.forEach(u=>by[u.ca]=(by[u.ca]||0)+u.c);const tot=URG.reduce((a,u)=>a+u.c,0),mx=Math.max(...Object.values(by));const R=risk().sort((a,b)=>(a.h-a.eta)-(b.h-b.eta));
+ return `<div class="top"><div><div class="kick">⚠️ Urgencias y riesgo de parada</div><h1>Antes de que falte material</h1><p>Compara el material que queda en cada línea con la llegada del próximo camión, y analiza por qué pasa cada urgencia.</p></div></div>
+ <div class="card tw"><table><thead><tr><th>Referencia</th><th>Línea</th><th class="n">Queda</th><th class="n">Camión en</th><th>Estado</th></tr></thead><tbody>${R.map(x=>`<tr><td><b>${x.ref}</b> <span class="hide-m" style="color:var(--fg2)">${x.desc}</span></td><td style="white-space:nowrap">${x.ln}</td><td class="n">${String(x.h).replace('.',',')} h</td><td class="n">${x.eta} h</td><td>${x.r?'<span class="chip bad">Va a faltar</span>':x.h<x.eta+2?'<span class="chip warn">Justo</span>':'<span class="chip good">Cubierto</span>'}</td></tr>`).join('')}</tbody></table></div>
+ ${R[0]&&R[0].r?`<div class="aibox"><b class="h">✦ Propuesta para ${R[0].ref}</b>Faltan ${String(R[0].eta-R[0].h).replace('.',',')} h de material en ${R[0].ln}. Hay 140 unidades en el almacén externo: mandarlas en la lanzadera de las 14:00 cuesta menos que un porte urgente (unos 2.000 €).<div style="margin-top:8px"><button class="btn sm ai" data-a="urgok">Aplicar propuesta</button></div></div>`:''}
+ <div class="sec"><h2>Portes urgentes de este mes · ${eur(tot)}</h2><small>${URG.length} urgencias</small></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="card bars"><h3 style="font-size:15px;margin-bottom:6px">Por causa</h3>${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="b"><span>${k}</span><span class="tr"><i style="width:${v/mx*100}%"></i></span><span style="text-align:right;font-variant-numeric:tabular-nums">${eur(v)}</span></div>`).join('')}
+ <div class="aibox"><b class="h">✦ Lo que ve la IA</b>Prov. A · Estampación causa el 57 % del coste, siempre por la misma referencia (4471-A) y casi siempre en la entrega de primera hora. Propuesta: subir su stock de seguridad de 1 a 2 turnos y revisar con el proveedor su hora de carga.</div></div>
+ <div class="card">${URG.map(u=>`<div class="row"><div class="t"><b>${u.d} · ${u.ref} · ${LN(u.l)}</b><span>${esc(u.det)}</span></div><span class="chip">${u.ca}</span><b style="font-variant-numeric:tabular-nums">${eur(u.c)}</b></div>`).join('')}</div></div>`};
+V.turno=()=>`<div class="top"><div><div class="kick">🎙️ Turnos y avisos por voz</div><h1>Lo que pasa en planta, sin perderse</h1><p>La gente dicta el aviso desde el muelle o la carretilla. La IA lo clasifica, avisa a quien toca y escribe el parte para el turno siguiente.</p></div></div>
+ <div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="dicta">🎤 Dictar aviso</button><input class="inp" id="avt" style="flex:1;min-width:200px" placeholder="O escríbelo: «Falta material en la línea 2…»"><button class="btn p" data-a="avok">Enviar</button></div></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:14px"><div class="card"><h3 style="font-size:15px;margin-bottom:4px">Avisos de hoy</h3>${S.av.slice().reverse().map(a=>`<div class="row"><div class="t"><b>${esc(a.who)} · ${a.t}</b><span>${esc(a.tx)}</span></div><span class="chip ${a.tag==='Seguridad'||a.tag==='Avería'?'bad':a.tag==='Material'?'warn':'acc'}">${a.tag}</span></div>`).join('')}</div>
+ <div class="card"><h3 style="font-size:15px">✦ Parte de cambio de turno</h3><p style="color:var(--muted);font-size:13px;margin:2px 0 10px">${TURN()[0]} → ${TURN()[1]||TURN()[0]} · redactado por la IA</p>${parte()}<button class="btn sm" style="margin-top:10px" data-a="partesend">Enviar al turno siguiente</button></div></div>`;
+function parte(){const g=t=>S.av.filter(a=>a.tag===t);const oe=on('exc')?EX.filter(e=>!S.exDone[e.id]):[];const R=on('urg')?risk().filter(x=>x.r):[];const P=[];
+ if(g('Seguridad').length||g('Avería').length)P.push('<b>Seguridad y averías:</b> '+[...g('Seguridad'),...g('Avería')].map(a=>esc(a.tx)).join(' '));
+ if(R.length)P.push('<b>Material en riesgo:</b> '+R.map(x=>`${x.ref} en ${x.ln} (queda para ${String(x.h).replace('.',',')} h)`).join(', ')+'.');
+ if(g('Material').length)P.push('<b>Material:</b> '+g('Material').map(a=>esc(a.tx)).join(' '));
+ if(oe.length)P.push(`<b>Recepción:</b> ${oe.length} excepciones sin cerrar, la más urgente ${oe[0].ref} (${oe[0].tipo.toLowerCase()}).`);
+ const rest=S.av.filter(a=>!['Seguridad','Avería','Material'].includes(a.tag));if(rest.length)P.push('<b>Otros:</b> '+rest.map(a=>esc(a.tx)).join(' '));
+ return P.map(p=>`<p style="margin:0 0 8px">${p}</p>`).join('')}
+V.saber=()=>{const M=S.chat.saber||[{f:'ai',t:'Pregúntame cómo se hace algo o qué hay que saber de un proveedor, una referencia o una zona del almacén.'}];S.chat.saber=M;
+ return `<div class="top"><div><div class="kick">🧠 Conocimiento de planta</div><h1>Lo que saben los veteranos, para todos</h1><p>Graban una nota de voz o escriben un truco, y la IA lo guarda ordenado. Cualquiera lo pregunta desde el móvil.</p></div><button class="btn p" data-a="addk">+ Guardar un conocimiento</button></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="card"><h3 style="font-size:15px;margin-bottom:8px">Pregunta</h3><div class="chat" id="cb">${M.map(m=>`<div class="bub ${m.f}">${esc(m.t)}</div>`).join('')}</div>
+ <div class="filters" style="margin-top:10px">${['¿Qué pasa con Prov. A en verano?','¿Cómo se descargan las lunas?','¿Cuándo se bloquea un material?','¿Por qué falta la tapa guantera los lunes?'].map(q=>`<button data-q="saber|${esc(q)}">${esc(q)}</button>`).join('')}</div>
+ <div style="display:flex;gap:8px;margin-top:10px"><input class="inp" id="qi-saber" style="flex:1;min-width:0" placeholder="Escribe tu pregunta…"><button class="btn p" data-q="saber|">Preguntar</button></div></div>
+ <div class="card"><h3 style="font-size:15px;margin-bottom:4px">Guardado (${S.cards.length})</h3>${S.cards.slice().reverse().map(c=>`<div class="row"><div class="t"><b>${esc(c.who)}</b><span>${esc(c.tx)}</span></div></div>`).join('')}</div></div>`};
+function ansSaber(q){const t=q.toLowerCase();const best=S.cards.map(c=>({c,s:c.k.filter(k=>t.includes(k)).length})).sort((a,b)=>b.s-a.s)[0];return best&&best.s?`${best.c.tx}\n\n— ${best.c.who}`:'No tengo nada guardado sobre eso todavía. Se lo pregunto a los responsables de la zona y, cuando contesten, queda guardado para la próxima vez.'}
+V.datos=()=>{const M=S.chat.datos||[{f:'ai',t:`Pregúntame lo que quieras sobre recepciones, proveedores, urgencias o inventario. Respondo con los datos de ${SYS()}.`}];S.chat.datos=M;
+ return `<div class="top"><div><div class="kick">💬 Pregunta a tus datos</div><h1>Informes sin esperar a nadie</h1><p>Preguntas como se lo preguntarías a un compañero y la IA busca la respuesta en los datos.</p></div></div>
+ <div class="card" style="max-width:820px"><div class="chat" id="cb">${M.map(m=>`<div class="bub ${m.f}">${esc(m.t)}</div>`).join('')}</div>
+ <div class="filters" style="margin-top:10px">${['¿Qué proveedor ha fallado más este mes?','¿Cuánto llevamos en portes urgentes?','¿Qué referencias pueden parar línea hoy?','¿Cómo va la precisión del inventario?'].map(q=>`<button data-q="datos|${esc(q)}">${esc(q)}</button>`).join('')}</div>
+ <div style="display:flex;gap:8px;margin-top:10px"><input class="inp" id="qi-datos" style="flex:1;min-width:0" placeholder="Escribe tu pregunta…"><button class="btn p" data-q="datos|">Preguntar</button></div></div>
+ <p class="note" style="margin-top:12px;max-width:820px">En la demo las respuestas salen de los datos de ejemplo. En la real, la IA solo lee (no cambia nada) y dice de dónde saca cada cifra.</p>`};
+function ansDatos(q){const t=q.toLowerCase();
+ if(/proveedor|falla|fallado|peor/.test(t)){const by={};EX.forEach(e=>by[e.prov]=(by[e.prov]||0)+1);URG.filter(u=>u.ca==='Proveedor').forEach(u=>{const p=EX.find(e=>e.ref===u.ref);if(p)by[p.prov]=(by[p.prov]||0)+1});return 'Proveedores con más incidencias este mes:\n'+Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([p,n],i)=>`${i+1}. ${p}: ${n}`).join('\n')+'\n\nProv. A concentra además 6.750 € de portes urgentes.'}
+ if(/urgente|porte|coste|dinero|cuánto llevamos/.test(t)){const tot=URG.reduce((a,u)=>a+u.c,0);return `Llevamos ${eur(tot)} en ${URG.length} portes urgentes este mes. La causa principal es el proveedor (${eur(URG.filter(u=>u.ca==='Proveedor').reduce((a,u)=>a+u.c,0))}).`}
+ if(/parar|riesgo|faltar|línea/.test(t)){const R=risk().filter(x=>x.r);return R.length?'Pueden faltar hoy:\n'+R.map(x=>`• ${x.ref} (${x.desc}) en ${x.ln}: queda para ${String(x.h).replace('.',',')} h y el camión llega en ${x.eta} h`).join('\n'):'Hoy ninguna referencia tiene riesgo de parar línea.'}
+ if(/inventario|precisión|diferencia/.test(t))return 'La precisión de inventario es del 98,6 % en los últimos 30 días. Las diferencias se concentran en la zona B (B-12 y B-21 se confunden al ubicar).';
+ if(/muelle|camión|camiones|espera/.test(t))return `Hoy han llegado 23 camiones. La espera media en muelle es de 38 minutos; el muelle 2 va más lento por la rampa.`;
+ return 'Puedo responder sobre proveedores, portes urgentes, riesgo de parada en las líneas, inventario y muelles. Prueba con una de las preguntas de abajo.'}
+V.inv=()=>{const rows=INV.map(r=>{const v=S.invC[r.u];const d=v===undefined||v===''?null:Number(v)-r.sis;return{...r,v,d}});const done=rows.filter(r=>r.d!==null).length;
+ return `<div class="top"><div><div class="kick">🔢 Inventario rotativo</div><h1>Contar un poco cada día</h1><p>Hoy tocan ${INV.length} ubicaciones. Si lo contado no cuadra, la IA busca la causa probable antes de ajustar.</p></div><span class="chip acc">${done} de ${INV.length} contadas</span></div>
+ <div class="card tw"><table><thead><tr><th>Ubicación</th><th>Referencia</th><th class="n">Según sistema</th><th class="n">Contado</th><th>Resultado</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r.u}</b></td><td>${r.ref}</td><td class="n">${r.sis}</td><td class="n"><input class="inp" style="width:90px;text-align:right" type="number" data-inv="${r.u}" value="${r.v??''}" aria-label="Cantidad contada en ${r.u}"></td><td>${r.d===null?'<span style="color:var(--muted)">—</span>':r.d===0?'<span class="chip good">Cuadra</span>':`<span class="chip ${Math.abs(r.d)/r.sis>.05?'bad':'warn'}">${r.d>0?'+':''}${r.d}</span>`}</td></tr>`).join('')}</tbody></table>
+ ${rows.some(r=>r.d&&(r.u==='B-12'||r.u==='B-21'))?`<div class="aibox"><b class="h">✦ Posible causa</b>B-12 y B-21 tienen diferencias opuestas y son referencias parecidas en ubicaciones enfrentadas. Lo más probable es que se haya ubicado material en la equivocada. Propuesta: revisar las dos antes de ajustar.</div>`:`<p class="note" style="margin-top:10px">Prueba a poner en B-12 una cantidad menor que la del sistema.</p>`}</div>`};
+V.mue=()=>{const n=S.cfg.muelles,st=['ok','d','w'],names=['Prov. A','Prov. C','Prov. B','Prov. E','Prov. D','Transp. F'];
+ return `<div class="top"><div><div class="kick">🚚 Muelles y camiones</div><h1>Muelles de hoy</h1><p>Cada transportista reserva su hora y hace la llegada con un QR. Si uno se retrasa, la IA reordena los huecos y avisa al siguiente.</p></div></div>
+ <div class="card">${Array.from({length:n},(_,i)=>`<div class="dock"><b>Muelle ${i+1}</b><div class="slots">${[0,1,2,3].map(k=>{const s=(i+k)%3===0&&k<2?'ok':k===1?'d':(i===1&&k===2)?'w':'';return `<span class="slot ${s}">${String(7+k*2+(i%2)).padStart(2,'0')}:00 · ${names[(i+k)%names.length]}${s==='ok'?' ✓':s==='d'?' · descargando':s==='w'?' · 50 min tarde':''}</span>`}).join('')}</div></div>`).join('')}</div>
+ <div class="aibox"><b class="h">✦ Reordenación propuesta</b>El camión de Prov. A llega 50 minutos tarde al muelle 2. La IA propone adelantar a Prov. E a ese hueco y pasar Prov. A al muelle ${Math.min(n,4)} a las 12:00. Se avisa a los dos transportistas por SMS.<div style="margin-top:8px"><button class="btn sm ai" data-a="mueok">Aplicar</button></div></div>`};
+V.cfg=()=>`<div class="top"><div><div class="kick">⚙️ Personalizar</div><h1>Ajusta Alisio a tu planta</h1><p>Cambia lo que quieras: módulos, líneas, muelles, turnos o sistema. El panel se reorganiza al momento.</p></div><button class="btn p" data-v="ini">Ver el panel</button></div><div style="max-width:900px">${form(true)}</div>`;
+// ---------- render ----------
+function render(){let h;if(!S.ready)h=`<div class="ob">${form(false)}</div>`;else if(S.building)h=`<div class="build"><div><div class="spin"></div><h2>Montando el panel de ${esc(EMP())}</h2><p>Activando: ${ORDER.filter(on).map(m=>MODS[m].n).join(', ')}…</p></div></div>`;else h=shell();$('#app').innerHTML=h;save();const cb=$('#cb');if(cb)cb.scrollTop=cb.scrollHeight}
+function addK(){$('#layer').innerHTML=`<div class="sheet" data-bg><div class="in"><button class="x" data-a="cl" aria-label="Cerrar">×</button><h2>Guardar un conocimiento</h2><p style="color:var(--fg2)">Un truco, algo que hay que saber de un proveedor o de una zona. En la versión real se puede dictar o grabar un vídeo corto.</p><label style="font-weight:600;font-size:14px">Quién lo cuenta<input class="inp" id="kw" style="width:100%;margin:6px 0 10px" value="Txomin, recepción"></label><textarea id="kt" placeholder="Ej.: los viernes por la tarde Prov. C llega siempre con el muelle 3 ocupado…"></textarea><button class="btn p" style="width:100%;justify-content:center;margin-top:10px" data-a="kok">Guardar</button></div></div>`}
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-bg]');if(!t)return;const d=t.dataset;
+ if(d.bg!==undefined&&e.target===t){$('#layer').innerHTML='';return}
+ if(d.opt){const[g,v]=d.opt.split('|');const c=S.cfg;if(g==='mods'){if(c.mods[v])delete c.mods[v];else c.mods[v]=1;if(S.ready&&S.view===v&&!c.mods[v])S.view='cfg';if(S.ready)toast(c.mods[v]?'Activado: '+MODS[v].n:'Quitado: '+MODS[v].n)}else{const i=c[g].indexOf(v);if(i>=0)c[g].splice(i,1);else c[g].push(v)}render();return}
+ if(d.v){S.view=d.v;render();scrollTo(0,0);return}
+ if(d.act){S.cfg.mods[d.act]=1;S.view=d.act;render();scrollTo(0,0);toast('Activado: '+MODS[d.act].n);return}
+ if(d.ex){exSheet(d.ex);return}
+ if(d.exok){const[id,tx]=d.exok.split('|');S.exDone[id]=tx;$('#layer').innerHTML='';render();toast(tx==='Propuesta aplicada'?'Reclamación enviada al proveedor y planificación avisada.':'Marcado como resuelto.');return}
+ if(d.q){const[ch,q0]=d.q.split('|');const inp=$('#qi-'+ch);const q=q0||(inp&&inp.value.trim());if(!q)return;S.chat[ch].push({f:'me',t:q});S.chat[ch].push({f:'ai',t:ch==='saber'?ansSaber(q):ansDatos(q)});render();return}
+ const a=d.a;if(!a)return;
+ if(a==='cl'){$('#layer').innerHTML='';return}
+ if(a==='reset'){if(!S.ready){S.cfg=freshCfg();render();return}S={cfg:freshCfg(),ready:false,view:'ini',exDone:{},av:seedAv(),cards:seedCards(),chat:{},invC:{}};render();scrollTo(0,0);return}
+ if(a==='crear'){S.ready=true;S.building=true;S.view='ini';render();scrollTo(0,0);setTimeout(()=>{S.building=false;render()},1800);return}
+ if(a==='urgok'){toast('Hecho: se envía el material del almacén externo en la lanzadera de las 14:00.');return}
+ if(a==='mueok'){toast('Huecos reordenados y transportistas avisados.');return}
+ if(a==='partesend'){toast('Parte enviado al responsable del turno siguiente.');return}
+ if(a==='dicta'){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Este navegador no permite dictar. En el móvil (Chrome) sí.');return}const r=new SR();r.lang='es-ES';r.onresult=ev=>{$('#avt').value=ev.results[0][0].transcript};r.start();toast('Te escucho…');return}
+ if(a==='avok'){const tx=$('#avt').value.trim();if(!tx){$('#avt').focus();return}const l=tx.toLowerCase(),tag=/aceite|charco|caída|seguridad|peligro|herido/.test(l)?'Seguridad':/roto|rota|averi|no funciona|lenta|lento/.test(l)?'Avería':/falta|quedan|material|caja|acaba/.test(l)?'Material':/proveedor|camión|tarde|retras/.test(l)?'Proveedor':/inventario|ubicación|no corresponde/.test(l)?'Inventario':'Aviso';S.av.push({t:hm(),who:'Tú',tag,tx});render();toast('Aviso clasificado como «'+tag+'» y enviado a quien corresponde.');return}
+ if(a==='addk'){addK();return}
+ if(a==='kok'){const tx=$('#kt').value.trim();if(!tx){$('#kt').focus();return}const k=tx.toLowerCase().split(/[^a-záéíóúñü0-9-]+/).filter(w=>w.length>4);S.cards.push({who:$('#kw').value||'Equipo',k,tx});$('#layer').innerHTML='';render();toast('Guardado. Ya se puede preguntar.');return}
+});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.cf){const k=t.dataset.cf;let v=t.value;if(['lineas','muelles','turnos'].includes(k))v=Math.max(1,Math.min(k==='muelles'?20:12,Number(v)||1));S.cfg[k]=v;if(!S.ready&&(k==='empresa'||k==='rol')){save();return}render();if(S.ready)toast('Cambio aplicado');return}
+ if(t.dataset.inv){S.invC[t.dataset.inv]=t.value;render();return}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.cf==='empresa'||t.dataset.cf==='rol'){S.cfg[t.dataset.cf]=t.value;save()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#layer').innerHTML='';if(e.key==='Enter'&&e.target.id&&e.target.id.startsWith('qi-')){const b=document.querySelector(`[data-q="${e.target.id.slice(3)}|"]`);if(b)b.click()}if(e.key==='Enter'&&e.target.id==='avt'){const b=document.querySelector('[data-a="avok"]');if(b)b.click()}});
+if(S.building)S.building=false;
+render();
+</script>
+</body>
+</html>
