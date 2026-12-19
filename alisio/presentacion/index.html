@@ -24,7 +24,16 @@ p{margin:0}
 @keyframes bob{50%{transform:translateY(-5px)}}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;align-items:center;margin-top:44px}
 .kick{font:600 12.5px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--fg2)}
-h1{font-size:clamp(36px,6vw,68px);margin-top:12px}
+h1{font-size:clamp(32px,5vw,58px);margin-top:12px}
+h1 span.l{display:block}
+.pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.pil .c{display:flex;flex-direction:column;gap:10px}
+.pil .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);font:700 16px var(--disp)}
+.pil .tag{font:600 11.5px ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.pil .tag.ok{color:#15803D}
+.pil .c p+.tag{margin-top:4px}
+.see{margin-top:14px;background:var(--panel);border:1px dashed var(--line);border-radius:20px;padding:18px 20px;color:var(--fg2)}
+.see b{color:var(--fg)}
 h1 em{font-style:normal;color:var(--acc)}
 .lead{font-size:clamp(17px,1.8vw,20px);color:var(--fg2);margin-top:18px;max-width:52ch}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:15px 28px;border-radius:999px;box-shadow:0 16px 36px -14px var(--acc);margin-top:26px}
@@ -58,7 +67,7 @@ ul.plain i{width:24px;height:24px;border-radius:50%;background:color-mix(in srgb
 footer{padding:26px 0 40px;color:var(--mut);font-size:13.5px;text-align:center}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .rv.on{opacity:1;transform:none}
-@media (max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr);margin-top:26px}.hero .big{order:-1;width:150px}.cards,.steps,.three{grid-template-columns:minmax(0,1fr)}section{padding:48px 0}.btn{width:100%;justify-content:center}}
+@media (max-width:820px){.pil{grid-template-columns:minmax(0,1fr)}.hgrid{grid-template-columns:minmax(0,1fr);margin-top:26px}.hero .big{order:-1;width:150px}.cards,.steps,.three{grid-template-columns:minmax(0,1fr)}section{padding:48px 0}.btn{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -68,7 +77,7 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:13.5px;text-align:center}
   <div class="hgrid">
     <div>
       <div class="kick" id="kick">Para vuestra empresa</div>
-      <h1><span id="emp">Vuestra empresa</span>, con la oficina <em>al día.</em></h1>
+      <h1><span class="l">Que nada se haga <em>dos veces</em>.</span><span class="l">Que la información <em>llegue sola</em>.</span><span class="l">Que nada se quede <em>parado</em>.</span></h1>
       <p class="lead" id="lead"></p>
       <a class="btn" id="cta1" href="../">Ver la demo con vuestro nombre →</a>
       <p class="note">Es una demo con datos de ejemplo. No hay que instalar nada ni registrarse.</p>
@@ -78,8 +87,10 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:13.5px;text-align:center}
 </div></header>
 
 <section><div class="wrap">
-  <h2 class="rv">Seguro que algo de esto os suena.</h2>
-  <div class="cards" id="pains"></div>
+  <h2 class="rv" id="pt">Tres cosas frenan a casi todas las empresas como la vuestra.</h2>
+  <p class="sub rv">No es que se trabaje mal. Es que se trabaja el doble, la información no llega y las cosas se quedan esperando a alguien.</p>
+  <div class="pil" id="pil"></div>
+  <div class="see rv" id="see"></div>
 </div></section>
 
 <section class="dark"><div class="wrap">
@@ -125,11 +136,27 @@ const T={
  insta:{job:'aviso',lead:'Avisos que se reparten solos a los técnicos, mantenimientos que no se olvidan, facturas que salen al terminar y cobros que se reclaman sin perseguir a nadie.',
   pains:[['Los avisos llegan por todas partes','Teléfono, WhatsApp, correo, el formulario de la web. Y hay que acordarse de todos.'],['Los mantenimientos dependen de la memoria','Revisiones anuales y contratos que alguien tiene que recordar cuándo tocan.'],['Se factura tarde','El técnico terminó el martes y el parte llega a la oficina el viernes, si llega.'],['Los carnés caducan sin avisar','Gas, gases fluorados, reconocimientos médicos, la ITV de la furgoneta.']],
   steps:[['Entra el aviso','Por teléfono, WhatsApp o la web. Queda apuntado con cliente, dirección y urgencia.'],['Se reparte solo','Al técnico le llega al móvil con todo. El cliente recibe un aviso cuando va de camino.'],['Se factura al terminar','Con el parte firmado, las horas y el material, la factura queda preparada.'],['Se cobra','Los recordatorios salen solos y lo que entra en el banco se cruza con las facturas.']]}};
-const t=T[s]||T.metal;
+const P={
+ metal:[['Que nada se haga dos veces','El pedido llega por teléfono, se apunta en un papel, se pasa a Excel y luego al programa de facturas.','El pedido se apunta una vez y de ahí sale la orden de trabajo, el parte y la factura.'],
+  ['Que la información llegue sola','Para saber cómo va un pedido hay que preguntar en el taller. Lo que sabe el oficial veterano no está escrito.','Cada pedido tiene su estado a la vista y las instrucciones de cada trabajo quedan guardadas.'],
+  ['Que nada se quede parado','Presupuestos que tardan días, facturas que esperan al parte y cobros que nadie reclama.','La factura queda preparada al terminar y los cobros pendientes avisan solos.']],
+ insta:[['Que nada se haga dos veces','El técnico rellena el parte en papel, la oficina lo pasa a Excel y luego al programa de facturas.','El parte se cierra en el móvil una sola vez y llega solo a la factura.'],
+  ['Que la información llegue sola','Para saber si un aviso está hecho hay que llamar al técnico. El historial de cada cliente está en la cabeza de alguien.','La oficina ve lo terminado en el panel, con fotos y hora. El técnico lleva el historial en el móvil.'],
+  ['Que nada se quede parado','Partes que llegan el viernes, mantenimientos que se olvidan y facturas que salen a fin de mes.','Los mantenimientos avisan cuando tocan y la factura queda preparada al terminar.']],
+ obra:[['Que nada se haga dos veces','Las horas y el material de cada obra se apuntan en papel y luego se vuelven a teclear.','Horas y material se apuntan una vez en el móvil y van directos a la obra y a la factura.'],
+  ['Que la información llegue sola','Para saber cómo va una obra hay que llamar al encargado. Las fotos se pierden en el WhatsApp.','Cada obra tiene su parte diario con fotos, a la vista de la oficina.'],
+  ['Que nada se quede parado','Certificaciones que se retrasan, extras que nunca se facturan y cobros que nadie reclama.','Los extras quedan apuntados y la certificación sale con lo que se ha hecho de verdad.']],
+ limp:[['Que nada se haga dos veces','El cuadrante se hace en Excel, se manda por WhatsApp y los cambios se repiten uno a uno.','El trabajo de la semana se envía una vez y a cada persona le llega lo suyo al móvil.'],
+  ['Que la información llegue sola','Para saber si un centro está limpio hay que preguntar. Las llaves y accesos los sabe una persona.','La oficina ve fichajes, fotos y trabajos terminados. Cada centro tiene su ficha con llaves y accesos.'],
+  ['Que nada se quede parado','Bajas que desmontan el día, servicios que se olvidan y facturas que se hacen a fin de mes a mano.','Las bajas se recolocan en minutos y las facturas del mes salen de lo que se ha hecho.']]};
+P.taller=P.metal;
+const t=T[s]||T.metal,pl=P[s]||P.metal;
 document.getElementById('g1').innerHTML=gale(52);document.getElementById('g2').innerHTML=gale(300,'wink');document.getElementById('g3').innerHTML=gale(120);
-if(e){document.getElementById('emp').textContent=e;document.getElementById('kick').textContent='Preparado para '+e;document.title='Alisio · '+e}
-document.getElementById('lead').textContent=t.lead;
-document.getElementById('pains').innerHTML=t.pains.map(p=>`<div class="c rv"><b>${esc(p[0])}</b><p>${esc(p[1])}</p></div>`).join('');
+if(e){document.getElementById('kick').textContent='Alisio · preparado para '+e;document.title='Alisio · '+e}else{document.getElementById('kick').textContent='Alisio · gestión de empresa'}
+const L={limp:'El trabajo de la semana llega al móvil de cada persona, la oficina ve lo terminado con fotos y las facturas del mes salen de lo que se ha hecho. Todo en un sitio, hecho a vuestra manera.',obra:'Horas y material de cada obra apuntados una vez, partes con fotos a la vista de la oficina y certificaciones que salen con lo hecho de verdad. Todo en un sitio, hecho a vuestra manera.'};
+document.getElementById('lead').textContent=L[s]||t.lead;
+document.getElementById('pil').innerHTML=pl.map((p,i)=>`<div class="c rv"><span class="n">${i+1}</span><b>${esc(p[0])}</b><span class="tag">Hoy</span><p>${esc(p[1])}</p><span class="tag ok">Con Alisio</span><p>${esc(p[2])}</p></div>`).join('');
+document.getElementById('see').innerHTML='<b>Y lo que no se veía, se ve.</b> Qué trabajos están sin facturar, qué se debe y qué cliente os deja dinero de verdad.';
 document.getElementById('steps').innerHTML=t.steps.map(p=>`<div class="c rv"><b>${esc(p[0])}</b><p>${esc(p[1])}</p></div>`).join('');
 document.getElementById('roles').innerHTML=[['Gerencia','Si hay caja, si se gana dinero y si cabe más','Previsión de caja a seis semanas, margen de cada '+t.job+' y carga del equipo. Sin hojas de cálculo.'],['Oficina','El parte del día, una cosa cada vez','Lo que necesita un visto bueno: una factura por emitir, un cobro por reclamar, unas vacaciones por aprobar.'],['Equipo','Su móvil, solo con lo suyo','Fichan con un toque, ven sus '+t.job+'s y piden sus días. Sin entrar al sistema de la oficina.']].map(r=>`<div class="c rv"><span class="who" style="color:var(--acc)">${r[0]}</span><b>${esc(r[1])}</b><p>${esc(r[2])}</p></div>`).join('');
 const demo='../'+(e?'?e='+encodeURIComponent(e)+'&s='+encodeURIComponent(T[s]?s:'metal'):'');
