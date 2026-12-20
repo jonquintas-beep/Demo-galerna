@@ -248,8 +248,11 @@ dialog h2{font-size:28px;margin-bottom:12px}dialog p{font-size:15px;margin-botto
   });
 
   function alForm(){ $('form').scrollIntoView({block:'center'}); if(!hecho) $('n').focus({preventScroll:true}); }
-  function waClick(){ paso('whatsapp'); try{ if(window.fbq) fbq('track','Contact'); }catch(e){} }
-  $('wa').addEventListener('click',waClick); $('up').addEventListener('click',waClick);
+  // Cada clic a WhatsApp queda en el panel (sin teléfono: solo hora, origen e idioma); una vez por visita
+  function waClick(boton){ try{ if(sessionStorage.getItem('gor-wa')) return; sessionStorage.setItem('gor-wa','1'); }catch(e){}
+    post('rpc/gor_wa_clic',{p_origen:ORIGEN,p_campana:CAMP,p_idioma:L,p_boton:boton}).catch(function(){});
+    try{ if(window.fbq) fbq('track','Contact'); }catch(e){} }
+  $('wa').addEventListener('click',function(){waClick('arriba');}); $('up').addEventListener('click',function(){waClick('barra');});
   $('neg').addEventListener('click',function(){ if(!hecho){negocio=true;pinta(L);} alForm(); });
   if('IntersectionObserver' in window) new IntersectionObserver(function(x){$('bar').classList.toggle('on',!x[0].isIntersecting&&!hecho);},{rootMargin:'0px'}).observe($('wa'));
 

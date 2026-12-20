@@ -79,7 +79,7 @@ select{font:700 13px Montserrat,system-ui,sans-serif;color:var(--ink);background
 .pie .ult{color:var(--soft);font-size:12px;margin-left:auto}
 details{flex-basis:100%}summary{cursor:pointer;color:var(--soft);font-size:13px;font-weight:700;padding:6px 0}
 .plan{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:700;margin:4px 0 10px}
-.emb{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:8px 10px;font-size:14px;align-items:baseline}.emb b{font-size:17px}.emb span{color:var(--soft);font-size:12.5px}
+.emb{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr));gap:8px 10px;font-size:14px;align-items:baseline}.emb b{font-size:17px}.emb span{color:var(--soft);font-size:12.5px}
 details .acts{justify-content:flex-start;margin-top:8px}
 .nota{width:100%;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14px/1.4 Montserrat,system-ui,sans-serif;padding:10px;min-height:64px;resize:vertical}
 .notav{grid-column:1/-1;margin:0;font-size:14px;color:var(--ink);background:var(--bg);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere;white-space:pre-wrap}
@@ -101,6 +101,10 @@ details .acts{justify-content:flex-start;margin-top:8px}
 .gh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:18px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .gh h2{font-size:21px}.gh.oro h2{color:#f0d77a}
 .gh span{color:var(--soft);font-size:13px;font-weight:700}
+.cu.wa{--pc:#25d366}
+@media(max-width:760px){.emb{grid-template-columns:minmax(0,.9fr) repeat(4,minmax(0,1fr));gap:8px 4px}.emb span{font-size:10.5px}}
+.it.wa{grid-template-columns:62px minmax(0,1fr)}.it.wa .num{font-size:20px;color:var(--ink)}
+.tag.anu{background:rgba(37,211,102,.14);color:#25d366;border-color:rgba(37,211,102,.35)}
 .num small{display:block;font:800 10px Montserrat,system-ui,sans-serif;letter-spacing:1px;color:var(--soft);text-transform:uppercase}
 @media(max-width:760px){.cup{gap:8px}.cu{padding:10px 10px 8px}.cu>b{font-size:32px}.cu>b span{display:block;margin:2px 0 0}.cu small em{display:block}}
 @media(max-width:760px){.ct{grid-template-columns:minmax(0,1fr)}.lleva,.seg{width:100%}.seg button{flex:1;justify-content:center;padding:0 6px}.pie .pri{flex:1;justify-content:center}.pie .ult{margin-left:0;flex-basis:100%}}
@@ -136,12 +140,13 @@ details .acts{justify-content:flex-start;margin-top:8px}
     <button data-t="pag">Reservados</button>
     <button data-t="neg">Negocios</button>
     <button data-t="ami">Amigos traídos</button>
+    <button data-t="wa">WhatsApp</button>
   </div>
   <div class="filtros" id="filtros"></div>
   <input class="search" id="q" placeholder="Buscar por nombre, teléfono, código…" aria-label="Buscar">
   <div class="list" id="list"></div>
 
-  <div class="box" style="margin:22px 0 12px"><h2>La landing</h2><div class="emb" id="emb"></div><p class="note">Se cuenta desde el 14 de diciembre a las 15:43, cuando se cambió la página. «Empiezan» son los que escriben algo en el formulario.</p></div>
+  <div class="box" style="margin:22px 0 12px"><h2>La landing</h2><div class="emb" id="emb"></div><p class="note">Se cuenta desde el 14 de diciembre a las 15:43, cuando se cambió la página. «Empiezan» son los que escriben algo en el formulario. «WhatsApp» son los que pulsan el botón de WhatsApp (se cuenta desde el 20 de diciembre).</p></div>
   <div class="row2">
     <div class="box"><h2>Por plan</h2><div id="plans"></div><p class="note">Solo los que han reservado o pagado.</p></div>
     <div class="box"><h2>Camisetas por talla</h2><div id="sizes"></div><p class="note">Solo los que han reservado o pagado.</p></div>
@@ -161,7 +166,7 @@ const store={get(){try{return localStorage.getItem('gorPanel')||''}catch(e){retu
 const guarda={get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const NOM={jon:'Jon',joseba:'Joseba'};
 const EST={nuevo:'Sin contactar',escrito:'Ya escrito',hablado:'Ya hablado',no_contesta:'No contesta',descartado:'Descartado'};
-let code=store.get(), rows=[], avisos=[], pasos=[], cupos={}, seg={}, tab='con', fq='todos', fe='';
+let code=store.get(), rows=[], avisos=[], pasos=[], cupos={}, wac=[], seg={}, tab='con', fq='todos', fe='';
 const pedido=new URLSearchParams(location.search).get('yo');
 let yo=NOM[pedido]?pedido:guarda.get('gorPanelYo'); if(!NOM[yo]) yo=''; if(yo) guarda.set('gorPanelYo',yo);
 const toast=t=>{const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,2600)};
@@ -172,7 +177,7 @@ async function call(body){
   return d;
 }
 async function load(body={}){
-  try{const d=await call(body);rows=d.rows||[];avisos=d.avisos||[];pasos=d.pasos||[];cupos=d.cupos||{};seg=Object.fromEntries((d.seguimiento||[]).map(x=>[x.tel,x]));$('login').hidden=true;entrar();return true;}
+  try{const d=await call(body);rows=d.rows||[];avisos=d.avisos||[];pasos=d.pasos||[];cupos=d.cupos||{};wac=d.wa||[];seg=Object.fromEntries((d.seguimiento||[]).map(x=>[x.tel,x]));$('login').hidden=true;entrar();return true;}
   catch(e){if(e.status===401||e.status===429){store.set('');code='';$('app').hidden=true;$('login').hidden=false;$('lerr').textContent=e.message;}else toast(e.message);}
 }
 function entrar(){
@@ -227,7 +232,8 @@ function ficha(g){
 function embudo(){
   const D=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}), hoy=D.format(new Date()), sem=D.format(new Date(Date.now()-6*864e5));
   const n=(p,d)=>pasos.filter(x=>x.paso===p&&x.dia>=d).reduce((a,x)=>a+x.n,0), ap=d=>[...rows,...avisos].filter(r=>r.origen!=='stripe_sin_reserva'&&r.created_at>='2026-12-14T14:43'&&D.format(new Date(r.created_at))>=d).length;
-  $('emb').innerHTML='<span></span><span>Visitas</span><span>Empiezan</span><span>Se apuntan</span>'+[['Hoy',hoy],['Últimos 7 días',sem]].map(([t,d])=>`<span>${t}</span><b>${n('visita',d)}</b><b>${n('empieza',d)}</b><b>${ap(d)}</b>`).join('');
+  const w=d=>wac.filter(x=>D.format(new Date(x.creado))>=d).length;
+  $('emb').innerHTML='<span></span><span>Visitas</span><span>Empiezan</span><span>Apuntados</span><span>WhatsApp</span>'+[['Hoy',hoy],['Últimos 7 días',sem]].map(([t,d])=>`<span>${t}</span><b>${n('visita',d)}</b><b>${n('empieza',d)}</b><b>${ap(d)}</b><b>${w(d)}</b>`).join('');
 }
 const otro=()=>yo==='jon'?'joseba':'jon';
 function contactos(match){
@@ -237,11 +243,24 @@ function contactos(match){
   const L=G.filter(g=>Q[fq](g)&&(!fe||g.s.estado===fe)&&[...g.res,...g.avi].some(match));
   return L.map(ficha).join('')||`<div class="empty">${fq==='mios'&&!fe?'Todavía no llevas a nadie. Elige a alguien en «Sin asignar».':'No hay nadie con este filtro.'}</div>`;
 }
+// Clics al botón de WhatsApp de la landing: no traen número, el mensaje llega al WhatsApp de Gorobel
+const ORW={meta:'Anuncio',ig:'Instagram',directo:'Enlace directo',otro:'Otro enlace'};
+function whatsapp(){
+  const D=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}),dia=x=>D.format(new Date(x.creado)),hoy=D.format(new Date()),ayer=D.format(new Date(Date.now()-864e5)),sem=D.format(new Date(Date.now()-6*864e5));
+  const por=L=>['meta','ig','directo','otro'].map(o=>[o,L.filter(x=>x.origen===o).length]).filter(([,c])=>c).map(([o,c])=>`${ORW[o]} ${c}`).join(' · ')||'Nadie todavía';
+  const card=(t,L)=>`<div class="cu wa"><small>${t}</small><b>${L.length}</b><span class="det">${por(L)}</span></div>`;
+  let h=`<div class="cup">${card('Hoy',wac.filter(x=>dia(x)===hoy))}${card('Últimos 7 días',wac.filter(x=>dia(x)>=sem))}${card('Últimos 30 días',wac)}</div>
+    <p class="note" style="margin:0 0 4px">Gente que ha pulsado el botón de WhatsApp de la landing. No sabemos su número: su mensaje llega directamente al WhatsApp de Gorobel. Si alguien pulsa y luego no envía el mensaje, aquí sale igual. Se cuenta desde el 20 de diciembre.</p>`;
+  const G=new Map();wac.forEach(x=>{const d=dia(x);G.has(d)||G.set(d,[]);G.get(d).push(x)});
+  const nom=d=>d===hoy?'Hoy':d===ayer?'Ayer':new Date(d+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+  h+=[...G].map(([d,L])=>`<div class="gh"><h2>${nom(d)}</h2><span>${L.length} ${L.length===1?'persona':'personas'} · ${por(L)}</span></div><div class="list">${L.map(x=>`<div class="it wa"><div class="num">${new Date(x.creado).toLocaleTimeString('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit'})}</div><div><h3>Ha abierto WhatsApp <span class="tag ${x.origen==='meta'?'anu':''}">${ORW[x.origen]||esc(x.origen)}</span></h3><div class="meta">${x.idioma==='eu'?'<span><b>Euskera</b></span>':x.idioma==='es'?'<span>Castellano</span>':''}<span>${x.boton==='barra'?'Botón de abajo':'Botón de arriba'}</span>${x.campana?`<span>${esc(x.campana)}</span>`:''}</div></div></div>`).join('')}</div>`).join('');
+  return h+(wac.length?'':'<div class="empty" style="margin-top:14px">Todavía nadie ha pulsado el botón de WhatsApp desde que se cuenta.</div>');
+}
 function render(){
   const pag=rows.filter(r=>(r.estado==='pagado'||r.estado==='reservado')&&r.plan!=='empresa');
   const neg=rows.filter(r=>r.plan==='empresa'&&r.estado!=='anulada');
   const total=rows.reduce((a,r)=>a+(r.estado==='pagado'?(+r.importe||PL[r.plan]?.[1]||0):r.estado==='reservado'?(+r.senal||SENAL):0),0);
-  $('kF').textContent=pag.length;$('kE').textContent=total.toLocaleString('es-ES')+' €';embudo();const gente=personas();const fuera=gente.filter(g=>!g.dentro);$('kC').textContent=fuera.length;$('kS').textContent=fuera.filter(g=>g.s.estado==='nuevo').length;document.querySelector('[data-t=pag]').textContent='Reservados ('+pag.length+')';
+  $('kF').textContent=pag.length;$('kE').textContent=total.toLocaleString('es-ES')+' €';embudo();const gente=personas();const fuera=gente.filter(g=>!g.dentro);$('kC').textContent=fuera.length;$('kS').textContent=fuera.filter(g=>g.s.estado==='nuevo').length;document.querySelector('[data-t=pag]').textContent='Reservados ('+pag.length+')';document.querySelector('[data-t=wa]').textContent='WhatsApp ('+wac.length+')';
   const byPlan=['f12','f9','f6'].map(p=>[PL[p][0],pag.filter(r=>r.plan===p).length,cupos[p]]);
   const mx=Math.max(1,...byPlan.map(x=>x[1]));
   $('plans').innerHTML=byPlan.map(([n,c,t])=>`<div class="bar"><span>${n}</span><i style="width:${c/(t||mx)*100}%"></i><em>${c}${t?' / '+t:''}</em></div>`).join('');
@@ -252,7 +271,7 @@ function render(){
   const q=$('q').value.trim().toLowerCase();
   const match=r=>!q||[r.nombre,r.telefono,r.email,r.codigo_propio,r.codigo_amigo,r.numero_fundador].join(' ').toLowerCase().includes(q);
   let html='';
-  $('filtros').hidden=tab!=='con';
+  $('filtros').hidden=tab!=='con';$('q').hidden=tab==='wa';
   if(tab==='con'){
     html=contactos(match);
   }else if(tab==='pag'){
@@ -276,6 +295,8 @@ function render(){
       if(!V.length)return '';const c=cupos[p];
       return `<div class="gh ${p==='f12'?'oro':''}"><h2>${t}</h2><span>${L.length} ${L.length===1?'fundador':'fundadores'}${c?` · quedan ${Math.max(0,c-L.length)} de ${c}`:''}</span></div><div class="list">${V.map(([r,i])=>fila(r,i,c?'de '+c:'')).join('')}</div>`}).join('');
     html+=grupos||(pag.length?'<div class="empty">No hay nadie con esta búsqueda.</div>':'<div class="empty">Aún no ha reservado nadie. Cuando alguien pague los 50 €, pulsa «Ha pagado los 50 €» en su ficha de «Interesados» o se pasará solo cuando Stripe esté conectado.</div>');
+  }else if(tab==='wa'){
+    html=whatsapp();
   }else if(tab==='neg'){
     html=neg.filter(match).map(r=>`<div class="it"><div class="num p">${fecha(r.created_at)}</div><div><h3>${esc(r.nombre)} <span class="tag">${r.estado==='pagado'?'Pagado':'Pendiente'}</span></h3><div class="meta"><span>${esc(r.telefono)}</span>${r.email?`<span>${esc(r.email)}</span>`:''}<span>500 €/año · cartel</span></div></div>
       <div class="acts"><a class="btn small" target="_blank" rel="noopener" href="${wa(r.telefono,'¡Kaixo! Soy de Gorobel Amurrio. Gracias por querer ser negocio fundador. Te cuento cómo se paga y te pido el logo para el cartel.')}">WhatsApp</a>${r.estado!=='pagado'?`<button class="small" data-m="${r.id}" data-i="500">Marcar pagado</button>`:''}</div></div>`).join('')||'<div class="empty">Todavía no hay negocios interesados.</div>';
