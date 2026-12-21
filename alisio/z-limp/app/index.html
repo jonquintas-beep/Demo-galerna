@@ -153,6 +153,7 @@ async function rpc(fn,args){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'P
  const j=await r.json().catch(()=>null);if(!r.ok){throw new Error((j&&j.message)||'Error de conexión')}return j}
 
 // ---------- acceso por enlace personal ----------
+let DEMO=false,VISTOS=null;try{DEMO=new URL(location.href).searchParams.get('demo')==='1'}catch(e){}
 let TK=null;try{const u=new URL(location.href);const k=u.searchParams.get('k');if(k){localStorage.setItem('zlp_k',k);u.searchParams.delete('k');history.replaceState(null,'',u.pathname+u.search+u.hash)}TK=localStorage.getItem('zlp_k')}catch(e){}
 let ME=null,EQ=[],S={view:'hoy',dia:hoy(),ym:null,f:{q:'',estado:'abiertos',tipo:'',gen:false,asg:''},sel:new Set(),mes:[],arr:[],partes:[],mis:[],busq:''};
 const nT=new Date();S.ym=nT.getFullYear()*100+nT.getMonth()+1;if(S.ym<202612)S.ym=202612;if(S.ym>202712)S.ym=202712;
@@ -163,6 +164,7 @@ async function boot(){
  if(!TK)return login();
  try{ME=await rpc('zlp_yo',{})}catch(e){return login('No hay conexión. Revisa los datos o el wifi y vuelve a abrir el enlace.')}
  if(!ME){localStorage.removeItem('zlp_k');return login('Este enlace ya no es válido. Pide uno nuevo a la oficina.')}
+ if(ME.rol==='oficina'&&DEMO)return arrancarDemo();
  if(ME.rol==='oficina'){await cargarOficina();setInterval(()=>{if(!$('#layer').innerHTML)cargarOficina(true)},60000)}else{await cargarEquipo();setInterval(()=>{if(!$('#layer').innerHTML)cargarEquipo(true)},90000)}
 }
 
@@ -252,7 +254,7 @@ function confLista(){if(!CONF.length)return'<div class="card" style="color:var(-
 const link=t=>location.origin+location.pathname+'?k='+t;
 function vEquipo(){const E=EQ.filter(e=>e.rol==='equipo'),O=EQ.filter(e=>e.rol==='oficina');
  const card=e=>`<div class="card"><h3><span class="dot" style="background:${e.color}"></span>${esc(e.nombre)}</h3><div class="filters" style="margin:8px 0 0"><input class="inp" id="em${e.id}" type="email" inputmode="email" placeholder="Correo electrónico" value="${esc(e.email||'')}" style="flex:1 1 170px"><button class="btn sm" data-sem="${e.id}">Guardar</button></div><div style="margin:6px 0">${correoChip(e)}</div><div class="acts">${e.email?`<button class="btn sm p" data-acc="${e.id}">📧 Mandarle su acceso</button>`:''}<button class="btn sm" data-copy="${e.id}">Copiar enlace</button><button class="btn sm" data-qr="${e.id}">QR</button><button class="btn sm" data-nuevo="${e.id}" title="El enlace anterior deja de funcionar">Enlace nuevo</button>${e.id!==ME.id?`<button class="btn sm" data-baja="${e.id}">Dar de baja</button>`:''}</div></div>`;
- return `<div class="top"><div><h1>Equipo y enlaces</h1><p>Pon el correo de cada persona y dale a «Mandarle su acceso»: le llega un correo con el botón para entrar. Después, cada vez que le repartáis algo, le llega su lista por correo automáticamente. Si alguien pierde el móvil, dale «Enlace nuevo».</p></div><button class="btn p" data-a="alta">+ Añadir persona</button></div>
+ return `<div class="top"><div><h1>Equipo y enlaces</h1><p>Pon el correo de cada persona y dale a «Mandarle su acceso»: le llega un correo con el botón para entrar. Después, cada vez que le repartáis algo, le llega su lista por correo automáticamente. Si alguien pierde el móvil, dale «Enlace nuevo».</p></div><div class="filters" style="margin:0"><a class="btn" href="?demo=1" target="_blank" rel="noopener">👁 Ver la app del trabajador</a><button class="btn p" data-a="alta">+ Añadir persona</button></div></div>
  <div class="sec"><h2>Equipo móvil (${E.length})</h2></div>${E.length?`<div class="wk">${E.map(card).join('')}</div>`:'<div class="card" style="color:var(--fg2)">Añade a las personas del equipo móvil y que cada una escanee su QR para entrar.</div>'}
  <div class="sec"><h2>Oficina (${O.length})</h2><small>Ven y cambian todo el planning</small></div><div class="wk">${O.map(card).join('')}</div>
  <div class="sec"><h2>Instalarla en el móvil</h2></div><div class="card" style="font-size:14px;color:var(--fg2)"><b style="color:var(--fg)">Android:</b> abrir el enlace en Chrome → menú ⋮ → «Añadir a pantalla de inicio».<br><b style="color:var(--fg)">iPhone:</b> abrir el enlace en Safari → botón compartir → «Añadir a pantalla de inicio».<br>Queda como una app más, con el icono de Z-Limp.</div>`}
@@ -276,7 +278,7 @@ function sheetTrabajo(id){const x=findX(id);if(!x)return;
  </div></div>`;
  $('#layer').dataset.id=id;
  if(x.fotos)rpc('zlp_fotos',{tid:id,pid:null}).then(F=>{const e=$('#fotos');if(e)e.innerHTML=F.map(f=>`<a href="${f.foto}" target="_blank" rel="noopener"><img src="${f.foto}" alt="Foto de ${esc(f.quien||'')}"></a>`).join('')}).catch(()=>{})}
-async function marcar(id,accion,extra){try{const r=await rpc('zlp_marcar',{tid:id,accion,f:extra.f||null,texto:extra.texto||null,foto:extra.foto||null,quien_txt:extra.quien||null});
+async function marcar(id,accion,extra){if(ME.demo){const x=S.mis.find(y=>y.id===id)||(S._otro||[]).find(y=>y.id===id);if(!x)return;const r={...x};if(accion==='no_dio_tiempo')r.estado='no_dio_tiempo';else{r.visitas=[...r.visitas,hoy()];r.estado=r.visitas.length>=r.objetivo?'hecho':'pendiente'}if(!r.dia)r.dia=hoy();const i=S.mis.findIndex(y=>y.id===id);if(i>=0)S.mis[i]=r;else S.mis.push(r);return r}try{const r=await rpc('zlp_marcar',{tid:id,accion,f:extra.f||null,texto:extra.texto||null,foto:extra.foto||null,quien_txt:extra.quien||null});
   [S.mes,S.arr,S.mis].forEach(L=>{const i=L.findIndex(x=>x.id===id);if(i>=0)L[i]=r});return r}catch(e){toast(e.message);throw e}}
 
 function sheetExtra(){$('#layer').innerHTML=`<div class="sheet" data-bg><div class="in"><button class="x" data-a="cl" aria-label="Cerrar">×</button><h2>Trabajo extra o urgente</h2><p style="color:var(--fg2)">Para algo fuera del planning: una avería, una limpieza que piden de un día para otro…</p>
@@ -291,9 +293,13 @@ function correoChip(w){if(!w.email)return'<span class="chip warn">Sin correo</sp
  if(w.en_cola)return'<span class="chip blue">📧 Correo en unos minutos</span>';
  const u=w.ultimo_correo;if(!u)return'';const d=new Date(u.fecha);const h=pad(d.getHours())+':'+pad(d.getMinutes());
  return String(u.estado).startsWith('ok')?`<span class="chip good">📧 Avisado ${d.getDate()}/${d.getMonth()+1} ${h}</span>`:`<span class="chip bad">📧 No se pudo enviar</span>`}
+async function arrancarDemo(){const d=new Date();let M=[];try{M=await rpc('zlp_mes',{a:d.getFullYear(),m:d.getMonth()+1})}catch(e){}
+ const L=M.filter(x=>x.estado!=='hecho'&&!x.solo_fijo);const pick=[...L.filter(x=>x.general).slice(0,1),...L.filter(x=>!x.general&&x.objetivo===1).slice(0,3),...L.filter(x=>x.objetivo>1).slice(0,1)];
+ S.mis=pick.map((x,i)=>({...x,dia:i<4?hoy():iso(new Date(Date.now()+864e5))}));VISTOS=S.mis.slice(2).map(x=>x.id);S._otro=L;
+ ME={...ME,nombre:'Ane',rol:'equipo',demo:true};renderEquipo()}
 // ---------- EQUIPO MÓVIL ----------
-let VISTOS=null;try{VISTOS=JSON.parse(localStorage.getItem('zlp_vistos')||'null')}catch(e){}
-async function cargarEquipo(silent){try{S.mis=await rpc('zlp_mis',{});
+try{VISTOS=JSON.parse(localStorage.getItem('zlp_vistos')||'null')}catch(e){}
+async function cargarEquipo(silent){if(ME.demo){renderEquipo();return}try{S.mis=await rpc('zlp_mis',{});
  if(VISTOS===null){VISTOS=S.mis.map(x=>x.id);guardaVistos()}
  renderEquipo()}catch(e){if(!silent)toast(e.message)}}
 function guardaVistos(){try{localStorage.setItem('zlp_vistos',JSON.stringify(VISTOS.slice(-400)))}catch(e){}}
@@ -303,7 +309,7 @@ function renderEquipo(){const t=hoy(),L=S.mis;
  const hoyL=L.filter(x=>!x.dia||x.dia<=t),prox=L.filter(x=>x.dia&&x.dia>t);
  const dn=hoyL.filter(x=>x.estado==='hecho').length,nv=L.filter(esNuevo).length;
  const card=x=>`<button class="stop ${x.estado==='hecho'?'ok':''} ${x.general?'gen':''}" data-st="${x.id}"><div style="display:flex;justify-content:space-between;gap:10px"><div style="min-width:0"><b>${x.general?'GENERAL · ':''}${esc(x.sitio)}</b><div class="s">${esc(x.tipo)}${limpia(x.notas)?' · '+esc(limpia(x.notas).slice(0,110)):''}</div></div><span style="font-size:22px">${x.estado==='hecho'?'✅':x.estado==='no_dio_tiempo'?'⏱':ICO[x.tipo]||'🧽'}</span></div><div class="r2">${esNuevo(x)?'<span class="chip acc">● Nuevo</span>':''}${x.dia&&x.dia<t&&x.estado!=='hecho'?`<span class="chip bad">Tocaba el ${fd(x.dia)}</span>`:''}${x.dia>t?`<span class="chip">${fdl(x.dia)}</span>`:''}${visChip(x)}${x.estado==='no_dio_tiempo'?'<span class="chip warn">No dio tiempo</span>':''}</div></button>`;
- $('#app').innerHTML=`<div class="ph"><div class="ph-top"><div style="font:600 12px var(--mono);opacity:.8;text-transform:uppercase">${fdl(t)}</div><h1>Hola, ${esc(ME.nombre)}</h1><p>${hoyL.length?`Hoy tienes ${hoyL.length} sitio${hoyL.length>1?'s':''} · ${dn} hecho${dn!==1?'s':''}`:'Hoy no tienes nada repartido'}</p></div>
+ $('#app').innerHTML=`${ME.demo?'<div style="background:#0B1220;color:#C9D3E6;font-size:13px;padding:8px 14px;text-align:center"><b style="color:#fff">Vista de ejemplo</b> · así lo ve el equipo. Nada de lo que marques se guarda.</div>':''}<div class="ph"><div class="ph-top"><div style="font:600 12px var(--mono);opacity:.8;text-transform:uppercase">${fdl(t)}</div><h1>Hola, ${esc(ME.nombre)}</h1><p>${hoyL.length?`Hoy tienes ${hoyL.length} sitio${hoyL.length>1?'s':''} · ${dn} hecho${dn!==1?'s':''}`:'Hoy no tienes nada repartido'}</p></div>
  ${nv?`<div class="stops" style="margin-top:14px"><div class="alert" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>Te han repartido ${nv} sitio${nv>1?'s':''} nuevo${nv>1?'s':''}</b><br><small>Están marcados como «Nuevo»</small></span><button class="btn sm" data-a="visto">Visto</button></div></div>`:''}<div class="sec"><h2>Hoy</h2><button class="btn sm" data-a="rf">↻ Actualizar</button></div><div class="stops">${hoyL.length?hoyL.map(card).join(''):'<div class="card" style="color:var(--fg2)">Cuando la oficina te reparta sitios, salen aquí.</div>'}</div>
  ${prox.length?`<div class="sec"><h2>Próximos días</h2></div><div class="stops">${prox.map(card).join('')}</div>`:''}
  <div class="sec"><h2>¿Has hecho otro sitio?</h2></div><div class="stops"><button class="btn" style="width:100%;justify-content:center;padding:12px" data-a="otro">Buscar un sitio del planning</button><button class="btn w" style="width:100%;justify-content:center;padding:12px;margin-top:8px" data-a="avisar">⚠️ Avisar a la oficina</button></div></div>`}
@@ -317,7 +323,7 @@ function sheetStop(x){$('#layer').innerHTML=`<div class="sheet" data-bg><div cla
 let FOTO=null;
 function comprimir(file){return new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=1280,s=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.7))};im.onerror=ko;im.src=r.result};r.onerror=ko;r.readAsDataURL(file)})}
 
-async function sheetOtro(){$('#layer').innerHTML=`<div class="sheet" data-bg><div class="in"><button class="x" data-a="cl" aria-label="Cerrar">×</button><h2>Buscar un sitio</h2><input class="inp" id="oq" placeholder="Escribe la calle…" style="width:100%;margin-top:10px"><div id="or" style="margin-top:10px"><p style="color:var(--muted)">Cargando el planning del mes…</p></div></div></div>`;
+async function sheetOtro(){if(ME.demo){$('#layer').innerHTML=`<div class="sheet" data-bg><div class="in"><button class="x" data-a="cl" aria-label="Cerrar">×</button><h2>Buscar un sitio</h2><input class="inp" id="oq" placeholder="Escribe la calle…" style="width:100%;margin-top:10px"><div id="or" style="margin-top:10px"></div></div></div>`;const M=S._otro;const pinta=()=>{const q=$('#oq').value||'';$('#or').innerHTML=M.filter(x=>!q||x.sitio.toLowerCase().includes(q.toLowerCase())).slice(0,30).map(x=>`<button class="stop" data-ot="${x.id}"><b>${esc(x.sitio)}</b><div class="s">${esc(x.tipo)}</div></button>`).join('')};pinta();$('#oq').oninput=pinta;return}$('#layer').innerHTML=`<div class="sheet" data-bg><div class="in"><button class="x" data-a="cl" aria-label="Cerrar">×</button><h2>Buscar un sitio</h2><input class="inp" id="oq" placeholder="Escribe la calle…" style="width:100%;margin-top:10px"><div id="or" style="margin-top:10px"><p style="color:var(--muted)">Cargando el planning del mes…</p></div></div></div>`;
  const d=new Date();let M=[];try{M=await rpc('zlp_mes',{a:d.getFullYear(),m:d.getMonth()+1})}catch(e){toast(e.message)}
  const pinta=()=>{const q=($('#oq')||{}).value||'';const L=M.filter(x=>x.estado!=='hecho'&&!x.solo_fijo&&(!q||x.sitio.toLowerCase().includes(q.toLowerCase()))).slice(0,30);const e=$('#or');if(e)e.innerHTML=L.length?L.map(x=>`<button class="stop" data-ot="${x.id}"><b>${esc(x.sitio)}</b><div class="s">${esc(x.tipo)}</div></button>`).join(''):'<p style="color:var(--muted)">No hay nada pendiente con ese nombre.</p>'};
  pinta();$('#oq').oninput=pinta;S._otro=M}
@@ -358,11 +364,12 @@ document.addEventListener('click',async ev=>{if(ev.target.closest('input,select,
  // equipo
  if(D.st){const x=S.mis.find(y=>y.id===+D.st);if(x&&!VISTOS.includes(x.id)){VISTOS.push(x.id);guardaVistos()}sheetStop(x);return}
  if(D.ot){const x=S._otro.find(y=>y.id===+D.ot);sheetStop(x);return}
- if(D.w){b.disabled=true;try{await marcar(lid,D.w,{texto:$('#pn').value,foto:FOTO});FOTO=null;$('#layer').innerHTML='';toast(D.w==='no_dio_tiempo'?'Avisado: queda pendiente':'¡Apuntado! La oficina ya lo ve');await cargarEquipo()}catch(e){b.disabled=false}return}
+ if(D.w){b.disabled=true;try{await marcar(lid,D.w,{texto:$('#pn').value,foto:FOTO});FOTO=null;$('#layer').innerHTML='';toast(ME.demo?'Así se marca (ejemplo, no se guarda)':D.w==='no_dio_tiempo'?'Avisado: queda pendiente':'¡Apuntado! La oficina ya lo ve');await cargarEquipo()}catch(e){b.disabled=false}return}
  if(D.a==='visto'){S.mis.forEach(x=>{if(!VISTOS.includes(x.id))VISTOS.push(x.id)});guardaVistos();renderEquipo();return}
  if(D.a==='rf'){await cargarEquipo();toast('Actualizado');return}
  if(D.a==='otro'){sheetOtro();return}
  if(D.a==='avisar'){sheetAvisar();return}
+ if(D.a==='avok'&&ME.demo){FOTO=null;$('#layer').innerHTML='';toast('Aviso enviado (ejemplo, no se guarda)');return}
  if(D.a==='avok'){const t=$('#avt').value.trim();if(!t&&!FOTO)return toast('Escribe qué pasa');try{await rpc('zlp_aviso',{tid:$('#avs').value?+$('#avs').value:null,texto:t,foto:FOTO});FOTO=null;$('#layer').innerHTML='';toast('Aviso enviado a la oficina')}catch(e){toast(e.message)}return}
 });
 document.addEventListener('change',async ev=>{const t=ev.target;
