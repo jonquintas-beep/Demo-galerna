@@ -318,7 +318,7 @@ async function sheetOtro(){$('#layer').innerHTML=`<div class="sheet" data-bg><di
 function sheetAvisar(){$('#layer').innerHTML=`<div class="sheet" data-bg><div class="in"><button class="x" data-a="cl" aria-label="Cerrar">×</button><h2>Avisar a la oficina</h2><p style="color:var(--fg2)">Le llega a la oficina en su panel, sin perderse en el grupo.</p><label>Sitio (opcional)</label><select class="inp" id="avs"><option value="">—</option>${S.mis.map(x=>`<option value="${x.id}">${esc(x.sitio)} · ${esc(x.tipo)}</option>`).join('')}</select><label>Foto (opcional)</label><input type="file" accept="image/*" capture="environment" id="ph" class="inp"><div class="fotos" id="phv"></div><label>Qué pasa</label><textarea id="avt" placeholder="Ej.: falta producto, la puerta del garaje no abre…"></textarea><div class="big"><button class="btn p" data-a="avok">Enviar aviso</button></div></div></div>`}
 
 // ---------- eventos ----------
-document.addEventListener('click',async ev=>{const b=ev.target.closest('button,[data-open],[data-bg]');if(!b)return;const D=b.dataset;
+document.addEventListener('click',async ev=>{if(ev.target.closest('input,select,textarea,label,a'))return;const b=ev.target.closest('button,[data-open],[data-bg]');if(!b)return;const D=b.dataset;
  if(D.bg!==undefined&&ev.target===b){$('#layer').innerHTML='';FOTO=null;return}
  if(D.v){S.view=D.v;S.sel.clear();render();window.scrollTo(0,0);return}
  if(D.a==='cl'){$('#layer').innerHTML='';FOTO=null;return}
