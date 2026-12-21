@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asfaltokia · Panel de gestión (demo)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" type="image/png" href="../icons/favicon.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Asfaltokia Panel">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--betun:#0b0b0c;--side:#121110;--casco:#f2a23a;--casco2:#ffbf5e;--fondo:#f4f1ea;--card:#fff;--linea:#e6e0d3;--txt:#1d1b17;--suave:#6b665c;--ok:#2f9a52;--okbg:#e4f4e7;--warn:#c27a10;--warnbg:#fdf0db;--bad:#c23b2e;--badbg:#fbe4e1;--azul:#2f6fb5;--azulbg:#e3eefa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Open Sans",system-ui,sans-serif;background:var(--fondo);color:var(--txt);font-size:14.5px;line-height:1.5}
+h1,h2,h3,.cond{font-family:"Barlow Semi Condensed",sans-serif}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+.demo{background:var(--casco);color:#1b1306;text-align:center;font-size:12.5px;font-weight:700;padding:5px 10px}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:calc(100vh - 28px)}
+/* sidebar */
+.side{background:var(--side);color:#e8e2d6;padding:18px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:calc(100vh - 28px)}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 16px}
+.brand img{height:26px}
+.brand small{display:block;font-size:11px;color:#8c877d;text-transform:uppercase;letter-spacing:.12em}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#cfc8ba;text-decoration:none;font-weight:600}
+.nav a:hover{background:#1e1c19}
+.nav a.on{background:var(--casco);color:#1b1306}
+.nav a .ic{width:20px;text-align:center}
+.nav a .bd{margin-left:auto;background:#c23b2e;color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
+.nav a.on .bd{background:#1b1306;color:var(--casco)}
+.me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-top:1px solid #26231f}
+.me .av{width:36px;height:36px;border-radius:50%;background:#3b2a18;color:var(--casco);display:flex;align-items:center;justify-content:center;font-weight:800}
+.me small{display:block;color:#8c877d;font-size:12px}
+/* main */
+main{padding:24px 28px 60px;min-width:0}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.top h1{font-size:30px;line-height:1}
+.top .sub{color:var(--suave);font-size:14px}
+.top .sp{flex:1}
+.btn{text-decoration:none;display:inline-flex;align-items:center;gap:7px;border:0;border-radius:10px;padding:9px 14px;font-weight:700;background:#ece6da;color:var(--txt)}
+.btn:hover{filter:brightness(.97)}
+.btn.pri{background:var(--casco);color:#1b1306}
+.btn.dark{background:var(--betun);color:#fff}
+.btn.big{padding:13px 20px;font-size:16px;border-radius:12px}
+.btn.sm{padding:5px 10px;font-size:13px;border-radius:8px}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--linea)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}.g21{grid-template-columns:2fr 1fr}
+.grid>*{min-width:0}
+.card{min-width:0;background:var(--card);border:1px solid var(--linea);border-radius:16px;padding:18px}
+.card h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h3 .sp{flex:1}
+.kpi b{font-family:"Barlow Semi Condensed";font-size:38px;line-height:1;display:block}
+.kpi span{color:var(--suave);font-size:13px}
+.kpi .tr{font-size:12px;font-weight:700;color:var(--ok)}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-ok{background:var(--okbg);color:var(--ok)}.p-warn{background:var(--warnbg);color:var(--warn)}.p-bad{background:var(--badbg);color:var(--bad)}.p-azul{background:var(--azulbg);color:var(--azul)}.p-gris{background:#eeeae1;color:#5d584e}.p-casco{background:#fde9cc;color:#8a5a12}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #efeadf;vertical-align:middle}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:#7a7468;font-weight:700;background:#faf8f3;position:sticky;top:0}
+tr:hover td{background:#fcfbf7}
+.tw{overflow:auto;border:1px solid var(--linea);border-radius:12px;background:#fff}
+.bar{height:8px;background:#efe9dd;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--casco);border-radius:6px}
+.muted{color:var(--suave)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--linea);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}
+.chip.on{background:var(--betun);color:#fff;border-color:var(--betun)}
+.tabs{display:flex;gap:4px;background:#ebe5d8;padding:4px;border-radius:12px;width:max-content;max-width:100%;overflow:auto}
+.tabs button{border:0;background:none;padding:7px 14px;border-radius:9px;font-weight:700;color:#5d584e;white-space:nowrap}
+.tabs button.on{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+/* turnos */
+.turnos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.turno{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:14px}
+.turno .hd{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.turno .hd b{font-family:"Barlow Semi Condensed";font-size:30px;line-height:1}
+.ring{--p:50;width:54px;height:54px;border-radius:50%;background:conic-gradient(var(--casco) calc(var(--p)*1%),#efe9dd 0);display:flex;align-items:center;justify-content:center;margin-left:auto}
+.ring span{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
+.res{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #f1ece2;font-size:13.5px}
+.res .n{flex:1;min-width:0}
+.res .n b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res .n small{color:var(--suave)}
+.chk{width:30px;height:30px;border-radius:8px;border:2px solid #d9d2c3;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:none}
+.chk.on{background:var(--ok);border-color:var(--ok)}
+.src{font-size:11px;font-weight:700;color:#7a7468;background:#f3efe6;border-radius:6px;padding:1px 6px}
+.days{display:flex;gap:8px;overflow:auto;padding-bottom:4px}
+.day{flex:none;border:1px solid var(--linea);background:#fff;border-radius:12px;padding:8px 12px;text-align:left;min-width:104px}
+.day small{display:block;color:var(--suave);font-size:11px;text-transform:uppercase}
+.day b{font-family:"Barlow Semi Condensed";font-size:22px}
+.day.on{border-color:var(--casco);background:#fff6e8;box-shadow:0 0 0 2px var(--casco) inset}
+/* kanban */
+.kan{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:12px;overflow:auto;padding-bottom:6px}
+.col{background:#ebe5d8;border-radius:14px;padding:10px;min-height:200px}
+.col h4{font-family:"Barlow Semi Condensed";font-size:17px;display:flex;justify-content:space-between;margin:2px 4px 8px}
+.kc{background:#fff;border-radius:11px;padding:10px;margin-bottom:8px;border:1px solid #e3dccd;font-size:13px}
+.kc b{display:block;font-size:13.5px}
+.kc .row{margin-top:6px;gap:6px}
+/* campaña */
+.steps{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#ebe5d8;font-weight:700;color:#7a7468;border:0}
+.step i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#d8d0bf;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.step.on{background:var(--betun);color:#fff}.step.on i{background:var(--casco);color:#1b1306}
+.step.done{color:var(--ok)}.step.done i{background:var(--ok)}
+.filters{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px}
+.filters label{font-size:12px;font-weight:700;color:#7a7468;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:4px}
+.filters select,.filters input{width:100%;border:1px solid var(--linea);border-radius:9px;padding:8px 10px;background:#fff}
+.sticky-bar{position:sticky;bottom:0;background:var(--betun);color:#fff;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;margin-top:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:5}
+.sticky-bar .sp{flex:1}
+.tpls{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tpl{background:#fff;border:2px solid var(--linea);border-radius:14px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.tpl.on{border-color:var(--casco);background:#fffaf1}
+.tpl b{font-family:"Barlow Semi Condensed";font-size:19px}
+.tpl small{color:var(--suave)}
+.mails{display:grid;grid-template-columns:320px 1fr;gap:14px;align-items:start}
+.mlist{background:#fff;border:1px solid var(--linea);border-radius:14px;max-height:640px;overflow:auto}
+.mi{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-bottom:1px solid #f1ece2;cursor:pointer}
+.mi:hover{background:#fcfaf5}
+.mi.on{background:#fff6e8;box-shadow:3px 0 0 var(--casco) inset}
+.mi .t{flex:1;min-width:0}
+.mi .t b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi .t small{display:block;color:var(--suave);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi input{margin-top:3px;width:17px;height:17px;accent-color:var(--ok)}
+.mview{background:#fff;border:1px solid var(--linea);border-radius:14px;overflow:hidden}
+.mview .mh{padding:14px 18px;border-bottom:1px solid #f1ece2;font-size:13px;color:var(--suave)}
+.mview .mh b{color:var(--txt)}
+.mview .subj{font-family:"Barlow Semi Condensed";font-size:22px;color:var(--txt);margin-top:6px;line-height:1.15}
+.mbody{padding:18px;font-size:15px;line-height:1.65;white-space:pre-wrap}
+.mbody mark{background:#fff1c9;border-radius:4px;padding:0 2px}
+.mview textarea,.mview input.ed{width:100%;border:1px solid var(--linea);border-radius:10px;padding:12px;min-height:320px;line-height:1.6}
+.mview input.ed{min-height:0;margin-top:6px}
+.mfoot{display:flex;gap:8px;padding:12px 18px;border-top:1px solid #f1ece2;background:#faf8f3;flex-wrap:wrap}
+.note{background:#fff8ea;border:1px solid #f4dfb6;color:#6b4c12;border-radius:12px;padding:10px 14px;font-size:13.5px}
+.note.blue{background:var(--azulbg);border-color:#c6dbf3;color:#1f4f84}
+/* bandeja */
+.inbox{display:grid;grid-template-columns:340px 1fr;gap:14px;align-items:start}
+.thread .msg{background:#f6f3ec;border-radius:12px;padding:12px 14px;margin-bottom:10px;white-space:pre-wrap}
+.thread .msg.out{background:#fff6e8;border:1px solid #f4dfb6}
+.lucia{display:flex;gap:10px;align-items:flex-start;background:#121110;color:#ece6da;border-radius:14px;padding:14px}
+.lucia .lav{width:40px;height:40px;flex:none}
+.lucia textarea{width:100%;background:#1e1c19;border:1px solid #34312b;color:#ece6da;border-radius:10px;padding:10px;min-height:230px;margin-top:8px;line-height:1.55}
+/* informes */
+.chart{display:flex;align-items:flex-end;gap:10px;height:200px;padding:10px 4px 0;border-bottom:1px solid var(--linea)}
+.chart .c{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.chart .c i{width:100%;max-width:46px;background:var(--casco);border-radius:6px 6px 0 0;position:relative}
+.chart .c i.s{background:#2b2a28}
+.chart .c small{font-size:11.5px;color:var(--suave)}
+.chart .c em{font-style:normal;font-size:11.5px;font-weight:700}
+.hb{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13.5px}
+.hb span{width:110px}
+.hb .bar{flex:1;height:12px}
+.hb b{width:40px;text-align:right}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,10,10,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal.open{display:flex}
+.mbox{background:#fff;border-radius:18px;width:560px;max-width:100%;max-height:90vh;overflow:auto;padding:22px}
+.mbox h2{font-size:26px;margin-bottom:8px}
+.prog{height:14px;background:#efe9dd;border-radius:8px;overflow:hidden;margin:14px 0 6px}
+.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--betun);color:#fff;padding:11px 18px;border-radius:12px;font-weight:700;opacity:0;transition:.3s;z-index:60;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.mob-top{display:none}
+@media (max-width:1100px){.g4{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr 1fr 1fr}.tpls{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;left:0;top:0;bottom:0;height:100%;width:250px;z-index:40;transform:translateX(-100%);transition:transform .25s}
+  .side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}
+  .mob-top{display:flex;align-items:center;gap:10px;background:var(--side);padding:10px 14px;position:sticky;top:0;z-index:30}
+  .mob-top img{height:22px}.mob-top button{background:none;border:1px solid #444;color:#fff;border-radius:9px;width:38px;height:34px}
+  main{padding:16px 14px 60px}
+  .g3,.g2,.g21,.turnos,.mails,.inbox{grid-template-columns:1fr}
+  .filters{grid-template-columns:1fr 1fr}
+  .top h1{font-size:25px}
+  .mlist{max-height:300px}
+}
+</style>
+</head>
+<body>
+<div class="demo">Demo de Galerna Method · datos de ejemplo · no se envía ningún correo real</div>
+<div class="mob-top"><button id="burger" aria-label="Menú">☰</button><img src="../img/logo-blanco.png" alt="asfaltokia"><span style="color:#8c877d;font-size:12px;margin-left:auto">Panel</span></div>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand"><img src="../img/logo-blanco.png" alt="asfaltokia" style="height:30px"><div><small>Panel</small></div></div>
+    <nav class="nav" id="nav">
+      <a href="#hoy"><span class="ic">🏠</span>Hoy</a>
+      <a href="#visitas"><span class="ic">📅</span>Visitas</a>
+      <a href="#colegios"><span class="ic">🏫</span>Colegios</a>
+      <a href="#campanas"><span class="ic">✉️</span>Campañas</a>
+      <a href="#bandeja"><span class="ic">💬</span>Bandeja <span class="bd" id="bdInbox">0</span></a>
+      <a href="#informes"><span class="ic">📊</span>Informes</a>
+      <a href="#ajustes"><span class="ic">⚙️</span>Ajustes</a>
+    </nav>
+    <div class="me"><div class="av">A</div><div><b>Arantxa</b><small>Asfaltokia · Atauri</small></div></div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+/* ================= utilidades ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10);};
+const fmtD=(s,o)=>new Date(s+'T12:00:00').toLocaleDateString('es-ES',o||{weekday:'short',day:'numeric',month:'short'});
+let seedN=7;const rnd=()=>((seedN=seedN*16807%2147483647)/2147483647);
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200);}
+const LUCIA=`<svg viewBox="0 0 52 52" class="lav"><circle cx="26" cy="26" r="25" fill="#2a2112" stroke="#f2a23a" stroke-width="1.5"/><path d="M14 40c2-6 7-8 12-8s10 2 12 8" fill="#3b5b7a"/><circle cx="26" cy="27" r="10" fill="#e9c4a0"/><path d="M15 26c0-8 5-12 11-12s11 4 11 12" fill="#5a3420"/><path d="M13 22a13 12 0 0 1 26 0z" fill="#f2a23a"/><rect x="11" y="21" width="30" height="4" rx="2" fill="#e08e22"/><circle cx="26" cy="15" r="3.6" fill="#fff6d8"/><circle cx="22.5" cy="28" r="1.4" fill="#2b1d12"/><circle cx="29.5" cy="28" r="1.4" fill="#2b1d12"/><path d="M22.5 32.2q3.5 2.8 7 0" stroke="#7a3b26" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`;
+
+/* ================= datos de ejemplo ================= */
+const TOWNS=[
+ ['Vitoria-Gasteiz','Álava','Euskadi',35,'40 min'],['Agurain','Álava','Euskadi',40,'40 min'],['Laguardia','Álava','Euskadi',50,'55 min'],['Amurrio','Álava','Euskadi',75,'1 h 10 min'],['Laudio/Llodio','Álava','Euskadi',70,'1 h'],
+ ['Bilbao','Bizkaia','Euskadi',100,'1 h 20 min'],['Getxo','Bizkaia','Euskadi',110,'1 h 30 min'],['Barakaldo','Bizkaia','Euskadi',105,'1 h 25 min'],['Durango','Bizkaia','Euskadi',85,'1 h 10 min'],['Gernika','Bizkaia','Euskadi',115,'1 h 35 min'],['Basauri','Bizkaia','Euskadi',95,'1 h 15 min'],
+ ['Donostia','Gipuzkoa','Euskadi',130,'1 h 40 min'],['Arrasate','Gipuzkoa','Euskadi',75,'1 h 5 min'],['Eibar','Gipuzkoa','Euskadi',95,'1 h 15 min'],['Tolosa','Gipuzkoa','Euskadi',120,'1 h 30 min'],['Beasain','Gipuzkoa','Euskadi',100,'1 h 20 min'],
+ ['Estella-Lizarra','Navarra','Navarra',40,'45 min'],['Pamplona','Navarra','Navarra',85,'1 h 10 min'],['Tafalla','Navarra','Navarra',100,'1 h 15 min'],
+ ['Logroño','La Rioja','La Rioja',70,'1 h'],['Haro','La Rioja','La Rioja',85,'1 h 10 min'],['Calahorra','La Rioja','La Rioja',105,'1 h 20 min'],['Nájera','La Rioja','La Rioja',85,'1 h 10 min'],['Santo Domingo de la Calzada','La Rioja','La Rioja',95,'1 h 15 min'],
+ ['Miranda de Ebro','Burgos','Castilla y León',75,'1 h'],['Treviño','Burgos','Castilla y León',25,'30 min']];
+const NAMES=['Lur Berri','Haritz Gorri','Ur Garbi','Mendi Alde','Los Almendros','El Mirador','Río Ebro','Santa Clara','Ibaialde','Txantxangorri','Las Viñas','Ametsa','Elurra','La Estación','Itsasalde','Mendiko','Los Robles','Zuhaitz','Amalur','El Pinar','La Ribera','Ostargi','Basoa','San Gregorio','Txori','Las Eras','Agerre','Bidebarri','Garaia','Los Olmos','Ilargi','La Fuente','Erreka','El Castillo','Udaberri','Santa Marina','Larrain','Los Sauces','Ekaitz','El Prado'];
+const TIPOS={'CEIP':['Primaria'],'Ikastola':['Primaria','ESO'],'IES':['ESO','Bachillerato'],'BHI':['ESO','Bachillerato'],'Colegio':['Primaria','ESO'],'CIFP':['FP']};
+function slug(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'');}
+function seedColegios(){
+  const out=[];let id=1;
+  NAMES.forEach((n,i)=>{
+    const t=TOWNS[i%TOWNS.length];const com=t[2];
+    let tipo=pick(Object.keys(TIPOS));
+    if(com!=='Euskadi'&&com!=='Navarra'&&(tipo==='Ikastola'||tipo==='BHI'))tipo=tipo==='Ikastola'?'Colegio':'IES';
+    const eu=(com==='Euskadi'&&(tipo==='Ikastola'||tipo==='BHI'||rnd()<.45))||(com==='Navarra'&&tipo==='Ikastola');
+    const tipoTxt=eu&&tipo==='CIFP'?'LHII':tipo;
+    const nombre=`${tipoTxt} ${n}`;
+    const alumnos=tipo==='CIFP'?Math.round(300+rnd()*500):Math.round(200+rnd()*600);
+    out.push({id:id++,nombre,tipo:tipoTxt,etapas:TIPOS[tipo],localidad:t[0],prov:t[1],com,km:t[3],tiempo:t[4],idioma:eu?'eu':'es',
+      email:(eu?'idazkaritza@':'secretaria@')+slug(n)+'.ejemplo.'+(com==='Euskadi'?'eus':'es'),
+      telefono:'9'+Math.floor(40000000+rnd()*9999999),contacto:pick(['Jefatura de estudios','Secretaría','Dirección','Coordinación de salidas']),alumnos,estado:'nuevo',hist:[]});
+  });
+  // estados iniciales (campaña de otoño)
+  const set=(i,e,extra)=>{Object.assign(out[i],{estado:e},extra||{});out[i].hist.push({f:'2026-10-14',t:'Correo «Otoño 2026» enviado'});};
+  [0,4,7,11,16,19,22,25,30].forEach(i=>set(i,'contactado'));
+  set(2,'respondio');out[2].hist.push({f:'2026-10-20',t:'Respondió: pide fechas para 5º y 6º'});
+  set(9,'propuesta',{fecha:'2027-02-10',hora:'10:00',grupo:52,curso:'5º y 6º Primaria'});
+  set(13,'confirmado',{fecha:'2027-01-27',hora:'10:30',grupo:48,curso:'2º ESO'});
+  set(20,'confirmado',{fecha:'2027-02-03',hora:'10:00',grupo:25,curso:'4º Primaria'});
+  set(5,'visito',{fecha:'2026-11-18',hora:'10:00',grupo:44,curso:'6º Primaria'});
+  set(27,'visito',{fecha:'2026-12-02',hora:'11:00',grupo:30,curso:'1º Bachillerato'});
+  set(33,'baja');
+  return out;
+}
+const FAM=['Familia Etxeberria','Ane Ruiz','Familia López de Arana','Iker Martínez','Familia Sáenz','Maite Ugarte','Familia Fernández','Jon Ibarra','Leire Ochoa','Familia Gil','Unai Garmendia','Nerea Pérez','Familia Aguirre','Mikel Zubia','Laura Díaz','Familia Ortiz de Zárate','Ainhoa Lasa','Pablo Herrero','Familia Urrutia','Irati Ramos'];
+const TIMES=['10:00','11:15','12:30'];
+function sundays(n,back){const d=new Date();d.setHours(12,0,0,0);const out=[];const s=new Date(d);s.setDate(s.getDate()-((s.getDay()+7)%7)-7*(back||0));for(let i=0;i<n;i++){out.push(iso(s));s.setDate(s.getDate()+7);}return out;}
+function seedReservas(){
+  const out=[];let id=1;const ds=sundays(6,0);
+  ds.forEach((d,di)=>TIMES.forEach((t,ti)=>{
+    const k=di===0?5:Math.max(1,6-di+Math.floor(rnd()*3));
+    for(let j=0;j<k;j++){const a=1+Math.floor(rnd()*2),n=Math.floor(rnd()*3);
+      out.push({id:id++,fecha:d,hora:t,nombre:pick(FAM),adultos:a,ninos:n,tel:'6'+Math.floor(10000000+rnd()*89999999),email:'',origen:pick(['Web · Lucía','Web · Lucía','Web · Lucía','WhatsApp','Teléfono','Correo']),estado:di===0?(rnd()<.85?'llego':'novino'):'confirmada',codigo:'ATA-'+(4800+id)});}
+  }));
+  return out;
+}
+function seedBandeja(){
+  return [
+   {id:1,tipo:'colegio',colegioId:3,de:'',asunto:'Re: Una salida a una mina de asfalto de verdad',fecha:'Hoy 09:12',leido:false,canal:'Correo',etq:'Quiere fecha',
+    msgs:[{out:false,t:'Hola Arantxa:\n\nNos encantaría ir con 5º y 6º (unos 50 alumnos). ¿Tendríais algún día libre en febrero, mejor miércoles o jueves? ¿Cuánto dura la visita y qué cuesta por alumno?\n\nGracias,\nJefatura de estudios'}],
+    sug:'Hola:\n\n¡Qué bien que os animéis! Para un grupo de unos 50 alumnos os propongo estas fechas de febrero:\n\n· Miércoles 10 de febrero, 10:00\n· Jueves 18 de febrero, 10:00\n\nLa visita dura unas 2 horas: Asfaltokia (la antigua estación de Atauri, con realidad virtual) y la bajada a Mina Lucía con casco y linterna. Os la adaptamos a 5º y 6º.\n\nEl precio para grupos escolares es de 3 € por alumno; el profesorado entra gratis. (Dato de ejemplo)\n\nDecidme qué fecha os viene mejor y os la reservo.\n\nUn saludo,\nArantxa · Asfaltokia · 639 310 779'},
+   {id:2,tipo:'familia',de:'Leire Ochoa',asunto:'¿Se puede ir con un carrito de bebé?',fecha:'Hoy 08:40',leido:false,canal:'WhatsApp',etq:'Pregunta',
+    msgs:[{out:false,t:'Hola! Tenemos reserva el domingo a las 11:15. ¿Se puede entrar a la mina con carrito? El peque tiene 1 año.'}],
+    sug:'¡Hola Leire! Dentro de la mina el suelo es irregular, así que el carrito no es buena idea: mejor una mochila portabebés. El carrito lo podéis dejar en Asfaltokia, en la estación, sin problema. ¡Nos vemos el domingo a las 11:15! ⛑️'},
+   {id:3,tipo:'colegio',colegioId:12,de:'',asunto:'Re: Geología en directo: Mina Lucía y el diapiro de Maeztu',fecha:'Ayer 17:05',leido:true,canal:'Correo',etq:'Duda',
+    msgs:[{out:false,t:'Buenas tardes. ¿La visita tiene alguna parte en euskera? Nuestro alumnado es de modelo D.'}],
+    sug:'Kaixo!\n\nBai, noski: bisita osoa euskaraz egin dezakegu, bai Asfaltokian bai Mina Lucian. Esan iezadazue zein egun datorkizuen ondo eta prestatuko dugu.\n\nSí, claro: la visita completa se puede hacer en euskera, tanto en Asfaltokia como en Mina Lucía.\n\nOndo izan,\nArantxa · Asfaltokia'},
+   {id:4,tipo:'colegio',colegioId:34,de:'',asunto:'Re: Una salida a una mina de asfalto de verdad',fecha:'Ayer 12:30',leido:true,canal:'Correo',etq:'Baja',
+    msgs:[{out:false,t:'Por favor, no nos enviéis más correos. Gracias.'}],
+    sug:'Hola:\n\nDisculpad la molestia. Ya os hemos dado de baja y no volveremos a escribiros.\n\nUn saludo,\nArantxa · Asfaltokia',baja:true}
+  ];
+}
+const KEY='asfk_panel_v2';
+let S;
+function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);return;}}catch(e){}
+  seedN=7;S={colegios:seedColegios(),reservas:seedReservas(),bandeja:seedBandeja(),campanas:[
+   {id:1,nombre:'Otoño 2026 · Primaria y ESO',fecha:'2026-10-14',enviados:12,respondidos:4,reservas:5,estado:'Terminada'}],
+   ajustes:{limite:25,seguimiento:true,diasSeg:7,firma:'Arantxa\nAsfaltokia · Antigua estación de Atauri\n639 310 779 · asfaltokia.eus',remitente:'Arantxa · Asfaltokia <info@asfaltokia.eus>',precio:3,duracion:'unas 2 horas'}};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+load();
+
+/* ================= plantillas de correo ================= */
+const TPL={
+ primaria:{t:'Primaria · «Baja a una mina de verdad»',d:'Para 3º–6º de Primaria. Casco, linterna, juego y realidad virtual.',
+  sub:c=>c.idioma==='eu'?`${c.nombre}: irteera bat benetako asfalto-meatze batera (Atauri)`:`${c.nombre}: una salida a una mina de asfalto de verdad (Atauri)`,
+  gancho:c=>c.idioma==='eu'?'Lehen Hezkuntzako ikasleentzat, benetako meatze batera kaskoarekin eta linternarekin jaistea, asfaltoa oraindik hormatik nola ateratzen den ikustea eta errealitate birtualean meatzeak airetik ikustea urte askotan gogoratzen den irteera da.':'Para vuestro alumnado de Primaria, bajar a una mina de verdad con casco y linterna, ver cómo el asfalto todavía brota de la pared y sobrevolar las minas con realidad virtual es una salida que se recuerda durante años.'},
+ eso:{t:'ESO / Bachillerato · «Geología en directo»',d:'Diapiro de Maeztu, calizas bituminosas y patrimonio industrial.',
+  sub:c=>c.idioma==='eu'?`Geologia zuzenean ${c.nombre}rentzat: Mina Lucía eta Maeztuko diapiroa`:`Geología en directo para ${c.nombre}: Mina Lucía y el diapiro de Maeztu`,
+  gancho:c=>c.idioma==='eu'?'Mina Lucía Maeztuko diapiroaren benetako adibidea da: zuzenean ikusten da asfaltoak kareharria nola bustitzen duen. Biologia eta Geologiarekin eta Geografia eta Historiarekin (ondare industriala) bat dator.':'Mina Lucía es un caso real del diapiro de Maeztu: se ve en directo cómo el asfalto empapa la roca caliza. Encaja con Biología y Geología y con Geografía e Historia (patrimonio industrial).'},
+ fp:{t:'FP · «Patrimonio industrial»',d:'Primera fábrica de asfaltos de España (1858) y el tren eléctrico de 1927.',
+  sub:c=>c.idioma==='eu'?`${c.nombre}: ondare industriala zuzenean — Mina Lucía eta Asfaltokia`:`${c.nombre}: patrimonio industrial en directo — Mina Lucía y Asfaltokia`,
+  gancho:c=>c.idioma==='eu'?'Espainiako lehen asfalto-fabriketako bat (1858) eta 1927ko tren elektrikoa: ondare industrialaren, energiaren eta logistikaren kasu praktiko bat, zuen zikloentzat aproposa.':'Aquí arrancó en 1858 una de las primeras fábricas de asfaltos de España, y en 1927 llegó un tren eléctrico para sacar el asfalto: un caso práctico de industria, energía y logística para vuestros ciclos.'},
+ seguimiento:{t:'Seguimiento · «¿Os animáis?»',d:'Segundo correo, corto, para quien no respondió al primero.',
+  sub:c=>c.idioma==='eu'?`${c.nombre}: oraindik baditugu egunak udaberrirako`:`${c.nombre}: aún nos quedan fechas para esta primavera`,
+  gancho:c=>c.idioma==='eu'?'Duela egun batzuk Mina Lucíara egiteko irteeraren berri eman genizuen.':'Hace unos días os escribimos sobre la visita escolar a Mina Lucía.'}
+};
+function autoTpl(c){return c.estado==='contactado'?'seguimiento':c.etapas.includes('FP')?'fp':c.etapas.includes('Primaria')?'primaria':'eso';}
+function build(c,key){
+  const T=TPL[key==='auto'?autoTpl(c):key],A=S.ajustes,eu=c.idioma==='eu',k=key==='auto'?autoTpl(c):key;
+  const M=x=>`[[${x}]]`; // marcas de personalización
+  let b;
+  if(k==='seguimiento'){
+    b=eu?`Kaixo, ${M(c.nombre)}-ko taldea:\n\n${M(T.gancho(c))} Badakigu ikasturtea beteta dagoela; horregatik, labur: udaberrirako oraindik baditugu egun libreak astean zehar, eta ${M(c.localidad)}-tik ${M(c.tiempo)}-ra gaude autobusez.\n\nNahi baduzue, erantzun mezu honi eta bi data proposatuko dizkizuegu.\n\n${A.firma}\n\n—\nAsfaltokiaren informazio gehiagorik jaso nahi ez baduzue, erantzun «baja» hitzarekin.`
+       :`Hola, equipo del ${M(c.nombre)}:\n\n${M(T.gancho(c))} Sabemos que el curso va lleno, así que os lo pongo fácil: aún nos quedan días libres entre semana esta primavera, y desde ${M(c.localidad)} estáis a ${M(c.tiempo)} en autobús.\n\nSi os interesa, respondedme a este correo y os propongo dos fechas.\n\n${A.firma}\n\n—\nSi no queréis recibir más información de Asfaltokia, respondednos con la palabra «baja».`;
+  }else{
+    b=eu?`Kaixo, ${M(c.nombre)}-ko taldea:\n\nArantxa naiz, Asfaltokiakoa (Atauriko tren-geltoki zaharra, Arabako Mendialdea). ${M(T.gancho(c))}\n\n${M(c.localidad)}-tik ${M(c.tiempo)}-ra zaudete autobusez, beraz bisita goiz batean sartzen da. Ikastetxeentzako bisitak astean zehar antolatzen ditugu: Asfaltokia (errealitate birtuala eta erakusketa) + Mina Lucíara jaitsiera, ${A.duracion==='unas 2 horas'?'2 ordu inguru':A.duracion} guztira, mailara egokituta${c.etapas.includes('Primaria')?' eta euskaraz':''}.\n\nZuek bezalako ${M(c.alumnos+' ikasleko')} ikastetxe batentzat bi talde egin daitezke egun berean.\n\nDatak proposatzea nahi duzue? Erantzun mezu honi besterik ez.\n\n${A.firma}\n\n—\nAsfaltokiaren informazio gehiagorik jaso nahi ez baduzue, erantzun «baja» hitzarekin.`
+       :`Hola, equipo del ${M(c.nombre)}:\n\nSoy Arantxa, de Asfaltokia (la antigua estación de tren de Atauri, en la Montaña Alavesa). ${M(T.gancho(c))}\n\nDesde ${M(c.localidad)} estáis a ${M(c.tiempo)} en autobús, así que la visita cabe en una mañana. Organizamos visitas escolares entre semana: Asfaltokia (realidad virtual y exposición) + la bajada a Mina Lucía, ${A.duracion} en total, adaptadas al curso.\n\nPara un centro de ${M(c.alumnos+' alumnos')} como el vuestro podemos recibir dos grupos el mismo día.\n\n¿Queréis que os propongamos fechas? Basta con responder a este correo.\n\n${A.firma}\n\n—\nSi no queréis recibir más información de Asfaltokia, respondednos con la palabra «baja».`;
+  }
+  return {sub:T.sub(c),body:b,tpl:k};
+}
+const plain=s=>s.replace(/\[\[|\]\]/g,'');
+const marked=s=>esc(s).replace(/\[\[(.*?)\]\]/g,'<mark>$1</mark>');
+
+/* ================= router ================= */
+const views={hoy,visitas,colegios,campanas,bandeja,informes,ajustes};
+function route(){const v=(location.hash||'#hoy').slice(1);const f=views[v]||hoy;
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(views[v]?v:'hoy')));
+  $('#bdInbox').textContent=S.bandeja.filter(b=>!b.hecho).length;$('#bdInbox').style.display=S.bandeja.filter(b=>!b.hecho).length?'':'none';
+  $('#main').innerHTML='';f();$('#side').classList.remove('open');window.scrollTo(0,0);}
+addEventListener('hashchange',route);
+$('#burger').onclick=()=>$('#side').classList.toggle('open');
+function top(t,sub,right){return `<div class="top"><div><h1>${t}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div><div class="sp"></div>${right||''}</div>`;}
+const estLbl={nuevo:['Sin contactar','p-gris'],contactado:['Contactado','p-azul'],respondio:['Ha respondido','p-casco'],propuesta:['Fecha propuesta','p-warn'],confirmado:['Confirmado','p-ok'],visito:['Ya visitó','p-ok'],baja:['Baja','p-bad']};
+
+/* ================= HOY ================= */
+function hoy(){
+  const next=sundays(3).find(d=>d>=iso(new Date()))||sundays(3)[1];
+  const rs=S.reservas.filter(r=>r.fecha===next&&r.estado!=='cancelada');
+  const pers=rs.reduce((a,r)=>a+r.adultos+r.ninos,0);
+  const pend=S.bandeja.filter(b=>!b.hecho);
+  const grupos=S.colegios.filter(c=>['confirmado','propuesta'].includes(c.estado)).sort((a,b)=>a.fecha<b.fecha?-1:1);
+  const nuevos=S.colegios.filter(c=>c.estado==='nuevo').length;
+  $('#main').innerHTML=top('Egun on, Arantxa 👋',new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}),`<a class="btn pri" href="#campanas">✉️ Nueva campaña a colegios</a>`)+`
+  <div class="grid g4" style="margin-bottom:16px">
+    <div class="card kpi"><b>${pers}</b><span>personas el ${fmtD(next,{weekday:'long',day:'numeric'})}</span><div class="tr">${rs.length} reservas · ${60-pers} plazas libres</div></div>
+    <div class="card kpi"><b>${pend.length}</b><span>mensajes que te necesitan</span><div class="tr" style="color:var(--warn)">Lucía ya ha preparado la respuesta</div></div>
+    <div class="card kpi"><b>${grupos.length}</b><span>visitas de colegios en marcha</span><div class="tr">${grupos.reduce((a,c)=>a+(c.grupo||0),0)} alumnos</div></div>
+    <div class="card kpi"><b>${nuevos}</b><span>colegios sin contactar</span><div class="tr">listos para la próxima campaña</div></div>
+  </div>
+  <div class="grid g21">
+    <div class="card"><h3>📅 Próximo domingo · ${fmtD(next,{weekday:'long',day:'numeric',month:'long'})}<span class="sp"></span><a class="btn sm" href="#visitas">Ver visitas</a></h3>
+      ${TIMES.map(t=>{const r=rs.filter(x=>x.hora===t),p=r.reduce((a,x)=>a+x.adultos+x.ninos,0);return `<div class="row" style="margin:10px 0"><b class="cond" style="font-size:22px;width:60px">${t}</b><div style="flex:1"><div class="bar"><i style="width:${p/20*100}%"></i></div></div><span style="width:120px;text-align:right" class="muted">${p}/20 · ${r.length} reservas</span></div>`;}).join('')}
+    </div>
+    <div class="card"><h3>💬 Te necesitan<span class="sp"></span><a class="btn sm" href="#bandeja">Bandeja</a></h3>
+      ${pend.length?pend.slice(0,4).map(b=>`<a href="#bandeja" style="display:block;text-decoration:none;color:inherit;padding:8px 0;border-top:1px solid #f1ece2"><b>${esc(nameOf(b))}</b> <span class="pill ${b.etq==='Baja'?'p-bad':'p-casco'}">${b.etq}</span><div class="muted" style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(b.msgs[0].t)}</div></a>`).join(''):'<div class="muted">Todo al día ✨</div>'}
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>🏫 Visitas de colegios</h3>
+    <div class="tw"><table><tr><th>Fecha</th><th>Centro</th><th>Curso</th><th>Alumnos</th><th>Estado</th></tr>
+    ${grupos.map(c=>`<tr><td><b>${fmtD(c.fecha)}</b> · ${c.hora}</td><td>${esc(c.nombre)} <span class="muted">· ${c.localidad}</span></td><td>${c.curso||''}</td><td>${c.grupo||''}</td><td><span class="pill ${estLbl[c.estado][1]}">${estLbl[c.estado][0]}</span></td></tr>`).join('')}</table></div>
+  </div>`;
+}
+function nameOf(b){if(b.tipo==='colegio'){const c=S.colegios.find(x=>x.id===b.colegioId);return c?c.nombre:'Colegio';}return b.de;}
+
+/* ================= VISITAS ================= */
+let selDay=null;
+function visitas(){
+  const ds=sundays(6,0);if(!selDay||!ds.includes(selDay))selDay=ds.find(d=>d>=iso(new Date()))||ds[1];
+  const rs=S.reservas.filter(r=>r.fecha===selDay&&r.estado!=='cancelada');
+  const past=selDay<iso(new Date());
+  $('#main').innerHTML=top('Visitas','Turnos de domingo · aforo 20 por turno',`<button class="btn" id="addR">＋ Añadir reserva</button><button class="btn dark" id="expR">⬇ Lista del día</button>`)+`
+  <div class="days" style="margin-bottom:16px">${ds.map(d=>{const p=S.reservas.filter(r=>r.fecha===d&&r.estado!=='cancelada').reduce((a,r)=>a+r.adultos+r.ninos,0);return `<button class="day ${d===selDay?'on':''}" data-d="${d}"><small>${fmtD(d,{weekday:'short'})}${d<iso(new Date())?' · pasado':''}</small><b>${fmtD(d,{day:'numeric',month:'short'})}</b><div class="muted" style="font-size:12px">${p}/60 personas</div></button>`;}).join('')}</div>
+  ${past?'<div class="note blue" style="margin-bottom:12px">Domingo pasado: aquí ves quién vino y quién no. Lucía manda a los que no vinieron un «¿os buscamos otro domingo?».</div>':'<div class="note" style="margin-bottom:12px">El domingo por la mañana marca ✓ a cada familia al llegar. Las reservas de la web, WhatsApp y teléfono entran aquí solas.</div>'}
+  <div class="turnos">${TIMES.map(t=>{const r=rs.filter(x=>x.hora===t),p=r.reduce((a,x)=>a+x.adultos+x.ninos,0),ll=r.filter(x=>x.estado==='llego').length;
+    return `<div class="turno"><div class="hd"><b>${t}</b><span class="muted">${r.length} reservas${past?` · ${ll} llegaron`:''}</span><div class="ring" style="--p:${Math.min(100,p/20*100)}"><span>${p}/20</span></div></div>
+    ${r.map(x=>`<div class="res"><button class="chk ${x.estado==='llego'?'on':''}" data-chk="${x.id}" title="Ha llegado">${x.estado==='llego'?'✓':''}</button><div class="n"><b>${esc(x.nombre)}</b><small>${x.adultos} ad. + ${x.ninos} niños · ${x.codigo}</small></div><span class="src">${x.origen}</span>${x.estado==='novino'?'<span class="pill p-bad">No vino</span>':''}<button class="btn sm ghost" data-can="${x.id}" title="Cancelar">✕</button></div>`).join('')||'<div class="muted" style="padding:8px 0">Sin reservas todavía</div>'}
+    </div>`;}).join('')}</div>`;
+  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{selDay=b.dataset.d;visitas();});
+  document.querySelectorAll('[data-chk]').forEach(b=>b.onclick=()=>{const r=S.reservas.find(x=>x.id==b.dataset.chk);r.estado=r.estado==='llego'?'confirmada':'llego';save();visitas();});
+  document.querySelectorAll('[data-can]').forEach(b=>b.onclick=()=>{const r=S.reservas.find(x=>x.id==b.dataset.can);modal(`<h2>¿Cancelar la reserva?</h2><p>${esc(r.nombre)} · ${fmtD(r.fecha)} ${r.hora} · ${r.adultos+r.ninos} personas.</p><p class="muted" style="margin-top:6px">Lucía le enviará un aviso y le ofrecerá otro domingo.</p><div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" data-close>Volver</button><button class="btn pri" id="okc">Cancelar reserva</button></div>`);$('#okc').onclick=()=>{r.estado='cancelada';save();closeM();toast('Reserva cancelada · aviso enviado por Lucía');visitas();};});
+  $('#addR').onclick=()=>{modal(`<h2>Nueva reserva</h2><div class="filters" style="grid-template-columns:1fr 1fr"><div><label>Nombre</label><input id="rn" placeholder="Familia…"></div><div><label>Teléfono</label><input id="rt"></div><div><label>Turno</label><select id="rh">${TIMES.map(t=>`<option>${t}</option>`)}</select></div><div><label>Origen</label><select id="ro"><option>Teléfono</option><option>Correo</option><option>WhatsApp</option><option>En persona</option></select></div><div><label>Adultos</label><input id="ra" type="number" value="2" min="1"></div><div><label>Niños</label><input id="rk" type="number" value="1" min="0"></div></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" data-close>Cancelar</button><button class="btn pri" id="okr">Guardar</button></div>`);
+    $('#okr').onclick=()=>{const n=$('#rn').value.trim()||'Reserva sin nombre';S.reservas.push({id:Date.now(),fecha:selDay,hora:$('#rh').value,nombre:n,adultos:+$('#ra').value||1,ninos:+$('#rk').value||0,tel:$('#rt').value,origen:$('#ro').value,estado:'confirmada',codigo:'ATA-'+Math.floor(5000+Math.random()*4000)});save();closeM();toast('Reserva guardada · confirmación enviada');visitas();};};
+  $('#expR').onclick=()=>{const txt=TIMES.map(t=>t+'\n'+rs.filter(x=>x.hora===t).map(x=>`  ☐ ${x.nombre} — ${x.adultos}+${x.ninos} — ${x.codigo}`).join('\n')).join('\n\n');modal(`<h2>Lista del ${fmtD(selDay,{weekday:'long',day:'numeric',month:'long'})}</h2><textarea style="width:100%;min-height:300px;border:1px solid var(--linea);border-radius:10px;padding:10px;font-family:ui-monospace,monospace;font-size:13px">${esc(txt)}</textarea><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" data-close>Cerrar</button><button class="btn pri" id="cp">Copiar</button></div>`);$('#cp').onclick=()=>{try{navigator.clipboard.writeText(txt);toast('Copiada');}catch(e){}};};
+}
+
+/* ================= COLEGIOS ================= */
+let colTab='embudo',colQ='';
+function colegios(){
+  const cols=['contactado','respondio','propuesta','confirmado','visito'];
+  $('#main').innerHTML=top('Colegios',`${S.colegios.length} centros en la base · Euskadi, Navarra, La Rioja y Burgos`,`<a class="btn pri" href="#campanas">✉️ Escribir a colegios</a>`)+`
+  <div class="row" style="margin-bottom:14px"><div class="tabs"><button data-t="embudo" class="${colTab==='embudo'?'on':''}">Embudo</button><button data-t="lista" class="${colTab==='lista'?'on':''}">Todos los centros</button></div><div class="sp" style="flex:1"></div>${colTab==='lista'?`<input id="cq" placeholder="Buscar centro o localidad…" value="${esc(colQ)}" style="border:1px solid var(--linea);border-radius:10px;padding:8px 12px;min-width:240px">`:''}</div>
+  <div id="colBody"></div>`;
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{colTab=b.dataset.t;colegios();});
+  const body=$('#colBody');
+  if(colTab==='embudo'){
+    body.innerHTML=`<div class="kan">${cols.map(e=>{const cs=S.colegios.filter(c=>c.estado===e);return `<div class="col"><h4>${estLbl[e][0]}<span class="pill ${estLbl[e][1]}">${cs.length}</span></h4>${cs.map(c=>`<div class="kc"><b>${esc(c.nombre)}</b><span class="muted">${c.localidad} · ${c.tiempo}</span>${c.fecha?`<div style="margin-top:4px">📅 <b style="display:inline">${fmtD(c.fecha)}</b> ${c.hora} · ${c.grupo} al.</div>`:''}<div class="row">${e!=='visito'?`<button class="btn sm" data-adv="${c.id}">Avanzar →</button>`:''}<button class="btn sm ghost" data-ficha="${c.id}">Ficha</button></div></div>`).join('')}</div>`;}).join('')}</div>`;
+  }else{
+    const q=colQ.toLowerCase();const list=S.colegios.filter(c=>!q||(c.nombre+c.localidad+c.prov).toLowerCase().includes(q));
+    body.innerHTML=`<div class="tw"><table><tr><th>Centro</th><th>Localidad</th><th>Etapas</th><th>Idioma</th><th>Distancia</th><th>Estado</th><th></th></tr>${list.map(c=>`<tr><td><b>${esc(c.nombre)}</b><div class="muted" style="font-size:12px">${c.email}</div></td><td>${c.localidad}<div class="muted" style="font-size:12px">${c.prov}</div></td><td>${c.etapas.join(', ')}</td><td>${c.idioma==='eu'?'Euskera':'Castellano'}</td><td>${c.tiempo}</td><td><span class="pill ${estLbl[c.estado][1]}">${estLbl[c.estado][0]}</span></td><td><button class="btn sm ghost" data-ficha="${c.id}">Ficha</button></td></tr>`).join('')}</table></div>`;
+    const cq=$('#cq');cq.oninput=()=>{colQ=cq.value;const p=cq.selectionStart;colegios();const n=$('#cq');n.focus();n.setSelectionRange(p,p);};
+  }
+  document.querySelectorAll('[data-adv]').forEach(b=>b.onclick=()=>advance(+b.dataset.adv));
+  document.querySelectorAll('[data-ficha]').forEach(b=>b.onclick=()=>ficha(+b.dataset.ficha));
+}
+function advance(id){const c=S.colegios.find(x=>x.id===id);const order=['nuevo','contactado','respondio','propuesta','confirmado','visito'];const nx=order[order.indexOf(c.estado)+1];
+  if(nx==='propuesta'||nx==='confirmado'){modal(`<h2>${nx==='propuesta'?'Proponer fecha':'Confirmar visita'} · ${esc(c.nombre)}</h2><div class="filters" style="grid-template-columns:1fr 1fr"><div><label>Fecha (entre semana)</label><input id="ff" type="date" value="${c.fecha||iso(new Date(Date.now()+86400000*40))}"></div><div><label>Hora</label><select id="fh"><option>10:00</option><option>10:30</option><option>11:00</option></select></div><div><label>Curso</label><input id="fc" value="${esc(c.curso||c.etapas[0])}"></div><div><label>Alumnos</label><input id="fg" type="number" value="${c.grupo||50}"></div></div><div class="note">Lucía le enviará el correo con la fecha ${nx==='confirmado'?'confirmada y la información práctica (parking del autobús, qué llevar)':'propuesta para que la acepte'}.</div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" data-close>Cancelar</button><button class="btn pri" id="okf">Guardar y enviar</button></div>`);
+    $('#okf').onclick=()=>{Object.assign(c,{estado:nx,fecha:$('#ff').value,hora:$('#fh').value,curso:$('#fc').value,grupo:+$('#fg').value});c.hist.push({f:iso(new Date()),t:(nx==='propuesta'?'Fecha propuesta: ':'Visita confirmada: ')+fmtD(c.fecha)});save();closeM();toast('Guardado · correo enviado al centro');route();};return;}
+  c.estado=nx;c.hist.push({f:iso(new Date()),t:'Pasa a «'+estLbl[nx][0]+'»'});save();toast(c.nombre+' → '+estLbl[nx][0]);route();}
+function ficha(id){const c=S.colegios.find(x=>x.id===id);
+  modal(`<div class="row"><h2 style="flex:1">${esc(c.nombre)}</h2><span class="pill ${estLbl[c.estado][1]}">${estLbl[c.estado][0]}</span></div>
+  <div class="grid g2" style="gap:8px;margin:10px 0"><div><span class="muted">Localidad</span><br><b>${c.localidad}</b> (${c.prov})</div><div><span class="muted">Desde Atauri</span><br><b>${c.km} km · ${c.tiempo}</b></div><div><span class="muted">Correo</span><br><b>${c.email}</b></div><div><span class="muted">Teléfono</span><br><b>${c.telefono}</b></div><div><span class="muted">Etapas</span><br><b>${c.etapas.join(', ')}</b></div><div><span class="muted">Idioma de los correos</span><br><b>${c.idioma==='eu'?'Euskera':'Castellano'}</b></div></div>
+  <h3 class="cond" style="font-size:18px;margin:12px 0 6px">Historial</h3>${c.hist.length?c.hist.map(h=>`<div style="padding:6px 0;border-top:1px solid #f1ece2"><span class="muted">${fmtD(h.f,{day:'numeric',month:'short',year:'numeric'})}</span> · ${esc(h.t)}</div>`).join(''):'<div class="muted">Sin contacto todavía.</div>'}
+  <div class="row" style="justify-content:flex-end;margin-top:16px">${c.estado!=='baja'?`<button class="btn" id="fbaja">Dar de baja</button>`:''}<button class="btn pri" data-close>Cerrar</button></div>`);
+  const fb=$('#fbaja');if(fb)fb.onclick=()=>{c.estado='baja';c.hist.push({f:iso(new Date()),t:'Baja: no quiere recibir correos'});save();closeM();toast('Centro dado de baja · no recibirá más correos');route();};}
+
+/* ================= CAMPAÑAS ================= */
+const W={step:1,f:{com:'',prov:'',etapa:'',idioma:'',estado:'nuevo',maxmin:''},sel:new Set(),tpl:'auto',drafts:[],cur:0,edit:false};
+function campanas(){
+  const right=`<button class="btn ghost" id="hist">🗂 Campañas anteriores</button>`;
+  $('#main').innerHTML=top('Campañas a colegios','Elige centros → Lucía escribe un correo para cada uno → tú lo revisas → un clic y sale',right)+`
+  <div class="steps">${['Elegir colegios','Tipo de correo','Revisar correos','Enviar'].map((s,i)=>`<button class="step ${W.step===i+1?'on':W.step>i+1?'done':''}" data-st="${i+1}"><i>${W.step>i+1?'✓':i+1}</i>${s}</button>`).join('')}</div>
+  <div id="wz"></div>`;
+  document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const n=+b.dataset.st;if(n<W.step||(n===2&&W.sel.size)||(n===3&&W.drafts.length)||(n===4&&W.drafts.length)){W.step=n;campanas();}});
+  $('#hist').onclick=()=>modal(`<h2>Campañas</h2><div class="tw"><table><tr><th>Campaña</th><th>Fecha</th><th>Enviados</th><th>Respuestas</th><th>Reservas</th><th>Estado</th></tr>${S.campanas.slice().reverse().map(c=>`<tr><td><b>${esc(c.nombre)}</b></td><td>${fmtD(c.fecha,{day:'numeric',month:'short'})}</td><td>${c.enviados}</td><td>${c.respondidos}</td><td>${c.reservas}</td><td><span class="pill ${c.estado==='Terminada'?'p-gris':'p-ok'}">${c.estado}</span></td></tr>`).join('')}</table></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn pri" data-close>Cerrar</button></div>`);
+  ({1:step1,2:step2,3:step3,4:step4})[W.step]();
+}
+function filtered(){const f=W.f;return S.colegios.filter(c=>c.estado!=='baja'&&(!f.com||c.com===f.com)&&(!f.prov||c.prov===f.prov)&&(!f.etapa||c.etapas.includes(f.etapa))&&(!f.idioma||c.idioma===f.idioma)&&(!f.estado||c.estado===f.estado)&&(!f.maxmin||c.km<=+f.maxmin));}
+function step1(){
+  const list=filtered();const provs=[...new Set(S.colegios.filter(c=>!W.f.com||c.com===W.f.com).map(c=>c.prov))];
+  const opt=(v,l,cur)=>`<option value="${v}" ${v===cur?'selected':''}>${l}</option>`;
+  $('#wz').innerHTML=`<div class="filters">
+    <div><label>Comunidad</label><select data-f="com">${opt('','Todas',W.f.com)}${['Euskadi','Navarra','La Rioja','Castilla y León'].map(x=>opt(x,x,W.f.com)).join('')}</select></div>
+    <div><label>Provincia</label><select data-f="prov">${opt('','Todas',W.f.prov)}${provs.map(x=>opt(x,x,W.f.prov)).join('')}</select></div>
+    <div><label>Etapa</label><select data-f="etapa">${opt('','Todas',W.f.etapa)}${['Primaria','ESO','Bachillerato','FP'].map(x=>opt(x,x,W.f.etapa)).join('')}</select></div>
+    <div><label>Situación</label><select data-f="estado">${opt('','Todas',W.f.estado)}${opt('nuevo','Nunca contactados',W.f.estado)}${opt('contactado','Contactados sin respuesta',W.f.estado)}${opt('visito','Ya vinieron (repetir)',W.f.estado)}</select></div>
+    <div><label>Distancia máx.</label><select data-f="maxmin">${opt('','Cualquiera',W.f.maxmin)}${opt('60','Hasta 1 h',W.f.maxmin)}${opt('100','Hasta 1 h 20',W.f.maxmin)}${opt('140','Hasta 1 h 45',W.f.maxmin)}</select></div>
+  </div>
+  <div class="row" style="margin-bottom:10px"><button class="btn sm" id="selAll">☑ Seleccionar los ${list.length}</button><button class="btn sm ghost" id="selNone">Quitar selección</button><span class="muted">Los centros dados de baja no aparecen nunca.</span></div>
+  <div class="tw" style="max-height:520px"><table><tr><th></th><th>Centro</th><th>Localidad</th><th>Etapas</th><th>Idioma</th><th>Desde Atauri</th><th>Situación</th></tr>
+  ${list.map(c=>`<tr><td><input type="checkbox" data-sel="${c.id}" ${W.sel.has(c.id)?'checked':''} style="width:18px;height:18px;accent-color:#f2a23a"></td><td><b>${esc(c.nombre)}</b></td><td>${c.localidad} <span class="muted">· ${c.prov}</span></td><td>${c.etapas.join(', ')}</td><td>${c.idioma==='eu'?'🟢 Euskera':'Castellano'}</td><td>${c.tiempo}</td><td><span class="pill ${estLbl[c.estado][1]}">${estLbl[c.estado][0]}</span></td></tr>`).join('')||'<tr><td colspan="7" class="muted">Ningún centro con esos filtros</td></tr>'}</table></div>
+  <div class="sticky-bar"><b>${W.sel.size}</b> colegios seleccionados<span class="sp"></span><button class="btn pri" id="go2" ${W.sel.size?'':'disabled'}>Siguiente: tipo de correo →</button></div>`;
+  document.querySelectorAll('[data-f]').forEach(s=>s.onchange=()=>{W.f[s.dataset.f]=s.value;if(s.dataset.f==='com')W.f.prov='';step1();});
+  document.querySelectorAll('[data-sel]').forEach(x=>x.onchange=()=>{x.checked?W.sel.add(+x.dataset.sel):W.sel.delete(+x.dataset.sel);step1();});
+  $('#selAll').onclick=()=>{list.forEach(c=>W.sel.add(c.id));step1();};$('#selNone').onclick=()=>{W.sel.clear();step1();};
+  $('#go2').onclick=()=>{W.step=2;campanas();};
+}
+function step2(){
+  const cs=S.colegios.filter(c=>W.sel.has(c.id));const eu=cs.filter(c=>c.idioma==='eu').length;
+  const cards=[['auto','✨ Automático (recomendado)','Lucía elige el correo según la etapa y la situación de cada centro: Primaria, ESO, FP o seguimiento.'],...Object.entries(TPL).map(([k,v])=>[k,v.t,v.d])];
+  $('#wz').innerHTML=`<div class="tpls">${cards.map(([k,t,d])=>`<button class="tpl ${W.tpl===k?'on':''}" data-tp="${k}"><b>${t}</b><small>${d}</small></button>`).join('')}</div>
+  <div class="note blue" style="margin-top:14px">Cada correo se escribe para su centro: nombre, localidad, tiempo en autobús, etapa y tamaño. Los ${eu} centros de euskera reciben el correo en euskera. Todos llevan la opción de darse de baja.</div>
+  <div class="sticky-bar"><span>${cs.length} colegios · ${eu} en euskera</span><span class="sp"></span><button class="btn" id="back1">← Volver</button><button class="btn pri" id="gen">✨ Que Lucía escriba los ${cs.length} correos</button></div>`;
+  document.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{W.tpl=b.dataset.tp;step2();});
+  $('#back1').onclick=()=>{W.step=1;campanas();};
+  $('#gen').onclick=()=>{const b=$('#gen');b.disabled=true;let i=0;const tick=setInterval(()=>{i++;b.textContent=`✨ Escribiendo… ${Math.min(i*3,cs.length)}/${cs.length}`;if(i*3>=cs.length){clearInterval(tick);
+    W.drafts=cs.map(c=>{const m=build(c,W.tpl);return {cid:c.id,sub:m.sub,body:m.body,tpl:m.tpl,ok:true,edited:false};});W.cur=0;W.edit=false;W.step=3;campanas();}},90);};
+}
+function step3(){
+  const d=W.drafts[W.cur],c=S.colegios.find(x=>x.id===d.cid);const ok=W.drafts.filter(x=>x.ok).length;
+  $('#wz').innerHTML=`<div class="mails">
+   <div class="mlist">${W.drafts.map((x,i)=>{const cc=S.colegios.find(y=>y.id===x.cid);return `<div class="mi ${i===W.cur?'on':''}" data-i="${i}"><input type="checkbox" data-ok="${i}" ${x.ok?'checked':''} title="Incluir en el envío"><div class="t"><b>${esc(cc.nombre)}</b><small>${esc(plain(x.sub))}</small><small>${cc.localidad} · ${cc.idioma==='eu'?'EU':'ES'} · ${TPL[x.tpl].t.split(' · ')[0]}${x.edited?' · ✏️ editado':''}</small></div></div>`;}).join('')}</div>
+   <div class="mview">
+     <div class="mh">De: <b>${esc(S.ajustes.remitente)}</b><br>Para: <b>${c.email}</b> · ${esc(c.contacto)}
+       ${W.edit?`<input class="ed" id="eds" value="${esc(plain(d.sub))}">`:`<div class="subj">${marked(d.sub)}</div>`}</div>
+     ${W.edit?`<div style="padding:14px"><textarea id="edb">${esc(plain(d.body))}</textarea></div>`:`<div class="mbody">${marked(d.body)}</div>`}
+     <div class="mfoot">${W.edit?`<button class="btn ok" id="saveE">Guardar cambios</button><button class="btn" id="cancE">Cancelar</button>`:`<button class="btn" id="edit">✏️ Editar este correo</button><button class="btn" id="skip">${d.ok?'⏭ No enviar a este':'↩ Volver a incluir'}</button>`}<span style="flex:1"></span><button class="btn ghost" id="prev" ${W.cur?'':'disabled'}>←</button><span class="muted" style="align-self:center">${W.cur+1}/${W.drafts.length}</span><button class="btn ghost" id="next" ${W.cur<W.drafts.length-1?'':'disabled'}>→</button></div>
+   </div></div>
+   <div class="note" style="margin-top:12px">Lo <mark>subrayado</mark> es lo que Lucía ha personalizado para cada centro. Revisa los que quieras; los demás van tal cual.</div>
+   <div class="sticky-bar"><span><b>${ok}</b> de ${W.drafts.length} correos listos</span><span class="sp"></span><button class="btn" id="back2">← Cambiar tipo</button><button class="btn pri" id="go4" ${ok?'':'disabled'}>Siguiente: enviar →</button></div>`;
+  document.querySelectorAll('[data-i]').forEach(x=>x.onclick=e=>{if(e.target.matches('input'))return;W.cur=+x.dataset.i;W.edit=false;step3();});
+  document.querySelectorAll('[data-ok]').forEach(x=>x.onchange=()=>{W.drafts[+x.dataset.ok].ok=x.checked;step3();});
+  const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f;};
+  on('edit',()=>{W.edit=true;step3();});on('cancE',()=>{W.edit=false;step3();});
+  on('saveE',()=>{d.sub=$('#eds').value;d.body=$('#edb').value;d.edited=true;W.edit=false;toast('Correo guardado');step3();});
+  on('skip',()=>{d.ok=!d.ok;step3();});on('prev',()=>{W.cur--;step3();});on('next',()=>{W.cur++;step3();});
+  on('back2',()=>{W.step=2;campanas();});on('go4',()=>{W.step=4;campanas();});
+}
+function step4(){
+  const list=W.drafts.filter(x=>x.ok),A=S.ajustes,hoyN=Math.min(list.length,A.limite),rest=list.length-hoyN;
+  const dias=Math.ceil(list.length/A.limite);
+  $('#wz').innerHTML=`<div class="grid g21"><div class="card">
+     <h3>🚀 Todo listo para enviar</h3>
+     <div class="grid g3" style="margin:6px 0 14px"><div class="kpi"><b>${list.length}</b><span>correos personalizados</span></div><div class="kpi"><b>${hoyN}</b><span>salen hoy</span></div><div class="kpi"><b>${dias}</b><span>${dias>1?'días de envío':'día de envío'}</span></div></div>
+     <p>Los correos salen <b>poco a poco</b> desde <b>${esc(A.remitente)}</b>: como mucho ${A.limite} al día y espaciados, para que lleguen a la bandeja de entrada y no a spam.${rest?` Los ${rest} restantes salen solos los días siguientes.`:''}</p>
+     <label class="row" style="margin:14px 0;font-weight:600;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="seg" ${A.seguimiento?'checked':''} style="width:18px;height:18px;accent-color:#f2a23a"> Si un colegio no responde en ${A.diasSeg} días, Lucía le manda un recordatorio corto (te lo enseña antes)</label>
+     <div class="row" style="margin-top:6px"><button class="btn" id="back3">← Revisar otra vez</button><span class="sp" style="flex:1"></span><button class="btn pri big" id="send">✉️ Enviar ${list.length} correos</button></div>
+   </div>
+   <div class="card"><h3>✅ Comprobado</h3>
+     <div style="line-height:2">✓ Un correo distinto para cada centro<br>✓ Idioma de cada centro (${list.filter(x=>S.colegios.find(c=>c.id===x.cid).idioma==='eu').length} en euskera)<br>✓ Enlace de baja en todos<br>✓ Ningún centro dado de baja<br>✓ Ningún centro repetido<br>✓ Envío escalonado (máx. ${A.limite}/día)</div>
+   </div></div>`;
+  $('#back3').onclick=()=>{W.step=3;campanas();};
+  $('#seg').onchange=e=>{A.seguimiento=e.target.checked;save();};
+  $('#send').onclick=()=>{
+    modal(`<h2>Enviando…</h2><p class="muted" id="sl">Preparando el primer correo</p><div class="prog"><i id="pg"></i></div><div class="muted" style="font-size:13px" id="sc">0 / ${hoyN} de hoy</div>`);
+    let i=0;const tick=setInterval(()=>{const d=list[i],c=S.colegios.find(x=>x.id===d.cid);$('#sl').textContent='✉️ '+c.nombre+' · '+c.email;i++;$('#pg').style.width=(i/hoyN*100)+'%';$('#sc').textContent=`${i} / ${hoyN} de hoy`;
+      if(i>=hoyN){clearInterval(tick);finishSend(list,hoyN,rest);}},140);
+  };
+}
+function finishSend(list,hoyN,rest){
+  const today=iso(new Date());
+  list.forEach((d,i)=>{const c=S.colegios.find(x=>x.id===d.cid);if(c.estado==='nuevo'||c.estado==='visito')c.estado=c.estado==='visito'?'visito':'contactado';c.hist.push({f:today,t:(i<hoyN?'Correo enviado: ':'Correo programado: ')+plain(d.sub)});});
+  const nombre='Campaña '+new Date().toLocaleDateString('es-ES',{day:'numeric',month:'short'})+' · '+list.length+' centros';
+  S.campanas.push({id:Date.now(),nombre,fecha:today,enviados:list.length,respondidos:0,reservas:0,estado:rest?'Enviando':'Enviada'});save();
+  $('#mbox').innerHTML=`<div style="text-align:center"><div style="font-size:54px">🎉</div><h2>¡${hoyN} correos enviados!</h2><p class="muted">${rest?`Los otros ${rest} salen solos en los próximos días. `:''}Las respuestas llegarán a tu Bandeja con la contestación ya preparada por Lucía.</p><div class="row" style="justify-content:center;margin-top:16px"><a class="btn" href="#colegios" data-close>Ver colegios</a><button class="btn pri" data-close id="nw">Hecho</button></div></div>`;
+  W.step=1;W.sel.clear();W.drafts=[];
+  // simulación: llega una respuesta al rato
+  const first=S.colegios.find(c=>c.id===list[0].cid);
+  setTimeout(()=>{S.bandeja.unshift({id:Date.now(),tipo:'colegio',colegioId:first.id,asunto:'Re: '+plain(list[0].sub),fecha:'Ahora',leido:false,canal:'Correo',etq:'Quiere fecha',
+    msgs:[{out:false,t:first.idioma==='eu'?'Kaixo Arantxa! Interesatzen zaigu. Martxoan joan gintezke? 45 bat ikasle gara.':'¡Hola Arantxa! Nos interesa mucho. ¿Podríamos ir en marzo? Seríamos unos 45 alumnos.'}],
+    sug:first.idioma==='eu'?'Kaixo!\n\nPozik hartuko zaituztegu. Martxorako bi data proposatzen dizkizuet:\n\n· Asteazkena, martxoak 10, 10:00\n· Osteguna, martxoak 18, 10:00\n\nEsan zein datorkizuen hobeto eta erreserbatuko dut.\n\nOndo izan,\nArantxa · Asfaltokia':'¡Hola!\n\nEstaremos encantados de recibiros. Para marzo os propongo:\n\n· Miércoles 10 de marzo, 10:00\n· Jueves 18 de marzo, 10:00\n\nDecidme cuál os viene mejor y os la reservo para unos 45 alumnos.\n\nUn saludo,\nArantxa · Asfaltokia'});
+    first.estado='respondio';first.hist.push({f:iso(new Date()),t:'Ha respondido a la campaña'});save();
+    $('#bdInbox').textContent=S.bandeja.filter(b=>!b.hecho).length;$('#bdInbox').style.display='';toast('📩 Nueva respuesta de '+first.nombre);},5000);
+}
+
+/* ================= BANDEJA ================= */
+let curB=null;
+function bandeja(){
+  const items=S.bandeja;if(curB==null||!items.find(b=>b.id===curB))curB=(items.find(b=>!b.hecho)||items[0]||{}).id;
+  const b=items.find(x=>x.id===curB);
+  $('#main').innerHTML=top('Bandeja','Correos, WhatsApp y web en un solo sitio · Lucía deja cada respuesta preparada')+`
+  <div class="inbox"><div class="mlist">${items.map(x=>`<div class="mi ${x.id===curB?'on':''}" data-b="${x.id}" style="${x.hecho?'opacity:.5':''}"><div class="t"><b>${x.leido?'':'● '}${esc(nameOf(x))}</b><small>${esc(x.asunto)}</small><small>${x.canal} · ${x.fecha} · <span class="pill ${x.etq==='Baja'?'p-bad':x.etq==='Quiere fecha'?'p-ok':'p-casco'}" style="font-size:11px">${x.etq}</span>${x.hecho?' · ✓ respondido':''}</small></div></div>`).join('')}</div>
+  <div class="card thread">${b?`<div class="row" style="margin-bottom:10px"><h3 style="flex:1;margin:0">${esc(nameOf(b))}</h3><span class="pill p-gris">${b.canal}</span></div>
+    <div class="muted" style="margin-bottom:10px">${esc(b.asunto)}</div>
+    ${b.msgs.map(m=>`<div class="msg ${m.out?'out':''}">${esc(m.t)}</div>`).join('')}
+    ${b.hecho?'<div class="note blue">Respondido ✓</div>':`<div class="lucia">${LUCIA}<div style="flex:1"><b>Lucía te propone esta respuesta</b> <span style="color:#a8a194;font-size:13px">· puedes cambiar lo que quieras</span>${b.baja?'<div style="color:#ffbf5e;font-size:13px;margin-top:4px">También daré de baja al centro para que no reciba más correos.</div>':''}<textarea id="rep">${esc(b.sug)}</textarea>
+      <div class="row" style="margin-top:10px"><button class="btn pri" id="sendR">Enviar respuesta</button>${b.tipo==='colegio'&&b.etq==='Quiere fecha'?'<button class="btn" id="propF">📅 Enviar y apuntar fecha propuesta</button>':''}<button class="btn" id="doneR" style="background:#2b2925;color:#ece6da">Marcar como hecho</button></div></div></div>`}`:'<div class="muted">Nada por aquí.</div>'}</div></div>`;
+  if(b&&!b.leido){b.leido=true;save();}
+  document.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{curB=+x.dataset.b;bandeja();});
+  const reply=(extra)=>{b.msgs.push({out:true,t:$('#rep').value});b.hecho=true;if(b.baja){const c=S.colegios.find(x=>x.id===b.colegioId);if(c){c.estado='baja';c.hist.push({f:iso(new Date()),t:'Pidió la baja'});}}
+    if(extra){const c=S.colegios.find(x=>x.id===b.colegioId);c.estado='propuesta';c.fecha=iso(new Date(Date.now()+86400000*50));c.hora='10:00';c.grupo=50;c.curso=c.etapas[0];c.hist.push({f:iso(new Date()),t:'Fecha propuesta desde la bandeja'});}
+    save();toast(extra?'Respuesta enviada · fecha apuntada en Colegios':'Respuesta enviada');const nx=S.bandeja.find(x=>!x.hecho);curB=nx?nx.id:b.id;route();};
+  const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f;};
+  on('sendR',()=>reply(false));on('propF',()=>reply(true));on('doneR',()=>{b.hecho=true;save();route();});
+}
+
+/* ================= INFORMES ================= */
+function informes(){
+  const meses=['May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];const fam=[310,420,690,760,380,290,260,180],esc_=[120,140,0,0,40,180,210,60];
+  const max=Math.max(...fam.map((v,i)=>v+esc_[i]));
+  const tot=fam.reduce((a,b)=>a+b,0)+esc_.reduce((a,b)=>a+b,0);
+  const orig=[['Álava',38],['Bizkaia',24],['Gipuzkoa',12],['Navarra',9],['La Rioja',8],['Madrid',4],['Otros',5]];
+  const canal=[['Web · Lucía',61],['WhatsApp',17],['Teléfono',14],['Correo',8]];
+  $('#main').innerHTML=top('Informes','Datos de ejemplo · de mayo a diciembre de 2026',`<button class="btn pri" id="dip">📄 Informe para la Diputación</button>`)+`
+  <div class="grid g4" style="margin-bottom:16px">
+    <div class="card kpi"><b>${tot.toLocaleString('es-ES')}</b><span>visitantes desde mayo</span></div>
+    <div class="card kpi"><b>${esc_.reduce((a,b)=>a+b,0)}</b><span>alumnos en visitas escolares</span></div>
+    <div class="card kpi"><b>74%</b><span>ocupación media de los turnos</span></div>
+    <div class="card kpi"><b>6%</b><span>reservas que no se presentan</span></div>
+  </div>
+  <div class="grid g21">
+   <div class="card"><h3>Visitantes por mes</h3><div class="chart">${meses.map((m,i)=>`<div class="c"><em>${fam[i]+esc_[i]}</em><i class="s" style="height:${esc_[i]/max*150}px"></i><i style="height:${fam[i]/max*150}px;border-radius:${esc_[i]?0:6}px ${esc_[i]?0:6}px 0 0"></i><small>${m}</small></div>`).join('')}</div>
+     <div class="row" style="margin-top:8px;font-size:13px"><span><i style="display:inline-block;width:10px;height:10px;background:var(--casco);border-radius:2px"></i> Familias</span><span><i style="display:inline-block;width:10px;height:10px;background:#2b2a28;border-radius:2px"></i> Colegios</span></div></div>
+   <div class="card"><h3>De dónde vienen</h3>${orig.map(([n,v])=>`<div class="hb"><span>${n}</span><div class="bar"><i style="width:${v/38*100}%"></i></div><b>${v}%</b></div>`).join('')}
+     <h3 style="margin-top:16px">Cómo reservan</h3>${canal.map(([n,v])=>`<div class="hb"><span>${n}</span><div class="bar"><i style="width:${v}%;background:#2b2a28"></i></div><b>${v}%</b></div>`).join('')}</div>
+  </div>`;
+  $('#dip').onclick=()=>{const t=`INFORME DE ACTIVIDAD · ASFALTOKIA Y MINA LUCÍA\nPeriodo: mayo – diciembre 2026\n\n· Visitantes totales: ${tot.toLocaleString('es-ES')}\n· Alumnado en visitas escolares: ${esc_.reduce((a,b)=>a+b,0)} (${S.colegios.filter(c=>c.estado==='visito').length+12} centros)\n· Ocupación media de los turnos de domingo: 74 %\n· Procedencia: Álava 38 %, Bizkaia 24 %, Gipuzkoa 12 %, Navarra 9 %, La Rioja 8 %, otros 9 %\n· Reservas: 61 % a través del asistente web, 17 % WhatsApp, 14 % teléfono, 8 % correo\n· Campañas a centros educativos: ${S.campanas.length} campañas, ${S.campanas.reduce((a,c)=>a+c.enviados,0)} centros contactados\n\nDatos de ejemplo de la demo.`;
+    modal(`<h2>Informe para la Diputación</h2><textarea style="width:100%;min-height:300px;border:1px solid var(--linea);border-radius:10px;padding:12px;line-height:1.6">${esc(t)}</textarea><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" data-close>Cerrar</button><button class="btn pri" id="cpi">Copiar</button></div>`);$('#cpi').onclick=()=>{try{navigator.clipboard.writeText(t);toast('Informe copiado');}catch(e){}};};
+}
+
+/* ================= AJUSTES ================= */
+function ajustes(){const A=S.ajustes;
+  $('#main').innerHTML=top('Ajustes')+`<div class="grid g2">
+  <div class="card"><h3>✉️ Envío de correos</h3>
+    <div class="filters" style="grid-template-columns:1fr"><div><label>Remitente</label><input id="a1" value="${esc(A.remitente)}"></div><div><label>Máximo de correos al día</label><input id="a2" type="number" value="${A.limite}" min="5" max="200"></div><div><label>Recordatorio si no responden (días)</label><input id="a3" type="number" value="${A.diasSeg}" min="3" max="30"></div><div><label>Firma</label><textarea id="a4" style="border:1px solid var(--linea);border-radius:9px;padding:8px;min-height:90px;width:100%">${esc(A.firma)}</textarea></div></div>
+    <div class="note">Empezar con 20–25 al día y subir poco a poco evita que los correos acaben en spam.</div></div>
+  <div class="card"><h3>🏫 Visitas escolares</h3>
+    <div class="filters" style="grid-template-columns:1fr"><div><label>Duración que se anuncia</label><input id="a5" value="${esc(A.duracion)}"></div><div><label>Precio por alumno (€)</label><input id="a6" type="number" value="${A.precio}"></div></div>
+    <h3 style="margin-top:12px">📅 Turnos de domingo</h3><div class="chips">${TIMES.map(t=>`<span class="chip on">${t}</span>`).join('')}<span class="chip">Aforo 20</span></div>
+    <div class="row" style="margin-top:18px"><button class="btn pri" id="saveA">Guardar</button><button class="btn ghost" id="reset">Restaurar datos de la demo</button></div></div></div>`;
+  $('#saveA').onclick=()=>{Object.assign(A,{remitente:$('#a1').value,limite:Math.max(5,+$('#a2').value||25),diasSeg:+$('#a3').value||7,firma:$('#a4').value,duracion:$('#a5').value,precio:+$('#a6').value||0});save();toast('Ajustes guardados');};
+  $('#reset').onclick=()=>{try{localStorage.removeItem(KEY);}catch(e){}load();W.step=1;W.sel.clear();W.drafts=[];toast('Demo restaurada');route();};
+}
+
+/* ================= modal ================= */
+function modal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('open');}
+function closeM(){$('#modal').classList.remove('open');}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]')){closeM();if(e.target.closest('a[href^="#"]'))return;route();}});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeM();});
+route();
+})();
+</script>
+</body>
+</html>
