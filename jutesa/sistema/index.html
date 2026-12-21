@@ -388,6 +388,35 @@ input[type=file]{overflow:hidden;font-size:14px}
 @media(max-width:900px){.ogrid,.ocols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.screen{height:640px}.phone{padding:8px;border-radius:28px}.top p{display:none}}
 @media(prefers-reduced-motion:reduce){.msg.new,.st.in::before{animation:none}.toast{transition:none}}
+
+.hoyb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:12px}
+.wcol{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.wh{display:flex;gap:10px;align-items:center}.wh small{display:block;color:var(--mute);font-size:13px}
+.hj{display:flex;flex-direction:column;gap:3px;text-align:left;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;background:var(--soft);padding:10px;color:inherit;font:inherit;cursor:pointer;min-width:0}
+.hj:hover{border-color:var(--c)}.hh{display:flex;justify-content:space-between;align-items:center;gap:6px}.hx{font-weight:700;overflow-wrap:anywhere}.hj small{color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.pbar{display:block;height:7px;border-radius:9px;background:var(--line);overflow:hidden;margin:4px 0}.pbar i{display:block;height:100%;background:var(--ok);border-radius:9px;transition:width .4s}
+.wa2{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+pre.parte{white-space:pre-wrap;font:13px/1.45 Barlow,system-ui,sans-serif;background:#dcf8c6;color:#111;border-radius:10px;padding:10px;margin:0}
+details.inst{margin:8px 0;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--soft)}
+details.inst summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center}
+.inst .jn{background:light-dark(#fff4dc,#2c2414);border-left:3px solid var(--gold);padding:6px 8px;border-radius:6px;font-size:14px;margin:6px 0}
+.irow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;margin:4px 0}.irow a{color:var(--blue);font-weight:600}
+.isub{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-top:8px}.isub small{text-transform:none;letter-spacing:0;font-weight:500}
+.ilist{margin:2px 0;padding-left:18px;font-size:14px}.iepi{margin:2px 0;font-size:14px}
+.isteps label{display:flex;gap:8px;align-items:flex-start;font-size:14px;padding:5px 0;border-bottom:1px dashed var(--line)}.isteps input{width:20px;min-height:20px;height:20px;flex:none;margin-top:1px}.isteps label.dn{color:var(--mute);text-decoration:line-through}
+.hola{background:var(--steel);color:#fff;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px}.hola b{display:block;font-size:16px}
+.instf label{display:block;font-size:13px;font-weight:600;margin-top:8px}.instf textarea{font:inherit}.instf .btn{margin-top:10px}
+.trkl{display:block;width:100%;margin-top:10px;min-height:44px;border-radius:10px;border:0;background:#fff;color:#075e54;font-weight:700}
+#trk{position:fixed;inset:0;background:rgba(10,14,16,.6);z-index:90;display:flex;align-items:center;justify-content:center;padding:14px}#trk[hidden]{display:none}
+.tbox{position:relative;width:min(380px,100%);max-height:92vh;overflow:auto;background:var(--paper);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.turl{font-size:12px;background:var(--soft);padding:8px 44px 8px 14px;color:var(--mute);border-bottom:1px solid var(--line)}
+.tx{position:absolute;top:2px;right:4px;width:40px;height:34px;border:0;background:none;font-size:18px;color:var(--ink);cursor:pointer}
+.tin{padding:16px 18px 20px}.tlogo{font:800 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;color:var(--hot)}.tin>small{color:var(--mute)}.tin h3{margin:6px 0 2px;font-size:22px}.tin>p{margin:0 0 10px;color:var(--mute)}
+.twho{display:flex;gap:8px;align-items:center;padding:10px;border-radius:10px;background:var(--soft)}.twho small{display:block;color:var(--mute);font-size:13px}
+.tkv{display:flex;flex-direction:column;gap:2px;font-size:14px;margin:10px 0}
+.tst{list-style:none;margin:8px 0;padding:0}.tst li{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;padding:6px 0;color:var(--mute)}.tst li i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}.tst li.on{color:var(--ink)}.tst li.on i{background:var(--ok);border-color:var(--ok)}.tst time{font-size:13px}
+.tdone{list-style:none;padding:0;margin:4px 0;font-size:14px}.tdone li{padding:3px 0;color:var(--mute)}.tdone li.dn{color:var(--ink)}
+.tok{margin-top:12px;padding:10px;border-radius:10px;background:light-dark(#e5f5ea,#15281c);font-weight:600}.tsm{font-size:12px;color:var(--mute);margin:12px 0 0}
 </style>
 </head>
 <body class="v-admin">
@@ -488,9 +517,9 @@ function seed(){
   const O=(id,cl,ph,t,x,a,d,u,w,s,ev)=>({id,cl,ph,t,x,a,d,u,w,s,notes:[],ev});
   S={n:2617,log:[],chat:{},viewW:'andres',viewC:'Lácteos Araba',orders:[
    O('JT-2615','Lácteos Araba','600 778 899','Soldadura TIG/MIG','Reparación de soldadura en depósito inox 2.000 L','Ali-Gobeo, Vitoria',iso(0),'Urgente',['andres'],1,[{t:ago(2,10),m:'Creado por Julián'},{t:ago(2,10),m:'Asignado a Andrés'},{t:ago(1,40),m:'Andrés va de camino'}]),
-   O('JT-2614','Talleres Gamarra','600 445 566','Aire comprimido','Ampliación de red de aire a 3 puestos nuevos','Gamarra, Vitoria',iso(1),'Normal',['jhon'],2,[{t:ago(26,0),m:'Creado por Julián'},{t:ago(4,0),m:'Jhon empieza el trabajo'}]),
-   O('JT-2616','Metalúrgica Zuia','600 334 455','Calderería','Bancada metálica a medida para prensa','Murgia',iso(3),'Normal',['yeison','wilmer'],0,[{t:ago(0,50),m:'Creado por Julián'},{t:ago(0,50),m:'Asignado a Yeison y Wilmer'}]),
-   O('JT-2613','Conservas Zadorra','600 112 233','Tubería inoxidable','12 m de tubería inox DN40 en línea de salmuera','Pol. Júndiz, Vitoria',iso(2),'Normal',['andres','camilo'],0,[{t:ago(20,0),m:'Creado por Julián'}]),
+   O('JT-2614','Talleres Gamarra','600 445 566','Aire comprimido','Ampliación de red de aire a 3 puestos nuevos','Gamarra, Vitoria',iso(0),'Normal',['jhon'],2,[{t:ago(26,0),m:'Creado por Julián'},{t:ago(4,0),m:'Jhon empieza el trabajo'}]),
+   O('JT-2616','Metalúrgica Zuia','600 334 455','Calderería','Bancada metálica a medida para prensa','Taller Arkatza (luego Murgia)',iso(0),'Normal',['yeison','wilmer'],0,[{t:ago(0,50),m:'Creado por Julián'},{t:ago(0,50),m:'Asignado a Yeison y Wilmer'}]),
+   O('JT-2613','Conservas Zadorra','600 112 233','Tubería inoxidable','12 m de tubería inox DN40 en línea de salmuera','Pol. Júndiz, Vitoria',iso(0),'Normal',['andres','camilo'],0,[{t:ago(20,0),m:'Creado por Julián'}]),
    O('JT-2609','Hotel Lakua','600 221 100','Sala de calderas','Revisión y calorifugado de colectores','Lakua, Vitoria',iso(-2),'Normal',['wilmer'],3,[{t:ago(72,0),m:'Creado por Julián'},{t:ago(50,0),m:'Terminado y revisado'}])],
    fich:[{w:'julian',k:'entrada',t:ago(4,20),l:'Taller Arkatza'},{w:'andres',k:'entrada',t:ago(4,12),l:'Taller Arkatza'},{w:'jhon',k:'entrada',t:ago(3,58),l:'Gamarra, Vitoria · JT-2614'},
     {w:'wilmer',k:'entrada',t:ago(3,45),l:'Taller Arkatza'},{w:'yeison',k:'entrada',t:ago(3,41),l:'Taller Arkatza'},{w:'camilo',k:'entrada',t:ago(4,25),l:'Taller Arkatza'},{w:'camilo',k:'salida',t:ago(1,50),l:'Taller Arkatza'}]};
@@ -499,8 +528,8 @@ function seed(){
   seedAdmin();
   S.log=[{t:hm(ago(1,40)),k:'wa',m:'Lácteos Araba avisado: Andrés va de camino (JT-2615)'},{t:hm(ago(2,10)),k:'app',m:'JT-2615 enviado al móvil de Andrés'}];
 }
-function save(){try{localStorage.setItem('jutesa-demo-v11',JSON.stringify(S))}catch(e){}}
-function load(){try{const v=JSON.parse(localStorage.getItem('jutesa-demo-v11'));if(v&&v.orders&&v.fich&&v.quotes&&v.stock&&v.cancha&&v.entr&&v.cands)S=v}catch(e){}if(!S)seed()}
+function save(){try{localStorage.setItem('jutesa-demo-v12',JSON.stringify(S))}catch(e){}}
+function load(){try{const v=JSON.parse(localStorage.getItem('jutesa-demo-v12'));if(v&&v.orders&&v.fich&&v.quotes&&v.stock&&v.cancha&&v.entr&&v.cands&&v.orders.every(o=>o.inst))S=v}catch(e){}if(!S)seed()}
 const order=id=>S.orders.find(o=>o.id==id);
 const open=id=>S.orders.filter(o=>o.s<3&&o.w.includes(id)).length;
 function log(k,m){S.log.unshift({t:now(),k,m})}
@@ -628,6 +657,7 @@ function renderW(){
    <div style="font-size:13px;color:var(--mute)">${esc(o.id)} · ${esc(o.t)}${o.u=='Urgente'?' · <span class="urg">Urgente</span>':''}</div>
    <h3>${esc(o.x)}</h3><p>${esc(o.cl)} · ${esc(o.a)}</p><p>${fmtD(o.d)} · con ${esc(names(o.w))}</p>
    ${o.notes.map(n=>`<p>📎 ${esc(n)}</p>`).join('')}
+   ${instHTML(o)}
    <div class="stage">${ST.map((s,i)=>`<i class="${i<=o.s?'on':''}" title="${s}"></i>`).join('')}</div>
    ${o.s<3?`<div class="acts">
      <button data-a="1" data-o="${esc(o.id)}" ${o.s!=0?'disabled':''} class="${o.s==0?'go':''}">Voy de camino</button>
@@ -803,7 +833,7 @@ function renderA(){
   const badge={resumen:inbox().length,facturas:S.invoices.filter(i=>i.st=='borrador').length,cobros:unpaid().filter(i=>due(i)>0).length};
   badge.almacen=toOrder().length;badge.entradas=entrNew().length;badge.seleccion=cNew().length;badge.vacaciones=S.abs.filter(a=>a.st=='pendiente').length;badge.mantenimientos=S.maint.filter(m=>m.next<days(7)).length;badge.equipos=S.assets.filter(a=>a.due<Date.now()).length;
   $('#aside').innerHTML=`<div class="who">Toda la empresa en un sitio. El sistema prepara el trabajo y la oficina lo revisa y aprueba.</div>`+GROUPS.map(([g,k,l])=>`${g?`<div class="g">${g}</div>`:''}<button data-tab="${k}" aria-pressed="${A.tab==k}">${l}${badge[k]?`<span class="bd">${badge[k]}</span>`:''}</button>`).join('');
-  $('#amain').innerHTML=({resumen:aRes,presupuestos:aPres,facturas:aFac,cobros:aCob,proveedores:aProv,horas:aHoras,docs:aDocs,clientes:aCli,mantenimientos:aMant,planificacion:aPlan,almacen:aAlm,equipos:aEq,rentabilidad:aRent,impuestos:aImp,vacaciones:aVac,grupo:aGrupo,cancha:aCancha,calidad:aCal,usuarios:aUsers,entradas:aEntr,seleccion:aRH,panel:aPanel,trabajos:aTrab,equipo:aEquipo,actividad:aAct})[A.tab]();
+  $('#amain').innerHTML=({resumen:aRes,presupuestos:aPres,facturas:aFac,cobros:aCob,proveedores:aProv,horas:aHoras,docs:aDocs,clientes:aCli,mantenimientos:aMant,planificacion:aPlan,almacen:aAlm,equipos:aEq,rentabilidad:aRent,impuestos:aImp,vacaciones:aVac,grupo:aGrupo,cancha:aCancha,calidad:aCal,usuarios:aUsers,entradas:aEntr,hoy:aHoy,seleccion:aRH,panel:aPanel,trabajos:aTrab,equipo:aEquipo,actividad:aAct})[A.tab]();
 }
 const thisMonth=t=>{const d=new Date(t),n=new Date();return d.getMonth()==n.getMonth()&&d.getFullYear()==n.getFullYear()};
 function aRes(){
@@ -974,7 +1004,7 @@ function inboxExtra(r){
   S.maint.filter(m=>m.next<days(7)).forEach(m=>r.push(['🔁',`Mantenimiento de ${m.cl}`,`${m.x} · ${m.next<Date.now()?'toca ya':'toca el '+dshort(m.next)}`,`<button class="sm go" data-gm="${esc(m.id)}">Crear trabajo</button>`]));
   S.assets.filter(a=>a.due<days(14)).forEach(a=>r.push(['🚐',`${a.k} · ${a.n}`,a.due<Date.now()?'Vencida':'Vence el '+dshort(a.due),`<button class="sm" data-tab="equipos">Ver</button>`]));
 }
-const GROUPS=[['','panel','Panel de Julián'],['','resumen','Bandeja de hoy'],['Trabajo','entradas','Entradas'],['','trabajos','Trabajos'],['','equipo','Equipo'],['Ventas','clientes','Clientes'],['','presupuestos','Presupuestos'],['','mantenimientos','Mantenimientos'],
+const GROUPS=[['','panel','Panel de Julián'],['','resumen','Bandeja de hoy'],['Trabajo','hoy','Reparto de hoy'],['','entradas','Entradas'],['','trabajos','Trabajos'],['','equipo','Equipo'],['Ventas','clientes','Clientes'],['','presupuestos','Presupuestos'],['','mantenimientos','Mantenimientos'],
  ['Operaciones','planificacion','Planificación'],['','almacen','Almacén y compras'],['','equipos','Vehículos y equipos'],
  ['Finanzas','facturas','Facturas'],['','cobros','Cobros y banco'],['','proveedores','Proveedores y gastos'],['','rentabilidad','Rentabilidad'],['','impuestos','Impuestos'],
  ['Personas','horas','Horas y gestoría'],['','seleccion','Selección de personal'],['','vacaciones','Vacaciones y ausencias'],['','docs','Documentos y PRL'],
@@ -1262,11 +1292,12 @@ function aTrab(){
 function aJob(o){
   const inv=S.invoices.find(i=>i.o==o.id),c=jobCost(o.id),fac=inv?tot(inv.lines).base:0;
   return `<button class="back" data-jback="1">‹ Todos los trabajos</button>
-  <div class="ahead"><div><h2>${esc(o.id)} · ${esc(o.x)}</h2><p>${esc(o.cl)} · ${esc(o.a)} · ${fmtD(o.d)}${o.u=='Urgente'?' · <span class="urg">Urgente</span>':''}</p></div>${stPill(o)}</div>
+  <div class="ahead"><div><h2>${esc(o.id)} · ${esc(o.x)}</h2><p>${esc(o.cl)} · ${esc(o.a)} · ${fmtD(o.d)}${o.u=='Urgente'?' · <span class="urg">Urgente</span>':''}</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="sm" data-trk="${esc(o.id)}">Ver lo que ve el cliente</button>${stPill(o)}</div></div>
   <div class="jd"><div>
    <div class="card"><div class="steps" style="margin-top:0">${ST.map((s,i)=>`<div class="${i<=o.s?'on':''}"><i></i>${s}</div>`).join('')}</div>
     <dl class="kv"><dt>Cliente</dt><dd>${esc(o.cl)}</dd><dt>WhatsApp</dt><dd>${esc(o.ph)}</dd><dt>Tipo</dt><dd>${esc(o.t)}</dd><dt>Seguridad</dt><dd>${o.prl?'Checklist confirmado':'Pendiente'}</dd><dt>Material</dt><dd>${o.mat&&o.mat.length?o.mat.map(esc).join(', '):'Nada apuntado'}</dd><dt>Firma</dt><dd>${o.sign?'Firmado por '+esc(o.sign.n):'Sin firmar'}${o.rate?' · valorado con '+o.rate+' de 5':''}</dd></dl>
     ${o.sign&&o.sign.img?`<img class="sigimg" src="${esc(o.sign.img)}" alt="Firma del cliente">`:''}</div>
+   ${instEdit(o)}
    <div class="card" style="margin-top:14px"><h3>Equipo asignado</h3><div class="wsel">${TEAM.map(w=>`<button type="button" class="wk" data-jre="${w.id}" aria-pressed="${o.w.includes(w.id)}">${av(w)}${esc(w.n)} <small>(${open(w.id)})</small></button>`).join('')}</div></div>
    <div class="card" style="margin-top:14px"><h3>Escribir al cliente por WhatsApp</h3><form class="send" id="jm"><input name="m" placeholder="Ej.: Mañana pasamos a las 8:00" aria-label="Mensaje al cliente"><button class="btn hot">Enviar</button></form>
     ${o.s<3?`<button class="btn line" data-jclose="1" style="margin-top:12px">Marcar como terminado</button>`:''}</div>
@@ -1421,7 +1452,109 @@ $('#reset').addEventListener('click',()=>{cpB.innerHTML='';cpStarted=false;cpClo
 
 function render(){renderJ();renderW();renderC();renderO();renderA();save();setTimeout(()=>{fresh=null},4000)}
 setInterval(()=>{if(J.tab=='equipo'){renderJ.keep=true;renderJ()}renderO()},30000);
-load();A.tab='panel';render();
+/* ===== Parte del día: instrucciones por trabajador, reparto de hoy y seguimiento del cliente ===== */
+const TPL={
+ 'Soldadura TIG/MIG':{h:'8:30',epi:'Pantalla, guantes TIG, mandil y calzado',mat:['Varilla ER316L 1,6 mm','Botella de argón','Pasta decapante','Discos de láminas inox'],p:['Revisar la zona con el cliente y comprobar que el depósito está vacío y limpio','Amolar y preparar la grieta','Soldar TIG con gas de respaldo','Decapar y pasivar la soldadura','Prueba de estanqueidad con agua y fotos del resultado']},
+ 'Aire comprimido':{h:'8:00',epi:'Gafas, guantes y calzado',mat:['Tubo de aluminio Ø25','Soportes y abrazaderas','3 válvulas de bola y 3 enchufes rápidos','Teflón y racores'],p:['Cortar el aire con el encargado y purgar la línea','Montar la tubería y los soportes','Hacer las bajantes de los 3 puestos con válvula y enchufe rápido','Prueba de presión a 10 bar durante 30 min','Etiquetar la red y explicárselo al encargado']},
+ 'Calderería':{h:'7:30',epi:'Pantalla, guantes, protección auditiva y calzado',mat:['Perfil UPN 120 (según plano)','Chapa de 10 mm','Hilo MIG 1,0','Imprimación'],p:['Revisar el plano y las medidas en el taller','Cortar y biselar los perfiles','Armar y puntear sobre la mesa','Soldar y comprobar la escuadra','Imprimar y hacer foto antes de cargar']},
+ 'Tubería inoxidable':{h:'15:00',epi:'Pantalla, guantes TIG, gafas y calzado',mat:['12 m de tubo inox 316 DN40','Codos y tes DN40','Abrazaderas y soportes','Botella de argón'],p:['Replantear el trazado con el encargado','Cortar y preparar los tubos','Soldar TIG con gas de respaldo','Montar soportes y abrazaderas','Prueba de presión y fotos']},
+ 'Sala de calderas':{h:'8:00',epi:'Guantes térmicos, gafas y calzado',mat:['Coquilla 40 mm','Chapa de aluminio','Remaches y cinta'],p:['Parar la caldera con el mantenimiento del cliente','Revisar colectores y válvulas','Calorifugar con coquilla y aluminio','Arrancar y comprobar que no hay fugas','Fotos y parte firmado']},
+ '_':{h:'8:00',epi:'EPIs del trabajo y calzado',mat:['Material según el trabajo'],p:['Revisar con el cliente qué hay que hacer','Hacer el trabajo','Probar que todo funciona','Fotos y parte firmado']}};
+const NOTE={'JT-2615':'Es urgente: pierden producción. Entra por la portería de mantenimiento. Lleva tú la pasta decapante, allí no tienen.','JT-2614':'La nave sigue trabajando: corta el aire solo cuando te lo diga el encargado.','JT-2616':'Por la mañana en el taller. Si da tiempo, la cargamos a las 13:00 para Murgia.','JT-2613':'Andrés se une a Camilo después de Lácteos Araba. Línea de salmuera: todo en 316.','JT-2609':''};
+const HORA={'JT-2615':'8:30','JT-2614':'8:00','JT-2616':'7:30','JT-2613':'15:00'};
+function ensureInst(o){if(o.inst)return o;const t=TPL[o.t]||TPL._;
+  o.inst={h:HORA[o.id]||t.h,epi:t.epi,mat:[...t.mat],p:t.p.map(x=>({x,d:o.s==3})),nota:NOTE[o.id]||''};
+  if(o.id=='JT-2614'){o.inst.p[0].d=o.inst.p[1].d=true}
+  if(o.id=='JT-2616'){o.inst.p[0].d=true}
+  return o}
+const _co=createOrder;createOrder=function(d){const o=_co(d);ensureInst(o);o.inst.h=d.h||o.inst.h;return o};
+const contact=o=>((S.cli[o.cl]||{}).c||'').split(' · ')[0]||'Encargado';
+const pdone=o=>o.inst.p.filter(x=>x.d).length;
+const pct=o=>o.s==3?100:Math.round(pdone(o)/Math.max(1,o.inst.p.length)*100);
+const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const isToday=o=>o.d==iso(0)||(o.s>0&&o.s<3)||(o.s==3&&o.ev.some(e=>e.t>today0()&&/termina|cierra/.test(e.m)));
+const hnum=o=>{const[a,b]=(o.inst.h||'8:00').split(':');return +a*60+(+b||0)};
+const dayOf=id=>S.orders.filter(o=>o.w.includes(id)&&isToday(o)).sort((a,b)=>hnum(a)-hnum(b));
+const maps=a=>'https://www.google.com/maps/search/'+encodeURIComponent(a);
+
+function instHTML(o){ensureInst(o);const i=o.inst,can=o.s==2,first=dayOf(S.viewW).find(x=>x.s<3);
+  return `<details class="inst"${o.s<3&&first&&first.id==o.id?' open':''}><summary>📋 Cómo hacerlo · ${i.h} · ${pdone(o)}/${i.p.length} pasos</summary>
+   ${i.nota?`<div class="jn"><b>Julián:</b> ${esc(i.nota)}</div>`:''}
+   <div class="irow"><span>🕗 <b>${esc(i.h)}</b></span><a href="${maps(o.a)}" target="_blank" rel="noopener">📍 ${esc(o.a)}</a></div>
+   <div class="irow"><span>👤 ${esc(contact(o))}</span><a href="tel:${esc(o.ph.replace(/\s/g,''))}">📞 Llamar</a></div>
+   <div class="isub">Llevar</div><ul class="ilist">${i.mat.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>
+   <div class="isub">EPIs</div><p class="iepi">${esc(i.epi)}</p>
+   <div class="isub">Pasos${can?'':' <small>(se marcan cuando empieces)</small>'}</div>
+   <div class="isteps">${i.p.map((p,k)=>`<label class="${p.d?'dn':''}"><input type="checkbox" data-step="${esc(o.id)}:${k}" ${p.d?'checked':''} ${can?'':'disabled'}>${esc(p.x)}</label>`).join('')}</div>
+   <div class="pbar"><i style="width:${pct(o)}%"></i></div></details>`}
+$('#wb').addEventListener('change',e=>{if(!e.target.matches('[data-step]'))return;const[id,k]=e.target.dataset.step.split(':'),o=order(id),p=o.inst.p[+k],w=wk(S.viewW);
+  p.d=e.target.checked;if(p.d){ev(o,`${w.n} hace: ${p.x.toLowerCase()} (${pdone(o)}/${o.inst.p.length})`);log('app',`${w.n} · ${o.id}: ${p.x} ✓`)}render()});
+
+function instEdit(o){ensureInst(o);const i=o.inst;
+  return `<div class="card" style="margin-top:14px"><h3>Instrucciones para ${esc(names(o.w))}</h3><p class="note" style="margin-top:0">Es lo que ve el trabajador en su móvil. Si lo cambias, le llega el aviso al momento.</p>
+  <form id="instf" class="instf"><div class="two"><label>Hora<input name="h" value="${esc(i.h)}"></label><label>EPIs<input name="epi" value="${esc(i.epi)}"></label></div>
+  <label>Nota de Julián<input name="nota" value="${esc(i.nota)}" placeholder="Ej.: pregunta por el encargado en portería"></label>
+  <label>Material que tiene que llevar (uno por línea)<textarea name="mat" rows="3">${esc(i.mat.join('\n'))}</textarea></label>
+  <label>Pasos del trabajo (uno por línea)<textarea name="p" rows="5">${esc(i.p.map(x=>x.x).join('\n'))}</textarea></label>
+  <button class="btn hot">Guardar y avisar</button></form>
+  <div class="pbar" style="margin-top:12px"><i style="width:${pct(o)}%"></i></div><small style="color:var(--mute)">${pdone(o)} de ${i.p.length} pasos hechos</small></div>`}
+$('#amain').addEventListener('submit',e=>{if(e.target.id!='instf')return;e.preventDefault();const f=e.target.elements,o=order(A.job),i=o.inst,old=new Map(i.p.map(x=>[x.x,x.d]));
+  i.h=f.h.value.trim()||i.h;i.epi=f.epi.value.trim();i.nota=f.nota.value.trim();i.mat=f.mat.value.split('\n').map(x=>x.trim()).filter(Boolean);
+  i.p=f.p.value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>({x,d:!!old.get(x)}));
+  ev(o,'Julián actualiza las instrucciones');o.w.forEach(id=>log('app',`Instrucciones de ${o.id} actualizadas en el móvil de ${wk(id).n}`));fresh=o.id;S.viewW=o.w[0];toast(`Instrucciones enviadas a ${names(o.w)} ✓`);render()});
+
+function parteText(w){const js=dayOf(w.id).filter(o=>o.s<3);
+  return `Buenos días ${w.n} 👷 Tu parte de hoy:\n`+js.map((o,k)=>`${k+1}. ${o.inst.h} · ${o.cl} (${o.a})\n   ${o.x}${o.inst.nota?'\n   Nota: '+o.inst.nota:''}`).join('\n')+`\nTodo el detalle en la app.`}
+function aHoy(){
+  const all=S.orders.filter(isToday),done=all.filter(o=>o.s==3).length,cur=all.filter(o=>o.s==2).length,go=all.filter(o=>o.s==1).length,pend=all.filter(o=>o.s==0).length;
+  const t0=today0(),evs=S.orders.flatMap(o=>o.ev.filter(e=>e.t>t0).map(e=>({...e,o}))).sort((a,b)=>b.t-a.t).slice(0,14);
+  const sent=S.parte&&S.parte.d==iso(0);
+  return `<div class="ahead"><div><h2>Reparto de hoy</h2><p>${new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})} · qué tiene que hacer cada uno, cómo va y qué está hecho. Cada trabajador lo tiene en su móvil con las instrucciones paso a paso.</p></div><button class="btn hot" data-parte="1">${sent?'Reenviar el parte':'Enviar el parte a cada uno'}</button></div>
+  <div class="kp"><div><b>${all.length}</b><span>trabajos hoy</span></div><div><b>${pend+go}</b><span>sin empezar · ${go} de camino</span></div><div><b>${cur}</b><span>en curso</span></div><div><b style="color:var(--ok)">${done}</b><span>terminados hoy</span></div></div>
+  <p class="note">${sent?`✓ Parte enviado a las ${hm(S.parte.t)} a cada trabajador. Se envía solo cada mañana a las 7:00, y se actualiza si Julián cambia algo.`:'El parte aún no se ha enviado hoy.'}</p>
+  <div class="hoyb">${TEAM.map(w=>{const js=dayOf(w.id),j=jornada(w.id);return `<div class="wcol"><div class="wh">${av(w)}<div><b>${esc(w.n)}</b><small>${esc(w.r)} · ${j.in?'<span style="color:var(--ok)">fichado</span>':'sin fichar'}</small></div></div>
+    ${js.map(o=>`<button class="hj" data-o="${esc(o.id)}" style="--c:${COL[o.s]}"><span class="hh"><b>${esc(o.inst.h)}</b><span class="pill" style="--c:${COL[o.s]}">${ST[o.s]}</span></span><span class="hx">${esc(o.cl)}</span><small>${esc(o.x)}</small><span class="pbar"><i style="width:${pct(o)}%"></i></span><small>${o.s==3?'Hecho ✓':pdone(o)+' de '+o.inst.p.length+' pasos'}${o.w.length>1?' · con '+esc(names(o.w.filter(i=>i!=w.id))):''}</small></button>`).join('')||'<p class="note">Nada asignado hoy. Está libre para urgencias.</p>'}
+    <div class="wa2"><button class="sm" data-wphone="${w.id}">Ver su móvil</button>${js.length?`<button class="sm" data-wparte="${w.id}">Ver su parte</button>`:''}</div>
+    ${A.wparte==w.id?`<pre class="parte">${esc(parteText(w))}</pre>`:''}</div>`}).join('')}</div>
+  <div class="pgrid2" style="margin-top:14px">
+   <div class="card"><h3>Lo que ya se ha hecho hoy</h3><ul class="hist">${evs.map(e=>`<li><time>${hm(e.t)}</time><span><b>${esc(e.o.id)}</b> · ${esc(e.m)}</span></li>`).join('')||'<li>Aún nada.</li>'}</ul></div>
+   <div class="card"><h3>Lo que ve cada cliente</h3><p class="note" style="margin-top:0">Cada cliente recibe un enlace y los avisos por WhatsApp. Ve quién va, a qué hora, por qué paso va y, al terminar, el parte firmado.</p><div class="lst">${all.map(o=>`<div class="it"><div><b>${esc(o.cl)}</b><small>${esc(o.id)} · ${ST[o.s].toLowerCase()} · ${pct(o)} %</small></div><div class="r"><button class="sm" data-trk="${esc(o.id)}">Ver su seguimiento</button></div></div>`).join('')}</div></div>
+  </div>`}
+$('#amain').addEventListener('click',e=>{const t=e.target;let x;
+  if(x=t.closest('.hj[data-o]')){A.tab='trabajos';A.job=x.dataset.o;renderA();scrollTo(0,0);return}
+  if(x=t.closest('[data-wparte]')){A.wparte=A.wparte==x.dataset.wparte?null:x.dataset.wparte;renderA();return}
+  if(x=t.closest('[data-wphone]')){S.viewW=x.dataset.wphone;render();setView('ph');return}
+  if(t.closest('[data-parte]')){S.parte={d:iso(0),t:Date.now()};TEAM.forEach(w=>{const n=dayOf(w.id).filter(o=>o.s<3).length;if(n)log('app',`Parte de hoy enviado al móvil de ${w.n}: ${n} trabajo${n>1?'s':''}`)});toast('Parte enviado a cada trabajador ✓');render()}});
+
+/* seguimiento del cliente */
+const trk=document.createElement('div');trk.id='trk';trk.hidden=true;document.body.appendChild(trk);
+function trkHTML(o){const w=o.w.map(wk),i=o.inst,stT=['Creado','Va de camino','Empieza el trabajo','Terminado'],find=k=>{const e=o.ev.find(e=>k==0?/Creado/.test(e.m):k==1?/camino/.test(e.m):k==2?/empieza/.test(e.m):/termina|cierra/.test(e.m));return e?(e.t>today0()?hm(e.t):dshort(e.t)+' · '+hm(e.t)):''};
+  const big=['Tu trabajo está programado','El técnico va de camino','Estamos trabajando','Trabajo terminado'][o.s];
+  return `<div class="tbox" role="dialog" aria-label="Seguimiento ${esc(o.id)}"><div class="turl">🔒 jutesa.com/seguimiento/${esc(o.id)}</div><button class="tx" data-trkx="1" aria-label="Cerrar">✕</button>
+   <div class="tin"><div class="tlogo">JUTESA</div><small>${esc(o.id)} · ${esc(o.cl)}</small><h3>${big}</h3><p>${esc(o.x)}</p>
+   <div class="twho">${w.map(x=>av(x)).join('')}<div><b>${esc(names(o.w))}</b><small>${w.map(x=>x.r).join(' · ')}</small></div></div>
+   <div class="tkv"><span>📅 ${fmtD(o.d)} · ${esc(i.h)}</span><span>📍 ${esc(o.a)}</span></div>
+   <ol class="tst">${ST.map((_,k)=>`<li class="${k<=o.s?'on':''}"><i></i><b>${stT[k]}</b><time>${k<=o.s?find(k):''}</time></li>`).join('')}</ol>
+   ${o.s>=2?`<div class="isub">Avance · ${pct(o)} %</div><div class="pbar"><i style="width:${pct(o)}%"></i></div><ul class="tdone">${i.p.map(p=>`<li class="${p.d?'dn':''}">${p.d?'✓':'○'} ${esc(p.x)}</li>`).join('')}</ul>`:''}
+   ${o.s==3?`<div class="tok">✅ Parte firmado${o.sign?' por '+esc(o.sign.n):''}. La factura te llega por WhatsApp.</div>`:`<a class="btn hot" href="https://wa.me/34638429161" target="_blank" rel="noopener" style="margin-top:12px;text-decoration:none;display:inline-flex;align-items:center">Escribir a Jutesa por WhatsApp</a>`}
+   <p class="tsm">Se actualiza solo. No hace falta llamar para saber cómo va.</p></div></div>`}
+function openTrk(id){const o=order(id);if(!o)return;ensureInst(o);trk.innerHTML=trkHTML(o);trk.hidden=false;trk.dataset.o=id}
+document.addEventListener('click',e=>{const x=e.target.closest('[data-trk]');if(x){e.preventDefault();openTrk(x.dataset.trk);return}if(e.target.closest('[data-trkx]')||e.target===trk)trk.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')trk.hidden=true});
+const _rc=renderC;renderC=function(){_rc();const o=S.orders.filter(o=>o.cl==S.viewC).sort((a,b)=>(a.s==3)-(b.s==3))[0];if(o)$('#cb').insertAdjacentHTML('beforeend',`<button class="trkl" data-trk="${esc(o.id)}">🔗 Seguir mi trabajo ${esc(o.id)} en directo</button>`)};
+const _rw=renderW;renderW=function(){_rw();const w=wk(S.viewW),n=dayOf(w.id).filter(o=>o.s<3).length,sent=S.parte&&S.parte.d==iso(0);
+  $('#wb').insertAdjacentHTML('afterbegin',`<div class="hola"><b>Hola ${esc(w.n)} 👋</b><span>Hoy tienes ${n} trabajo${n==1?'':'s'}${sent?' · parte enviado por Julián a las '+hm(S.parte.t):''}. Abre cada uno para ver cómo hacerlo.</span></div>`);
+  if(!trk.hidden&&trk.dataset.o)trk.innerHTML=trkHTML(order(trk.dataset.o))};
+/* copiloto */
+HOW.unshift([/parte|reparto|que tiene que hacer|instruccion|seguimiento/,'Repartir el trabajo del día',['Entra en <b>Reparto de hoy</b>: ves a cada trabajador con sus trabajos, la hora y por qué paso va.','Cada trabajo tiene sus instrucciones (hora, contacto, material, EPIs y pasos). Las cambias en la ficha del trabajo y le llega al móvil al momento.','El parte sale solo cada mañana a las 7:00. El cliente sigue su trabajo con un enlace y recibe los avisos por WhatsApp.'],'ad:hoy','Abrir Reparto de hoy']);
+const _cpa=cpAnswer;cpAnswer=function(t){const l=nrm(t),w=TEAM.find(w=>l.includes(nrm(w.n)));
+  if(/como (reparto|mando|aviso|envio|cambio las instrucciones)|parte del dia|instrucciones|seguimiento del cliente/.test(l)){const h=HOW[0];return [`<b>${h[1]}</b><ol>${h[2].map(s=>`<li>${s}</li>`).join('')}</ol>${navBtn(h[3],h[4])}`,['¿Cómo va el día?','¿Qué tiene Andrés hoy?']]}
+  if(w&&/hoy|tiene|hace|parte/.test(l)){const js=dayOf(w.id);return [js.length?`<b>${esc(w.n)} hoy:</b><ul>${js.map(o=>`<li>${esc(o.inst.h)} · ${esc(o.cl)} · ${esc(o.x)} — <b>${ST[o.s].toLowerCase()}</b>${o.s<3?` (${pdone(o)}/${o.inst.p.length} pasos)`:''}</li>`).join('')}</ul>${navBtn('ad:hoy','Ver el reparto de hoy')}`:`${esc(w.n)} no tiene nada asignado hoy. Está libre para una urgencia.`,['¿Cómo va el día?','¿Cómo reparto el trabajo?']]}
+  if(/como va el dia|como vamos hoy|que falta hoy|reparto de hoy/.test(l)){const all=S.orders.filter(isToday);return [`<b>Hoy:</b><ul>${all.map(o=>`<li>${esc(o.inst.h)} · ${esc(names(o.w))} · ${esc(o.cl)} — <b>${ST[o.s].toLowerCase()}</b> (${pct(o)} %)</li>`).join('')}</ul>${navBtn('ad:hoy','Ver el reparto de hoy')}`,['¿Qué tiene Andrés hoy?','¿Cómo reparto el trabajo?']]}
+  return _cpa(t)};
+CPH.unshift('¿Cómo va el día?','¿Cómo reparto el trabajo?');
+
+load();S.orders.forEach(ensureInst);if(!S.parte)S.parte={d:iso(0),t:(()=>{const d=new Date();d.setHours(7,0,0,0);return Math.min(d.getTime(),Date.now())})()};A.tab='hoy';render();
 }
 </script>
 </body>
