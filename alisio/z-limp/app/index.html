@@ -314,7 +314,7 @@ function renderEquipo(){const t=hoy(),L=S.mis;
  ${prox.length?`<div class="sec"><h2>Próximos días</h2></div><div class="stops">${prox.map(card).join('')}</div>`:''}
  <div class="sec"><h2>¿Has hecho otro sitio?</h2></div><div class="stops"><button class="btn" style="width:100%;justify-content:center;padding:12px" data-a="otro">Buscar un sitio del planning</button><button class="btn w" style="width:100%;justify-content:center;padding:12px;margin-top:8px" data-a="avisar">⚠️ Avisar a la oficina</button></div></div>`}
 
-const limpia=n=>(n||'').replace(/(Apuntado en diciembre en tu Excel|En tu Excel consta)[^.]*\.?/g,'').replace(/Pendiente de confirmar diciembre 2026\.?/g,'').trim();
+const limpia=n=>(n||'').replace(/(Apuntado en diciembre en tu Excel|En tu Excel consta)[^.]*\.?/g,'').replace(/Pendiente de confirmar diciembre 2026\.?/g,'').replace(/[^.·]*sin fechas apuntadas en tu Excel\.?/gi,'').replace(/^[\s·:]+|[\s·:]+$/g,'').trim();
 function sheetStop(x){$('#layer').innerHTML=`<div class="sheet" data-bg><div class="in"><button class="x" data-a="cl" aria-label="Cerrar">×</button><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">${estChip(x)}${visChip(x)}${x.general?'<span class="chip bad">Limpieza general</span>':''}</div><h2>${ICO[x.tipo]||''} ${esc(x.sitio)}</h2><p style="color:var(--fg2);margin:4px 0 0">${esc(x.tipo)}</p>${limpia(x.notas)?`<div class="note">${esc(limpia(x.notas))}</div>`:''}
  <label>Foto (opcional)</label><input type="file" accept="image/*" capture="environment" id="ph" class="inp"><div class="fotos" id="phv"></div>
  <label>Comentario (opcional)</label><textarea id="pn" placeholder="Ej.: faltaba producto, la puerta no abría…"></textarea>
