@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crazy Shop · Asesor de tablas</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#101215">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Crazy Shop">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tienda técnica de montaña, sobria y segura, que asesora como un experto
+   IDEA: la ficha de un probador: tus datos a la izquierda, las tablas que encajan a la derecha
+   PICTURE: el asesor funcionando nada más entrar, con siluetas de tabla a escala de tu talla
+   COLOUR+TYPE: grafito, blanco roto y naranja señal · Inter Tight + Inter
+   LAYOUT: banda oscura con el asesor, comparador, catálogo, taller y visita; columnas que terminan juntas */
+:root{--bg:#f6f6f3;--card:#fff;--ink:#101215;--mut:#5d636c;--line:#e2e3de;--acc:#e8481c;--acc2:#ffb199;--dk:#101215;--dk2:#1b1e23;--dkl:#2c3038;color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:16px/1.55 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.tt{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);font-weight:700;margin-bottom:12px}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(56px,7vw,100px) 0;border-top:1px solid var(--line)}
+.lead{font-size:17px;color:var(--mut);max-width:62ch}
+.ex{font-size:13px;color:var(--mut);margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:600;text-decoration:none;transition:background .15s,transform .15s}
+.btn:hover{background:#2a2e35}
+.btn.acc{background:var(--acc);border-color:var(--acc)}.btn.acc:hover{background:#cf3c13}
+.btn.gh{background:transparent;color:var(--ink);border-color:var(--line)}.btn.gh:hover{border-color:var(--ink)}
+.strip{background:#e9e9e4;color:var(--mut);font-size:13px;text-align:center;padding:6px 12px}
+
+nav.top{position:sticky;top:0;z-index:50;background:rgba(246,246,243,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.03em;flex:none}
+.logo span{font-weight:500;color:var(--mut);font-size:14px;letter-spacing:0}
+.logo i{width:10px;height:10px;background:var(--acc);border-radius:2px;display:inline-block;transform:rotate(45deg) translateY(-2px)}
+.links{display:flex;gap:24px;margin-left:auto;font-weight:500;font-size:15px}
+.links a{text-decoration:none;color:var(--mut)}.links a:hover{color:var(--ink)}
+.nav-cta{min-height:40px;padding:6px 16px;font-size:14px}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:20px}
+@media(max-width:940px){.burger{display:block}.nav-cta{display:none}.links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg);flex-direction:column;gap:0;padding:6px 16px 14px;border-bottom:1px solid var(--line)}.links.open{display:flex}.links a{padding:14px 2px;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink)}nav.top .wrap{position:relative}}
+
+/* asesor */
+.adv{background:var(--dk);color:#f2f3f5;padding:clamp(36px,5vw,64px) 0 clamp(48px,6vw,80px)}
+.adv h1{font-size:clamp(36px,5.2vw,60px);font-weight:700;max-width:18ch}
+.adv h1 em{font-style:normal;color:var(--acc2)}
+.adv .lead{color:#a9afb8;margin-top:12px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px;color:#c9ced5}
+.trust b{color:#fff;font-weight:600}
+.agrid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
+.inputs{background:var(--dk2);border:1px solid var(--dkl);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:18px;position:sticky;top:84px}
+.q label,.q .ql{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:#e7e9ec;margin-bottom:8px}
+.q output{color:var(--acc2);font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg button{border:1px solid var(--dkl);background:transparent;color:#cfd3d9;border-radius:9px;padding:8px 6px;font-size:14px;font-weight:500;min-height:44px;line-height:1.2}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--acc);height:26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;color:#cfd3d9;min-height:40px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.sizebox{background:#fff;color:var(--ink);border-radius:16px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.sizebox .big{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(48px,7vw,72px);line-height:.9;letter-spacing:-.04em;white-space:nowrap}
+.sizebox .big small{font-size:.32em;font-weight:600;color:var(--mut);letter-spacing:0;margin-left:4px}
+.sizebox .lbl{font-size:13px;color:var(--mut);font-weight:600;margin-bottom:6px}
+.sb-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sb-facts div{border-left:2px solid var(--line);padding-left:10px}
+.sb-facts b{display:block;font-size:15px}.sb-facts span{font-size:13px;color:var(--mut)}
+.reshead{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 12px;gap:10px;flex-wrap:wrap}
+.reshead h3{font-size:20px;font-weight:600}
+.reshead span{font-size:14px;color:#a9afb8}
+.res{display:flex;flex-direction:column;gap:10px}
+.rc{background:var(--dk2);border:1px solid var(--dkl);border-radius:14px;padding:16px;display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:18px;align-items:center;transition:border-color .15s}
+.rc:hover{border-color:#4a505b}
+.rc.top{border-color:var(--acc)}
+.rc .sil{height:56px}
+.rc .sil svg{width:100%;height:100%}
+.rc h4{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:18px;font-weight:600;color:#fff;letter-spacing:-.01em}
+.rc .br{font-size:13px;color:#a9afb8}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{font-size:12px;padding:3px 8px;border-radius:6px;background:#262a31;color:#cfd3d9}
+.tags span.ok{background:rgba(232,72,28,.16);color:var(--acc2)}
+.why{font-size:13px;color:#a9afb8;margin-top:8px}
+.rc .rt{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.match{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;font-size:22px;color:#fff;font-variant-numeric:tabular-nums}
+.match small{font-size:12px;color:#a9afb8;font-weight:500;display:block;text-align:right}
+.price{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price s{color:#7e858f;font-weight:400;font-size:13px;margin-left:6px}
+.rc .acts{display:flex;gap:6px}
+.sm{min-height:38px;padding:4px 12px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid var(--dkl);background:transparent;color:#e7e9ec;white-space:nowrap}
+.sm[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.sm.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.morebtn{align-self:center;margin-top:6px}
+.empty{padding:26px;border:1px dashed var(--dkl);border-radius:14px;color:#a9afb8;text-align:center}
+@media(max-width:900px){.agrid{grid-template-columns:minmax(0,1fr)}.inputs{position:static}.rc{grid-template-columns:minmax(0,1fr) auto}.rc .sil{grid-column:1/-1;height:48px}.sizebox{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.sb-facts{grid-template-columns:minmax(0,1fr)}.rc{grid-template-columns:minmax(0,1fr)}.rc .rt{align-items:flex-start;text-align:left;flex-direction:row;flex-wrap:wrap;justify-content:space-between;width:100%}.match small{text-align:left}}
+
+/* comparador */
+.cmp{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cmpscroll{overflow-x:auto}
+.ctab{width:100%;border-collapse:collapse;min-width:640px}
+.ctab th,.ctab td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
+.ctab th{width:170px;color:var(--mut);font-weight:500;font-size:14px;background:#fafaf8}
+.ctab thead td{vertical-align:bottom}
+.ctab .nm{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.ctab .bst{color:var(--acc);font-weight:600}
+.ctab td.x{text-align:right}
+.ctab .rm{border:0;background:none;color:var(--mut);font-size:13px;text-decoration:underline;padding:4px 0;min-height:32px}
+.bar{height:6px;background:#eeeeea;border-radius:3px;overflow:hidden;margin-top:6px;max-width:140px}.bar i{display:block;height:100%;background:var(--ink)}
+.cempty{padding:36px;text-align:center;color:var(--mut)}
+
+/* catálogo */
+.ctools{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.ctools input,.ctools select{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:#fff;font-size:16px}
+.ctools input{flex:1 1 240px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:14px 0 4px}
+.chips button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500;min-height:40px;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin-top:14px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.pc small{font-size:13px;color:var(--mut)}
+.pc h4{font-size:15px;font-weight:600;line-height:1.3}
+.pc .pr{margin-top:auto;padding-top:10px;font-weight:600;font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pc .pr s{color:var(--mut);font-weight:400;font-size:13px}
+.pc .off{font-size:12px;font-weight:600;color:var(--acc)}
+.pc a{font-size:13px;color:var(--mut)}
+.cmore{margin-top:18px;display:flex;justify-content:center}
+
+/* taller + visita */
+.tv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:26px}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.box h3{font-size:22px;font-weight:600;margin-bottom:12px}
+.svl{list-style:none}
+.svl li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.svl li b{font-weight:600;white-space:nowrap}
+.fm{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.fm select,.fm input{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff;font-size:16px;width:100%}
+.fm .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.okmsg{margin-top:12px;padding:12px 14px;border-radius:10px;background:#fdf0eb;color:#8a2a0e;font-size:14px;display:none}
+.okmsg.on{display:block}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+.facts div{border-top:2px solid var(--ink);padding-top:10px}
+.facts b{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:28px;font-weight:700;display:block;letter-spacing:-.02em}
+.facts span{font-size:13px;color:var(--mut)}
+.vlist{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.vlist li{display:flex;gap:10px}.vlist li b{min-width:92px;font-weight:600}
+@media(max-width:860px){.tv{grid-template-columns:minmax(0,1fr)}}
+
+/* panel */
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:24px}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 16px}
+.kp div{background:var(--bg);border-radius:12px;padding:14px}
+.kp b{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:30px;font-weight:700;display:block;line-height:1}
+.kp span{font-size:13px;color:var(--mut)}
+table.log{width:100%;border-collapse:collapse;font-size:14px}
+table.log th,table.log td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.log th{font-size:13px;color:var(--mut);font-weight:500}
+tr.new{animation:hl 2.4s}@keyframes hl{from{background:#fff1ea}}
+@media(max-width:700px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut)}}
+
+footer{background:var(--dk);color:#c9ced5;padding:48px 0 110px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer b{font-family:"Inter Tight",Inter,system-ui,sans-serif;color:#fff;font-size:18px;display:block;margin-bottom:6px}
+footer p{font-size:14px;max-width:320px}
+
+/* compare tray + assistant */
+.tray{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px 10px 16px;display:none;align-items:center;gap:12px;box-shadow:0 12px 40px rgba(0,0,0,.3);max-width:calc(100vw - 110px)}
+.tray.on{display:flex}
+.tray span{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tray .btn{min-height:38px;padding:4px 14px;font-size:14px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:61;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 16px 6px 6px;box-shadow:0 10px 30px rgba(0,0,0,.15);font-weight:600;min-height:52px}
+.fab i{width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:800}
+@media(max-width:600px){.fab span{display:none}.fab{padding:6px}.tray{left:12px;transform:none;max-width:calc(100vw - 92px)}}
+.chat{position:fixed;right:16px;bottom:16px;z-index:90;width:380px;max-width:calc(100vw - 24px);height:580px;max-height:calc(100svh - 32px);background:#fff;border:1px solid var(--line);border-radius:18px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.chat.open{display:flex}
+.chead{display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid var(--line)}
+.chead i{width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-family:"Inter Tight"}
+.chead b{display:block;font-size:15px}.chead small{font-size:12px;color:var(--mut)}
+.chead .x{margin-left:auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#fafaf8}
+.msgs>*{flex-shrink:0}
+.m{max-width:86%;padding:9px 12px;border-radius:12px;font-size:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.bot{background:#fff;border:1px solid var(--line);align-self:flex-start}
+.m.me{background:var(--ink);color:#fff;align-self:flex-end}
+.qr{display:flex;flex-wrap:wrap;gap:6px}
+.qr button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;min-height:38px}
+.qr button:hover{border-color:var(--ink)}
+.cin{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.cin input{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px}
+.cin button{min-width:44px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:700}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Demo de Galerna Method · catálogo y precios de crazyshop.es · clasificación de tablas orientativa · horarios y taller de ejemplo</div>
+<nav class="top"><div class="wrap">
+ <a class="logo" href="#asesor"><i></i>CRAZY SHOP <span>Jaca · desde 1998</span></a>
+ <div class="links" id="links"><a href="#asesor">Asesor de tablas</a><a href="#comparar">Comparar</a><a href="#catalogo">Catálogo</a><a href="#taller">Taller</a><a href="#visita">Visítanos</a><a href="#panel">Para la tienda</a></div>
+ <a class="btn acc nav-cta" href="#visita">Reservar prueba en tienda</a>
+ <button class="burger" id="burger" aria-label="Menú" aria-expanded="false">☰</button>
+</div></nav>
+
+<!-- ASESOR -->
+<section class="adv" id="asesor">
+ <div class="wrap">
+  <h1>Elige tu tabla con criterio. <em>Te ayudamos a acertar.</em></h1>
+  <p class="lead">Cuéntanos cómo eres y cómo ruedas. Te calculamos la talla y ordenamos las tablas que tiene la tienda según lo bien que encajan contigo.</p>
+  <div class="trust"><span><b>Desde 1998</b> en Jaca</span><span><b>Riders</b> de competición detrás del mostrador</span><span><b>Más de 100 tablas</b> en catálogo</span></div>
+  <div class="agrid">
+   <div class="inputs" aria-label="Tus datos">
+    <div class="q"><span class="ql">Tu nivel</span><div class="seg" data-k="lvl"><button data-v="1">Empiezo</button><button data-v="2" aria-pressed="true">Intermedio</button><button data-v="3">Avanzado</button></div></div>
+    <div class="q"><span class="ql">Dónde pasas más tiempo</span><div class="seg four" data-k="ter"><button data-v="a" aria-pressed="true">Pistas, de todo</button><button data-v="p">Park y saltos</button><button data-v="f">Fuera pista</button><button data-v="w">Nieve polvo</button></div></div>
+    <div class="q"><span class="ql">Cómo te gusta la tabla</span><div class="seg" data-k="flx"><button data-v="1">Suave y juguetona</button><button data-v="2" aria-pressed="true">Equilibrada</button><button data-v="3">Rígida y estable</button></div></div>
+    <div class="two">
+     <div class="q"><label for="fh">Altura <output id="oh"></output></label><input type="range" id="fh" min="140" max="205" value="176"></div>
+     <div class="q"><label for="fw">Peso <output id="ow"></output></label><input type="range" id="fw" min="35" max="120" value="72"></div>
+    </div>
+    <div class="two">
+     <div class="q"><label for="ff">Talla bota <output id="of"></output></label><input type="range" id="ff" min="35" max="48" step=".5" value="43"></div>
+     <div class="q"><label for="fb">Hasta <output id="ob"></output></label><input type="range" id="fb" min="300" max="1100" step="25" value="700"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="fm"> Ver solo modelos de mujer</label>
+   </div>
+   <div>
+    <div class="sizebox" aria-live="polite">
+     <div><div class="lbl">Tu talla recomendada</div><div class="big" id="sz"></div></div>
+     <div class="sb-facts" id="sf"></div>
+    </div>
+    <div class="reshead"><h3 id="rh"></h3><span>Toca «Comparar» en hasta 3 tablas</span></div>
+    <div class="res" id="res"></div>
+    <p class="ex" style="color:#8a909a">Precios de crazyshop.es (25 nov 2026). Terreno, nivel, flex y perfil de cada tabla son una clasificación orientativa por modelo; en tienda confirman tallas y anchos disponibles.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- COMPARAR -->
+<section class="band" id="comparar">
+ <div class="wrap">
+  <h2>Compara antes de decidir</h2>
+  <p class="lead">Las tablas que marques, cara a cara y con tu talla calculada. Cuando lo tengas claro, resérvala para probarla en tienda.</p>
+  <div class="cmp" id="cmp"></div>
+ </div>
+</section>
+
+<!-- CATALOGO -->
+<section class="band" id="catalogo">
+ <div class="wrap">
+  <h2>Todo el catálogo</h2>
+  <p class="lead">Tablas, fijaciones, ropa, skate y seguridad, con los precios de la tienda online.</p>
+  <div class="ctools"><input type="search" id="cq" placeholder="Busca por marca o modelo" aria-label="Buscar"><select id="cs" aria-label="Ordenar"><option value="top">Destacados</option><option value="pa">Precio ascendente</option><option value="pd">Precio descendente</option><option value="off">Mayor descuento</option></select></div>
+  <div class="chips" id="cg"></div>
+  <div class="grid" id="grid"></div>
+  <div class="cmore"><button class="btn gh" id="cmore">Ver más</button></div>
+ </div>
+</section>
+
+<!-- TALLER + VISITA -->
+<section class="band" id="taller">
+ <div class="wrap">
+  <h2>Taller y visita</h2>
+  <p class="lead">El taller pone la tabla a punto y en tienda te la ajustan a tu medida. Reserva una hora y no esperas.</p>
+  <div class="tv">
+   <div class="box">
+    <h3>Taller</h3>
+    <ul class="svl" id="svl"></ul>
+    <form class="fm" id="tf">
+     <select id="ts" aria-label="Servicio"></select>
+     <div class="r2"><select id="td" aria-label="Día"></select><select id="th" aria-label="Hora"><option>10:00</option><option>12:30</option><option>17:30</option><option>20:00</option></select></div>
+     <input id="tn" placeholder="Nombre" autocomplete="name" aria-label="Nombre">
+     <button class="btn" type="submit">Reservar taller</button>
+    </form>
+    <div class="okmsg" id="tok"></div>
+    <p class="ex">Servicios, precios y horarios de ejemplo.</p>
+   </div>
+   <div class="box" id="visita">
+    <h3>Prueba tu tabla en tienda</h3>
+    <div class="facts"><div><b>1998</b><span>Abierta desde</span></div><div><b>120 m²</b><span>De tienda</span></div><div><b>2</b><span>Temporadas: invierno y verano</span></div></div>
+    <form class="fm" id="vf">
+     <select id="vb" aria-label="Tabla que quieres ver"></select>
+     <div class="r2"><select id="vd" aria-label="Día"></select><select id="vh" aria-label="Hora"><option>10:30</option><option>12:00</option><option>17:30</option><option>19:00</option></select></div>
+     <input id="vn" placeholder="Nombre" autocomplete="name" aria-label="Nombre">
+     <button class="btn acc" type="submit">Reservar asesoría en tienda</button>
+    </form>
+    <div class="okmsg" id="vok"></div>
+    <ul class="vlist"><li><b>Dirección</b>Avda. Jacetania, 9 · 22700 Jaca</li><li><b>Teléfono</b>974 23 14 09</li><li><b>Horario</b>L–S 10:00–13:30 y 17:00–20:30 (ejemplo)</li></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PANEL -->
+<section class="band" id="panel">
+ <div class="wrap">
+  <h2>Así lo ve la tienda</h2>
+  <p class="lead">Cada asesoría reservada llega con lo que el cliente ha elegido, su talla y su presupuesto. Cuando entra por la puerta, ya sabéis qué enseñarle.</p>
+  <div class="panel">
+   <div class="tt" style="font-size:18px;font-weight:600">Panel de Crazy Shop · demo</div>
+   <div class="kp"><div><b id="k1">0</b><span>Asesorías reservadas</span></div><div><b id="k2">0</b><span>Comparaciones hechas</span></div><div><b id="k3">0</b><span>Reservas de taller</span></div><div><b id="k4">0</b><span>Consultas al asistente</span></div></div>
+   <table class="log stack"><thead><tr><th>Hora</th><th>Tipo</th><th>Cliente</th><th>Detalle</th></tr></thead><tbody id="tb"><tr><td colspan="4" style="text-align:center;color:var(--mut);padding:20px">Reserva una asesoría, compara tablas o pide taller: aparecerá aquí.</td></tr></tbody></table>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap">
+ <div><b>Crazy Shop</b><p>Avda. Jacetania, 9 · 22700 Jaca (Huesca)<br>974 23 14 09 · info@crazyshop.es<br><a href="https://www.instagram.com/crazyshopsnowboard/" target="_blank" rel="noopener">Instagram</a> · <a href="https://crazyshop.es" target="_blank" rel="noopener">crazyshop.es</a></p></div>
+ <div><b>Snowboard, skate y streetwear</b><p>Abierta en temporada de invierno y de verano, desde 1998.</p></div>
+ <div><b>Galerna Method</b><p>Demo preparada por Galerna Method. El asistente responde ya en la web y, en la siguiente fase, por WhatsApp e Instagram.</p></div>
+</div></footer>
+
+<div class="tray" id="tray"></div>
+<button class="fab" id="fab"><i>?</i><span>¿Dudas? Pregunta al asesor</span></button>
+<div class="chat" id="chat" role="dialog" aria-label="Asistente de Crazy Shop">
+ <div class="chead"><i>C</i><div><b>Asesor de Crazy Shop</b><small>Responde al momento · te pasa con la tienda si hace falta</small></div><button class="x" id="cx" aria-label="Cerrar">×</button></div>
+ <div class="msgs" id="msgs"></div>
+ <form class="cin" id="cf"><input id="ci" placeholder="Escribe tu pregunta" autocomplete="off" aria-label="Mensaje"><button aria-label="Enviar">➤</button></form>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=x=>x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const nrm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const code=p=>p+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+const CAT=[["Tabla Never Summer Swift","Tablas snowboard","5-tablas-snowboard","tablas","board","Never Summer",849.0,null,1,1],["Peto Volcom Ash Stretch Gore Tex","Pantalones snowboard","9-pantalones-snowboard","ropa","pants","Volcom",415.0,null,1,1],["Tabla Rome Ravine Pro","Tablas snowboard","5-tablas-snowboard","tablas","board","Rome",649.95,null,1,1],["Black Diamond Pilolet LT Classic","Material de seguridad","44-material-de-seguridad","monte","safety","Black Diamond",115.0,null,1,1],["Funda Snowboard Crazy Shop","Mochilas","28-mochilas","monte","bag","Crazy Shop",49.0,null,1,1],["Chaleco Espaldera Prosurf XS/S","Protecciones","21-protecciones","monte","protect","Prosurf",90.0,null,1,1],["Protección de muñeca Prosurf","Complementos skate","54-complementos-skate","skate","protect","Prosurf",25.0,null,0,1],["Tabla Never Summer Cirrus","Tablas snowboard","5-tablas-snowboard","tablas","board","Never Summer",699.0,null,1,1],["Tabla Never Summer Proto Type 3","Tablas snowboard","5-tablas-snowboard","tablas","board","Never Summer",729.0,null,1,1],["Tabla Never Summer Proto T3 FR","Tablas snowboard","5-tablas-snowboard","tablas","board","Never Summer",849.0,null,1,1],["Fijación Nidecker Supermatic LT","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Nidecker",469.95,null,1,2],["Bones Big Balls","Rodamientos skate","57-rodamientos-skate","skate","bearing","Bones",32.0,null,1,1],["BirdHouse Logo 54mm","Ruedas skate","56-ruedas-skate","skate","wheel","Birdhouse",24.99,null,0,1],["Cruzade skate Razor 10\"","Skates completos","52-skates-completos","skate","complete","Cruzade",150.0,null,1,1],["Botas Fubuki Niseko 2.0","Calzado","38-calzado","ropa","boot","Fubuki",75.0,150.0,1,3],["Black Diamond Crampon Strap","Material de seguridad","44-material-de-seguridad","monte","safety","Black Diamond",109.9,157.0,1,1],["Coraza Prosurf","Protecciones","21-protecciones","monte","protect","Prosurf",145.0,null,1,1],["Chaleco Espaldera Prosurf","Protecciones","21-protecciones","monte","protect","Prosurf",99.0,null,0,1],["Protección culera Prosurf","Protecciones","21-protecciones","monte","protect","Prosurf",76.5,null,1,1],["Tabla Never Summer Nokhu","Tablas snowboard","5-tablas-snowboard","tablas","board","Never Summer",799.0,null,1,1],["Tabla Sims ATV \"Tom Sims\"","Tablas snowboard","5-tablas-snowboard","tablas","board","Sims",599.0,null,1,1],["Independent Mason Silva 1.59\"","Ejes skate","55-ejes-skate","skate","truck","Independent",39.95,null,1,1],["Bones Super Swiss 6","Rodamientos skate","57-rodamientos-skate","skate","bearing","Bones",72.0,null,1,1],["Natas Kaupas 59mm","Ruedas skate","56-ruedas-skate","skate","wheel","Natas Kaupas",59.0,null,1,1],["Birdhouse Hawk Spiral 8\"","Tablas skate","53-tablas-skate","skate","deck","Birdhouse",64.9,null,1,1],["Black Diamond Funda Crampon","Material de seguridad","44-material-de-seguridad","monte","safety","Black Diamond",17.0,null,1,1],["Rasqueta de Acero","Material Reparación","36-material-reparacion-snowboard-taller","taller","tool","",7.5,null,1,1],["Tabla Never Summer Infinity","Tablas snowboard","5-tablas-snowboard","tablas","board","Never Summer",649.0,null,1,1],["Tabla Never Summer Trooper","Tablas snowboard","5-tablas-snowboard","tablas","board","Never Summer",729.0,null,1,1],["Tabla White Space Maax","Tablas snowboard","5-tablas-snowboard","tablas","board","White Space",629.0,null,1,1],["Independent Built To Grind 159\"","Ejes skate","55-ejes-skate","skate","truck","Independent",39.95,null,1,1],["Rodillera Bullet","Complementos skate","54-complementos-skate","skate","protect","Bullet",35.0,null,1,1],["Birdhouse Fletcher Joker 8.25\"","Tablas skate","53-tablas-skate","skate","deck","Birdhouse",74.95,null,1,1],["Mochila Union Expedition 24L","Mochilas","28-mochilas","monte","pack","Union",159.95,null,1,1],["Chaqueta Volcom Eras Gore-Tex","Cazadoras snowboard","8-cazadoras-snowboard","ropa","jacket","Volcom",165.0,330.0,1,1],["Fijación Nidecker Supermatic","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Nidecker",399.95,null,1,1],["Tabla Never Summer BenchMarc","Tablas snowboard","5-tablas-snowboard","tablas","board","Never Summer",699.0,null,1,1],["Tabla White Space Freestyle Pro","Tablas snowboard","5-tablas-snowboard","tablas","board","White Space",519.0,null,1,1],["Tony Hawk 7.5\"","Skates completos","52-skates-completos","skate","complete","Birdhouse",49.95,null,1,1],["Ortovox Rescue Set Diract Voice","Material de seguridad","44-material-de-seguridad","monte","safety","Ortovox",430.0,null,0,1],["Mochila Union Resort Pack 14L","Mochilas","28-mochilas","monte","pack","Union",129.95,null,1,1],["Bota Vans Standard Snow MTE","Calzado","38-calzado","ropa","boot","Vans",108.0,180.0,0,1],["Fijación Nidecker Supermatic OG","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Nidecker",399.95,null,1,1],["Lima ancha","Material Reparación","36-material-reparacion-snowboard-taller","taller","tool","",18.35,null,1,1],["Protección de rodilla Prosurf","Protecciones","21-protecciones","monte","protect","Prosurf",40.0,null,1,1],["Tabla Never Summer Easy Rider","Tablas snowboard","5-tablas-snowboard","tablas","board","Never Summer",699.0,null,1,1],["Fijación Rome Katana Fase","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Rome",389.93,null,0,2],["Tony Hawk 8\"","Skates completos","52-skates-completos","skate","complete","Birdhouse",49.95,null,1,2],["Plan B Lil Buddies Joslin 8\"","Tablas skate","53-tablas-skate","skate","deck","Plan B",74.95,null,1,1],["Peto 686 Gore Tex Dispatch","Pantalones snowboard","9-pantalones-snowboard","ropa","pants","686",549.95,null,1,1],["Tabla Arbor Veda","Tablas snowboard","5-tablas-snowboard","tablas","board","Arbor",689.99,null,1,1],["Fijación Bent Metal Supermatic","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Bent Metal",449.99,null,1,2],["Cazadora Volcom Dua Ins Gore-Tex","Cazadoras snowboard","8-cazadoras-snowboard","ropa","jacket","Volcom",165.0,330.0,1,1],["Mochila Jones Dscnt 19L","Mochilas","28-mochilas","monte","pack","Jones",159.95,null,1,1],["Lima ICECUT Supercross Fina","Material Reparación","36-material-reparacion-snowboard-taller","taller","tool","",23.0,null,1,1],["Tabla Arbor Sin Cara","Tablas snowboard","5-tablas-snowboard","tablas","board","Arbor",549.99,null,1,1],["Tabla Sims Sahun Palmer (reedición de 1992)","Tablas snowboard","5-tablas-snowboard","tablas","board","Sims",0.0,null,0,1],["Mochila BCA Float E2 25L Avalanche Airbag (eléctrica)","Mochilas","28-mochilas","monte","pack","BCA",1300.0,null,1,1],["BCA Tracker S Rescue Package Set","Material de seguridad","44-material-de-seguridad","monte","safety","BCA",370.0,null,1,1],["Peto 686 Black Magic","Pantalones snowboard","9-pantalones-snowboard","ropa","pants","686",309.95,null,1,1],["Fijación Union Atlas Pro Kazu Kokubo","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Union",469.95,null,1,1],["Tabla Arbor Kuro Neko Decon","Tablas snowboard","5-tablas-snowboard","tablas","board","Arbor",479.99,null,1,1],["Tabla Sims UAP","Tablas snowboard","5-tablas-snowboard","tablas","board","Sims",779.0,null,1,1],["Fijación Jones Mercury Fase","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Jones",359.95,null,1,1],["Globe Ramones Hey Ho 8.6\"","Tablas skate","53-tablas-skate","skate","deck","Globe",80.0,null,1,1],["Fijación Union Trilogy","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Union",299.95,null,1,2],["Pack para afilar cantos","Material Reparación","36-material-reparacion-snowboard-taller","taller","tool","",39.9,null,0,1],["Aplicador universal cera rápida","Material Reparación","36-material-reparacion-snowboard-taller","taller","tool","",15.0,null,1,1],["Tabla Sims Fakie","Tablas snowboard","5-tablas-snowboard","tablas","board","Sims",699.0,null,1,1],["Mochila chaleco BCA Float E2 V Turbo Avalanche Airbag (eléctrica)","Mochilas","28-mochilas","monte","pack","BCA",875.0,1250.0,1,1],["Ángulo para cantos","Material Reparación","36-material-reparacion-snowboard-taller","taller","tool","",36.0,null,1,1],["Funda botas Crazy Shop","Complementos","10-complementos","taller","pack","Crazy Shop",20.0,null,0,1],["Tabla Sims Prototype","Tablas snowboard","5-tablas-snowboard","tablas","board","Sims",699.0,null,0,1],["Tabla Rome Ravine","Tablas snowboard","5-tablas-snowboard","tablas","board","Rome",579.95,null,1,1],["Powell Peralta Mike McGill 8.5\"","Tablas skate","53-tablas-skate","skate","deck","Powell Peralta",79.0,null,1,1],["Fijación Trilogy Classic","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Union",249.95,null,0,1],["Tabla Rome Viper","Tablas snowboard","5-tablas-snowboard","tablas","board","Rome",549.95,null,1,1],["Mochila Ortovox Free Rider 28","Mochilas","28-mochilas","monte","pack","Ortovox",180.0,null,1,1],["Pantalón Volcom V.Co Gore-Tex","Pantalones snowboard","9-pantalones-snowboard","ropa","pants","Volcom",350.0,null,1,1],["Fijación Union Juliet","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Union",199.95,null,0,1],["Cepillo crines de caballo","Material Reparación","36-material-reparacion-snowboard-taller","taller","tool","",15.0,null,1,1],["Tabla White Space Icona","Tablas snowboard","5-tablas-snowboard","tablas","board","White Space",850.0,null,0,1],["Powell Peralta Caballero Lime Fade 8.25\"","Tablas skate","53-tablas-skate","skate","deck","Powell Peralta",79.0,null,1,1],["Fijación Union Juliet","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Union",139.97,199.95,1,1],["Rasqueta de plástico","Material Reparación","36-material-reparacion-snowboard-taller","taller","tool","",6.0,null,0,1],["Tabla Capita Artemis","Tablas snowboard","5-tablas-snowboard","tablas","board","Capita",599.0,null,1,1],["Santa Cruz Classic 8\"","Tablas skate","53-tablas-skate","skate","deck","Santa Cruz",74.9,null,1,1],["Mochila Ortovox Free Rider 20S","Mochilas","28-mochilas","monte","pack","Ortovox",180.0,null,1,1],["Fijación Union Juliet","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Union",179.96,199.95,0,1],["Tabla White Space Montano","Tablas snowboard","5-tablas-snowboard","tablas","board","White Space",619.0,null,1,1],["Santa Cruz Crowded 8.25\"","Tablas skate","53-tablas-skate","skate","deck","Santa Cruz",84.49,null,1,1],["Fijación Union Rosa","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Union",179.95,null,0,1],["Tabla Capita Birds of a Feather","Tablas snowboard","5-tablas-snowboard","tablas","board","Capita",549.0,null,1,1],["Tabla White Space Freestyle Sahun White Pro","Tablas snowboard","5-tablas-snowboard","tablas","board","White Space",589.0,null,1,1],["Tabla Capita Paradise","Tablas snowboard","5-tablas-snowboard","tablas","board","Capita",499.0,null,1,1],["Pantalón 686 Geode Thermagraph","Pantalones snowboard","9-pantalones-snowboard","ropa","pants","686",164.98,329.95,1,1],["Pantalón Volcom L Gore-Tex","Pantalones snowboard","9-pantalones-snowboard","ropa","pants","Volcom",350.0,null,1,1],["Tabla Jones Flagship W","Tablas snowboard","5-tablas-snowboard","tablas","board","Jones",749.95,null,0,1],["Fijación Rome Volt Fase","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Rome",299.95,null,1,1],["Tabla White Space Overwide Twin","Tablas snowboard","5-tablas-snowboard","tablas","board","White Space",539.0,null,1,1],["Tabla Jones Airheart","Tablas snowboard","5-tablas-snowboard","tablas","board","Jones",629.95,null,1,1],["Fijación Rome Bolt Fase","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Rome",299.95,null,1,1],["Tabla Arbor Bryan Iguchi Pro","Tablas snowboard","5-tablas-snowboard","tablas","board","Arbor",759.99,null,1,1],["Tabla Jones Dream Weaver","Tablas snowboard","5-tablas-snowboard","tablas","board","Jones",529.95,null,1,1],["Tabla Arbor A-Frame","Tablas snowboard","5-tablas-snowboard","tablas","board","Arbor",749.99,null,0,1],["Pantalón 686 Dispatch Gore-Tex","Pantalones snowboard","9-pantalones-snowboard","ropa","pants","686",439.95,null,1,1],["Tabla Arbor Rain","Tablas snowboard","5-tablas-snowboard","tablas","board","Arbor",689.99,null,1,1],["Tabla Arbor Coda","Tablas snowboard","5-tablas-snowboard","tablas","board","Arbor",685.99,null,1,1],["Tabla Arbor Element Camber","Tablas snowboard","5-tablas-snowboard","tablas","board","Arbor",599.99,null,1,1],["Fijación Salomon Rhythm","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Salomon",180.0,null,1,1],["Tabla Salomon Rumble Fish","Tablas snowboard","5-tablas-snowboard","tablas","board","Salomon",580.0,null,1,1],["Fijación Flux XF","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Flux",399.95,null,1,1],["Tabla Salomon No Drama","Tablas snowboard","5-tablas-snowboard","tablas","board","Salomon",500.0,null,1,1],["Tabla Rome Stale Crewzer","Tablas snowboard","5-tablas-snowboard","tablas","board","Rome",629.95,null,0,1],["Pantalón 686 Quantum Thermagraph","Pantalones snowboard","9-pantalones-snowboard","ropa","pants","686",329.95,null,1,1],["Tabla Rome Stale Fish","Tablas snowboard","5-tablas-snowboard","tablas","board","Rome",599.95,null,1,1],["Tabla Salomon Wonder","Tablas snowboard","5-tablas-snowboard","tablas","board","Salomon",450.0,null,1,1],["Fijación Flux EM","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Flux",279.95,null,1,1],["Tabla Rome Viper Pro","Tablas snowboard","5-tablas-snowboard","tablas","board","Rome",599.95,null,0,1],["Tabla Salomon Bliss","Tablas snowboard","5-tablas-snowboard","tablas","board","Salomon",400.0,null,1,1],["Fijación Flux PR","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Flux",229.95,null,1,1],["Tabla Rome Ravine","Tablas snowboard","5-tablas-snowboard","tablas","board","Rome",589.95,null,1,1],["Tabla Salomon Oh Yeah","Tablas snowboard","5-tablas-snowboard","tablas","board","Salomon",400.0,null,1,1],["Fijación Yes Select","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Yes",173.97,289.95,1,1],["Tabla Jones Flagship","Tablas snowboard","5-tablas-snowboard","tablas","board","Jones",749.95,null,1,1],["Fijación Arbor Cypress","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Arbor",215.99,359.99,1,1],["Tabla Jones Howler","Tablas snowboard","5-tablas-snowboard","tablas","board","Jones",669.99,null,1,1],["Tabla Jones Freecarver 6000","Tablas snowboard","5-tablas-snowboard","tablas","board","Jones",699.95,null,1,1],["Fijación Jones Meteorite Rally Cat","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Jones",197.97,329.95,1,1],["Tabla Jones Stratos","Tablas snowboard","5-tablas-snowboard","tablas","board","Jones",699.95,null,1,1],["Fijación Jones Meteorite Rally Cat","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Jones",299.95,null,1,1],["Tabla Jones Aviator 2.0","Tablas snowboard","5-tablas-snowboard","tablas","board","Jones",629.95,null,1,1],["Fijación Nidecker Kaon Plus","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Nidecker",279.95,null,1,2],["Tabla Jones Frontier","Tablas snowboard","5-tablas-snowboard","tablas","board","Jones",529.95,null,1,1],["Fijación Nidecker Muon","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Nidecker",179.95,null,1,1],["Tabla Nidecker Smoke","Tablas snowboard","5-tablas-snowboard","tablas","board","Nidecker",629.95,null,1,1],["Fijación Bent Metal Axtion","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Bent Metal",289.95,null,1,1],["Fijación Bent Metal Joint","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Bent Metal",219.99,null,1,1],["Tabla Nidecker Blade Pro","Tablas snowboard","5-tablas-snowboard","tablas","board","Nidecker",599.95,null,1,1],["Tabla Nidecker Odyssey","Tablas snowboard","5-tablas-snowboard","tablas","board","Nidecker",569.95,null,1,1],["Tabla Nidecker Alpha","Tablas snowboard","5-tablas-snowboard","tablas","board","Nidecker",499.95,null,1,1],["Tabla Nidecker Beta","Tablas snowboard","5-tablas-snowboard","tablas","board","Nidecker",499.95,null,1,1],["Fijación Bent Metal Bolt","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Bent Metal",179.99,null,1,1],["Tabla Nidecker Escape","Tablas snowboard","5-tablas-snowboard","tablas","board","Nidecker",469.95,null,1,1],["Fijación Union Atlas Pro","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Union",469.95,null,1,1],["Fijación Union Falcor","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Union",399.95,null,1,1],["Tabla Yes Greats","Tablas snowboard","5-tablas-snowboard","tablas","board","Yes",359.97,599.95,1,1],["Tabla Capita Mega Death","Tablas snowboard","5-tablas-snowboard","tablas","board","Capita",1099.0,null,1,1],["Fijación Union Atlas","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Union",369.95,null,1,1],["Tabla Capita Mega Merc","Tablas snowboard","5-tablas-snowboard","tablas","board","Capita",899.0,null,1,1],["Tabla Capita Super D.O.A.","Tablas snowboard","5-tablas-snowboard","tablas","board","Capita",759.0,null,1,1],["Fijación Union Force Team","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Union",319.95,null,1,1],["Tabla Capita The Black Snowboard of Death","Tablas snowboard","5-tablas-snowboard","tablas","board","Capita",699.0,null,1,1],["Tabla Capita Matriarch Torstein Horgmo","Tablas snowboard","5-tablas-snowboard","tablas","board","Capita",679.0,null,1,1],["Fijación Union Force","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Union",299.95,null,1,1],["Tabla Capita Aeronaut by Arthur Longo","Tablas snowboard","5-tablas-snowboard","tablas","board","Capita",649.0,null,1,1],["Tabla Capita Kazu Kokubo Pro","Tablas snowboard","5-tablas-snowboard","tablas","board","Capita",649.0,null,1,1],["Tabla Capita Mercury","Tablas snowboard","5-tablas-snowboard","tablas","board","Capita",599.0,null,1,1],["Tabla Capita The Navigator","Tablas snowboard","5-tablas-snowboard","tablas","board","Capita",579.0,null,1,1],["Fijación Union Force Classic","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Union",249.95,null,1,1],["Tabla Capita D.O.A.","Tablas snowboard","5-tablas-snowboard","tablas","board","Capita",549.0,null,1,1],["Tabla Capita Side Winder","Tablas snowboard","5-tablas-snowboard","tablas","board","Capita",529.0,null,1,1],["Tabla Capita Spring Break Slush Slasher 2.0","Tablas snowboard","5-tablas-snowboard","tablas","board","Capita",399.0,null,1,1],["Fijación Union Strata","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Union",259.95,null,0,1],["Fijación Union Contact","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Union",229.95,null,1,1],["Tabla Lib Tech Lib Rig","Tablas snowboard","5-tablas-snowboard","tablas","board","Lib Tech",699.99,null,1,1],["Tabla Lib Tech Orca","Tablas snowboard","5-tablas-snowboard","tablas","board","Lib Tech",749.95,null,1,1],["Tabla Lib Tech Terrain Wrecker","Tablas snowboard","5-tablas-snowboard","tablas","board","Lib Tech",599.99,null,1,1],["Fijación Union STR","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Union",199.95,null,1,1],["Tabla Lib Tech Travis Rice Pro","Tablas snowboard","5-tablas-snowboard","tablas","board","Lib Tech",699.99,null,1,1],["Tabla Lib Tech Dynamo","Tablas snowboard","5-tablas-snowboard","tablas","board","Lib Tech",590.0,null,1,1],["Tabla Lib Tech Mayhem Sweet Fish","Tablas snowboard","5-tablas-snowboard","tablas","board","Lib Tech",750.01,null,1,1],["Tabla Lib Tech DPR","Tablas snowboard","5-tablas-snowboard","tablas","board","Lib Tech",499.99,null,1,1],["Fijación Union Flite Pro","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Union",179.95,null,1,1],["Tabla Lib Tech Cold Brew","Tablas snowboard","5-tablas-snowboard","tablas","board","Lib Tech",559.99,null,1,1],["Fijación Salomon District","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Salomon",290.0,null,1,1],["Tabla GNU Turbo Gremlin","Tablas snowboard","5-tablas-snowboard","tablas","board","GNU",639.99,null,1,1],["Tabla GNU Money","Tablas snowboard","5-tablas-snowboard","tablas","board","GNU",459.99,null,1,1],["Fijación Salomon EDB Prime","Fijaciones snowboard","7-fijaciones-snowboard","fijaciones","binding","Salomon",250.0,null,1,1],["Tabla GNU Antigravity","Tablas snowboard","5-tablas-snowboard","tablas","board","GNU",489.99,null,1,1],["Tabla Slash Brainstorm","Tablas snowboard","5-tablas-snowboard","tablas","board","Slash",293.4,489.0,1,1],["Tabla K2 Alchemist","Tablas snowboard","5-tablas-snowboard","tablas","board","K2",750.0,null,1,1],["Tabla K2 Cardinal Commonwealth","Tablas snowboard","5-tablas-snowboard","tablas","board","K2",700.0,null,1,1],["Tabla Never Summer Valhalla","Tablas snowboard","5-tablas-snowboard","tablas","board","Never Summer",559.3,799.0,0,1],["Tabla K2 Excavator","Tablas snowboard","5-tablas-snowboard","tablas","board","K2",660.0,null,1,1],["Tabla K2 Manifest","Tablas snowboard","5-tablas-snowboard","tablas","board","K2",630.0,null,1,1],["Tabla K2 Sky Pilot","Tablas snowboard","5-tablas-snowboard","tablas","board","K2",600.0,null,1,1],["Tabla K2 Passport","Tablas snowboard","5-tablas-snowboard","tablas","board","K2",575.0,null,1,1],["Tabla K2 Almanac","Tablas snowboard","5-tablas-snowboard","tablas","board","K2",525.0,null,1,1],["Tabla K2 Embassy","Tablas snowboard","5-tablas-snowboard","tablas","board","K2",500.0,null,1,1],["Tabla K2 Tree Splitter","Tablas snowboard","5-tablas-snowboard","tablas","board","K2",230.0,null,1,1],["Tabla Salomon Highpath Split","Tablas snowboard","5-tablas-snowboard","tablas","board","Salomon",1000.0,null,1,1],["Tabla Salomon Assassin Pro","Tablas snowboard","5-tablas-snowboard","tablas","board","Salomon",720.0,null,1,1],["Tabla Salomon Wolle Nyvelt Fish","Tablas snowboard","5-tablas-snowboard","tablas","board","Salomon",650.0,null,1,1],["Tabla Salomon Highpath","Tablas snowboard","5-tablas-snowboard","tablas","board","Salomon",600.0,null,1,1],["Tabla Salomon Assassin","Tablas snowboard","5-tablas-snowboard","tablas","board","Salomon",600.0,null,1,1],["Tabla Salomon Jetstream","Tablas snowboard","5-tablas-snowboard","tablas","board","Salomon",600.0,null,1,1],["Tabla Salomon Indicator","Tablas snowboard","5-tablas-snowboard","tablas","board","Salomon",600.0,null,1,1],["Tabla Salomon Fastlane","Tablas snowboard","5-tablas-snowboard","tablas","board","Salomon",600.0,null,1,1],["Tabla Salomon Huck Knife Pro","Tablas snowboard","5-tablas-snowboard","tablas","board","Salomon",600.0,null,1,1],["Tabla Salomon Dancehaul","Tablas snowboard","5-tablas-snowboard","tablas","board","Salomon",500.0,null,1,1],["Tabla Salomon Huck Knife","Tablas snowboard","5-tablas-snowboard","tablas","board","Salomon",500.0,null,1,1],["Tabla Salomon Craft","Tablas snowboard","5-tablas-snowboard","tablas","board","Salomon",450.0,null,1,1],["Tabla Salomon Sight","Tablas snowboard","5-tablas-snowboard","tablas","board","Salomon",400.0,null,1,1],["Tabla Salomon Team Package","Tablas snowboard","5-tablas-snowboard","tablas","board","Salomon",295.0,null,1,1]].map(([n,c,u,g,k,b,p,o,l,v],i)=>({i,n,c,u,g,k,b,p,o,l,v,d:o&&p?Math.round((1-p/o)*100):0}));
+const ATTR={"0": ["f", 3, 2, 0, "Híbrido camber"], "2": ["f", 3, 3, 0, "Camber"], "7": ["a", 2, 2, 1, "Híbrido rocker"], "8": ["a", 2, 2, 0, "Híbrido rocker"], "9": ["f", 3, 3, 0, "Híbrido camber"], "19": ["f", 3, 3, 0, "Híbrido camber"], "20": ["a", 2, 2, 0, "Camber"], "27": ["a", 2, 2, 1, "Híbrido rocker"], "28": ["f", 3, 3, 0, "Híbrido camber"], "29": ["a", 2, 2, 0, "Híbrido"], "36": ["p", 2, 2, 0, "Híbrido rocker"], "37": ["p", 2, 1, 0, "Híbrido"], "45": ["a", 1, 1, 0, "Rocker"], "50": ["a", 2, 2, 1, "Híbrido"], "55": ["p", 2, 2, 0, "Rocker"], "61": ["p", 2, 1, 0, "Rocker"], "62": ["f", 3, 3, 0, "Camber"], "68": ["p", 2, 2, 0, "Híbrido"], "72": ["a", 2, 2, 0, "Camber"], "73": ["f", 3, 2, 0, "Camber"], "76": ["a", 2, 2, 1, "Híbrido"], "81": ["a", 3, 3, 0, "Camber"], "85": ["a", 2, 2, 1, "Híbrido camber"], "89": ["f", 3, 2, 0, "Camber"], "92": ["p", 2, 1, 1, "Híbrido"], "93": ["p", 2, 2, 0, "Híbrido"], "94": ["a", 1, 1, 1, "Híbrido rocker"], "97": ["f", 3, 3, 1, "Camber"], "99": ["p", 2, 2, 0, "Híbrido"], "100": ["f", 3, 2, 1, "Camber"], "102": ["f", 3, 3, 0, "Híbrido rocker"], "103": ["a", 2, 1, 1, "Híbrido"], "104": ["f", 3, 3, 0, "Camber"], "106": ["f", 3, 2, 1, "Híbrido rocker"], "107": ["a", 2, 2, 0, "Híbrido"], "108": ["a", 2, 2, 0, "Camber"], "110": ["w", 2, 2, 0, "Híbrido rocker"], "112": ["p", 2, 1, 1, "Rocker"], "113": ["w", 2, 2, 0, "Híbrido"], "115": ["w", 2, 2, 0, "Híbrido"], "116": ["a", 1, 1, 1, "Híbrido rocker"], "118": ["a", 3, 2, 1, "Híbrido camber"], "119": ["a", 1, 1, 1, "Rocker"], "121": ["f", 3, 2, 0, "Camber"], "122": ["p", 1, 1, 1, "Rocker"], "124": ["f", 3, 3, 0, "Camber"], "126": ["w", 3, 2, 0, "Camber"], "127": ["f", 3, 3, 0, "Camber"], "129": ["w", 2, 2, 0, "Híbrido camber"], "131": ["a", 2, 2, 0, "Camber"], "133": ["a", 2, 1, 0, "Híbrido camber"], "135": ["f", 3, 2, 0, "Camber"], "138": ["f", 3, 3, 0, "Camber"], "139": ["a", 2, 2, 0, "Híbrido"], "140": ["a", 2, 1, 0, "Híbrido"], "141": ["a", 2, 1, 1, "Híbrido"], "143": ["a", 1, 1, 0, "Rocker"], "146": ["a", 2, 2, 0, "Híbrido camber"], "147": ["a", 3, 3, 0, "Camber"], "149": ["f", 3, 3, 0, "Camber"], "150": ["a", 3, 2, 0, "Híbrido camber"], "152": ["f", 3, 3, 0, "Camber"], "153": ["f", 3, 2, 1, "Camber"], "155": ["f", 3, 3, 0, "Camber"], "156": ["p", 3, 2, 0, "Híbrido camber"], "157": ["a", 2, 2, 0, "Camber"], "158": ["f", 2, 2, 0, "Camber"], "160": ["a", 2, 2, 0, "Híbrido camber"], "161": ["a", 2, 1, 0, "Híbrido"], "162": ["w", 1, 1, 0, "Híbrido"], "165": ["p", 2, 2, 0, "Híbrido"], "166": ["w", 3, 2, 0, "Híbrido"], "167": ["a", 2, 1, 0, "Híbrido"], "169": ["f", 3, 3, 0, "Híbrido"], "170": ["a", 3, 3, 0, "Camber"], "171": ["w", 3, 2, 0, "Híbrido"], "172": ["p", 2, 2, 0, "Híbrido"], "174": ["a", 2, 1, 0, "Híbrido"], "176": ["p", 2, 2, 0, "Híbrido"], "177": ["p", 1, 1, 0, "Híbrido"], "179": ["a", 1, 1, 0, "Híbrido"], "180": ["a", 2, 2, 0, "Híbrido camber"], "181": ["f", 3, 3, 0, "Camber"], "182": ["a", 2, 2, 0, "Camber"], "183": ["f", 3, 3, 0, "Híbrido camber"], "184": ["f", 3, 2, 0, "Camber"], "185": ["a", 2, 2, 0, "Camber"], "186": ["a", 2, 2, 0, "Híbrido"], "187": ["a", 2, 1, 0, "Híbrido"], "188": ["a", 2, 2, 0, "Camber"], "189": ["f", 2, 2, 0, "Camber"], "192": ["a", 3, 2, 0, "Camber"], "193": ["w", 2, 2, 0, "Híbrido"], "194": ["f", 3, 2, 0, "Camber"], "195": ["a", 2, 2, 0, "Híbrido camber"], "196": ["a", 2, 2, 0, "Camber"], "197": ["p", 2, 2, 0, "Camber"], "198": ["a", 3, 3, 0, "Camber"], "199": ["p", 2, 2, 0, "Híbrido"], "200": ["a", 2, 1, 0, "Camber"], "201": ["p", 2, 1, 0, "Híbrido"], "202": ["p", 2, 1, 0, "Rocker"], "203": ["a", 1, 1, 0, "Rocker"], "204": ["a", 1, 1, 0, "Rocker"]};
+const _seen=new Set();const BOARDS=CAT.filter(x=>ATTR[x.i]&&x.p>0).sort((a,b)=>a.p-b.p).filter(x=>{const k=x.n.toLowerCase();if(_seen.has(k))return false;_seen.add(k);return true}).sort((a,b)=>a.i-b.i).map(x=>{const[t,l,f,m,pr]=ATTR[x.i];return Object.assign(x,{t,lv:l,fx:f,wm:m,pr,short:x.n.replace(/^Tabla /,'')})});
+const TER={a:'Toda la montaña',p:'Park y freestyle',f:'Freeride',w:'Nieve polvo'},LVL=['','Iniciación','Intermedio','Avanzado'],FLX=['','Suave','Media','Rígida'];
+
+/* panel */
+const K={k1:0,k2:0,k3:0,k4:0},rows=[];
+function addLog(kind,k,cli,det){K[k]++;$('#'+k).textContent=K[k];rows.unshift([new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}),kind,cli,det]);
+ $('#tb').innerHTML=rows.slice(0,12).map((r,i)=>`<tr class="${i?'':'new'}"><td data-l="Hora">${r[0]}</td><td data-l="Tipo"><b>${esc(r[1])}</b></td><td data-l="Cliente">${esc(r[2])}</td><td data-l="Detalle">${esc(r[3])}</td></tr>`).join('')}
+$('#burger').onclick=()=>{const o=$('#links').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};$$('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+
+/* ---------- asesor ---------- */
+const S={lvl:2,ter:'a',flx:2};let shown=6;const cmp=[];
+$$('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));S[g.dataset.k]=g.dataset.k==='ter'?b.dataset.v:+b.dataset.v;shown=6;render()}));
+['#fh','#fw','#ff','#fb','#fm'].forEach(id=>$(id).addEventListener('input',()=>{shown=6;render()}));
+function size(){const h=+$('#fh').value,w=+$('#fw').value;let L=h*.88+(w-(h-100)*.9)*.25+({p:-3,a:0,f:3,w:4})[S.ter]+({1:-3,2:0,3:2})[S.lvl];return Math.round(Math.max(128,Math.min(170,L)))}
+const width=()=>{const f=+$('#ff').value;return f>=45?'Wide':f>=43.5?'Mid-wide':'Normal'};
+function score(b,B){let s=0;const why=[];
+ const tm={a:{a:1,p:.6,f:.6,w:.4},p:{p:1,a:.65,f:.2,w:.2},f:{f:1,w:.8,a:.6,p:.2},w:{w:1,f:.8,a:.45,p:.15}}[S.ter][b.t];s+=40*tm;if(tm===1)why.push('terreno');
+ const ld=Math.abs(b.lv-S.lvl);s+=25*(ld===0?1:ld===1?(b.lv<S.lvl?.75:.45):.1);if(ld===0)why.push('tu nivel');
+ const fd=Math.abs(b.fx-S.flx);s+=15*(fd===0?1:fd===1?.5:0);if(fd===0)why.push('el flex que buscas');
+ if(b.p<=B){s+=20;why.push('tu presupuesto')}else s+=Math.max(0,20-(b.p-B)/10);
+ if(b.d)s+=2;return{s:Math.round(Math.min(100,s/102*100)),why}}
+function sil(b,L,on){const W=300,H=60,len=W*(.55+(L-128)/42*.4),x0=(W-len)/2,x1=x0+len,top=H/2-12,bot=H/2+12,mid=(x0+x1)/2;
+ const dir=b.t==='f'||b.t==='w',sw=b.t==='w'&&/fish|slush|stale|rumble|mayhem|wolle/i.test(b.n);
+ const nr=dir?16:12,tr=dir?8:12;
+ const tail=sw?`L${x0+10},${H/2} L${x0+2},${top}`:`C${x0-3},${bot} ${x0-3},${top} ${x0+tr},${top}`;
+ const d=`M${x0+tr},${top} Q${mid},${top+3} ${x1-nr},${top} C${x1+5},${top} ${x1+5},${bot} ${x1-nr},${bot} Q${mid},${bot-3} ${x0+tr},${bot} ${tail}Z`;
+ const c=on?'#e8481c':'#cfd3d9';return`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}" fill="none" stroke="${c}" stroke-width="2.5"/><path d="M${mid-len*.18} ${top+6}v12M${mid+len*.18-(dir?len*.05:0)} ${top+6}v12" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/></svg>`}
+function render(){const h=+$('#fh').value,w=+$('#fw').value,f=+$('#ff').value,B=+$('#fb').value,L=size();
+ $('#oh').textContent=h+' cm';$('#ow').textContent=w+' kg';$('#of').textContent=String(f).replace('.',',');$('#ob').textContent=B+' €';
+ $('#sz').innerHTML=`${L-1}–${L+1}<small>cm</small>`;
+ $('#sf').innerHTML=`<div><b>${width()}</b><span>Ancho por tu bota</span></div><div><b>${TER[S.ter]}</b><span>Terreno</span></div><div><b>${FLX[S.flx]} · ${LVL[S.lvl]}</b><span>Flex y nivel</span></div>`;
+ let L2=BOARDS.filter(b=>!$('#fm').checked||b.wm).map(b=>Object.assign({},b,score(b,B))).sort((a,b)=>b.s-a.s||a.p-b.p);
+ $('#rh').textContent=L2.length?`${L2.length} tablas ordenadas para ti`:'Sin resultados';
+ $('#res').innerHTML=L2.length?L2.slice(0,shown).map((b,i)=>{const inC=cmp.includes(b.i);return`<article class="rc ${i===0?'top':''}"><div class="sil">${sil(b,L,i===0)}</div><div><div class="br">${esc(b.b)}${i===0?' · <span style="color:#ffb199">Mejor opción</span>':''}</div><h4>${esc(b.short.replace(b.b+' ',''))}</h4><div class="tags"><span class="${b.t===S.ter?'ok':''}">${TER[b.t]}</span><span class="${b.lv===S.lvl?'ok':''}">${LVL[b.lv]}</span><span class="${b.fx===S.flx?'ok':''}">Flex ${FLX[b.fx].toLowerCase()}</span><span>${esc(b.pr)}</span>${b.wm?'<span>Mujer</span>':''}</div>${b.why.length?`<div class="why">Encaja con ${b.why.join(', ').replace(/, ([^,]*)$/,' y $1')}.</div>`:''}</div><div class="rt"><div class="match">${b.s}%<small>encaje</small></div><div class="price">${eur(b.p)}${b.o?`<s>${eur(b.o)}</s>`:''}</div><div class="acts"><button class="sm" data-c="${b.i}" aria-pressed="${inC}">${inC?'En comparador':'Comparar'}</button><button class="sm acc" data-r="${b.i}">Reservar prueba</button></div></div></article>`}).join('')+(L2.length>shown?`<button class="btn gh morebtn" id="more" style="color:#fff;border-color:#2c3038">Ver ${Math.min(6,L2.length-shown)} más</button>`:''):'<div class="empty">No hay modelos de mujer con esos datos. Quita el filtro o cambia el terreno.</div>';
+ renderCmp()}
+$('#res').addEventListener('click',e=>{if(e.target.id==='more'){shown+=6;render();return}
+ const c=e.target.closest('[data-c]');if(c){toggleCmp(+c.dataset.c);return}
+ const r=e.target.closest('[data-r]');if(r){$('#vb').value=r.dataset.r;location.hash='visita';setTimeout(()=>$('#vn').focus(),400)}});
+function toggleCmp(i){const k=cmp.indexOf(i);if(k>=0)cmp.splice(k,1);else{if(cmp.length>=3)cmp.shift();cmp.push(i)}render()}
+function renderCmp(){const L=size(),B=+$('#fb').value;
+ const t=$('#tray');if(cmp.length){t.classList.add('on');t.innerHTML=`<span>${cmp.length} de 3 en el comparador</span><a class="btn acc" href="#comparar" id="tgo">Comparar</a>`}else t.classList.remove('on');
+ if(!cmp.length){$('#cmp').innerHTML='<div class="cempty">Marca «Comparar» en las tablas del asesor y aparecerán aquí lado a lado.</div>';return}
+ const bs=cmp.map(i=>{const b=BOARDS.find(x=>x.i===i);return Object.assign({},b,score(b,B))});const best=bs.reduce((a,b)=>b.s>a.s?b:a);const cheap=bs.reduce((a,b)=>b.p<a.p?b:a);
+ const row=(l,f)=>`<tr><th>${l}</th>${bs.map(f).join('')}</tr>`;
+ $('#cmp').innerHTML=`<div class="cmpscroll"><table class="ctab"><thead><tr><th></th>${bs.map(b=>`<td><div style="font-size:13px;color:var(--mut)">${esc(b.b)}</div><div class="nm">${esc(b.short.replace(b.b+' ',''))}</div>${b===best?'<div class="bst">La que mejor encaja</div>':''}</td>`).join('')}</tr></thead><tbody>
+ ${row('Encaje contigo',b=>`<td><b>${b.s}%</b><div class="bar"><i style="width:${b.s}%"></i></div></td>`)}
+ ${row('Precio',b=>`<td><b>${eur(b.p)}</b>${b.o?` <s style="color:var(--mut);font-size:13px">${eur(b.o)}</s>`:''}${b===cheap&&bs.length>1?'<div style="font-size:13px;color:var(--acc)">La más económica</div>':''}</td>`)}
+ ${row('Terreno',b=>`<td>${TER[b.t]}</td>`)}${row('Nivel',b=>`<td>${LVL[b.lv]}</td>`)}${row('Flex',b=>`<td>${FLX[b.fx]}</td>`)}${row('Perfil',b=>`<td>${esc(b.pr)}</td>`)}
+ ${row('Tu talla',b=>`<td>${L-1}–${L+1} cm · ${width()}</td>`)}${row('Dentro de tu presupuesto',b=>`<td>${b.p<=B?'Sí':'No, '+eur(b.p-B)+' por encima'}</td>`)}
+ ${row('',b=>`<td><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn acc" style="min-height:40px;font-size:14px" data-r="${b.i}">Reservar prueba</button><button class="rm" data-x="${b.i}">Quitar</button></div></td>`)}
+ </tbody></table></div>`}
+$('#cmp').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x){toggleCmp(+x.dataset.x);return}const r=e.target.closest('[data-r]');if(r){$('#vb').value=r.dataset.r;location.hash='visita';setTimeout(()=>$('#vn').focus(),400)}});
+$('#tray').addEventListener('click',e=>{if(e.target.id==='tgo'&&cmp.length>1)addLog('Comparación','k2','Visitante web',cmp.map(i=>CAT[i].n.replace(/^Tabla /,'')).join(' vs '))});
+
+/* ---------- catálogo ---------- */
+const GR=[['tablas','Tablas'],['fijaciones','Fijaciones'],['ropa','Ropa y calzado'],['skate','Skate'],['monte','Mochilas y seguridad'],['taller','Taller y cera'],['all','Todo']];
+const C={g:'tablas',n:24};
+$('#cg').innerHTML=GR.map(([k,l])=>`<button data-g="${k}" aria-pressed="${k===C.g}">${l} <span style="opacity:.6">${k==='all'?CAT.length:CAT.filter(x=>x.g===k).length}</span></button>`).join('');
+function cR(){const q=nrm($('#cq').value).split(/\s+/).filter(Boolean),o=$('#cs').value;
+ let L=CAT.filter(x=>(C.g==='all'||x.g===C.g)&&q.every(t=>nrm(x.n+' '+x.b).includes(t)));
+ L.sort({top:(a,b)=>(b.d>0)-(a.d>0)||a.i-b.i,pa:(a,b)=>(a.p||1e9)-(b.p||1e9),pd:(a,b)=>b.p-a.p,off:(a,b)=>b.d-a.d}[o]);
+ $('#grid').innerHTML=L.length?L.slice(0,C.n).map(x=>`<div class="pc"><small>${esc(x.b||'Crazy Shop')} · ${esc(x.c)}</small><h4>${esc(x.n)}</h4><div class="pr"><span>${x.p?eur(x.p):'Consultar'} ${x.o?`<s>${eur(x.o)}</s>`:''}</span>${x.d?`<span class="off">-${x.d}%</span>`:''}</div><a href="https://crazyshop.es/${x.u}" target="_blank" rel="noopener">Ver en crazyshop.es ↗</a></div>`).join(''):'<p class="lead">Nada con ese nombre. Pregunta al asesor: puede que esté en tienda.</p>';
+ $('#cmore').style.display=L.length>C.n?'':'none'}
+$('#cg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;C.g=b.dataset.g;C.n=24;$$('#cg button').forEach(x=>x.setAttribute('aria-pressed',x===b));cR()});
+$('#cq').oninput=()=>{C.n=24;if($('#cq').value&&C.g!=='all'){C.g='all';$$('#cg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g==='all'))}cR()};$('#cs').onchange=cR;$('#cmore').onclick=()=>{C.n+=24;cR()};
+
+/* ---------- taller + visita ---------- */
+const SV=[['Encerado en caliente','12 €'],['Afilado de cantos y encerado','25 €'],['Reparación de base','desde 15 €'],['Montaje y ajuste de fijaciones','10 €']];
+$('#svl').innerHTML=SV.map(s=>`<li><span>${s[0]}</span><b>${s[1]}</b></li>`).join('');$('#ts').innerHTML=SV.map((s,i)=>`<option value="${i}">${s[0]} · ${s[1]}</option>`).join('');
+const DAYS=[];{const d=new Date();for(let i=1;DAYS.length<10;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(x.getDay()!==0)DAYS.push(x)}}
+const dopt=DAYS.map((d,i)=>`<option value="${i}">${d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})}</option>`).join('');$('#td').innerHTML=dopt;$('#vd').innerHTML=dopt;
+$('#vb').innerHTML='<option value="">Aún no lo sé, quiero que me aconsejen</option>'+BOARDS.slice().sort((a,b)=>a.n.localeCompare(b.n,'es')).map(b=>`<option value="${b.i}">${esc(b.short)} · ${eur(b.p)}</option>`).join('');
+$('#tf').addEventListener('submit',e=>{e.preventDefault();const n=$('#tn').value.trim();if(!n)return $('#tn').focus();const s=SV[+$('#ts').value],d=DAYS[+$('#td').value],c=code('TL'),ds=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+ addLog('Reserva de taller','k3',n,`${s[0]} · ${ds} ${$('#th').value} · ${c}`);$('#tok').textContent=`Reservado, ${n}: ${s[0].toLowerCase()} el ${ds} a las ${$('#th').value}. Código ${c}. Te llegaría la confirmación por WhatsApp.`;$('#tok').classList.add('on');$('#tn').value=''});
+$('#vf').addEventListener('submit',e=>{e.preventDefault();const n=$('#vn').value.trim();if(!n)return $('#vn').focus();const bi=$('#vb').value,d=DAYS[+$('#vd').value],ds=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}),c=code('AS');
+ const det=`${bi?CAT[+bi].n.replace(/^Tabla /,''):'Sin tabla elegida'} · talla ${size()} cm ${width()} · ${TER[S.ter]}, ${LVL[S.lvl].toLowerCase()} · hasta ${$('#fb').value} € · ${ds} ${$('#vh').value}`;
+ addLog('Asesoría en tienda','k1',n,det+' · '+c);$('#vok').textContent=`Hecho, ${n}. Te esperan el ${ds} a las ${$('#vh').value}${bi?' con la '+CAT[+bi].n.replace(/^Tabla /,'')+' preparada':''}. Código ${c}.`;$('#vok').classList.add('on');$('#vn').value=''});
+
+/* ---------- asistente ---------- */
+const chat=$('#chat'),msgs=$('#msgs');let pending=null,greeted=false;
+const sc=()=>msgs.scrollTop=msgs.scrollHeight;
+function me(t){const d=document.createElement('div');d.className='m me';d.textContent=t;msgs.appendChild(d);sc()}
+function bot(t,qr){const d=document.createElement('div');d.className='m bot';d.textContent=t;msgs.appendChild(d);if(qr&&qr.length){const q=document.createElement('div');q.className='qr';qr.forEach(([l,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=()=>{q.remove();me(l);setTimeout(fn,350)};q.appendChild(b)});msgs.appendChild(q)}sc()}
+const QR0=()=>[['¿Qué talla necesito?',fSize],['¿Camber o rocker?',fProf],['Buscar un modelo',fCat],['Taller',()=>{closeChat();location.hash='taller'}],['Hablar con la tienda',fHum]];
+function openChat(){chat.classList.add('open');$('#fab').style.display='none';if(!greeted){greeted=true;addLog('Consulta al asistente','k4','Visitante web','Ha abierto el asistente');bot('Hola. Te ayudo a elegir tabla, a entender las diferencias entre modelos o a reservar el taller. ¿Por dónde empezamos?',QR0())}setTimeout(()=>$('#ci').focus(),50)}
+function closeChat(){chat.classList.remove('open');$('#fab').style.display=''}
+$('#fab').onclick=openChat;$('#cx').onclick=closeChat;
+function fSize(){bot(`Con los datos que tienes puestos en el asesor te sale ${size()-1}–${size()+1} cm y ancho ${width().toLowerCase()}. Más corta gira más fácil; más larga flota y es más estable a velocidad. En tienda lo afinan con tus botas.`,QR0())}
+function fProf(){bot('Camber: más agarre y estabilidad, para quien carvea y va rápido. Rocker: más perdón y flotación, ideal para empezar o para polvo. Híbrido: un poco de cada, la opción más versátil.',QR0())}
+function findCat(t){const stop=['tabla','tablas','precio','cuanto','cuesta','vale','teneis','tienes','hay','una','que','de','la','el','los','las','me','mi','con','del','busco','quiero','para'];
+ const q=nrm(t).replace(/[¿?¡!.,]/g,' ').split(/\s+/).filter(w=>w.length>1&&!stop.includes(w));if(!q.length)return[];
+ const r=CAT.map(x=>{const h=nrm(x.n+' '+x.b);return{x,s:q.filter(w=>h.includes(w)).length}}).filter(r=>r.s>0).sort((a,b)=>b.s-a.s||a.x.p-b.x.p);return r.filter(z=>z.s===r[0]?.s).slice(0,4).map(z=>z.x)}
+function showCat(t){const r=findCat(t);if(!r.length)return false;bot('En el catálogo:\n'+r.map(x=>`• ${x.n} · ${x.p?eur(x.p):'consultar'}${x.d?` (-${x.d}%)`:''}`).join('\n'),[['Reservar prueba en tienda',()=>{const b=r.find(x=>ATTR[x.i]);if(b)$('#vb').value=b.i;closeChat();location.hash='visita'}],['Otra pregunta',()=>bot('Dime.',QR0())]]);return true}
+function fCat(){bot('Escribe la marca o el modelo, por ejemplo «Flagship» o «Capita».');pending=t=>{if(!showCat(t))bot('No lo encuentro en la web; puede que esté en tienda. ¿Te paso con ellos?',[['Sí',fHum],['Buscar otro',fCat]])}}
+function fHum(){addLog('Quiere hablar con la tienda','k4','Visitante web','Derivado a WhatsApp');bot('Te paso con la tienda por WhatsApp con tu consulta ya escrita (en la demo no se envía nada).',QR0())}
+$('#cf').addEventListener('submit',e=>{e.preventDefault();const t=$('#ci').value.trim();if(!t)return;$('#ci').value='';me(t);
+ setTimeout(()=>{if(pending){const p=pending;pending=null;p(t);return}const x=nrm(t);
+  if(/talla|medida|largo|cm\b|ancho/.test(x))return fSize();if(/camber|rocker|hibrid|perfil/.test(x))return fProf();
+  if(/taller|encer|afil|reparar/.test(x)){bot('Tienes el taller más abajo: elige servicio, día y hora y queda reservado.',[['Ir al taller',()=>{closeChat();location.hash='taller'}]]);return}
+  if(/hora|abr|donde|direcci|telefono/.test(x)){bot('Avda. Jacetania, 9, Jaca · 974 23 14 09. Horario de ejemplo: lunes a sábado 10:00–13:30 y 17:00–20:30.',QR0());return}
+  if(showCat(t))return;if(/persona|tienda|whats|santy|luis/.test(x))return fHum();
+  bot('Para eso mejor que te lo cuenten en tienda. ¿Te paso con ellos?',[['Sí',fHum],['Ver opciones',()=>bot('Esto puedo hacer:',QR0())]])},380)});
+
+render();cR();
+}
+</script>
+</body>
+</html>
