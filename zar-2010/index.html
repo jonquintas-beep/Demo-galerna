@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>¿Cuánto puede valer tu piso en Garrucha? · ZAR 2010</title>
+<title>¿Qué precio le pondrías a tu piso en Garrucha? · ZAR 2010</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="icons/favicon.png">
@@ -107,6 +107,24 @@ footer .legal{margin-top:18px;font-size:12px}
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:6;box-shadow:0 8px 30px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .25s}
 .sticky.show{transform:none}
 body{padding-bottom:76px}
+.brand{height:38px;width:auto;display:block}
+details.fact summary{cursor:pointer;list-style:none;font:300 20px/1.25 Urbanist,sans-serif;color:#fff;display:flex;justify-content:space-between;gap:14px;align-items:center}
+details.fact summary::-webkit-details-marker{display:none}
+details.fact summary::after{content:"+";font-size:26px;line-height:1;color:var(--gold)}
+details.fact[open] summary::after{content:"–"}
+details.fact p{margin-top:12px}
+.facts{align-items:start}
+.chat .link{background:none;border:0;padding:12px 0 0;font:500 15px/1.3 Rubik,sans-serif;color:#111;text-decoration:underline;cursor:pointer}
+.chat .msg.why{background:#fff7dc;border-left:4px solid var(--gold);border-radius:4px;font-size:16px}
+.result .gap{font:300 clamp(28px,8vw,40px)/1.12 Urbanist,sans-serif;color:#fff;margin:10px 0 14px}
+.result .gap b{white-space:nowrap;font-weight:500;color:var(--gold)}
+.result p{font-size:16px;color:#dcdcdc;margin:14px 0 0;max-width:none}
+.scale{position:relative;height:88px;margin:6px 4px 0}
+.scale .t{position:absolute;left:0;right:0;top:40px;height:6px;border-radius:3px;background:#333}
+.scale .z{position:absolute;top:40px;height:6px;border-radius:3px;background:var(--gold)}
+.scale span{position:absolute;font:500 13px/1.2 Rubik,sans-serif;color:#ddd;white-space:nowrap}
+.scale .m{position:absolute;top:32px;width:4px;height:22px;margin-left:-2px;background:#fff;border-radius:2px}
+.chat .ask{font:500 23px/1.2 Urbanist,sans-serif;color:#111;margin:20px 0 4px}
 @media(min-width:700px){.sticky{left:50%;right:auto;margin-left:-190px;width:380px}}
 @media(min-width:700px){.facts{grid-template-columns:1fr 1fr}.steps{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -114,49 +132,52 @@ body{padding-bottom:76px}
 </head>
 <body>
 <header><div class="wrap">
-  <div class="logo">ZAR 2010<small>INMOBILIARIA · GARRUCHA</small></div>
-  <a class="btn" href="#asistente">Valorar mi piso</a>
+  <img class="brand" src="data:image/png;base64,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" alt="ZAR 2010 Inmobiliaria">
+  <a class="btn" href="#asistente">Comprobar mi precio</a>
 </div></header>
 
 <div class="hero" id="asistente"><div class="wrap">
   <div class="eyebrow">Para propietarios de Garrucha</div>
-  <h1 style="margin-top:14px">¿Cuánto puede valer tu piso?</h1>
-  <p>Contesta siete preguntas y lo ves ahora. Gratis y sin compromiso.</p>
+  <h1 style="margin-top:14px">¿Por cuánto venderías tu piso?</h1>
+  <p>Pon tu cifra. En un minuto ves si te pasas, si te quedas corto y de cuántos euros hablamos.</p>
   <div class="chat" aria-live="polite">
-    <div class="chat-head"><span>Asistente de valoración</span><span id="paso">Paso 1 de 7</span></div>
+    <div class="chat-head"><span>Comprueba tu precio</span><span id="paso">Paso 1 de 8</span></div>
     <div class="bar"><i id="bar"></i></div>
     <div id="thread"></div>
     <div id="input"></div>
   </div>
-  <div class="note">Estimación orientativa. El precio de verdad te lo damos por escrito después de ver la casa.</div>
+  <div class="note">Gratis y sin compromiso. Es una estimación orientativa, no una tasación.</div>
 </div></div>
 
 <section><div class="wrap">
-  <div class="eyebrow">Lo que no cabe en un anuncio</div>
-  <h2>Cuatro frases que salen caras al vender.</h2>
-  <p class="lead">Las oímos cada semana. Detrás de cada una hay meses perdidos o dinero que se queda en la mesa.</p>
+  <div class="eyebrow">Sé sincero</div>
+  <h2>¿Cuál de estas has dicho tú?</h2>
+  <p class="lead">Toca la tuya y mira lo que cuesta.</p>
   <div class="facts">
-    <div class="fact"><q>Lo pongo por lo que pide mi vecino</q><p>Lo que se pide en un portal no es lo que se paga en notaría. Un precio copiado de un piso que no se vende <b>hereda su espera</b>.</p></div>
-    <div class="fact"><q>Lo pongo caro y ya bajaré</q><p>Las primeras semanas son las que más visitas traen. Cuando bajas, quien buscaba ya te descartó y <b>vuelve ofreciendo menos</b>.</p></div>
-    <div class="fact"><q>Está reformado, vale más</q><p>El comprador compara con los pisos de al lado. La reforma ayuda a vender antes, pero <b>rara vez se recupera entera</b> en el precio.</p></div>
-    <div class="fact"><q>Ya tengo comprador, está hecho</q><p>Hasta la firma no hay nada hecho. Una señal sin contrato o una hipoteca denegada te devuelven <b>a la casilla de salida</b>.</p></div>
+    <details class="fact"><summary>«No tengo prisa por vender»</summary><p>El comprador sí mira cuánto llevas anunciado. Cuanto más tiempo, <b>más fuerte regatea</b>.</p></details>
+    <details class="fact"><summary>«Lo pongo por lo que pide mi vecino»</summary><p>Lo que pide no es lo que le pagan. Si el suyo no se vende, copias su precio y también <b>su espera</b>.</p></details>
+    <details class="fact"><summary>«Lo pongo caro y ya bajaré»</summary><p>Cuando bajas, quien buscaba en tu zona ya lo ha visto y lo ha descartado. Si vuelve, <b>vuelve ofreciendo menos</b>.</p></details>
+    <details class="fact"><summary>«Está reformado, vale más»</summary><p>El comprador no sabe lo que te costó la cocina. <b>Compara con los pisos de al lado</b>.</p></details>
+    <details class="fact"><summary>«Lo vendo yo y me ahorro la comisión»</summary><p>Quien te compra también lo sabe, y <b>suele descontártelo de la oferta</b>.</p></details>
+    <details class="fact"><summary>«Ya tengo comprador, está hecho»</summary><p>Hasta la firma no hay nada hecho. Si el banco no le da la hipoteca, <b>vuelves a empezar</b>.</p></details>
   </div>
+  <p style="margin-top:26px"><a class="btn" href="#asistente">Comprobar mi precio</a></p>
 </div></section>
 
 <section><div class="wrap">
   <div class="eyebrow">Cómo trabajamos</div>
-  <h2>Un precio sin ver la casa no es una valoración.</h2>
+  <h2>De una horquilla a un precio.</h2>
   <div class="steps">
-    <div><h3>1 · Vamos a verla</h3><p>Media hora en tu casa, el día y la hora que te vengan bien.</p></div>
+    <div><h3>1 · Vamos a verla</h3><p>Media hora en tu casa. Miramos lo que una pantalla no ve.</p></div>
     <div><h3>2 · Precio por escrito</h3><p>El precio de salida que te recomendamos y por qué.</p></div>
     <div><h3>3 · Decides tú</h3><p>No te obliga a nada. Tampoco a vender con nosotros.</p></div>
   </div>
   <p style="margin-top:30px"><span class="stars">★★★★★</span><br>4,9 en Google, con 126 reseñas · En el Levante Almeriense desde 1995</p>
-  <p style="margin-top:22px"><a class="btn" href="#asistente">Calcular el valor de mi piso</a></p>
+  <p style="margin-top:22px"><a class="btn" href="#asistente">Comprobar mi precio</a></p>
 </div></section>
 
 <footer><div class="wrap">
-  <div class="logo" style="margin-bottom:14px">ZAR 2010</div>
+  <b style="color:#fff;font-weight:500">ZAR 2010 · Inmobiliaria en Garrucha</b><br>
   Calle Mayor, 48 · 04630 Garrucha, Almería<br>
   Lunes a viernes, 9:30–14:00 · 17:00–20:00<br>
   Teléfono y WhatsApp: <a href="tel:+34950132949">+34 950 13 29 49</a><br>
@@ -164,7 +185,7 @@ body{padding-bottom:76px}
   <div class="legal">© 2026 ZAR 2010 S.L. · <a href="https://zar2010.com/aviso-legal/">Aviso legal</a> · <a href="https://zar2010.com/politica-privacidad/">Privacidad</a></div>
 </div></footer>
 
-<a class="btn sticky" id="sticky" href="#asistente">Calcular el valor de mi piso</a>
+<a class="btn sticky" id="sticky" href="#asistente">Comprobar mi precio</a>
 
 <script>
 /* ================= CONFIGURACIÓN (ajustar con ZAR 2010) ================= */
@@ -197,15 +218,26 @@ const eur = n => new Intl.NumberFormat("es-ES").format(Math.round(n/1000)*1000) 
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
+const SIN = 0; // "no lo tengo claro"
 const STEPS = [
-  {k:"tipo",   q:"¿Qué tipo de vivienda quieres valorar?", opts:Object.keys(CFG.tipo)},
-  {k:"zona",   q:"¿En qué zona de Garrucha está?", opts:Object.keys(CFG.zonas)},
+  {k:"precio", q:"¿Qué precio tienes en la cabeza?", price:true},
+  {k:"origen", q:"¿De dónde sale esa cifra?", si:()=>S.precio!==SIN, opts:["De lo que piden mis vecinos","De mirar portales","De lo que me ha costado","A ojo","Me la dio un profesional"]},
+  {k:"zona",   q:"Vamos a comprobarla. ¿En qué zona de Garrucha está?", opts:Object.keys(CFG.zonas)},
+  {k:"tipo",   q:"¿Qué es?", opts:Object.keys(CFG.tipo)},
   {k:"m2",     q:"¿Cuántos metros construidos tiene, más o menos?", num:{min:25,max:600,ph:"Por ejemplo, 85",unit:"m²"}},
-  {k:"hab",    q:"¿Cuántos dormitorios?", opts:["1","2","3","4 o más"]},
   {k:"estado", q:"¿En qué estado está?", opts:Object.keys(CFG.estado)},
-  {k:"extras", q:"¿Tiene alguno de estos extras? Marca los que tenga.", multi:Object.keys(CFG.extras)},
-  {k:"plazo",  q:"Última: ¿cuándo te gustaría vender?", opts:["Cuanto antes","En 3 a 6 meses","Más adelante","Solo quiero saber el precio"]}
+  {k:"extras", q:"¿Tiene algo de esto? Marca lo que tenga.", multi:Object.keys(CFG.extras)},
+  {k:"plazo",  q:"Última. ¿En qué punto estás?", opts:["Aún no lo he puesto a la venta","Lleva menos de 3 meses en venta","Lleva más de 3 meses en venta","Solo tengo curiosidad"]}
 ];
+// lo que el asistente responde a algunas respuestas
+const WHY = {
+  "De lo que piden mis vecinos":"Eso es lo que piden. Lo que les pagan no lo pone en ningún cartel.",
+  "De mirar portales":"Ahí ves los pisos que siguen sin venderse. Los vendidos ya no están.",
+  "De lo que me ha costado":"El comprador no sabe lo que te costó. Lo compara con el piso de al lado.",
+  "A ojo":"Es lo más habitual. Vamos a ver si tu ojo acierta.",
+  "Me la dio un profesional":"Buen punto de partida. Si hace tiempo de eso, conviene revisarla."
+};
+const flow = () => STEPS.filter(s => !s.si || s.si());
 let step = 0;
 
 function bot(t){ thread.appendChild(el("div","msg",t)); }
@@ -215,26 +247,37 @@ function me(t, i){
   thread.appendChild(m);
 }
 function goTo(i){
-  STEPS.slice(i).forEach(s => delete S[s.k]);
+  flow().slice(i).forEach(s => delete S[s.k]);
   step = i; render();
 }
 function render(){
   thread.innerHTML = ""; input.innerHTML = "";
-  for (let i=0;i<step;i++){ bot(STEPS[i].q); me(label(STEPS[i]), i); }
-  $("bar").style.width = Math.round(step/STEPS.length*100) + "%"; $("paso").textContent = step<STEPS.length ? "Paso "+(step+1)+" de "+STEPS.length : "Tu resultado";
-  if (step < STEPS.length) ask(STEPS[step]); else showResult();
+  const F = flow();
+  for (let i=0;i<step;i++){ bot(F[i].q); me(label(F[i]), i); if (WHY[S[F[i].k]]) thread.appendChild(el("div","msg why",WHY[S[F[i].k]])); }
+  $("bar").style.width = Math.round(step/F.length*100) + "%"; $("paso").textContent = step<F.length ? "Paso "+(step+1)+" de "+F.length : "Tu resultado";
+  if (step < F.length) ask(F[step]); else showResult();
 }
 function label(s){
   const v = S[s.k];
+  if (s.price) return v===SIN ? "No lo tengo claro" : eurx(v);
   if (s.num) return v + " " + s.num.unit;
   if (s.multi) return v.length ? v.join(", ") : "Ninguno";
   return v;
 }
-function next(){ step++; render(); (step<STEPS.length?input:thread.querySelector(".result")).scrollIntoView({block:step<STEPS.length?"nearest":"start",behavior:"smooth"}); }
+const eurx = n => new Intl.NumberFormat("es-ES",{useGrouping:"always"}).format(n) + " €";
+function next(){ step++; render(); const fin = step>=flow().length; (fin?thread.querySelector(".result"):input).scrollIntoView({block:fin?"start":"nearest",behavior:"smooth"}); }
 
 function ask(s){
   bot(s.q);
-  if (s.opts){
+  if (s.price){
+    const row = el("div","row"), inp = el("input"); inp.type="text"; inp.id="precio"; inp.inputMode="numeric"; inp.placeholder="180.000 €"; inp.setAttribute("aria-label","Precio en euros");
+    inp.oninput = () => { const d = inp.value.replace(/\D/g,"").slice(0,7); inp.value = d ? eurx(+d).replace(" €","") : ""; };
+    const ok = el("button","btn","Comprobar"); ok.type="button"; const err = el("div","err");
+    const go = () => { const n = +inp.value.replace(/\D/g,""); if (!(n>=20000 && n<=5000000)){ err.textContent = "Pon la cifra completa en euros, por ejemplo 180.000."; return; } S.precio = n; next(); };
+    ok.onclick = go; inp.onkeydown = e => { if (e.key==="Enter") go(); };
+    const no = el("button","link","No lo tengo claro, dímelo tú"); no.type="button"; no.onclick = () => { S.precio = SIN; next(); };
+    row.append(inp, ok); input.append(row, err, no);
+  } else if (s.opts){
     const box = el("div","opts");
     s.opts.forEach(o => { const c = el("button","chip",esc(o)); c.type="button"; c.onclick = () => { S[s.k]=o; next(); }; box.appendChild(c); });
     input.appendChild(box);
@@ -263,20 +306,45 @@ function estimate(){
   });
   if (S.m2 > 120) f -= 0.08; else if (S.m2 < 60) f += 0.05;
   const mid = CFG.zonas[S.zona] * f * S.m2;
-  return {lo: mid*(1-CFG.margen), hi: mid*(1+CFG.margen), base: CFG.zonas[S.zona]};
+  const k = n => Math.round(n/1000)*1000; // redondeo a miles, para que las restas cuadren con lo que se ve
+  return {lo: k(mid*(1-CFG.margen)), hi: k(mid*(1+CFG.margen)), base: CFG.zonas[S.zona]};
 }
 
+function diagnosis(r){
+  const p = S.precio, spread = eur(r.hi-r.lo), tarde = S.plazo==="Lleva más de 3 meses en venta";
+  if (p!==SIN && p > r.hi*1.005) return {g:"Tu cifra está <b>"+eur(p-r.hi)+"</b> por encima.",
+    t: tarde ? "Puede ser la razón de que lleve meses a la venta. Quien busca en tu zona compara, y el tuyo sale perdiendo antes de que lo vean."
+             : "Si sales así, quien busca en tu zona mira antes los demás. Cuando bajes, ya sabrá que no se vendió. Y apretará.",
+    f:"Puede que tu piso lo valga. Hay que verlo para saberlo.", q:"¿Quieres saber si tu piso lo vale?"};
+  if (p!==SIN && p < r.lo*0.995) return {g:"Tu cifra está <b>"+eur(r.lo-p)+"</b> por debajo.",
+    t:"Si lo vendes a ese precio, se vende rápido. Y esa diferencia se la puede quedar el comprador.",
+    f:"Antes de decir ese número en voz alta, conviene comprobarlo.", q:"¿Quieres saber si puedes pedir más?"};
+  if (p!==SIN) return {g:"Vas bien. Aun así, te juegas <b>"+spread+"</b>.",
+    t:"Tu cifra cae dentro. Pero de un extremo al otro de la horquilla hay ese dinero, y es tuyo o del comprador.",
+    f: tarde ? "Si el precio no es el problema y no se vende, hay otra cosa que está fallando." : "Falta saber en qué lado está tu piso."};
+  return {g:"De un extremo a otro hay <b>"+spread+"</b>.",
+    t:"Si lo pones en la parte baja y tu piso es de la alta, los pierdes. Si haces lo contrario, no llama nadie.",
+    f:"Falta saber en qué lado está tu piso."};
+}
+function scale(r){
+  const p = S.precio, a = Math.min(r.lo, p||r.lo)*0.94, b = Math.max(r.hi, p||r.hi)*1.06, x = v => (v-a)/(b-a)*100;
+  let m = "";
+  if (p!==SIN){ const q = x(p); m = '<i class="m" style="left:'+q+'%"></i><span style="top:8px;color:#fff;'+(q>60?'right:'+(100-q)+'%;margin-right:-10px':'left:'+q+'%;margin-left:-10px')+'">Tú: '+eurx(p)+'</span>'; }
+  return '<div class="scale" role="img" aria-label="Horquilla de '+S.lo+' a '+S.hi+'"><div class="t"></div><div class="z" style="left:'+x(r.lo)+'%;width:'+(x(r.hi)-x(r.lo))+'%"></div>'+m+
+    '<span style="top:60px;left:0;color:var(--gold)">Horquilla: '+S.lo.replace(" €","")+' – '+S.hi+'</span></div>';
+}
 function showResult(){
   const r = estimate(); S.lo = eur(r.lo); S.hi = eur(r.hi);
-  bot("Gracias. Con lo que me has contado, esta es la horquilla orientativa:");
+  const d = diagnosis(r); S.diag = d.g.replace(/<[^>]+>/g,"");
+  thread.innerHTML = "";
   const box = el("div","result",
-    '<div class="eyebrow">Estimación orientativa</div>'+
-    '<div class="range">'+S.lo.replace(" €","")+' – <b>'+S.hi+'</b></div>'+
-    '<div>'+esc(S.tipo)+' de '+S.m2+' m² · '+esc(S.zona)+'</div>'+
-    '<small>Calculada con '+esc(CFG.fuente)+': unos '+new Intl.NumberFormat("es-ES").format(r.base)+' €/m² en tu zona, ajustados por estado y extras. Son precios de anuncio, no de venta: el precio al que se cierra suele quedar por debajo. No es una tasación.</small>'+
-    '<ul><li>Lo que esta cifra no ve: la altura, la orientación, la finca, las cargas y lo que se ha vendido de verdad en tu calle.</li><li>Eso lo vemos en media hora en tu casa, y te damos el precio por escrito.</li></ul>');
+    '<div class="eyebrow">Tu resultado</div><div class="gap">'+d.g+'</div>'+ scale(r) +
+    '<p>'+d.t+'</p><p><b style="color:#fff;font-weight:500">'+d.f+'</b></p>'+
+    '<small>'+esc(S.tipo)+' de '+S.m2+' m², '+esc(S.zona)+'. Horquilla orientativa hecha con '+esc(CFG.fuente)+', unos '+new Intl.NumberFormat("es-ES",{useGrouping:"always"}).format(r.base)+' €/m², ajustados por estado y extras. Son precios de anuncio, no de venta: el cierre suele quedar por debajo. No es una tasación.</small>');
   thread.appendChild(box);
-  bot("¿Te va bien que vayamos a verla? Elige día y hora y te lo confirmamos por WhatsApp.");
+  const again = el("button","link","Cambiar mis respuestas"); again.type="button"; again.onclick = () => { goTo(0); $("asistente").scrollIntoView({behavior:"smooth"}); }; thread.appendChild(again);
+  thread.appendChild(el("div","ask",d.q||"¿Quieres saber en qué lado está el tuyo?"));
+  thread.appendChild(el("div",null,"Depende de la altura, la luz, el edificio, los papeles y lo que se ha vendido cerca. Alguien de ZAR lo mira contigo y te da el precio por escrito. Gratis, y no te obliga a vender con nadie."));
   booking();
 }
 
@@ -289,39 +357,44 @@ function nextDays(n){
 function booking(){
   const f = el("form"); f.noValidate = true;
   f.innerHTML =
-    '<label>Día</label><div class="opts" id="dias"></div>'+
-    '<label>Hora</label><div class="opts" id="horas"></div>'+
+    '<label>¿Cómo lo prefieres?</label><div class="opts" id="modo"></div>'+
+    '<div id="cita" hidden><label>Día</label><div class="opts" id="dias"></div>'+
+    '<label>Hora</label><div class="opts" id="horas"></div></div>'+
     '<label for="nombre">Tu nombre</label><input type="text" id="nombre" autocomplete="name" placeholder="Nombre">'+
     '<label for="tel">Teléfono o WhatsApp</label><input type="tel" id="tel" autocomplete="tel" inputmode="tel" placeholder="+34">'+
-    '<label for="dir">Calle de la vivienda (opcional)</label><input type="text" id="dir" autocomplete="street-address" placeholder="Calle y número">'+
+    ''+
     '<div class="check"><input type="checkbox" id="ok"><label for="ok" style="margin:0;font-size:13px">Acepto que ZAR 2010 S.L. use estos datos solo para contestarme sobre la valoración. <a href="https://zar2010.com/politica-privacidad/">Política de privacidad</a>.</label></div>'+
     '<div class="err" id="ferr"></div>'+
-    '<button class="btn gold block" type="submit">Pedir la cita</button>';
+    '<button class="btn gold block" type="submit">Quiero saber mi precio</button><p style="font-size:13px;color:#555;margin:10px 0 0;max-width:none">Se abre WhatsApp con el mensaje escrito. Solo tienes que enviarlo.</p>';
   input.appendChild(f);
   const pick = (boxId, items, key) => { const box = f.querySelector("#"+boxId);
     items.forEach(t => { const c = el("button","chip",esc(t)); c.type="button"; c.onclick = () => { S[key]=t; box.querySelectorAll(".chip").forEach(x=>x.classList.remove("on")); c.classList.add("on"); }; box.appendChild(c); }); };
+  const M = ["Que me llaméis","Que vengáis a verlo"]; pick("modo", M, "modo");
+  f.querySelectorAll("#modo .chip").forEach(c => c.addEventListener("click", () => { $("cita").hidden = S.modo!==M[1]; }));
+  f.querySelector("#modo .chip").click();
   pick("dias", nextDays(8), "dia"); pick("horas", CFG.horas, "hora");
   f.onsubmit = e => {
     e.preventDefault();
     const nombre = $("nombre").value.trim(), tel = $("tel").value.replace(/[^\d+]/g,""), err = $("ferr");
-    if (!S.dia || !S.hora){ err.textContent = "Elige un día y una hora."; return; }
+    if (S.modo===M[1] && (!S.dia || !S.hora)){ err.textContent = "Elige un día y una hora."; return; }
     if (nombre.length < 2){ err.textContent = "Dinos tu nombre."; return; }
     if (tel.replace(/\D/g,"").length < 9){ err.textContent = "Revisa el teléfono: necesitamos al menos 9 cifras."; return; }
     if (!$("ok").checked){ err.textContent = "Marca la casilla de privacidad para poder contestarte."; return; }
-    S.nombre = nombre; S.tel = tel; S.dir = $("dir").value.trim();
+    S.nombre = nombre; S.tel = tel;
     finish();
   };
 }
 
 function finish(){
+  const visita = S.modo==="Que vengáis a verlo";
   const txt =
-    "Hola, soy "+S.nombre+". Vengo del anuncio de Garrucha y quiero una valoración.\n"+
-    "Vivienda: "+S.tipo+", "+S.m2+" m², "+S.hab+" dormitorios, "+S.estado.toLowerCase()+".\n"+
-    "Zona: "+S.zona+(S.dir?" ("+S.dir+")":"")+".\n"+
+    "Hola, soy "+S.nombre+". Vengo del anuncio de Garrucha y quiero saber el precio de mi piso.\n"+
+    "Vivienda: "+S.tipo+", "+S.m2+" m², "+S.estado.toLowerCase()+", "+S.zona+".\n"+
     "Extras: "+(S.extras.length?S.extras.join(", "):"ninguno")+".\n"+
-    "Plazo: "+S.plazo+".\n"+
-    "Estimación del asistente: "+S.lo+" – "+S.hi+".\n"+
-    "Cita que me viene bien: "+S.dia+" a las "+S.hora+".\n"+
+    (S.precio!==SIN ? "Precio que tenía en mente: "+eurx(S.precio)+" ("+S.origen.toLowerCase()+").\n" : "Todavía no tengo un precio en mente.\n")+
+    "Horquilla del asistente: "+S.lo+" – "+S.hi+".\n"+
+    "Situación: "+S.plazo.toLowerCase()+".\n"+
+    (visita ? "Podéis venir a verlo el "+S.dia+" a las "+S.hora+".\n" : "Prefiero que me llaméis.\n")+
     "Mi teléfono: "+S.tel;
   if (CFG.leadEndpoint){
     try { fetch(CFG.leadEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...S,origen:"anuncios-garrucha",fecha:new Date().toISOString()})}).catch(()=>{}); } catch(e){}
@@ -329,8 +402,8 @@ function finish(){
   input.innerHTML = "";
   const d = el("div","done",
     '<div class="eyebrow">Un último paso</div>'+
-    '<h3 style="margin-top:10px">Envíanos la solicitud por WhatsApp</h3>'+
-    '<p style="margin:8px 0 0">La cita queda pedida para el <b style="color:#111">'+esc(S.dia)+' a las '+esc(S.hora)+'</b>. No está confirmada hasta que te contestemos.</p>'+
+    '<h3 style="margin-top:10px">Envía el mensaje de WhatsApp</h3>'+
+    '<p style="margin:8px 0 0">Si no se ha abierto solo, pulsa el botón. Hasta que no lo envíes, no nos llega.'+(visita?' La visita del <b style="color:#111">'+esc(S.dia)+' a las '+esc(S.hora)+'</b> queda pendiente de que te la confirmemos.':'')+'</p>'+
     '<pre id="resumen"></pre>'+
     '<a class="btn gold block" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a>'+
     '<button class="btn ghost block" id="copiar" type="button" style="margin-top:10px">Copiar el mensaje</button>'+
@@ -338,6 +411,7 @@ function finish(){
   input.appendChild(d);
   $("resumen").textContent = txt;
   $("wa").href = "https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(txt);
+  try { window.open($("wa").href, "_blank", "noopener"); } catch(e){}
   $("copiar").onclick = async () => { try { await navigator.clipboard.writeText(txt); $("copiar").textContent = "Mensaje copiado"; } catch(e){ $("copiar").textContent = "Mantén pulsado el texto para copiarlo"; } };
   $("bar").style.width = "100%";
   d.scrollIntoView({block:"center",behavior:"smooth"});
