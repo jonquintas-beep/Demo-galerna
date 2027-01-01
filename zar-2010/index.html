@@ -107,6 +107,9 @@ footer .legal{margin-top:18px;font-size:12px}
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:6;box-shadow:0 8px 30px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .25s}
 .sticky.show{transform:none}
 body{padding-bottom:76px}
+.two{display:grid;gap:16px;margin:24px 0}
+.two span{display:block;height:14px;background:#555;border-radius:3px;margin-bottom:8px}.two .g{background:var(--gold)}
+.two b{color:#fff;font-weight:500}
 .brand{height:38px;width:auto;display:block}
 details.fact summary{cursor:pointer;list-style:none;font:300 20px/1.25 Urbanist,sans-serif;color:#fff;display:flex;justify-content:space-between;gap:14px;align-items:center}
 details.fact summary::-webkit-details-marker{display:none}
@@ -139,15 +142,23 @@ details.fact p{margin-top:12px}
 <div class="hero" id="asistente"><div class="wrap">
   <div class="eyebrow">Para propietarios de Garrucha</div>
   <h1 style="margin-top:14px">¿Por cuánto venderías tu piso?</h1>
-  <p>Pon tu cifra. En un minuto ves si te pasas, si te quedas corto y de cuántos euros hablamos.</p>
+  <p>Pon tu cifra y te decimos si te pasas o te quedas corto. Son cinco toques.</p>
   <div class="chat" aria-live="polite">
-    <div class="chat-head"><span>Comprueba tu precio</span><span id="paso">Paso 1 de 8</span></div>
+    <div class="chat-head"><span>Comprueba tu precio</span><span id="paso">Paso 1 de 5</span></div>
     <div class="bar"><i id="bar"></i></div>
     <div id="thread"></div>
     <div id="input"></div>
   </div>
   <div class="note">Gratis y sin compromiso. Es una estimación orientativa, no una tasación.</div>
 </div></div>
+
+<section><div class="wrap">
+  <div class="eyebrow">Lo que se pide y lo que se firma</div>
+  <h2>En Garrucha se piden 2.050 € por metro. Ante notario se firman 1.420.</h2>
+  <div class="two"><div><span style="width:100%"></span><b>2.050 €/m²</b> lo que piden los anuncios</div><div><span class="g" style="width:69%"></span><b>1.420 €/m²</b> lo que se escritura</div></div>
+  <p>Si miras portales para ponerle precio a tu piso, estás mirando la barra equivocada.</p>
+  <p style="font-size:12px">Anuncios: idealista, noviembre de 2026. Escrituras: media de los últimos doce meses publicados por el Consejo General del Notariado (258 ventas), recopilada por Colibrí Finances. Son medias de todo el municipio: cada piso es distinto.</p>
+</div></section>
 
 <section><div class="wrap">
   <div class="eyebrow">Sé sincero</div>
@@ -191,23 +202,23 @@ details.fact p{margin-top:12px}
 /* ================= CONFIGURACIÓN (ajustar con ZAR 2010) ================= */
 const CFG = {
   whatsapp: "34950132949",              // número de WhatsApp de ZAR 2010
-  leadEndpoint: "",                     // URL para guardar el contacto en el CRM (vacío = solo WhatsApp)
-  fuente: "precios de oferta publicados en idealista (Garrucha, 2026)",
-  // €/m² de oferta por zona
+  apiContacto: "https://hhygriqkhlcmeicjqqbp.supabase.co/functions/v1/zar-contacto",
+  // €/m² de cierre estimado por zona (enero 2027). No son tasaciones.
+  // Base municipio 1.700: entre lo escriturado (1.420, media de 12 meses con precios subiendo) y el modelo de RealAdvisor (1.764 pisos).
+  // Cada zona se ajusta según lo que se pide en ella (idealista, fotocasa, indomio) y el precio por calle de RealAdvisor.
+  // Contraste: pisos que anuncia ZAR en su web (1.560-2.500 €/m² pedidos).
+  // PENDIENTE: calibrar con las ventas reales de ZAR 2010.
   zonas: {
-    "Playa de Garrucha": 2011,
-    "Puerto": 1909,
-    "Centro / Calle Mayor": 2053,
-    "Las Escobetas": 2546,
-    "Otra zona de Garrucha": 2053
+    "Primera línea (playa o puerto)": 2200,
+    "Centro / Calle Mayor": 1700,
+    "Cerca de la playa": 1680,
+    "Puerto": 1600,
+    "Las Escobetas": 2100,
+    "Las Marinas": 1720,
+    "Otra zona de Garrucha": 1650
   },
-  // Ajustes orientativos (hipótesis de partida, pendientes de calibrar con ventas reales de ZAR)
-  tipo:   {"Piso": 0, "Ático": 0.08, "Dúplex": 0.03, "Casa o chalet": 0},
-  estado: {"Para reformar": -0.15, "Bien conservado": 0, "Reformado": 0.08},
-  extras: {"Vistas al mar": 0.08, "Terraza": 0.03, "Garaje": 0.04, "Ascensor": 0.02, "Piscina comunitaria": 0.02},
-  festivos: ["1-1","1-6","2-28","5-1","8-15","10-12","11-1","12-6","12-8","12-25"], // mes-día sin cita
-  margen: 0.10,                         // ± sobre el valor central
-  horas: ["10:00","11:00","12:00","13:00","17:00","18:00","19:00"]
+  estado: {"Para reformar": -0.15, "Bien conservado": 0, "Reformado": 0.08}, // hipótesis
+  margen: 0.14                          // ± sobre el valor central
 };
 /* ======================================================================= */
 
@@ -223,11 +234,8 @@ const STEPS = [
   {k:"precio", q:"¿Qué precio tienes en la cabeza?", price:true},
   {k:"origen", q:"¿De dónde sale esa cifra?", si:()=>S.precio!==SIN, opts:["De lo que piden mis vecinos","De mirar portales","De lo que me ha costado","A ojo","Me la dio un profesional"]},
   {k:"zona",   q:"Vamos a comprobarla. ¿En qué zona de Garrucha está?", opts:Object.keys(CFG.zonas)},
-  {k:"tipo",   q:"¿Qué es?", opts:Object.keys(CFG.tipo)},
   {k:"m2",     q:"¿Cuántos metros construidos tiene, más o menos?", num:{min:25,max:600,ph:"Por ejemplo, 85",unit:"m²"}},
-  {k:"estado", q:"¿En qué estado está?", opts:Object.keys(CFG.estado)},
-  {k:"extras", q:"¿Tiene algo de esto? Marca lo que tenga.", multi:Object.keys(CFG.extras)},
-  {k:"plazo",  q:"Última. ¿En qué punto estás?", opts:["Aún no lo he puesto a la venta","Lleva menos de 3 meses en venta","Lleva más de 3 meses en venta","Solo tengo curiosidad"]}
+  {k:"estado", q:"Última. ¿En qué estado está?", opts:Object.keys(CFG.estado)}
 ];
 // lo que el asistente responde a algunas respuestas
 const WHY = {
@@ -299,32 +307,23 @@ function ask(s){
 }
 
 function estimate(){
-  let f = 1 + CFG.tipo[S.tipo] + CFG.estado[S.estado];
-  S.extras.forEach(x => {
-    if (x==="Ascensor" && S.tipo==="Casa o chalet") return;
-    f += CFG.extras[x];
-  });
+  let f = 1 + CFG.estado[S.estado];
   if (S.m2 > 120) f -= 0.08; else if (S.m2 < 60) f += 0.05;
-  const mid = CFG.zonas[S.zona] * f * S.m2;
-  const k = n => Math.round(n/1000)*1000; // redondeo a miles, para que las restas cuadren con lo que se ve
-  return {lo: k(mid*(1-CFG.margen)), hi: k(mid*(1+CFG.margen)), base: CFG.zonas[S.zona]};
+  const base = CFG.zonas[S.zona], mid = base * f * S.m2, k = n => Math.round(n/1000)*1000; // a miles, para que las restas cuadren
+  return {lo: k(mid*(1-CFG.margen)), hi: k(mid*(1+CFG.margen)), base};
 }
-
-function diagnosis(r){
-  const p = S.precio, spread = eur(r.hi-r.lo), tarde = S.plazo==="Lleva más de 3 meses en venta";
-  if (p!==SIN && p > r.hi*1.005) return {g:"Tu cifra está <b>"+eur(p-r.hi)+"</b> por encima.",
-    t: tarde ? "Puede ser la razón de que lleve meses a la venta. Quien busca en tu zona compara, y el tuyo sale perdiendo antes de que lo vean."
-             : "Si sales así, quien busca en tu zona mira antes los demás. Cuando bajes, ya sabrá que no se vendió. Y apretará.",
-    f:"Puede que tu piso lo valga. Hay que verlo para saberlo.", q:"¿Quieres saber si tu piso lo vale?"};
-  if (p!==SIN && p < r.lo*0.995) return {g:"Tu cifra está <b>"+eur(r.lo-p)+"</b> por debajo.",
-    t:"Si lo vendes a ese precio, se vende rápido. Y esa diferencia se la puede quedar el comprador.",
-    f:"Antes de decir ese número en voz alta, conviene comprobarlo.", q:"¿Quieres saber si puedes pedir más?"};
-  if (p!==SIN) return {g:"Vas bien. Aun así, te juegas <b>"+spread+"</b>.",
-    t:"Tu cifra cae dentro. Pero de un extremo al otro de la horquilla hay ese dinero, y es tuyo o del comprador.",
-    f: tarde ? "Si el precio no es el problema y no se vende, hay otra cosa que está fallando." : "Falta saber en qué lado está tu piso."};
-  return {g:"De un extremo a otro hay <b>"+spread+"</b>.",
-    t:"Si lo pones en la parte baja y tu piso es de la alta, los pierdes. Si haces lo contrario, no llama nadie.",
-    f:"Falta saber en qué lado está tu piso."};
+// -1 por debajo, 0 dentro, 1 por encima, null si no dio precio
+function lado(r){ const p=S.precio; return p===SIN ? null : p>r.hi*1.005 ? 1 : p<r.lo*0.995 ? -1 : 0; }
+// lo que se ve antes de dejar el teléfono
+const AVANCE = {
+  "1":  {g:"Tu cifra está <b>por encima</b>.", t:"A ese precio, quien busca en tu zona mira antes los demás. Cuando bajes, ya sabrá que no se vendió.", q:"¿Cuántos euros te estás pasando?"},
+  "-1": {g:"Tu cifra está <b>por debajo</b>.", t:"Si lo vendes así, se vende rápido. Y la diferencia se la puede quedar el comprador.", q:"¿Cuántos euros estarías regalando?"},
+  "0":  {g:"Tu cifra <b>encaja</b>. Con matices.", t:"Estás dentro de la horquilla. Pero entre la parte baja y la alta hay miles de euros, y son tuyos o del comprador.", q:"¿En qué parte está tu piso?"},
+  "null":{g:"Ya sabemos <b>por dónde va</b> tu piso.", t:"Entre venderlo en la parte baja de la horquilla o en la alta hay miles de euros.", q:"¿Por cuánto podrías venderlo?"}
+};
+function euros(r){
+  const l = lado(r);
+  return l===1 ? "Tu cifra está <b>"+eur(S.precio-r.hi)+"</b> por encima." : l===-1 ? "Tu cifra está <b>"+eur(r.lo-S.precio)+"</b> por debajo." : "De un extremo a otro hay <b>"+eur(r.hi-r.lo)+"</b>.";
 }
 function scale(r){
   const p = S.precio, a = Math.min(r.lo, p||r.lo)*0.94, b = Math.max(r.hi, p||r.hi)*1.06, x = v => (v-a)/(b-a)*100;
@@ -335,86 +334,58 @@ function scale(r){
 }
 function showResult(){
   const r = estimate(); S.lo = eur(r.lo); S.hi = eur(r.hi);
-  const d = diagnosis(r); S.diag = d.g.replace(/<[^>]+>/g,"");
+  const a = AVANCE[String(lado(r))];
   thread.innerHTML = "";
-  const box = el("div","result",
-    '<div class="eyebrow">Tu resultado</div><div class="gap">'+d.g+'</div>'+ scale(r) +
-    '<p>'+d.t+'</p><p><b style="color:#fff;font-weight:500">'+d.f+'</b></p>'+
-    '<small>'+esc(S.tipo)+' de '+S.m2+' m², '+esc(S.zona)+'. Horquilla orientativa hecha con '+esc(CFG.fuente)+', unos '+new Intl.NumberFormat("es-ES",{useGrouping:"always"}).format(r.base)+' €/m², ajustados por estado y extras. Son precios de anuncio, no de venta: el cierre suele quedar por debajo. No es una tasación.</small>');
-  thread.appendChild(box);
-  const again = el("button","link","Cambiar mis respuestas"); again.type="button"; again.onclick = () => { goTo(0); $("asistente").scrollIntoView({behavior:"smooth"}); }; thread.appendChild(again);
-  thread.appendChild(el("div","ask",d.q||"¿Quieres saber en qué lado está el tuyo?"));
-  thread.appendChild(el("div",null,"Depende de la altura, la luz, el edificio, los papeles y lo que se ha vendido cerca. Alguien de ZAR lo mira contigo y te da el precio por escrito. Gratis, y no te obliga a vender con nadie."));
-  booking();
-}
-
-function nextDays(n){
-  const out=[], d=new Date(); const f = new Intl.DateTimeFormat("es-ES",{weekday:"short",day:"numeric",month:"short"});
-  while(out.length<n){ d.setDate(d.getDate()+1); const w=d.getDay(); const md=(d.getMonth()+1)+"-"+d.getDate(); if(w>=1&&w<=5&&!CFG.festivos.includes(md)) out.push(f.format(d).replace(/\./g,"")); }
-  return out;
-}
-
-function booking(){
+  thread.appendChild(el("div","result",'<div class="eyebrow">Tu resultado</div><div class="gap">'+a.g+'</div><p>'+a.t+'</p>'));
+  thread.appendChild(el("div","ask",a.q));
+  thread.appendChild(el("div",null,"Dinos a qué número te llamamos y lo ves ahora mismo en pantalla. Después alguien de ZAR te llama y te explica de dónde sale."));
   const f = el("form"); f.noValidate = true;
   f.innerHTML =
-    '<label>¿Cómo lo prefieres?</label><div class="opts" id="modo"></div>'+
-    '<div id="cita" hidden><label>Día</label><div class="opts" id="dias"></div>'+
-    '<label>Hora</label><div class="opts" id="horas"></div></div>'+
-    '<label for="nombre">Tu nombre</label><input type="text" id="nombre" autocomplete="name" placeholder="Nombre">'+
-    '<label for="tel">Teléfono o WhatsApp</label><input type="tel" id="tel" autocomplete="tel" inputmode="tel" placeholder="+34">'+
-    ''+
-    '<div class="check"><input type="checkbox" id="ok"><label for="ok" style="margin:0;font-size:13px">Acepto que ZAR 2010 S.L. use estos datos solo para contestarme sobre la valoración. <a href="https://zar2010.com/politica-privacidad/">Política de privacidad</a>.</label></div>'+
+    '<label for="nombre">Tu nombre</label><input type="text" id="nombre" autocomplete="given-name" placeholder="Nombre">'+
+    '<label for="tel">Tu teléfono</label><input type="tel" id="tel" autocomplete="tel" inputmode="tel" placeholder="600 000 000">'+
+    '<input type="text" id="web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px">'+
+    '<div class="check"><input type="checkbox" id="ok"><label for="ok" style="margin:0;font-size:13px">Acepto que ZAR 2010 S.L. me llame por esto. Galerna Method, que lleva sus anuncios, guarda mis datos por encargo suyo. <a href="https://zar2010.com/politica-privacidad/">Privacidad</a>.</label></div>'+
     '<div class="err" id="ferr"></div>'+
-    '<button class="btn gold block" type="submit">Quiero saber mi precio</button><p style="font-size:13px;color:#555;margin:10px 0 0;max-width:none">Se abre WhatsApp con el mensaje escrito. Solo tienes que enviarlo.</p>';
+    '<button class="btn gold block" type="submit" id="enviar">Ver mi resultado en euros</button>';
   input.appendChild(f);
-  const pick = (boxId, items, key) => { const box = f.querySelector("#"+boxId);
-    items.forEach(t => { const c = el("button","chip",esc(t)); c.type="button"; c.onclick = () => { S[key]=t; box.querySelectorAll(".chip").forEach(x=>x.classList.remove("on")); c.classList.add("on"); }; box.appendChild(c); }); };
-  const M = ["Que me llaméis","Que vengáis a verlo"]; pick("modo", M, "modo");
-  f.querySelectorAll("#modo .chip").forEach(c => c.addEventListener("click", () => { $("cita").hidden = S.modo!==M[1]; }));
-  f.querySelector("#modo .chip").click();
-  pick("dias", nextDays(8), "dia"); pick("horas", CFG.horas, "hora");
-  f.onsubmit = e => {
+  const again = el("button","link","Cambiar mis respuestas"); again.type="button"; again.onclick = () => { goTo(0); $("asistente").scrollIntoView({behavior:"smooth"}); }; input.appendChild(again);
+  f.onsubmit = async e => {
     e.preventDefault();
-    const nombre = $("nombre").value.trim(), tel = $("tel").value.replace(/[^\d+]/g,""), err = $("ferr");
-    if (S.modo===M[1] && (!S.dia || !S.hora)){ err.textContent = "Elige un día y una hora."; return; }
+    const nombre = $("nombre").value.trim(), tel = $("tel").value.replace(/\D/g,"").replace(/^(00)?34(?=\d{9}$)/,""), err = $("ferr"), b = $("enviar");
     if (nombre.length < 2){ err.textContent = "Dinos tu nombre."; return; }
-    if (tel.replace(/\D/g,"").length < 9){ err.textContent = "Revisa el teléfono: necesitamos al menos 9 cifras."; return; }
-    if (!$("ok").checked){ err.textContent = "Marca la casilla de privacidad para poder contestarte."; return; }
-    S.nombre = nombre; S.tel = tel;
-    finish();
+    if (!/^[6789]\d{8}$/.test(tel)){ err.textContent = "Revisa el teléfono: tienen que ser 9 cifras."; return; }
+    if (!$("ok").checked){ err.textContent = "Marca la casilla para que podamos llamarte."; return; }
+    err.textContent = ""; b.disabled = true; b.textContent = "Un segundo…";
+    const q = new URLSearchParams(location.search), l = lado(r);
+    const dif = l===1 ? S.precio-r.hi : l===-1 ? S.precio-r.lo : 0;
+    let ok = false;
+    try {
+      const c = new AbortController(); setTimeout(()=>c.abort(), 15000);
+      const x = await fetch(CFG.apiContacto,{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({
+        nombre, telefono:tel, web:$("web").value, acepta:true, precio:S.precio, precio_origen:S.origen||"", zona:S.zona, metros:S.m2, estado:S.estado,
+        val_min:r.lo, val_max:r.hi, diferencia:dif, origen:q.get("utm_source")||"", campana:q.get("utm_campaign")||"", anuncio:q.get("utm_content")||""})});
+      ok = x.ok && (await x.json()).ok === true;
+    } catch(e){}
+    S.nombre = nombre; S.tel = tel; finish(r, ok);
   };
 }
 
-function finish(){
-  const visita = S.modo==="Que vengáis a verlo";
-  const txt =
-    "Hola, soy "+S.nombre+". Vengo del anuncio de Garrucha y quiero saber el precio de mi piso.\n"+
-    "Vivienda: "+S.tipo+", "+S.m2+" m², "+S.estado.toLowerCase()+", "+S.zona+".\n"+
-    "Extras: "+(S.extras.length?S.extras.join(", "):"ninguno")+".\n"+
-    (S.precio!==SIN ? "Precio que tenía en mente: "+eurx(S.precio)+" ("+S.origen.toLowerCase()+").\n" : "Todavía no tengo un precio en mente.\n")+
-    "Horquilla del asistente: "+S.lo+" – "+S.hi+".\n"+
-    "Situación: "+S.plazo.toLowerCase()+".\n"+
-    (visita ? "Podéis venir a verlo el "+S.dia+" a las "+S.hora+".\n" : "Prefiero que me llaméis.\n")+
-    "Mi teléfono: "+S.tel;
-  if (CFG.leadEndpoint){
-    try { fetch(CFG.leadEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...S,origen:"anuncios-garrucha",fecha:new Date().toISOString()})}).catch(()=>{}); } catch(e){}
-  }
-  input.innerHTML = "";
-  const d = el("div","done",
-    '<div class="eyebrow">Un último paso</div>'+
-    '<h3 style="margin-top:10px">Envía el mensaje de WhatsApp</h3>'+
-    '<p style="margin:8px 0 0">Si no se ha abierto solo, pulsa el botón. Hasta que no lo envíes, no nos llega.'+(visita?' La visita del <b style="color:#111">'+esc(S.dia)+' a las '+esc(S.hora)+'</b> queda pendiente de que te la confirmemos.':'')+'</p>'+
-    '<pre id="resumen"></pre>'+
-    '<a class="btn gold block" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a>'+
-    '<button class="btn ghost block" id="copiar" type="button" style="margin-top:10px">Copiar el mensaje</button>'+
-    '<p style="font-size:13px;margin:14px 0 0">¿Prefieres llamar? +34 950 13 29 49, de lunes a viernes, 9:30–14:00 y 17:00–20:00.</p>');
-  input.appendChild(d);
-  $("resumen").textContent = txt;
-  $("wa").href = "https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(txt);
-  try { window.open($("wa").href, "_blank", "noopener"); } catch(e){}
-  $("copiar").onclick = async () => { try { await navigator.clipboard.writeText(txt); $("copiar").textContent = "Mensaje copiado"; } catch(e){ $("copiar").textContent = "Mantén pulsado el texto para copiarlo"; } };
-  $("bar").style.width = "100%";
-  d.scrollIntoView({block:"center",behavior:"smooth"});
+function finish(r, ok){
+  const txt = "Hola, soy "+S.nombre+". Vengo del anuncio de Garrucha y quiero saber el precio de mi piso.\n"+
+    "Piso de "+S.m2+" m², "+S.estado.toLowerCase()+", "+S.zona+".\n"+
+    (S.precio!==SIN ? "Precio que tenía en mente: "+eurx(S.precio)+".\n" : "")+
+    "Horquilla del asistente: "+S.lo+" – "+S.hi+".\nMi teléfono: "+S.tel;
+  const wa = "https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(txt);
+  thread.innerHTML = ""; input.innerHTML = "";
+  thread.appendChild(el("div","result",
+    '<div class="eyebrow">Tu resultado</div><div class="gap">'+euros(r)+'</div>'+scale(r)+
+    '<small>Piso de '+S.m2+' m², '+esc(S.zona)+'. Estimación orientativa de precio de venta, hecha con precios escriturados, precios de anuncio y datos por calle de Garrucha. No tiene en cuenta la altura, las vistas, el ascensor, el garaje ni los papeles. No es una tasación.</small>'));
+  const d = el("div","done", ok
+    ? '<h3>Listo, '+esc(S.nombre)+'. Te llamaremos al '+esc(S.tel.replace(/(\d{3})(\d{3})(\d{3})/,"$1 $2 $3"))+'.</h3><p>Llamamos de lunes a viernes, de 9:30 a 14:00 y de 17:00 a 20:00. Ten a mano la planta y si tiene ascensor, garaje o vistas: es lo que más mueve el precio.</p><p style="margin-top:16px"><a class="btn ghost block" id="wa" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>'
+    : '<h3>Tu teléfono no nos ha llegado.</h3><p>Ha fallado la conexión. Envíanoslo por WhatsApp, el mensaje ya está escrito, o llámanos al +34 950 13 29 49.</p><p style="margin-top:16px"><a class="btn gold block" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a></p>');
+  input.appendChild(d); $("wa").href = wa;
+  $("bar").style.width = "100%"; $("paso").textContent = ok ? "Hecho" : "Falta un paso";
+  thread.querySelector(".result").scrollIntoView({block:"start",behavior:"smooth"});
 }
 
 render();
